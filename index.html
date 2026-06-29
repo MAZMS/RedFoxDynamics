@@ -3,256 +3,372 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RedFoxDynamics — AI-Native Research & Deep-Tech</title>
-  <meta name="description" content="RedFoxDynamics fuses the sharp, predatory intelligence of the hunter with the unyielding, calculation-driven power of a machine engine. AI-native deep-tech. One mastermind. Zero bloat.">
-  <meta name="theme-color" content="#09090B">
-  <meta property="og:title" content="RedFoxDynamics — AI-Native Research & Deep-Tech">
-  <meta property="og:description" content="Sharp, predatory intelligence meets calculation-driven engineering power. One mastermind. Zero bloat. Total dominance.">
+  <title>RedFoxDynamics — Fire Control</title>
+  <meta name="description" content="RedFoxDynamics is a one-operator AI-native deep-tech engine. Predatory intelligence fused with machine-grade calculation. We map the exact trajectory, then strike on the first jump.">
+  <meta name="theme-color" content="#08080A">
+  <meta property="og:title" content="RedFoxDynamics — Every leap is a solved equation">
+  <meta property="og:description" content="A one-operator deep-tech engine. Predatory intelligence fused with machine-grade calculation. Zero bloat. Total fire control.">
   <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 76' fill='none' stroke='%23EA580C' stroke-width='2.5' stroke-linejoin='miter' stroke-miterlimit='10'><path d='M2 3L34 27L66 3L34 73Z'/></svg>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://redfoxdynamics.com/assets/logo-dark.png">
+  <meta property="og:image" content="https://redfoxdynamics.com/assets/logo-dark.png">
+  <meta property="og:url" content="https://redfoxdynamics.com/">
+  <meta property="og:site_name" content="RedFoxDynamics">
+  <link rel="canonical" href="https://redfoxdynamics.com/">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 76' fill='none' stroke='%23EA580C' stroke-width='7' stroke-linejoin='miter' stroke-miterlimit='10'><path d='M2 3L34 27L66 3L34 73Z'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20260601">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20260629d">
+  <noscript><style>
+    .boot{display:none!important}
+    [data-animate]{opacity:1!important;transform:none!important}
+    .doctrine__line{clip-path:none!important;transform:none!important}
+    #spine-path{stroke-dashoffset:0!important}
+  </style></noscript>
 </head>
 <body>
 
-  <!-- Header -->
+  <!-- ============ BOOT SEQUENCE (once per session) ============ -->
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot__scanline"></div>
+    <div class="boot__console">
+      <span class="boot__line" data-boot-line>VULPES-FCS // FIRE-CONTROL SYSTEM</span>
+      <span class="boot__line" data-boot-line>CALIBRATING STRUCTURAL GRID<span class="boot__ok"> ...... OK</span></span>
+      <span class="boot__line" data-boot-line>LOADING BALLISTICS SOLVER<span class="boot__ok"> ........ OK</span></span>
+      <span class="boot__line" data-boot-line>ARMING FIRE CONTROL<span class="boot__ok"> .............. OK</span></span>
+      <span class="boot__line boot__line--ready" data-boot-line>SYSTEM ONLINE</span>
+    </div>
+  </div>
+
+  <!-- ============ PERSISTENT HUD FRAME ============ -->
+  <div class="hud" aria-hidden="true">
+    <svg class="hud__corner hud__corner--tl" viewBox="0 0 40 40"><path d="M1 14V1H14M1 1L14 14" /></svg>
+    <svg class="hud__corner hud__corner--tr" viewBox="0 0 40 40"><path d="M39 14V1H26M39 1L26 14" /></svg>
+    <svg class="hud__corner hud__corner--bl" viewBox="0 0 40 40"><path d="M1 26V39H14M1 39L14 26" /></svg>
+    <svg class="hud__corner hud__corner--br" viewBox="0 0 40 40"><path d="M39 26V39H26M39 39L26 26" /></svg>
+    <div class="hud__ruler" id="hud-ruler">
+      <span class="hud__ruler-label">ALT</span>
+      <div class="hud__ruler-track"><span class="hud__ruler-caret" id="hud-caret"></span></div>
+      <span class="hud__ruler-value" id="hud-altitude">000</span>
+    </div>
+    <div class="hud__sector">SECTOR <span id="hud-sector">01</span>/07</div>
+  </div>
+
+  <!-- ============ HEADER / STATUS CLUSTER ============ -->
   <header class="header" id="header">
     <div class="container header__inner">
-      <a href="/" class="header__logo">
-        <svg class="header__logo-icon" viewBox="0 0 68 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="10">
+      <a href="#hero" class="header__logo" aria-label="RedFoxDynamics — home">
+        <svg class="header__glyph" viewBox="0 0 68 76" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="10" aria-hidden="true">
           <path d="M2 3L34 27L66 3L34 73Z"/>
         </svg>
-        <span>RedFox</span>
+        <span class="header__wordmark">RedFox<span class="header__wordmark-dim">Dynamics</span></span>
       </a>
-      <nav class="header__nav" id="nav">
+      <div class="header__status" aria-hidden="true">
+        <span class="header__status-dot"></span>
+        <span class="header__status-label">VULPES-FCS // ONLINE</span>
+        <span class="header__sys">SYS:NOMINAL</span>
+        <span class="header__clock" id="uptime" aria-label="Session uptime">00:00:00.000</span>
+      </div>
+      <nav class="header__nav" id="nav" aria-label="Primary">
         <a href="#manifesto" class="header__link">Manifesto</a>
-        <a href="#the-law" class="header__link">The Law</a>
-        <a href="#about" class="header__link">About</a>
-        <a href="#contact" class="btn btn--primary btn--sm header__mobile-cta">Get in Touch</a>
+        <a href="#system" class="header__link">System</a>
+        <a href="#operation" class="header__link">Operation</a>
+        <a href="#channel" class="btn btn--primary btn--sm header__mobile-cta">Open a Channel</a>
       </nav>
-      <a href="#contact" class="btn btn--primary btn--sm header__cta">Get in Touch</a>
-      <button class="header__toggle" id="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
+      <a href="#channel" class="btn btn--primary btn--sm header__cta">Open a Channel</a>
+      <button class="header__toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <canvas class="hero__canvas" id="hero-canvas"></canvas>
-    <div class="hero__overlay"></div>
-    <div class="container hero__inner">
-      <div class="hero__badge">
-        <span class="hero__badge-dot"></span>
-        AI-Native Deep-Tech
-      </div>
-      <h1 class="hero__title">
-        <span class="hero__title-line hero__title--accent">RedFox</span>
-        <span class="hero__title-line">Dynamics</span>
-      </h1>
-      <p class="hero__subtitle">
-        We fuse sharp, predatory intelligence with calculation-driven engineering power. One mastermind. Zero bloat. Total dominance.
-      </p>
-      <div class="hero__actions">
-        <a href="#manifesto" class="btn btn--primary">
-          Read the Manifesto
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a href="#contact" class="btn btn--outline">Contact Us</a>
-      </div>
-      <div class="hero__pillars">
-        <div class="hero__pillar">
-          <span class="hero__pillar-label">Execution</span>
-          <span class="hero__pillar-value">Precision</span>
-        </div>
-        <div class="hero__pillar-divider"></div>
-        <div class="hero__pillar">
-          <span class="hero__pillar-label">Architecture</span>
-          <span class="hero__pillar-value">Minimalism</span>
-        </div>
-        <div class="hero__pillar-divider"></div>
-        <div class="hero__pillar">
-          <span class="hero__pillar-label">Force</span>
-          <span class="hero__pillar-value">Dynamics</span>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main>
 
-  <!-- Manifesto -->
-  <section class="section research" id="manifesto">
-    <div class="container">
-      <div class="section__header">
-        <span class="section__label">The Manifesto</span>
-        <h2 class="section__title">Four Laws of the Fox</h2>
-        <p class="section__desc">The operational principles that govern everything we build, deploy, and destroy.</p>
+    <!-- ============ HERO — FIRE CONTROL ============ -->
+    <section class="hero" id="hero">
+      <canvas class="hero__canvas" id="solver" aria-hidden="true"></canvas>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="hero__eyebrow"><span class="hero__eyebrow-bracket">[</span> VULPES-FCS // FIRE-CONTROL SYSTEM · ONLINE <span class="hero__eyebrow-bracket">]</span></p>
+        <h1 class="hero__title" id="hero-title" data-split>EVERY LEAP IS A SOLVED EQUATION</h1>
+        <p class="hero__subtitle">
+          RedFoxDynamics is a one-operator deep-tech engine — predatory intelligence fused with machine-grade calculation. We map the exact trajectory, then strike on the first jump. <span class="hero__subtitle-em">Zero bloat. Total fire control.</span>
+        </p>
+        <div class="hero__actions">
+          <a href="#manifesto" class="btn btn--primary" data-magnetic>
+            Read the Four Laws
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="#channel" class="btn btn--outline" data-magnetic>Open a Channel</a>
+        </div>
+        <p class="hero__hint" id="hero-hint" aria-hidden="true">
+          <span class="hero__hint-pulse"></span> MOVE TO AIM · CLICK TO FIRE
+        </p>
       </div>
-      <div class="research__grid">
-        <div class="research__card" data-animate>
-          <span class="research__number">01</span>
-          <h3 class="research__card-title">The Redfox Leap</h3>
-          <p class="research__card-desc">A red fox doesn't guess. It stops, listens, calculates the exact angle, and dives headfirst with mathematical precision. We study a problem, map the exact solution, and execute with total conviction. Our systems hit the target on the first jump.</p>
-          <div class="research__card-tags">
-            <span class="tag">Precision</span>
-            <span class="tag">Calculation</span>
-            <span class="tag">Conviction</span>
-          </div>
-        </div>
-        <div class="research__card" data-animate>
-          <span class="research__number">02</span>
-          <h3 class="research__card-title">The Lone Hunter</h3>
-          <p class="research__card-desc">A fox is a solitary hunter &mdash; sharp senses, speed, and cleverness to dominate its territory. We reject bloated teams. We use AI tools and optimized infrastructure so one mastermind can run a massive software empire with zero human friction.</p>
-          <div class="research__card-tags">
-            <span class="tag">Autonomy</span>
-            <span class="tag">AI-Native</span>
-            <span class="tag">Leverage</span>
-          </div>
-        </div>
-        <div class="research__card" data-animate>
-          <span class="research__number">03</span>
-          <h3 class="research__card-title">Biological Architecture</h3>
-          <p class="research__card-desc">A fox's body is stripped of all waste. Every muscle, every reflex is refined for speed and survival. Bloat is a fatal flaw. We design our systems sharp, fast, and entirely stripped of useless clutter. True power doesn't need decoration.</p>
-          <div class="research__card-tags">
-            <span class="tag">Minimalism</span>
-            <span class="tag">Speed</span>
-            <span class="tag">Elegance</span>
-          </div>
-        </div>
-        <div class="research__card" data-animate>
-          <span class="research__number">04</span>
-          <h3 class="research__card-title">Continuous Kinematics</h3>
-          <p class="research__card-desc">Dynamics means forces in constant motion. A fox never stands still &mdash; it adapts its stride, changes path instantly, shifts strategy on new data. Our technology is a living ecosystem. We constantly iterate and adapt with absolute force.</p>
-          <div class="research__card-tags">
-            <span class="tag">Adaptation</span>
-            <span class="tag">Iteration</span>
-            <span class="tag">Force</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- The Law -->
-  <section class="section approach" id="the-law">
-    <div class="container">
-      <div class="section__header">
-        <span class="section__label">The Law</span>
-        <h2 class="section__title">The Redfox Dynamics Law</h2>
+      <!-- Live solver telemetry -->
+      <div class="telemetry" id="telemetry" aria-hidden="true">
+        <div class="telemetry__readouts">
+          <div class="readout"><span class="readout__k">LAUNCH θ</span><span class="readout__v" id="r-angle">--.-°</span></div>
+          <div class="readout"><span class="readout__k">VELOCITY</span><span class="readout__v" id="r-velocity">--.- m/s</span></div>
+          <div class="readout"><span class="readout__k">RANGE</span><span class="readout__v" id="r-range">--.- m</span></div>
+          <div class="readout"><span class="readout__k">APEX</span><span class="readout__v" id="r-apex">--.- m</span></div>
+          <div class="readout"><span class="readout__k">P(HIT)</span><span class="readout__v" id="r-phit">0.00</span></div>
+          <div class="readout readout--state"><span class="readout__k">STATUS</span><span class="readout__v" id="r-status" data-state="idle">STANDBY</span></div>
+        </div>
+        <div class="telemetry__feed" id="feed" aria-hidden="true">
+          <div class="feed__row feed__row--head">// EVENT LOG</div>
+          <div class="feed__rows" id="feed-rows"></div>
+        </div>
       </div>
-      <blockquote class="manifesto-quote" data-animate>
-        <p>&ldquo;We fuse the sharp, predatory intelligence of the hunter with the unyielding, calculation-driven power of a machine engine.&rdquo;</p>
-      </blockquote>
-      <div class="mission-card" data-animate>
-        <span class="section__label">Current Mission</span>
-        <h3 class="mission-card__title">Building the Engine for GreatLibrary.ai</h3>
-        <p class="mission-card__desc">We are deploying this exact operational standard right now to build the backend engine for GreatLibrary.ai. Everything we build will be fast, lean, and impossible to clear from the field.</p>
-        <a href="greatlibrary/" class="btn btn--primary" style="margin-top: 24px;">
-          Operation Rizal Rocket
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
+      <a href="#doctrine" class="hero__scroll" aria-label="Scroll to continue">
+        <span>SCROLL</span>
+        <svg width="12" height="20" viewBox="0 0 12 20" fill="none" aria-hidden="true"><path d="M6 1v18m0 0L1 14m5 5l5-5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
 
-  <!-- About -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="section__header">
-        <span class="section__label">Who We Are</span>
-        <h2 class="section__title">The Predator in<br>the Machine</h2>
-        <p class="section__desc">RedFoxDynamics is not a corporation. It is an AI-native operation &mdash; a single mastermind armed with machine intelligence, building systems that are fast, lean, and impossible to clear from the field. We don't need a pack to rule the forest.</p>
-      </div>
-      <div class="about__features">
-        <div class="about__feature" data-animate>
-          <div class="about__feature-icon">&rarr;</div>
-          <h4 class="about__feature-title">Predatory Intelligence</h4>
-          <p class="about__feature-desc">We study, calculate, and strike with precision. No guessing, no trends, no bloat &mdash; just mathematical solutions that hit the target on the first jump.</p>
-        </div>
-        <div class="about__feature" data-animate>
-          <div class="about__feature-icon">&rarr;</div>
-          <h4 class="about__feature-title">Machine-Grade Engineering</h4>
-          <p class="about__feature-desc">Every system we build is stripped to its core. Fast, lean, and lethal. We design software like a fox's body &mdash; zero waste, pure function.</p>
-        </div>
-        <div class="about__feature" data-animate>
-          <div class="about__feature-icon">&rarr;</div>
-          <h4 class="about__feature-title">Perpetual Motion</h4>
-          <p class="about__feature-desc">We never stand still. If something doesn't work under real-world pressure, we leave it in the rearview mirror. Our infrastructure constantly iterates and adapts with absolute force.</p>
+    <!-- ============ DOCTRINE ============ -->
+    <section class="section doctrine" id="doctrine">
+      <div class="container">
+        <p class="legend" data-animate>// THE REDFOXDYNAMICS LAW</p>
+        <blockquote class="doctrine__statement">
+          <span class="doctrine__line" data-line>We fuse the sharp,</span>
+          <span class="doctrine__line" data-line><em class="doctrine__hot" data-callout="PREDATOR">predatory intelligence</em> of the hunter</span>
+          <span class="doctrine__line" data-line>with the unyielding, calculation-driven</span>
+          <span class="doctrine__line" data-line>power of a <span class="doctrine__machine" data-callout="MACHINE">machine&nbsp;engine</span>.</span>
+        </blockquote>
+        <div class="doctrine__stats">
+          <div class="dstat" data-animate><span class="dstat__v" data-count="1">1</span><span class="dstat__k">Operator</span></div>
+          <span class="dstat__sep" data-animate>·</span>
+          <div class="dstat" data-animate><span class="dstat__v" data-count="0">0</span><span class="dstat__k">Employees</span></div>
+          <span class="dstat__sep" data-animate>·</span>
+          <div class="dstat" data-animate><span class="dstat__v">∞</span><span class="dstat__k">Leverage</span></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Contact -->
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="contact__inner">
-        <div class="contact__content">
-          <span class="section__label">Get in Touch</span>
-          <h2 class="section__title">Let's Build<br>Together</h2>
-          <p class="contact__desc">Whether you're a researcher, engineer, or organization working on hard problems &mdash; we'd like to hear from you.</p>
-          <div class="contact__info">
-            <a href="mailto:hello@redfoxdynamics.com" class="contact__info-item">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
-              hello@redfoxdynamics.com
-            </a>
+    <!-- ============ MANIFESTO — FOUR LAWS ============ -->
+    <section class="section manifesto" id="manifesto">
+      <div class="container">
+        <div class="section__header">
+          <p class="legend" data-animate>// THE MANIFESTO — FOUR LAWS</p>
+          <h2 class="section__title" data-animate>Four Laws of the Fox</h2>
+          <p class="section__desc" data-animate>The operating doctrine that governs everything we build, deploy, and refuse to build.</p>
+        </div>
+
+        <div class="laws">
+          <!-- self-drawing leap-arc spine -->
+          <svg class="laws__spine" id="laws-spine" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path id="spine-path" d="M60 8 C 18 230, 102 470, 60 700 S 18 940, 60 992" fill="none" stroke="var(--ember-deep)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+
+          <article class="law" data-animate data-gauge="arc">
+            <div class="law__top">
+              <span class="law__num">LAW.01</span>
+              <canvas class="law__gauge" width="120" height="44" aria-hidden="true"></canvas>
+            </div>
+            <h3 class="law__title" data-weight>The Redfox Leap</h3>
+            <p class="law__desc">A red fox doesn't guess. It stops, listens, calculates the exact angle, and dives headfirst with mathematical precision. We map the exact solution and execute with total conviction — our systems hit the target on the first jump.</p>
+            <div class="law__tags"><span class="tag">Precision</span><span class="tag">Calculation</span><span class="tag">Conviction</span></div>
+          </article>
+
+          <article class="law" data-animate data-gauge="radar">
+            <div class="law__top">
+              <span class="law__num">LAW.02</span>
+              <canvas class="law__gauge" width="120" height="44" aria-hidden="true"></canvas>
+            </div>
+            <h3 class="law__title" data-weight>The Lone Hunter</h3>
+            <p class="law__desc">A fox is a solitary hunter — sharp senses, speed, and cleverness to dominate its territory. We reject bloated teams; one mastermind plus machine leverage runs an empire with zero human friction.</p>
+            <div class="law__tags"><span class="tag">Autonomy</span><span class="tag">AI-Native</span><span class="tag">Leverage</span></div>
+          </article>
+
+          <article class="law" data-animate data-gauge="bloat">
+            <div class="law__top">
+              <span class="law__num">LAW.03</span>
+              <canvas class="law__gauge" width="120" height="44" aria-hidden="true"></canvas>
+            </div>
+            <h3 class="law__title" data-weight>Biological Architecture</h3>
+            <p class="law__desc">A fox's body is stripped of all waste — every muscle refined for speed and survival. Bloat is a fatal flaw. We build sharp, fast, decoration-free. True power needs no decoration.</p>
+            <div class="law__tags"><span class="tag">Minimalism</span><span class="tag">Speed</span><span class="tag">Elegance</span></div>
+          </article>
+
+          <article class="law" data-animate data-gauge="wave">
+            <div class="law__top">
+              <span class="law__num">LAW.04</span>
+              <canvas class="law__gauge" width="120" height="44" aria-hidden="true"></canvas>
+            </div>
+            <h3 class="law__title" data-weight>Continuous Kinematics</h3>
+            <p class="law__desc">Dynamics means forces in constant motion. A fox never stands still — it adapts its stride, changes path on new data. Our technology is a living ecosystem in perpetual iteration.</p>
+            <div class="law__tags"><span class="tag">Adaptation</span><span class="tag">Iteration</span><span class="tag">Force</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SYSTEM ARCHITECTURE — THE LONE HUNTER ============ -->
+    <section class="section system" id="system">
+      <div class="container">
+        <div class="section__header">
+          <p class="legend" data-animate>// SYSTEM ARCHITECTURE</p>
+          <h2 class="section__title" data-animate>The Predator in the Machine</h2>
+          <p class="section__desc" data-animate>RedFoxDynamics is not a corporation. It is an AI-native operation — a single mastermind armed with machine intelligence, building systems that are fast, lean, and impossible to clear from the field. No pack required to rule the forest.</p>
+        </div>
+
+        <div class="system__schematic" data-animate>
+          <svg class="schematic" id="schematic" viewBox="0 0 900 200" fill="none" aria-hidden="true">
+            <!-- connectors -->
+            <path class="schematic__link" d="M150 100 H375" />
+            <path class="schematic__link" d="M525 100 H750" />
+            <!-- pulse track (same geometry, animated) -->
+            <path class="schematic__pulse" d="M150 100 H375 M525 100 H750" />
+            <!-- nodes -->
+            <g class="schematic__node">
+              <circle cx="90" cy="100" r="46" />
+              <text x="90" y="96" class="schematic__node-title">OPERATOR</text>
+              <text x="90" y="112" class="schematic__node-sub">×1</text>
+            </g>
+            <g class="schematic__node schematic__node--core">
+              <rect x="404" y="56" width="92" height="88" rx="2" />
+              <text x="450" y="96" class="schematic__node-title">AI LEVERAGE</text>
+              <text x="450" y="112" class="schematic__node-sub">ENGINE</text>
+            </g>
+            <g class="schematic__node">
+              <circle cx="810" cy="100" r="46" />
+              <text x="810" y="96" class="schematic__node-title">SHIPPED</text>
+              <text x="810" y="112" class="schematic__node-sub">SYSTEMS</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="dossier">
+          <div class="dossier__row" data-animate>
+            <span class="dossier__idx">01</span>
+            <div class="dossier__body">
+              <h3 class="dossier__title">Predatory Intelligence</h3>
+              <p class="dossier__desc">Study, calculate, strike. No guessing, no trend-chasing — mathematical solutions that hit the target on the first jump.</p>
+            </div>
+          </div>
+          <div class="dossier__row" data-animate>
+            <span class="dossier__idx">02</span>
+            <div class="dossier__body">
+              <h3 class="dossier__title">Machine-Grade Engineering</h3>
+              <p class="dossier__desc">Every system stripped to its core. Fast, lean, lethal. Zero waste, pure function — software built like a fox's body.</p>
+            </div>
+          </div>
+          <div class="dossier__row" data-animate>
+            <span class="dossier__idx">03</span>
+            <div class="dossier__body">
+              <h3 class="dossier__title">Perpetual Motion</h3>
+              <p class="dossier__desc">Never stand still. Infrastructure that iterates and adapts under real-world pressure, leaving what fails in the rearview.</p>
+            </div>
           </div>
         </div>
-        <form class="contact__form" id="contact-form">
-          <div class="form__group">
-            <label for="name" class="form__label">Name</label>
-            <input type="text" id="name" name="name" class="form__input" placeholder="Your name" required>
+
+        <div class="system__ticks" data-animate>
+          <span class="systick">OPERATORS: <b>1</b></span>
+          <span class="systick">DEPENDENCIES: <b>0</b></span>
+          <span class="systick">UPTIME: <b>∞</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACTIVE OPERATION — RIZAL ROCKET ============ -->
+    <section class="section operation" id="operation">
+      <div class="container">
+        <div class="operation__panel" data-animate>
+          <div class="operation__head">
+            <p class="legend">// ACTIVE OPERATION</p>
+            <span class="operation__live"><span class="operation__live-dot"></span>LIVE</span>
           </div>
-          <div class="form__group">
-            <label for="email" class="form__label">Email</label>
-            <input type="email" id="email" name="email" class="form__input" placeholder="you@company.com" required>
+          <h2 class="operation__title">Operation Rizal Rocket</h2>
+          <p class="operation__sub">Building the engine for GreatLibrary.ai — a 90-day sprint. First systems live, lean, and impossible to clear from the field.</p>
+
+          <div class="operation__readouts">
+            <div class="oreadout"><span class="oreadout__k">WINDOW</span><span class="oreadout__v">2026.06.01 → 2026.08.31</span></div>
+            <div class="oreadout"><span class="oreadout__k">PROGRESS</span><span class="oreadout__v" id="op-progress">--%</span></div>
+            <div class="oreadout"><span class="oreadout__k">T-MINUS</span><span class="oreadout__v" id="op-tminus">--- DAYS</span></div>
           </div>
-          <div class="form__group">
-            <label for="message" class="form__label">Message</label>
-            <textarea id="message" name="message" class="form__input form__textarea" placeholder="Tell us about your project or research..." rows="4" required></textarea>
+
+          <div class="operation__bar">
+            <div class="operation__bar-track"><div class="operation__bar-fill" id="op-fill"></div></div>
+            <div class="operation__bar-range"><span>DAY 1</span><span>DAY 90</span></div>
           </div>
-          <button type="submit" class="btn btn--primary btn--full">
-            Send Message
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+          <a href="greatlibrary/" class="btn btn--primary" data-magnetic>
+            View Dossier
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ OPEN A CHANNEL ============ -->
+    <section class="section channel" id="channel">
+      <div class="container channel__inner">
+        <div class="channel__intro">
+          <p class="legend" data-animate>// OPEN A CHANNEL</p>
+          <h2 class="section__title" data-animate>Make contact.</h2>
+          <p class="channel__desc" data-animate>Researchers, engineers, and organizations working on hard problems — transmit. Every signal is read by the operator.</p>
+          <a href="mailto:hello@redfoxdynamics.com" class="channel__direct" data-animate>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4L12 13 2 4"/></svg>
+            <span><span class="channel__direct-k">DIRECT LINE</span> hello@redfoxdynamics.com</span>
+          </a>
+        </div>
+        <form class="channel__form" id="contact-form" data-animate novalidate>
+          <div class="field">
+            <label class="field__label" for="op-name">OPERATOR NAME</label>
+            <input class="field__input" type="text" id="op-name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="op-email">RETURN ADDRESS</label>
+            <input class="field__input" type="email" id="op-email" name="email" placeholder="you@domain.com" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="op-msg">TRANSMISSION</label>
+            <textarea class="field__input field__textarea" id="op-msg" name="message" rows="4" placeholder="State your objective…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="submit-btn">
+            <span class="btn__label">Establish Link</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </form>
+        <p id="form-status" role="status" aria-live="polite" class="sr-only"></p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
+  </main>
+
+  <!-- ============ FOOTER — END OF TRANSMISSION ============ -->
   <footer class="footer">
     <div class="container">
+      <p class="footer__readout" id="footer-readout" data-typeline>HAND-BUILT · 0 FRAMEWORKS · 0 BUILD STEP · 1 OPERATOR · 60FPS · &lt;25KB GZIP</p>
       <div class="footer__top">
         <div class="footer__brand">
-          <a href="/" class="header__logo">
-            <svg class="header__logo-icon" viewBox="0 0 68 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-miterlimit="10">
+          <a href="#hero" class="header__logo">
+            <svg class="header__glyph" id="footer-glyph" viewBox="0 0 68 76" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter" stroke-miterlimit="10" aria-hidden="true">
               <path d="M2 3L34 27L66 3L34 73Z"/>
             </svg>
-            <span>RedFox</span>
+            <span class="header__wordmark">RedFox<span class="header__wordmark-dim">Dynamics</span></span>
           </a>
-          <p class="footer__tagline">AI-Native Research & Deep-Tech</p>
+          <p class="footer__tagline">AI-Native Deep-Tech · One operator · Zero bloat.</p>
         </div>
         <div class="footer__links">
           <div class="footer__col">
-            <h5 class="footer__col-title">Manifesto</h5>
+            <h3 class="footer__col-title">Manifesto</h3>
             <a href="#manifesto" class="footer__link">The Redfox Leap</a>
             <a href="#manifesto" class="footer__link">The Lone Hunter</a>
             <a href="#manifesto" class="footer__link">Biological Architecture</a>
             <a href="#manifesto" class="footer__link">Continuous Kinematics</a>
           </div>
           <div class="footer__col">
-            <h5 class="footer__col-title">Company</h5>
-            <a href="#about" class="footer__link">About</a>
-            <a href="#the-law" class="footer__link">The Law</a>
-            <a href="#contact" class="footer__link">Contact</a>
+            <h3 class="footer__col-title">Company</h3>
+            <a href="#system" class="footer__link">System</a>
+            <a href="#operation" class="footer__link">Operation</a>
+            <a href="#channel" class="footer__link">Open a Channel</a>
           </div>
           <div class="footer__col">
-            <h5 class="footer__col-title">Connect</h5>
+            <h3 class="footer__col-title">Connect</h3>
             <a href="#" class="footer__link">GitHub</a>
             <a href="#" class="footer__link">X / Twitter</a>
             <a href="#" class="footer__link">LinkedIn</a>
@@ -260,22 +376,22 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <p class="footer__copyright">&copy; 2025 RedFoxDynamics. All rights reserved.</p>
-        <div class="footer__social">
-          <a href="#" class="footer__social-link" aria-label="GitHub">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-          </a>
-          <a href="#" class="footer__social-link" aria-label="X / Twitter">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="#" class="footer__social-link" aria-label="LinkedIn">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-        </div>
+        <p class="footer__copyright">© 2026 RedFoxDynamics. All rights reserved.</p>
+        <span class="footer__eot">EOT</span>
       </div>
     </div>
   </footer>
 
-  <script src="js/main.js?v=20260601"></script>
+  <!-- Custom reticle cursor -->
+  <div class="reticle" id="reticle" aria-hidden="true">
+    <span class="reticle__b reticle__b--tl"></span>
+    <span class="reticle__b reticle__b--tr"></span>
+    <span class="reticle__b reticle__b--bl"></span>
+    <span class="reticle__b reticle__b--br"></span>
+    <span class="reticle__dot"></span>
+    <span class="reticle__coord" id="reticle-coord"></span>
+  </div>
+
+  <script src="js/main.js?v=20260629d"></script>
 </body>
 </html>
