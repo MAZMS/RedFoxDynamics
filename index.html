@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20260629d">
+  <link rel="stylesheet" href="css/style.css?v=20260629e">
   <noscript><style>
     .boot{display:none!important}
     [data-animate]{opacity:1!important;transform:none!important}
@@ -52,7 +52,7 @@
       <div class="hud__ruler-track"><span class="hud__ruler-caret" id="hud-caret"></span></div>
       <span class="hud__ruler-value" id="hud-altitude">000</span>
     </div>
-    <div class="hud__sector">SECTOR <span id="hud-sector">01</span>/07</div>
+    <div class="hud__sector">SECTOR <span id="hud-sector">01</span>/06</div>
   </div>
 
   <!-- ============ HEADER / STATUS CLUSTER ============ -->
@@ -73,7 +73,6 @@
       <nav class="header__nav" id="nav" aria-label="Primary">
         <a href="#manifesto" class="header__link">Manifesto</a>
         <a href="#system" class="header__link">System</a>
-        <a href="#operation" class="header__link">Operation</a>
         <a href="#channel" class="btn btn--primary btn--sm header__mobile-cta">Open a Channel</a>
       </nav>
       <a href="#channel" class="btn btn--primary btn--sm header__cta">Open a Channel</a>
@@ -273,36 +272,6 @@
       </div>
     </section>
 
-    <!-- ============ ACTIVE OPERATION — RIZAL ROCKET ============ -->
-    <section class="section operation" id="operation">
-      <div class="container">
-        <div class="operation__panel" data-animate>
-          <div class="operation__head">
-            <p class="legend">// ACTIVE OPERATION</p>
-            <span class="operation__live"><span class="operation__live-dot"></span>LIVE</span>
-          </div>
-          <h2 class="operation__title">Operation Rizal Rocket</h2>
-          <p class="operation__sub">Building the engine for GreatLibrary.ai — a 90-day sprint. First systems live, lean, and impossible to clear from the field.</p>
-
-          <div class="operation__readouts">
-            <div class="oreadout"><span class="oreadout__k">WINDOW</span><span class="oreadout__v">2026.06.01 → 2026.08.31</span></div>
-            <div class="oreadout"><span class="oreadout__k">PROGRESS</span><span class="oreadout__v" id="op-progress">--%</span></div>
-            <div class="oreadout"><span class="oreadout__k">T-MINUS</span><span class="oreadout__v" id="op-tminus">--- DAYS</span></div>
-          </div>
-
-          <div class="operation__bar">
-            <div class="operation__bar-track"><div class="operation__bar-fill" id="op-fill"></div></div>
-            <div class="operation__bar-range"><span>DAY 1</span><span>DAY 90</span></div>
-          </div>
-
-          <a href="greatlibrary/" class="btn btn--primary" data-magnetic>
-            View Dossier
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- ============ OPEN A CHANNEL ============ -->
     <section class="section channel" id="channel">
       <div class="container channel__inner">
@@ -364,7 +333,6 @@
           <div class="footer__col">
             <h3 class="footer__col-title">Company</h3>
             <a href="#system" class="footer__link">System</a>
-            <a href="#operation" class="footer__link">Operation</a>
             <a href="#channel" class="footer__link">Open a Channel</a>
           </div>
           <div class="footer__col">
@@ -392,6 +360,6 @@
     <span class="reticle__coord" id="reticle-coord"></span>
   </div>
 
-  <script src="js/main.js?v=20260629d"></script>
+  <script src="js/main.js?v=20260629e"></script>
 </body>
 </html>

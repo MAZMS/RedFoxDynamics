@@ -681,30 +681,7 @@
     setInterval(() => { el.textContent = fmt(performance.now() - start); }, 50);
   }
 
-  /* ----- 12. Live Operation telemetry --------------------------------- */
-  function initOperation() {
-    const START = new Date('2026-06-01T00:00:00');
-    const END = new Date('2026-08-31T23:59:59');
-    const now = new Date();
-    const total = END - START;
-    const elapsed = clamp(now - START, 0, total);
-    const pct = Math.round((elapsed / total) * 100);
-    const tminus = Math.max(0, Math.ceil((END - now) / 86400000));
-    const progEl = $('#op-progress'), tEl = $('#op-tminus'), fill = $('#op-fill');
-    if (progEl) progEl.textContent = pct + '%';
-    if (tEl) tEl.textContent = tminus + ' DAYS';
-    if (fill) {
-      if (REDUCED) fill.style.width = pct + '%';
-      else {
-        const io = new IntersectionObserver(([en]) => {
-          if (en.isIntersecting) { fill.style.width = pct + '%'; io.disconnect(); }
-        }, { threshold: 0.4 });
-        io.observe(fill);
-      }
-    }
-  }
-
-  /* ----- 13. Footer readout typeline ---------------------------------- */
+  /* ----- 12. Footer readout typeline ---------------------------------- */
   function initTypeline() {
     const el = $('#footer-readout'); if (!el) return;
     if (REDUCED) return;
@@ -812,7 +789,6 @@
     initGauges();
     initCounters();
     initClock();
-    initOperation();
     initTypeline();
     initNav();
     initSmoothScroll();
