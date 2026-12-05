@@ -1,0 +1,170 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalPage } from "@/components/LegalPage";
+import { legalName, site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: `The terms that govern use of ${site.name}'s website and the ${site.productName} platform.`,
+  alternates: { canonical: "/terms/" },
+  openGraph: { url: "/terms/" },
+};
+
+export default function TermsPage() {
+  const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
+  const governingLaw: string = site.governingLaw;
+  let n = 0;
+  const h = (title: string) => (
+    <h2>
+      {++n}. {title}
+    </h2>
+  );
+
+  return (
+    <LegalPage eyebrow="Legal" title="Terms of Service" updated="6 December 2026">
+      {h("Agreement")}
+      <p>
+        These terms are an agreement between you and {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;,
+        &ldquo;us&rdquo;) and govern your use of {site.domain} and the {site.productName} platform (the
+        &ldquo;Service&rdquo;). If you use the Service for a company, you accept these terms for that company and
+        confirm you are allowed to. If you do not agree, do not use the Service.
+      </p>
+
+      {h("The Service")}
+      <p>
+        {site.productName} is subscription software for finding, researching and contacting business accounts and for
+        sorting the replies. Features listed on our <Link href="/roadmap/">roadmap</Link> as not yet released are plans,
+        not commitments. During the beta, features may change, and we will tell customers in advance about changes that
+        remove functionality they rely on.
+      </p>
+
+      {h("Accounts")}
+      <p>
+        You are responsible for the accuracy of your account details, for keeping sign-in credentials secure, and for
+        everything done through your account. Tell us at {mail} straight away if you think your account has been
+        accessed without permission.
+      </p>
+
+      {h("Acceptable use")}
+      <p>You agree that you will:</p>
+      <ul>
+        <li>
+          comply with all anti-spam, privacy and marketing laws that apply to your outreach, including identifying
+          yourself and offering a working way to opt out in every commercial email;
+        </li>
+        <li>honour every opt-out and suppression promptly;</li>
+        <li>only contact businesses and people in their professional capacity;</li>
+        <li>keep connected mailboxes on domains you own or are authorised to use.</li>
+      </ul>
+      <p>You agree that you will not:</p>
+      <ul>
+        <li>send deceptive, harassing, unlawful, phishing or malware-bearing messages;</li>
+        <li>use the Service to collect sensitive personal information or to contact consumers where that is not permitted;</li>
+        <li>try to get around sending limits, suppression lists or other safety controls;</li>
+        <li>reverse engineer, scrape or resell the Service, or use it to build a competing product;</li>
+        <li>interfere with the security or operation of the Service.</li>
+      </ul>
+      <p>
+        We may pause sending or suspend an account that breaks these rules or puts email deliverability or other
+        customers at risk. Where we can, we will tell you first and give you a chance to fix the problem.
+      </p>
+
+      {h("Your data")}
+      <p>
+        You own the data you put into the Service and the output generated for you. You give us permission to host,
+        process and transmit that data only as needed to provide and support the Service, as described in our{" "}
+        <Link href="/privacy/">Privacy Policy</Link>. You are responsible for having the right to use the data you
+        upload and to contact the people you contact.
+      </p>
+
+      {h("Connected services")}
+      <p>
+        Mailboxes, CRMs and other services you connect are governed by their own terms. We are not responsible for
+        their availability or for actions they take on your account, such as a provider limiting a mailbox.
+      </p>
+
+      {h("AI-generated output")}
+      <p>
+        The Service uses AI models to extract information, write briefs and drafts, and classify replies. AI output can
+        be wrong or incomplete. You are responsible for reviewing output before you rely on it or send it; the approval
+        queue exists for this purpose.
+      </p>
+
+      {h("Fees and billing")}
+      <p>
+        Paid plans are billed monthly in advance at the prices shown on our <Link href="/pricing/">pricing page</Link>{" "}
+        or in your order, plus applicable taxes. Plan limits reset each billing cycle. When a limit is reached,
+        enrichment pauses until the next cycle or until you change plan. You can cancel at any time; cancellation takes
+        effect at the end of the current billing period, and fees already paid are not refunded except where the law
+        requires it. We will give at least 30 days&apos; notice before changing the price of an active subscription.
+      </p>
+
+      {h("Intellectual property")}
+      <p>
+        We own the Service, including its software, design and documentation. These terms give you a limited,
+        non-exclusive, non-transferable right to use the Service during your subscription. Feedback you send us may be
+        used to improve the Service without obligation to you.
+      </p>
+
+      {h("Confidentiality")}
+      <p>
+        Each party will protect the other&apos;s non-public information with reasonable care and use it only to perform
+        under these terms.
+      </p>
+
+      {h("Availability")}
+      <p>
+        We work to keep the Service available but do not guarantee uninterrupted operation unless a separate written
+        agreement includes a service level.
+      </p>
+
+      {h("Termination")}
+      <p>
+        You may stop using the Service at any time. We may end these terms if you materially breach them and do not fix
+        the breach within 14 days of notice, or immediately for serious abuse. After termination you can export your
+        data for 30 days, after which it is deleted.
+      </p>
+
+      {h("Disclaimers")}
+      <p>
+        Apart from what these terms state, the Service is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;.
+        To the extent the law allows, we disclaim implied warranties, including merchantability, fitness for a
+        particular purpose and non-infringement. We do not guarantee any number of replies, meetings or sales.
+      </p>
+
+      {h("Limitation of liability")}
+      <p>
+        To the extent the law allows, neither party is liable for indirect, incidental, special or consequential damages,
+        or for lost profits, revenue or data. Each party&apos;s total liability under these terms is limited to the fees
+        paid by you to us in the 12 months before the event giving rise to the claim. These limits do not apply to your
+        payment obligations or to liability that cannot be limited by law.
+      </p>
+
+      {h("Indemnity")}
+      <p>
+        You will defend and indemnify us against third-party claims arising from the content of messages you send
+        through the Service or from your breach of the acceptable-use rules above.
+      </p>
+
+      {governingLaw ? (
+        <>
+          {h("Governing law")}
+          <p>
+            These terms are governed by the laws of {governingLaw}. The courts of that jurisdiction have exclusive
+            jurisdiction over any dispute, unless the law where you are located requires otherwise.
+          </p>
+        </>
+      ) : null}
+
+      {h("Changes to these terms")}
+      <p>
+        We may update these terms. We will change the date at the top and, for material changes, tell customers by
+        email at least 14 days before they take effect. Continuing to use the Service after that means you accept the
+        updated terms.
+      </p>
+
+      {h("Contact")}
+      <p>Questions about these terms: {mail}.</p>
+    </LegalPage>
+  );
+}

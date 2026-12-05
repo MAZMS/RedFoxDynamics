@@ -1,0 +1,75 @@
+import Link from "next/link";
+import { legalName, site } from "@/lib/site";
+import { Wordmark } from "./Logo";
+
+const columns = [
+  {
+    title: "Product",
+    links: [
+      { label: "Product", href: "/#product" },
+      { label: "Architecture", href: "/#architecture" },
+      { label: "Roadmap", href: "/roadmap/" },
+      { label: "Pricing", href: "/pricing/" },
+    ],
+  },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about/" },
+      { label: "Request access", href: "/#early-access" },
+      { label: "Sign in", href: "/login/" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Privacy", href: "/privacy/" },
+      { label: "Terms", href: "/terms/" },
+    ],
+  },
+];
+
+export function Footer() {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="border-t border-line">
+      <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-10">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div className="max-w-xs">
+            <Link href="/" aria-label="Redfox Dynamics home">
+              <Wordmark />
+            </Link>
+            <p className="mt-4 text-sm leading-6 text-muted">{site.tagline}</p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-4 inline-block font-mono text-[13px] text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+            >
+              {site.email}
+            </a>
+          </div>
+          {columns.map((col) => (
+            <div key={col.title}>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{col.title}</p>
+              <ul className="mt-4 space-y-2.5">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="text-sm text-muted transition-colors hover:text-fg">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-14 flex flex-col gap-3 border-t border-line pt-6 font-mono text-[11px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {year} {legalName}. All rights reserved.
+          </p>
+          <p>Runs on Google Cloud · Gemini on Vertex AI</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
