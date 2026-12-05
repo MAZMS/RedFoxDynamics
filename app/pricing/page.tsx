@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PricingTiers } from "@/components/PricingTiers";
-import { ButtonLink, Eyebrow, PageHeader, Section } from "@/components/ui";
+import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/components/ui";
 import { pricingNotes } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Redfox pricing: Starter, Growth and Enterprise software plans, set by enriched accounts per month, connected inboxes and seats.",
+    "Redfox pricing: Starter, Growth and Enterprise monthly software plans, priced by researched accounts, connected inboxes and seats.",
   alternates: { canonical: "/pricing/" },
   openGraph: { url: "/pricing/" },
 };
@@ -18,31 +18,28 @@ export default function PricingPage() {
     <>
       <PageHeader
         eyebrow="Pricing"
-        title="Software plans, priced by volume."
-        lede="Three monthly subscriptions. You pay for enriched accounts, connected inboxes and seats. Sending runs on your own mailboxes, so there is no per-email charge."
+        title="Monthly plans, priced by volume."
+        lede="You pay for researched accounts, connected inboxes and seats. Email goes out from your own inboxes, so there is no per-email charge."
       />
-      <Section className="pt-12 sm:pt-14">
+      <Container className="pb-20 sm:pb-28">
         <PricingTiers />
-        <p className="mt-5 font-mono text-[11px] leading-5 text-muted">
-          Prices in USD, billed monthly, excluding applicable taxes. Items tagged with a version ship in that release;
-          see the{" "}
+        <p className="mt-6 text-[13px] leading-6 text-muted">
+          Prices in USD, billed monthly, plus applicable taxes. Items marked with a version ship in that release (see
+          the{" "}
           <Link href="/roadmap/" className="text-fg underline decoration-line-strong underline-offset-4">
             roadmap
           </Link>
-          .
+          ).
         </p>
-      </Section>
+      </Container>
 
       <Section>
-        <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
-          <div>
-            <Eyebrow>Usage</Eyebrow>
-            <h2 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-fg">How usage is counted</h2>
-          </div>
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <SectionHeading label="Questions" title="How usage works." />
           <dl className="border-b border-line">
             {pricingNotes.map((n) => (
               <div key={n.q} className="border-t border-line py-6">
-                <dt className="text-[15px] font-medium text-fg">{n.q}</dt>
+                <dt className="text-[16px] font-medium text-fg">{n.q}</dt>
                 <dd className="mt-2 text-[15px] leading-7 text-muted">{n.a}</dd>
               </div>
             ))}
@@ -50,17 +47,13 @@ export default function PricingPage() {
         </div>
       </Section>
 
-      <Section className="pb-24">
-        <div className="flex flex-col gap-6 rounded-lg border border-line bg-surface p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <Section className="pb-24 sm:pb-32">
+        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-lg font-medium text-fg">Need a plan that isn&apos;t listed?</p>
-            <p className="mt-1 text-[15px] text-muted">
-              Write to <span className="font-mono text-fg">{site.email}</span> with your volume and we&apos;ll quote it.
-            </p>
+            <p className="text-[22px] font-semibold tracking-[-0.01em] text-fg">Need a different plan?</p>
+            <p className="mt-1 text-[15px] text-muted">Email {site.email} with your volume.</p>
           </div>
-          <ButtonLink href="/#early-access" className="shrink-0">
-            Request sandbox access
-          </ButtonLink>
+          <ButtonLink href="/access/">Request access</ButtonLink>
         </div>
       </Section>
     </>

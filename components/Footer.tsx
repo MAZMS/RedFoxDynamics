@@ -6,17 +6,17 @@ const columns = [
   {
     title: "Product",
     links: [
-      { label: "Product", href: "/#product" },
-      { label: "Architecture", href: "/#architecture" },
-      { label: "Roadmap", href: "/roadmap/" },
+      { label: "How it works", href: "/product/" },
+      { label: "Architecture", href: "/product/#architecture" },
       { label: "Pricing", href: "/pricing/" },
+      { label: "Roadmap", href: "/roadmap/" },
     ],
   },
   {
     title: "Company",
     links: [
       { label: "About", href: "/about/" },
-      { label: "Request access", href: "/#early-access" },
+      { label: "Request access", href: "/access/" },
       { label: "Sign in", href: "/login/" },
     ],
   },

@@ -34,7 +34,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 20, color: "#8A8A8A", letterSpacing: 3 }}>
-            AI-NATIVE GTM INFRASTRUCTURE · MVP LIVE
+            MVP LIVE · BUILT ON GEMINI AND GOOGLE CLOUD
           </div>
           <div style={{ display: "flex", fontSize: 68, fontWeight: 600, lineHeight: 1.08, marginTop: 22, letterSpacing: -2 }}>
             {site.tagline}

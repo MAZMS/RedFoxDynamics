@@ -1,98 +1,86 @@
 import type { Metadata } from "next";
 import { FounderCard } from "@/components/FounderCard";
-import { ButtonLink, Eyebrow, PageHeader, Section } from "@/components/ui";
+import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/components/ui";
 import { legalName, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${site.name} builds AI-native outbound software for B2B revenue teams. Founded in ${site.founded} by ${site.founder.name}.`,
+  description: `${site.name} builds Redfox, B2B outbound software on Google Cloud and Gemini. Founded in ${site.founded} by ${site.founder.name}.`,
   alternates: { canonical: "/about/" },
   openGraph: { url: "/about/" },
 };
 
 const principles = [
-  {
-    title: "Show the evidence",
-    body: "Every score has reasons and every line in a brief has a source. If the software can't show why it said something, it doesn't say it.",
-  },
-  {
-    title: "Protect the sender",
-    body: "Sending limits, warm-up and auto-pause are enforced by the system, not left as settings to remember. A burned domain costs a customer months.",
-  },
-  {
-    title: "People close",
-    body: "Software does the research, the sending and the sorting. The conversations that end in a contract stay with a person.",
-  },
+  { title: "Show the source", body: "Every score has reasons and every note links to where it came from." },
+  { title: "Protect the sender", body: "Sending limits are enforced by the system, not left as settings to remember." },
+  { title: "People close deals", body: "Software does the research and the sorting. People have the conversations." },
 ];
 
 export default function AboutPage() {
   const facts = [
     { k: "Company", v: legalName },
     { k: "Founded", v: site.founded },
-    { k: "Headquarters", v: site.location },
-    { k: "Product", v: `${site.productName}: outbound intelligence platform (B2B SaaS)` },
-    { k: "Infrastructure", v: "Google Cloud: Cloud Run, Cloud SQL, Vertex AI" },
+    { k: "Location", v: site.location as string },
+    { k: "Stage", v: site.stage as string },
+    { k: "Product", v: `${site.productName}, B2B SaaS` },
+    { k: "Built on", v: "Google Cloud and Gemini" },
     { k: "Contact", v: site.email },
   ].filter((f) => f.v);
 
   return (
     <>
       <PageHeader
-        eyebrow="Company"
-        title="We build the software that runs outbound."
-        lede={`${site.name} is a software company founded in ${site.founded}. We make ${site.productName}, a B2B SaaS platform that finds, researches and contacts target accounts and hands the interested ones to a person.`}
+        eyebrow="About"
+        title="We build the software that runs outbound sales."
+        lede={`${site.name} is a software company founded in ${site.founded}. Our product, ${site.productName}, finds, researches and emails target accounts, then hands interested replies to a person.`}
       />
 
-      <Section className="pt-12 sm:pt-14">
-        <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-          <div className="max-w-2xl space-y-5 text-[16px] leading-8 text-muted">
-            <h2 className="text-2xl font-semibold tracking-[-0.02em] text-fg">Why it exists</h2>
+      <Container className="pb-20 sm:pb-28">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+          <div className="max-w-xl space-y-5 text-[16px] leading-8 text-muted">
+            <h2 className="text-[22px] font-semibold tracking-[-0.01em] text-fg">Why we built it</h2>
             <p>
-              A typical outbound setup is five tools held together by spreadsheets: a list provider, an enrichment
-              tool, a sequencer, a warm-up service, and a shared inbox somebody checks by hand. Data goes stale at
-              every hop, and no single system knows why an account was contacted or what happened after.
+              Most outbound setups are four or five tools stitched together with spreadsheets: one for lists, one for
+              enrichment, one for sending, one for warm-up, and an inbox someone checks by hand. Data goes stale between
+              each tool, and nothing remembers why a company was contacted.
             </p>
             <p>
-              {site.productName} runs that whole path as one pipeline with one record per account. Reconnaissance,
-              enrichment, sending and reply triage read from and write to the same place, so the context a rep needs is
-              already attached when a reply comes in.
+              {site.productName} replaces that with one pipeline and one record per account. When a reply comes in, the
+              research behind it is already there.
             </p>
-            <p>
-              We sell it as a subscription. Customers run their own workspaces, connect their own mailboxes and own
-              their data.
-            </p>
+            <p>We sell it as a subscription. Customers connect their own inboxes and own their data.</p>
           </div>
-          <div className="space-y-6">
+          <div className="space-y-4">
             <FounderCard />
-            <dl className="rounded-lg border border-line">
+            <dl className="rounded-xl border border-line bg-surface">
               {facts.map((f, i) => (
                 <div
                   key={f.k}
-                  className={`grid grid-cols-[7rem_minmax(0,1fr)] gap-4 px-5 py-3 sm:grid-cols-[8.5rem_minmax(0,1fr)] ${i > 0 ? "border-t border-line" : ""}`}
+                  className={`grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4 px-6 py-3 ${i > 0 ? "border-t border-line" : ""}`}
                 >
-                  <dt className="font-mono text-[12px] text-muted">{f.k}</dt>
+                  <dt className="text-[14px] text-muted">{f.k}</dt>
                   <dd className="text-[14px] text-fg [overflow-wrap:anywhere]">{f.v}</dd>
                 </div>
               ))}
             </dl>
           </div>
         </div>
-      </Section>
+      </Container>
 
-      <Section className="pb-24">
-        <Eyebrow>Principles</Eyebrow>
-        <ul className="mt-6 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3">
+      <Section className="pb-24 sm:pb-32">
+        <SectionHeading label="Principles" title="How we build it." />
+        <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
           {principles.map((p) => (
-            <li key={p.title} className="bg-bg p-6 sm:p-8">
-              <p className="text-[16px] font-medium text-fg">{p.title}</p>
-              <p className="mt-2 text-[14px] leading-7 text-muted">{p.body}</p>
+            <li key={p.title} className="border-t border-line pt-6">
+              <p className="text-[17px] font-medium text-fg">{p.title}</p>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{p.body}</p>
             </li>
           ))}
         </ul>
-        <div className="mt-12 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/#early-access">Request sandbox access</ButtonLink>
+        <div className="mt-14 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href="/access/">Request access</ButtonLink>
           <ButtonLink href={`mailto:${site.email}`} variant="secondary">
-            {site.email}
+            Email the founder
           </ButtonLink>
         </div>
       </Section>

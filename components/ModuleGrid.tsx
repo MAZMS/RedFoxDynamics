@@ -1,28 +1,45 @@
 import { modules } from "@/lib/content";
 
-export function ModuleGrid() {
+/** Short four-step overview for the home page. */
+export function StepsOverview() {
   return (
-    <div className="grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
+    <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
       {modules.map((m) => (
-        <article key={m.code} className="flex flex-col bg-bg p-6 sm:p-8">
-          <p className="font-mono text-[11px] tracking-wider text-muted">
-            {m.code} <span className="text-line-strong">/</span> <span className="text-fg">{m.key}</span>
-          </p>
-          <h3 className="mt-4 text-lg font-medium leading-snug tracking-[-0.01em] text-fg">{m.title}</h3>
-          <p className="mt-2 text-[15px] leading-7 text-muted">{m.summary}</p>
-          <ul className="mt-5 space-y-2.5">
-            {m.points.map((p) => (
-              <li key={p} className="flex gap-3 text-[14px] leading-6 text-muted">
-                <span aria-hidden="true" className="mt-[11px] h-px w-3 shrink-0 bg-line-strong" />
-                <span>{p}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 border-t border-line pt-4 font-mono text-[12px] leading-5 text-muted">
-            <span className="text-fg">OUT →</span> {m.output}
-          </p>
-        </article>
+        <li key={m.step} className="border-t border-line pt-6">
+          <p className="font-mono text-[12px] text-muted">{m.step}</p>
+          <h3 className="mt-3 text-lg font-medium text-fg">{m.name}</h3>
+          <p className="mt-2 text-[15px] leading-7 text-muted">{m.short}</p>
+        </li>
       ))}
-    </div>
+    </ol>
+  );
+}
+
+/** Detailed version for /product: one row per stage. */
+export function StepsDetail() {
+  return (
+    <ol className="border-b border-line">
+      {modules.map((m) => (
+        <li key={m.step} className="grid gap-4 border-t border-line py-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <p className="font-mono text-[12px] text-muted">
+              {m.step} · {m.name}
+            </p>
+            <h3 className="mt-3 text-xl font-medium tracking-[-0.01em] text-fg">{m.title}</h3>
+          </div>
+          <div>
+            <p className="text-[16px] leading-7 text-fg/90">{m.short}</p>
+            <ul className="mt-4 space-y-2">
+              {m.points.map((p) => (
+                <li key={p} className="flex gap-3 text-[15px] leading-7 text-muted">
+                  <span aria-hidden="true" className="mt-[13px] h-px w-3 shrink-0 bg-line-strong" />
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }

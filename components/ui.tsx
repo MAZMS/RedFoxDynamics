@@ -36,7 +36,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={cx("border-t border-line py-20 sm:py-24", className)}>
+    <section id={id} className={cx("border-t border-line py-20 sm:py-28", className)}>
       <Container>{children}</Container>
     </section>
   );
@@ -49,28 +49,24 @@ export function Eyebrow({ children, className }: { children: ReactNode; classNam
 }
 
 export function SectionHeading({
-  index,
   label,
   title,
   lede,
   aside,
 }: {
-  index: string;
   label: string;
   title: ReactNode;
   lede?: ReactNode;
   aside?: ReactNode;
 }) {
   return (
-    <div className="mb-12 flex flex-col gap-6 sm:mb-14 lg:flex-row lg:items-end lg:justify-between">
+    <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div className="max-w-2xl">
-        <Eyebrow>
-          {index} / {label}
-        </Eyebrow>
-        <h2 className="mt-4 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-fg sm:text-[34px]">
+        <Eyebrow>{label}</Eyebrow>
+        <h2 className="mt-4 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-fg sm:text-[36px]">
           {title}
         </h2>
-        {lede ? <p className="mt-4 text-[15px] leading-7 text-muted sm:text-base">{lede}</p> : null}
+        {lede ? <p className="mt-4 max-w-xl text-[16px] leading-7 text-muted">{lede}</p> : null}
       </div>
       {aside ? <div className="shrink-0">{aside}</div> : null}
     </div>

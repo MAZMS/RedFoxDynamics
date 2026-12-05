@@ -2,7 +2,7 @@
 //
 // Fields marked TODO are deliberately empty because they must be real, verifiable details.
 // While a field is empty, the part of the page that depends on it is simply not rendered
-// (no placeholder text ever reaches the live site). Fill them in before applying anywhere.
+// (no placeholder ever reaches the live site: Google rejects sites that look like placeholders).
 
 export const site = {
   name: "Redfox Dynamics",
@@ -12,48 +12,47 @@ export const site = {
   email: "founder@redfoxdynamics.tech",
   founded: "2026",
 
-  tagline: "Autonomous outbound intelligence for B2B revenue teams.",
+  tagline: "Find, research and email your next B2B customers.",
   description:
-    "Redfox finds accounts in your market, researches each one, runs cold email across multiple inboxes inside safe sending limits, and routes replies worth answering to a person. Built on Google Cloud and Gemini.",
+    "Redfox is B2B outbound software. It builds a list of companies in your market, reads each company's website with Gemini, emails them from your own inboxes at a safe pace, and flags the replies that need a person.",
 
-  // TODO: registered business name as it appears on your registration (e.g. a sole-proprietor
-  // trade name or a company name). Shown on /about and in the legal pages. Empty: uses `name`.
+  // TODO: registered business name, if different from "Redfox Dynamics". Shown on /about and legal pages.
   legalName: "",
-  // TODO: city and country the business operates from, e.g. "Manila, Philippines". Shown on /about.
+  // TODO: city and country, e.g. "Manila, Philippines". Shown on /about.
   location: "",
-  // TODO: the jurisdiction whose law governs the Terms, e.g. "the Republic of the Philippines".
-  // Empty: the governing-law clause is left out of /terms.
+  // TODO: jurisdiction for the Terms, e.g. "the Republic of the Philippines". Empty: clause omitted.
   governingLaw: "",
+  // TODO (optional, helps the "plans to seek venture funding" criterion): one plain line about
+  // funding, e.g. "Bootstrapped. Raising a pre-seed round in 2027." Shown on /about when set.
+  stage: "",
 
   // TODO: base URL of the live web app, e.g. "https://app.redfoxdynamics.tech".
-  // Set: /login forwards the user to `${appUrl}/login?email=...`.
-  // Empty: /login shows a sign-in form that explains beta workspaces are invite-only.
+  // Set: /login forwards to `${appUrl}/login?email=...`. Empty: /login explains beta access.
   appUrl: "",
 
   founder: {
-    name: "Mohammad Al-Ziyad Samsal",
+    name: "MAZMS",
     role: "Founder & Lead Engineer",
+    bio: "Builds and runs Redfox end to end: the data pipeline, the Gemini integration, the sending system and the web app.",
     github: "https://github.com/MAZMS",
-    // TODO: full public LinkedIn profile URL. Empty: the LinkedIn link is not shown.
+    // TODO: public LinkedIn profile URL. Empty: link hidden.
     linkedin: "",
-    // TODO: optional headshot, e.g. "/founder.jpg" placed in /public. Empty: shows initials.
+    // TODO (optional): headshot in /public, e.g. "/founder.jpg". Empty: shows a monogram.
     photo: "",
   },
 
-  // TODO: real, unedited screenshots of the working MVP. Put the files in /public/screenshots/
-  // and set the paths here, e.g. "/screenshots/dashboard.png". Empty: the frame shows a
-  // neutral "capture pending" state.
+  // TODO: real, unedited screenshots of the working MVP, placed in /public/screenshots/.
+  // Each frame on the site only appears once its path is set.
   screenshots: {
-    dashboard: "",
-    account: "",
+    dashboard: "", // e.g. "/screenshots/dashboard.png": accounts list with scores
+    account: "", // e.g. "/screenshots/account.png": one account record
   },
 } as const;
 
 export const nav = [
-  { label: "Product", href: "/#product" },
-  { label: "Architecture", href: "/#architecture" },
-  { label: "Roadmap", href: "/roadmap/" },
+  { label: "Product", href: "/product/" },
   { label: "Pricing", href: "/pricing/" },
+  { label: "Roadmap", href: "/roadmap/" },
   { label: "About", href: "/about/" },
 ] as const;
 

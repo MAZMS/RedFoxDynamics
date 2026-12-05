@@ -55,7 +55,7 @@ export function LoginForm() {
             <p className="text-fg">Beta workspaces are invite-only.</p>
             <p className="mt-1">
               If you have a workspace, use the sign-in link in your invite email. No invite yet?{" "}
-              <Link href="/#early-access" className="text-fg underline decoration-line-strong underline-offset-4">
+              <Link href="/access/" className="text-fg underline decoration-line-strong underline-offset-4">
                 Request sandbox access
               </Link>{" "}
               or write to{" "}

@@ -24,7 +24,7 @@ export default function LoginPage() {
         </div>
         <p className="mt-6 text-center text-[13px] text-muted">
           No workspace yet?{" "}
-          <Link href="/#early-access" className="text-fg underline decoration-line-strong underline-offset-4">
+          <Link href="/access/" className="text-fg underline decoration-line-strong underline-offset-4">
             Request sandbox access
           </Link>
         </p>
