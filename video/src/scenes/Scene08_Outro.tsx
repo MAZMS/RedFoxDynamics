@@ -3,11 +3,12 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, alpha } from "../theme";
 import { MONO, SANS } from "../fonts";
 import { FoxMark } from "../components/FoxMark";
+import { KineticWords } from "../components/Kinetic";
 import { EASE_IN_OUT, enterAt, lerp } from "../components/anim";
 import { useLayout } from "../components/layout";
-import { CUES, local } from "../cues";
+import { CUES, clipWords, local } from "../cues";
 
-/** 2100–2250f. Snap to void: mark, wordmark, URL, CTA. */
+/** 2116–2250f. Snap to void: mark, wordmark, URL, "Your mission starts now.", CTA. */
 export const Scene08_Outro: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -20,6 +21,9 @@ export const Scene08_Outro: React.FC = () => {
   const ctaAt = local("outro", CUES.cta) - 4;
   const cta = enterAt(frame, fps, ctaAt, 16);
   const sweep = lerp(frame, [ctaAt + 6, ctaAt + 36], [-30, 130]);
+  const words = clipWords("n20");
+  const fallback = [2124, 2134, 2146, 2160];
+  const line = ["Your", "mission", "starts", "now."].map((text, i) => ({ text, at: local("outro", words[i]?.start ?? fallback[i]) }));
 
   return (
     <AbsoluteFill style={{ background: C.bg, alignItems: "center", justifyContent: "center" }}>
@@ -53,9 +57,12 @@ export const Scene08_Outro: React.FC = () => {
         >
           redfoxdynamics.tech
         </div>
+        <div style={{ marginTop: vertical ? 64 : 50 }}>
+          <KineticWords words={line} size={vertical ? 58 : 48} weight={600} />
+        </div>
         <div
           style={{
-            marginTop: vertical ? 70 : 56,
+            marginTop: vertical ? 40 : 32,
             position: "relative",
             overflow: "hidden",
             display: "flex",

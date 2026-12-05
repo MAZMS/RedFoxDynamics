@@ -1,73 +1,214 @@
 {
   "fps": 30,
-  "voice": {
-    "name": "Brian",
-    "voiceId": "nPczCjzI2devNBz1zQrb",
-    "modelId": "eleven_multilingual_v2",
-    "outputFormat": "mp3_44100_128",
-    "settings": {
-      "stability": 0.5,
-      "similarity_boost": 0.8,
-      "style": 0.15,
-      "use_speaker_boost": true,
-      "speed": 1
+  "voices": {
+    "narrator": {
+      "name": "Brian",
+      "voiceId": "nPczCjzI2devNBz1zQrb",
+      "modelId": "eleven_v4",
+      "outputFormat": "mp3_44100_128",
+      "settings": {
+        "stability": 0.4,
+        "similarity_boost": 0.8
+      }
+    },
+    "ai": {
+      "name": "Alice (mission control, radio-filtered)",
+      "voiceId": "Xb7hH8MSUJpSbSDYk0k2",
+      "modelId": "eleven_multilingual_v2",
+      "outputFormat": "mp3_44100_128",
+      "settings": {
+        "stability": 0.75,
+        "similarity_boost": 0.8,
+        "style": 0,
+        "use_speaker_boost": true,
+        "speed": 1.08
+      },
+      "radio": true
     }
   },
   "vo": [
     {
-      "id": "s01a",
-      "startFrame": 12,
-      "maxFrames": 125,
-      "text": "A hundred cold emails a week. All of them sound the same."
+      "id": "n01",
+      "voice": "narrator",
+      "startFrame": 2,
+      "maxFrames": 62,
+      "text": "[whispers] This is your buyer's inbox."
     },
     {
-      "id": "s01b",
-      "startFrame": 143,
-      "maxFrames": 95,
+      "id": "n02",
+      "voice": "narrator",
+      "startFrame": 64,
+      "maxFrames": 38,
+      "text": "[serious] It's under attack."
+    },
+    {
+      "id": "n03",
+      "voice": "narrator",
+      "startFrame": 102,
+      "maxFrames": 116,
+      "text": "A hundred cold emails a day. All the same."
+    },
+    {
+      "id": "ai01",
+      "voice": "ai",
+      "startFrame": 216,
+      "maxFrames": 69,
+      "text": "Reply rate: one point four percent."
+    },
+    {
+      "id": "n04",
+      "voice": "narrator",
+      "startFrame": 292,
+      "maxFrames": 140,
+      "caption": false,
       "text": "Outbound isn't dead. Blind outbound is."
     },
     {
-      "id": "s02",
-      "startFrame": 300,
-      "maxFrames": 170,
-      "text": "Redfox Dynamics. Signal-first go-to-market intelligence."
+      "id": "n05",
+      "voice": "narrator",
+      "startFrame": 452,
+      "maxFrames": 60,
+      "caption": false,
+      "text": "Meet Redfox Dynamics."
     },
     {
-      "id": "s03",
-      "startFrame": 505,
-      "maxFrames": 325,
-      "text": "Step one: recon. Redfox tracks the moments that matter. New funding, new hires, new leadership. And it scores every account by intent."
+      "id": "n06",
+      "voice": "narrator",
+      "startFrame": 516,
+      "maxFrames": 80,
+      "caption": false,
+      "text": "It doesn't spray. It hunts."
     },
     {
-      "id": "s04",
-      "startFrame": 865,
-      "maxFrames": 325,
-      "text": "Then it does the research. Verified contacts, real context, and an email built on the exact signal. Every line, grounded in proof."
+      "id": "ai02",
+      "voice": "ai",
+      "startFrame": 602,
+      "maxFrames": 72,
+      "text": "Operation First Reply. Begin recon."
     },
     {
-      "id": "s05",
-      "startFrame": 1222,
-      "maxFrames": 300,
-      "text": "Delivery runs on infrastructure you own. Isolated inboxes, monitored health, built to land in the primary inbox."
+      "id": "n07",
+      "voice": "narrator",
+      "startFrame": 676,
+      "maxFrames": 152,
+      "text": "Twelve thousand companies. Three are ready to buy. [curious] Can you spot them?"
     },
     {
-      "id": "s06",
-      "startFrame": 1552,
-      "maxFrames": 300,
-      "text": "When a prospect replies, Redfox reads the intent, and hands your team a warm lead with the full brief. AI hunts. Humans close."
+      "id": "ai03",
+      "voice": "ai",
+      "startFrame": 850,
+      "maxFrames": 40,
+      "text": "Signals detected."
     },
     {
-      "id": "s07",
-      "startFrame": 1866,
-      "maxFrames": 228,
-      "speed": 1.05,
-      "text": "Move one is live. Voice is next. Then, one go-to-market OS. One engine. Zero tool sprawl."
+      "id": "ai04",
+      "voice": "ai",
+      "startFrame": 900,
+      "maxFrames": 58,
+      "text": "Target locked. Kestrel Cloud."
     },
     {
-      "id": "s08",
-      "startFrame": 2122,
+      "id": "n08",
+      "voice": "narrator",
+      "startFrame": 964,
+      "maxFrames": 152,
+      "text": "Meet Elena. She's hiring four reps, and her inbox is a war zone."
+    },
+    {
+      "id": "n09",
+      "voice": "narrator",
+      "startFrame": 1120,
+      "maxFrames": 104,
+      "text": "So Redfox writes the one email she'll actually read."
+    },
+    {
+      "id": "ai05",
+      "voice": "ai",
+      "startFrame": 1240,
+      "maxFrames": 48,
+      "text": "Message armed."
+    },
+    {
+      "id": "n10",
+      "voice": "narrator",
+      "startFrame": 1292,
+      "maxFrames": 34,
+      "text": "[excited] Send it!",
+      "caption": false
+    },
+    {
+      "id": "n11",
+      "voice": "narrator",
+      "startFrame": 1330,
+      "maxFrames": 125,
+      "text": "From inboxes you own. Through every filter."
+    },
+    {
+      "id": "n12",
+      "voice": "narrator",
+      "startFrame": 1470,
+      "maxFrames": 56,
+      "text": "Straight to primary."
+    },
+    {
+      "id": "n13",
+      "voice": "narrator",
+      "startFrame": 1600,
+      "maxFrames": 60,
+      "text": "[whispers] And then..."
+    },
+    {
+      "id": "ai06",
+      "voice": "ai",
+      "startFrame": 1722,
+      "maxFrames": 40,
+      "text": "Warm intent confirmed."
+    },
+    {
+      "id": "n15",
+      "voice": "narrator",
+      "startFrame": 1764,
+      "maxFrames": 66,
+      "text": "Full brief. Straight to your team."
+    },
+    {
+      "id": "n16",
+      "voice": "narrator",
+      "startFrame": 1828,
+      "maxFrames": 74,
+      "caption": false,
+      "text": "AI hunts. Humans close."
+    },
+    {
+      "id": "n17",
+      "voice": "narrator",
+      "startFrame": 1904,
+      "maxFrames": 38,
+      "text": "This was mission one."
+    },
+    {
+      "id": "n18",
+      "voice": "narrator",
+      "startFrame": 1942,
+      "maxFrames": 128,
+      "text": "Voice is next. Then, one engine for everything.",
+      "caption": false
+    },
+    {
+      "id": "n19",
+      "voice": "narrator",
+      "startFrame": 2070,
+      "maxFrames": 44,
+      "caption": false,
+      "text": "Zero tool sprawl."
+    },
+    {
+      "id": "n20",
+      "voice": "narrator",
+      "startFrame": 2124,
       "maxFrames": 120,
-      "text": "Redfox Dynamics. Request sandbox access."
+      "caption": false,
+      "text": "Your mission starts now. Request sandbox access."
     }
   ],
   "sfx": [
@@ -125,89 +266,223 @@
       "id": "boom",
       "durationSeconds": 4,
       "prompt": "Deep resonant cinematic boom with a long dark reverberant tail, final logo hit, premium trailer ending"
+    },
+    {
+      "id": "alarm",
+      "durationSeconds": 1.6,
+      "prompt": "Short tactical military alert klaxon, two quick electronic pulses, urgent but clean, sci-fi command center"
+    },
+    {
+      "id": "incoming",
+      "durationSeconds": 0.7,
+      "prompt": "Fast small incoming projectile whoosh, digital sci-fi zip passing by, short and punchy"
+    },
+    {
+      "id": "stamp",
+      "durationSeconds": 0.6,
+      "prompt": "Heavy rubber stamp slammed hard on a wooden desk, punchy thud with paper slap, dry"
+    },
+    {
+      "id": "powerdown",
+      "durationSeconds": 1.6,
+      "prompt": "Old CRT monitor powering off, electronic descending whine and click, system failure"
+    },
+    {
+      "id": "riser",
+      "durationSeconds": 2.5,
+      "prompt": "Cinematic tension riser accelerating fast into a hit, synth noise sweep and pitch rise, trailer build-up"
+    },
+    {
+      "id": "hit",
+      "durationSeconds": 2.5,
+      "prompt": "Massive cinematic trailer hit, metallic clang layered with huge taiko and sub bass, epic impact"
+    },
+    {
+      "id": "shockwave",
+      "durationSeconds": 1.5,
+      "prompt": "Deep whoomp shockwave with a burst of air, cinematic energy pulse, powerful but clean"
+    },
+    {
+      "id": "radio",
+      "durationSeconds": 0.5,
+      "prompt": "Short military radio transmission squelch click, walkie-talkie key-up, crisp"
+    },
+    {
+      "id": "ping",
+      "durationSeconds": 1.5,
+      "prompt": "Single sonar radar ping, clean submarine sonar, metallic with short echo"
+    },
+    {
+      "id": "load",
+      "durationSeconds": 0.6,
+      "prompt": "Heavy metallic mechanical latch click, tactical equipment loading, crisp and satisfying"
+    },
+    {
+      "id": "gate",
+      "durationSeconds": 0.6,
+      "prompt": "Bright positive digital success ding, short clean UI confirmation, video game checkpoint"
+    },
+    {
+      "id": "launch",
+      "durationSeconds": 1.5,
+      "prompt": "Fast sci-fi launch whoosh with a punchy thump, energy projectile fired, short"
+    },
+    {
+      "id": "ticking",
+      "durationSeconds": 3.5,
+      "prompt": "Tense clock ticking in a silent room, steady, close, suspense"
+    },
+    {
+      "id": "heartbeat",
+      "durationSeconds": 2.5,
+      "prompt": "Slow deep cinematic heartbeat, two heavy thumps, suspense, sub bass"
     }
   ],
   "music": {
     "modelId": "music_v2",
     "outputFormat": "mp3_44100_128",
-    "fallbackPrompt": "Dark minimal electronic score for a premium B2B software launch film. Pulsing analog synth bass, tight precise percussion, restrained and confident, cinematic tension building to a calm resolve. Instrumental only, no vocals.",
+    "fallbackPrompt": "Heroic hybrid cinematic trailer score for a tactical tech mission. Military snare and taiko groove at 120 BPM, pulsing synth bass, tension build, big drop, triumphant return. Instrumental only.",
     "chunks": [
       {
-        "text": "[Intro]",
-        "duration_ms": 8000,
+        "text": "[Alert]",
+        "duration_ms": 9500,
         "positive_styles": [
-          "dark minimal electronic",
-          "cinematic technology product launch score",
-          "tense filtered noise and glitchy ticking hi-hats",
-          "sparse pulsing sub bass",
+          "tense hybrid cinematic trailer intro",
+          "military snare rolls and ticking hi-hats",
+          "urgent pulsing synth bass",
+          "alarm-like synth stabs",
+          "120 BPM",
+          "dark, urgent, building",
           "instrumental",
-          "restrained, premium, precise",
           "great production quality"
         ],
         "negative_styles": [
           "vocals",
           "singing",
           "lyrics",
-          "cheesy corporate",
+          "cheesy",
+          "comedy",
           "ukulele",
-          "acoustic guitar",
-          "big EDM drop"
+          "lo-fi",
+          "acoustic guitar"
         ]
       },
       {
-        "text": "[Reveal]",
+        "text": "[Break]",
+        "duration_ms": 5167,
+        "positive_styles": [
+          "sudden near silence",
+          "low sub drone",
+          "fast tension riser at the very end",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "drums"
+        ]
+      },
+      {
+        "text": "[Drop]",
+        "duration_ms": 5333,
+        "positive_styles": [
+          "massive trailer drop on the first beat",
+          "huge taiko and orchestral hit",
+          "heavy distorted synth bass",
+          "120 BPM",
+          "epic, confident, heroic",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "cheesy"
+        ]
+      },
+      {
+        "text": "[Mission A]",
+        "duration_ms": 12000,
+        "positive_styles": [
+          "driving military percussion groove",
+          "taiko and tight snare",
+          "pulsing synth bass ostinato",
+          "focused and adventurous",
+          "120 BPM",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "cheesy"
+        ]
+      },
+      {
+        "text": "[Mission B]",
+        "duration_ms": 11000,
+        "positive_styles": [
+          "same groove building",
+          "staccato strings join",
+          "rising intensity",
+          "120 BPM",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "cheesy"
+        ]
+      },
+      {
+        "text": "[Chase]",
         "duration_ms": 8000,
         "positive_styles": [
-          "slow swelling warm analog pad",
-          "deep sub bass enters",
-          "wide, confident reveal",
+          "high-energy chase",
+          "fast pounding percussion",
+          "urgent synth arpeggio",
+          "builds to a peak",
+          "120 BPM",
           "instrumental"
         ],
         "negative_styles": [
           "vocals",
-          "drums fill",
           "cheesy"
         ]
       },
       {
-        "text": "[Main]",
-        "duration_ms": 24000,
+        "text": "[Suspense]",
+        "duration_ms": 3000,
         "positive_styles": [
-          "steady dark driving pulse",
-          "tight muted kick and clicky percussion",
-          "pulsing analog synth bass sequence",
-          "focused, mechanical, precise",
-          "instrumental"
+          "music cuts out completely",
+          "only a very soft low drone",
+          "near silence",
+          "suspense"
         ],
         "negative_styles": [
-          "vocals",
-          "busy melody",
-          "cheesy"
+          "drums",
+          "melody",
+          "vocals"
         ]
       },
       {
-        "text": "[Build]",
-        "duration_ms": 22000,
+        "text": "[Victory]",
+        "duration_ms": 9000,
         "positive_styles": [
-          "same groove with subtle added arpeggio layer",
-          "gradually building energy",
-          "controlled tension",
+          "triumphant return with a big hit on the first beat",
+          "heroic synth and brass",
+          "driving drums",
+          "uplifting but cool",
+          "120 BPM",
           "instrumental"
         ],
         "negative_styles": [
           "vocals",
-          "drop",
           "cheesy"
         ]
       },
       {
-        "text": "[Lift]",
-        "duration_ms": 8000,
+        "text": "[Vision]",
+        "duration_ms": 7000,
         "positive_styles": [
-          "open and wide",
-          "percussion pulls back",
-          "sustained hopeful synth chords over sub bass",
-          "visionary",
+          "epic wide cinematic build",
+          "soaring heroic synths",
+          "rising to the finale",
+          "120 BPM",
           "instrumental"
         ],
         "negative_styles": [
@@ -216,11 +491,12 @@
         ]
       },
       {
-        "text": "[Outro]",
+        "text": "[Finale]",
         "duration_ms": 5000,
         "positive_styles": [
-          "resolve to a single sustained low chord",
-          "clean ending, fade out",
+          "one final huge hit",
+          "then ring out on a sustained low chord",
+          "clean ending",
           "instrumental"
         ],
         "negative_styles": [

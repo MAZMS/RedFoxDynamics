@@ -1,231 +1,344 @@
 import React from "react";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { interpolate, random, useCurrentFrame, useVideoConfig } from "remotion";
 import { C, alpha } from "../theme";
-import { MONO } from "../fonts";
+import { MONO, SANS } from "../fonts";
 import { ChapterFrame } from "../components/ChapterFrame";
 import { FoxMark } from "../components/FoxMark";
 import { PulseDot } from "../components/PulseDot";
-import { EASE, EASE_IN_OUT, enterAt, lerp } from "../components/anim";
+import { Shockwave, Stamp } from "../components/fx";
+import { EASE, enterAt, lerp } from "../components/anim";
 import { useLayout } from "../components/layout";
 import { CUES, local } from "../cues";
 
-type Pt = [number, number];
-type Curve = [Pt, Pt, Pt, Pt];
+const L = (cueGlobal: number) => local("execute", cueGlobal);
+const LAUNCH = L(CUES.launch);
+const SLOW = L(CUES.slowMo);
+const LAND = L(CUES.landed);
+const CRUISE_END = 120 + (SLOW - LAUNCH - 10) * 18.5;
 
-const bez = ([p0, p1, p2, p3]: Curve, t: number): Pt => {
-  const u = 1 - t;
-  const a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
-  return [a * p0[0] + b * p1[0] + c * p2[0] + d * p3[0], a * p0[1] + b * p1[1] + c * p2[1] + d * p3[1]];
-};
-const d = ([p0, p1, p2, p3]: Curve) => `M${p0[0]} ${p0[1]} C${p1[0]} ${p1[1]} ${p2[0]} ${p2[1]} ${p3[0]} ${p3[1]}`;
+/** Distance travelled along the flight axis: launch acceleration, cruise, then slow-motion final approach. */
+const dist = (f: number) =>
+  interpolate(f, [LAUNCH, LAUNCH + 10, SLOW, LAND], [0, 120, CRUISE_END, CRUISE_END + (LAND - SLOW) * 6], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
 
-/** Node positions for both aspect ratios. Landscape flows left→right, vertical flows top→down. */
-function geometry(vertical: boolean) {
-  if (!vertical) {
-    const ys = [75, 225, 375, 525];
-    return {
-      W: 1560, H: 600,
-      engine: { cx: 170, cy: 300, w: 300, h: 132 },
-      senders: ys.map((y) => ({ cx: 790, cy: y, w: 320, h: 108 })),
-      target: { cx: 1390, cy: 300, w: 320, h: 104 },
-      legA: ys.map((y): Curve => [[320, 300], [475, 300], [475, y], [630, y]]),
-      legB: ys.map((y): Curve => [[950, y], [1090, y], [1090, 300], [1230, 300]]),
-    };
-  }
-  const xs = [117, 351, 585, 819];
-  return {
-    W: 936, H: 860,
-    engine: { cx: 468, cy: 76, w: 470, h: 132 },
-    senders: xs.map((x) => ({ cx: x, cy: 430, w: 214, h: 150 })),
-    target: { cx: 468, cy: 796, w: 470, h: 104 },
-    legA: xs.map((x): Curve => [[468, 142], [468, 250], [x, 250], [x, 355]]),
-    legB: xs.map((x): Curve => [[x, 505], [x, 625], [468, 625], [468, 744]]),
-  };
-}
+// World layout along the axis, derived from the narration so each checkpoint is hit on its word.
+const SENDERS_D = dist(L(CUES.senders));
+const GATES = [
+  { label: "SPF", d: dist(L(CUES.gate1)), at: L(CUES.gate1) },
+  { label: "DKIM", d: dist(L(CUES.gate2)), at: L(CUES.gate2) },
+  { label: "DMARC", d: dist(L(CUES.gate3)), at: L(CUES.gate3) },
+];
+const WALL = { d: dist(L(CUES.wall)), at: L(CUES.wall) };
+const LAND_D = dist(LAND);
+const TARGET_HALF = 180;
 
-const LEG = 20; // frames per leg
-const HOLD = 4; // frames a packet rests in its sender
-const SPAWN_EVERY = 6;
-const ORDER = [0, 2, 1, 3, 1, 3, 0, 2];
-
-/** Packet timing, shared with the audio layer for delivery blips. */
-export function packetPlan(start: number, end: number) {
-  const packets: { spawn: number; sender: number; arrive: number }[] = [];
-  for (let k = 0; start + k * SPAWN_EVERY < end; k++) {
-    const spawn = start + k * SPAWN_EVERY;
-    packets.push({ spawn, sender: ORDER[k % ORDER.length], arrive: spawn + LEG * 2 + HOLD });
-  }
-  return packets;
-}
-/** Packets start flowing once senders and target are up (scene-local frame). */
-export const PACKETS_START = () => 78;
-/** Senders come up during "infrastructure you own"; "Isolated" then pulses them. */
-export const SENDERS_IN = 38;
-
-const Box: React.FC<{ cx: number; cy: number; w: number; h: number; p: number; children: React.ReactNode; style?: React.CSSProperties }> = ({
-  cx, cy, w, h, p, children, style,
-}) => (
-  <div
-    style={{
-      position: "absolute",
-      left: cx - w / 2,
-      top: cy - h / 2,
-      width: w,
-      height: h,
-      background: C.surface,
-      border: `1px solid ${C.line}`,
-      borderRadius: 12,
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 10,
-      opacity: p,
-      transform: `scale(${0.9 + 0.1 * p})`,
-      boxShadow: "0 30px 70px -25px rgba(0,0,0,0.9)",
-      ...style,
-    }}
-  >
-    {children}
-  </div>
-);
-
-/** 1200–1530f. 03 / EXECUTE — the engine fans out to four isolated senders; packets land in the primary inbox. */
+/** 1290–1530f. SEND → the email becomes a tracer → chase cam through owned senders, SPF/DKIM/DMARC and the spam wall → slow-mo landing. */
 export const Scene05_Execute: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const { vertical } = useLayout();
-  const g = geometry(vertical);
+  const { vertical, width, safeTop, safeBottom, height } = useLayout();
+  const stageH = height - safeTop - (vertical ? 340 : 210) - safeBottom;
+  const V = vertical ? stageH : width; // visible length along the axis
+  const crossC = vertical ? width / 2 : stageH / 2; // cross-axis center
+  const span = vertical ? 330 : 230; // half-length of gates
+  const senderOffsets = vertical ? [-330, -110, 110, 330] : [-225, -75, 75, 225];
+  const route = senderOffsets[2];
 
-  const sendersAt = SENDERS_IN;
-  const isolatedAt = local("execute", CUES.senders);
-  const healthAt = local("execute", CUES.health);
-  const primaryAt = local("execute", CUES.primary);
-  const engineP = enterAt(frame, fps, 16, 16);
-  const targetAt = sendersAt + 24;
-  const targetP = enterAt(frame, fps, targetAt, 16);
-  const packets = packetPlan(PACKETS_START(), 330 - LEG * 2 - HOLD);
-  const landed = packets.filter((pk) => frame >= pk.arrive).length;
-  const flash = lerp(frame, [primaryAt, primaryAt + 6, primaryAt + 40], [0, 1, 0.35]);
-  const telemetry = enterAt(frame, fps, healthAt + 18, 16);
-  const tilt = lerp(frame, [0, 330], [12, 5], EASE);
-  const fs = vertical ? 1.12 : 1;
+  const d = dist(frame);
+  const cross = (dd: number) => route * Math.exp(-(((dd - SENDERS_D) / (vertical ? 160 : 200)) ** 2));
+  const settle = lerp(frame, [LAND, LAND + 18], [0, 1], EASE);
+  const cam = (1 - settle) * (d - 0.36 * V) + settle * (LAND_D + TARGET_HALF - 0.5 * V);
+  const zoom = frame < LAND ? lerp(frame, [SLOW, LAND], [1, 1.22], EASE) : lerp(frame, [LAND, LAND + 16], [1.22, 1], EASE);
+  const sendClick = L(CUES.sendClick);
+  const shrink = lerp(frame, [sendClick + 2, LAUNCH], [1, 0], EASE);
+
+  // world (axis d, cross c) → screen
+  const P = (dd: number, c: number) => (vertical ? { left: crossC + c, top: dd - cam } : { left: dd - cam, top: crossC + c });
+  const tracer = P(d, cross(d));
+  const landed = frame >= LAND;
+
+  const node = (label: React.ReactNode, dd: number, c: number, w: number, h: number, style?: React.CSSProperties) => {
+    const p = P(dd, c);
+    return (
+      <div
+        style={{
+          position: "absolute",
+          left: p.left - w / 2,
+          top: p.top - h / 2,
+          width: w,
+          height: h,
+          background: C.surface,
+          border: `1px solid ${C.line}`,
+          borderRadius: 12,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 8,
+          boxShadow: "0 30px 70px -25px rgba(0,0,0,0.9)",
+          ...style,
+        }}
+      >
+        {label}
+      </div>
+    );
+  };
+
+  const wall = (() => {
+    const passed = frame >= WALL.at;
+    const w0 = P(WALL.d, -span - 70);
+    const hole = lerp(frame, [WALL.at - 6, WALL.at], [0, 40]);
+    const thickness = 36;
+    const len = (span + 70) * 2;
+    const tone = passed ? C.ok : C.bad;
+    const stripes = `repeating-linear-gradient(45deg, ${alpha(tone, 0.55)} 0 10px, ${alpha(tone, 0.15)} 10px 20px)`;
+    const seg = (from: number, to: number) => (
+      <div
+        style={{
+          position: "absolute",
+          left: vertical ? w0.left + from : w0.left - thickness / 2,
+          top: vertical ? w0.top - thickness / 2 : w0.top + from,
+          width: vertical ? to - from : thickness,
+          height: vertical ? thickness : to - from,
+          background: stripes,
+          border: `1px solid ${tone}`,
+        }}
+      />
+    );
+    const lab = vertical ? P(WALL.d - 56, 0) : P(WALL.d, span + 110);
+    return (
+      <>
+        {seg(0, len / 2 - hole)}
+        {seg(len / 2 + hole, len)}
+        <div
+          style={{
+            position: "absolute",
+            left: lab.left,
+            top: lab.top,
+            transform: "translate(-50%, -50%)",
+            fontFamily: MONO,
+            fontWeight: 700,
+            fontSize: vertical ? 24 : 22,
+            letterSpacing: "0.16em",
+            color: tone,
+            whiteSpace: "nowrap",
+          }}
+        >
+          {passed ? "SPAM FILTER · PASS ✓" : "SPAM FILTER"}
+        </div>
+      </>
+    );
+  })();
+
+  const target = P(LAND_D + TARGET_HALF, 0);
 
   return (
     <ChapterFrame index="03" label="EXECUTE" headline="Owned infrastructure. Built to land.">
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: vertical ? 30 : 26 }}>
-        <div style={{ perspective: 2400 }}>
-          <div style={{ position: "relative", width: g.W, height: g.H, transform: `rotateX(${tilt}deg)` }}>
-            <svg width={g.W} height={g.H} style={{ position: "absolute", inset: 0, overflow: "visible" }}>
-              {g.legA.map((c, i) => {
-                const p = lerp(frame, [sendersAt - 8 + i * 4, sendersAt + 14 + i * 4], [0, 1], EASE_IN_OUT);
-                return <path key={`a${i}`} d={d(c)} stroke={C.lineStrong} strokeWidth={1.5} fill="none" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} />;
-              })}
-              {g.legB.map((c, i) => {
-                const p = lerp(frame, [targetAt - 6 + i * 4, targetAt + 16 + i * 4], [0, 1], EASE_IN_OUT);
-                return <path key={`b${i}`} d={d(c)} stroke={C.lineStrong} strokeWidth={1.5} fill="none" pathLength={1} strokeDasharray="1 1" strokeDashoffset={1 - p} />;
-              })}
-              {packets.map((pk, k) => {
-                const age = frame - pk.spawn;
-                if (age < 0 || age > LEG * 2 + HOLD) return null;
-                const pos = (a: number): Pt =>
-                  a <= LEG ? bez(g.legA[pk.sender], EASE_IN_OUT(a / LEG)) : a <= LEG + HOLD ? g.legA[pk.sender][3] : bez(g.legB[pk.sender], EASE_IN_OUT((a - LEG - HOLD) / LEG));
-                const trail = [0, 2, 4].map((lag) => pos(Math.max(0, age - lag)));
-                const inside = age > LEG - 1 && age < LEG + HOLD + 1; // hidden behind the sender box
-                return (
-                  <g key={k} opacity={inside ? 0 : 1}>
-                    {trail.map(([x, y], j) => (
-                      <circle key={j} cx={x} cy={y} r={5 - j * 1.4} fill={C.accent} opacity={1 - j * 0.35} />
-                    ))}
-                    <circle cx={trail[0][0]} cy={trail[0][1]} r={12} fill={alpha(C.accent, 0.18)} />
-                  </g>
-                );
-              })}
-            </svg>
+      <div style={{ position: "relative", width, height: stageH, overflow: "hidden" }}>
+        <div style={{ position: "absolute", inset: 0, transform: `scale(${zoom})`, transformOrigin: `${tracer.left}px ${tracer.top}px` }}>
+          {/* Speed streaks, fixed in the world so they rush past */}
+          {Array.from({ length: 40 }).map((_, i) => {
+            const p = P(i * 90 - 200, (random(`st-${i}`) - 0.5) * (vertical ? 900 : 560));
+            const len = 40 + random(`sl-${i}`) * 80;
+            return (
+              <div
+                key={i}
+                style={{ position: "absolute", left: p.left, top: p.top, width: vertical ? 1 : len, height: vertical ? len : 1, background: alpha(C.fg, 0.07) }}
+              />
+            );
+          })}
 
-            <Box {...g.engine} p={engineP}>
-              <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-                <FoxMark height={30 * fs} strokeWidth={6} />
-                <span style={{ fontFamily: MONO, fontWeight: 700, fontSize: 22 * fs, letterSpacing: "0.12em", color: C.fg }}>REDFOX ENGINE</span>
-              </div>
-              <span style={{ fontFamily: MONO, fontSize: 14 * fs, letterSpacing: "0.16em", color: C.dim }}>ROUTING · 4 SENDERS</span>
-            </Box>
+          {node(
+            <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+              <FoxMark height={28} strokeWidth={6} />
+              <span style={{ fontFamily: MONO, fontWeight: 700, fontSize: vertical ? 22 : 20, letterSpacing: "0.12em", color: C.fg }}>REDFOX ENGINE</span>
+            </div>,
+            0,
+            0,
+            vertical ? 380 : 300,
+            vertical ? 90 : 100,
+          )}
 
-            {g.senders.map((s, i) => {
-              const p = enterAt(frame, fps, sendersAt + i * 5, 14);
-              const hp = enterAt(frame, fps, healthAt + i * 4, 10);
-              const ping = lerp(frame, [isolatedAt + i * 4, isolatedAt + i * 4 + 4, isolatedAt + i * 4 + 26], [0, 1, 0]);
-              return (
-                <Box key={i} {...s} p={p} style={{ gap: vertical ? 14 : 10, borderColor: `rgba(${34 + 90 * ping}, ${34 + 90 * ping}, ${38 + 90 * ping}, 1)` }}>
-                  <span style={{ fontFamily: MONO, fontSize: 24 * fs, fontWeight: 500, color: C.fg }}>{`inbox-0${i + 1}`}</span>
-                  {frame >= healthAt + i * 4 ? (
+          {senderOffsets.map((c, i) => {
+            const hot = i === 2 && Math.abs(d - SENDERS_D) < 140;
+            return (
+              <React.Fragment key={i}>
+                {node(
+                  <>
+                    <span style={{ fontFamily: MONO, fontSize: vertical ? 22 : 20, fontWeight: 500, color: C.fg }}>{`inbox-0${i + 1}`}</span>
                     <span
                       style={{
                         display: "flex",
                         alignItems: "center",
-                        gap: 8,
+                        gap: 7,
                         fontFamily: MONO,
-                        fontSize: 14 * fs,
-                        letterSpacing: "0.08em",
+                        fontSize: vertical ? 14 : 13,
                         color: C.ok,
                         background: alpha(C.ok, 0.1),
                         border: `1px solid ${alpha(C.ok, 0.35)}`,
                         borderRadius: 999,
-                        padding: "4px 10px",
-                        opacity: hp,
-                        transform: `scale(${0.85 + 0.15 * hp})`,
+                        padding: "3px 9px",
                         whiteSpace: "nowrap",
                       }}
                     >
-                      <PulseDot size={7} color={C.ok} offset={i * 9} />
+                      <PulseDot size={6} color={C.ok} offset={i * 9} />
                       99.2% HEALTH
                     </span>
-                  ) : (
-                    <span style={{ fontFamily: MONO, fontSize: 14 * fs, letterSpacing: "0.14em", color: C.dim }}>ISOLATED</span>
-                  )}
-                </Box>
-              );
-            })}
+                  </>,
+                  SENDERS_D,
+                  c,
+                  vertical ? 200 : 230,
+                  vertical ? 110 : 96,
+                  hot ? { borderColor: alpha(C.accent, 0.8), boxShadow: `0 0 40px ${alpha(C.accent, 0.35)}` } : undefined,
+                )}
+              </React.Fragment>
+            );
+          })}
 
-            <Box
-              {...g.target}
-              p={targetP}
+          {GATES.map((gt) => {
+            const open = lerp(frame, [gt.at - 8, gt.at - 1], [0, 46], EASE);
+            const passed = frame >= gt.at;
+            const color = passed ? C.ok : C.lineStrong;
+            const bar = (from: number, to: number) => {
+              const a = P(gt.d, from);
+              return (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: vertical ? a.left : a.left - 4,
+                    top: vertical ? a.top - 4 : a.top,
+                    width: vertical ? to - from : 8,
+                    height: vertical ? 8 : to - from,
+                    background: color,
+                    borderRadius: 4,
+                    boxShadow: passed ? `0 0 24px ${alpha(C.ok, 0.6)}` : undefined,
+                  }}
+                />
+              );
+            };
+            const lab = P(gt.d, -span - 40);
+            return (
+              <React.Fragment key={gt.label}>
+                {bar(-span, -open)}
+                {bar(open, span)}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: lab.left,
+                    top: lab.top,
+                    transform: vertical ? "translate(-100%, -50%)" : "translate(-50%, -50%)",
+                    fontFamily: MONO,
+                    fontWeight: 700,
+                    fontSize: vertical ? 24 : 22,
+                    letterSpacing: "0.12em",
+                    color: passed ? C.ok : C.muted,
+                    whiteSpace: "nowrap",
+                    paddingRight: vertical ? 16 : 0,
+                  }}
+                >
+                  {gt.label} {passed ? "✓" : ""}
+                </div>
+              </React.Fragment>
+            );
+          })}
+
+          {wall}
+
+          {node(
+            <>
+              <span style={{ fontFamily: MONO, fontWeight: 700, fontSize: vertical ? 26 : 24, letterSpacing: "0.14em", color: C.fg }}>PRIMARY INBOX</span>
+              <span style={{ fontFamily: MONO, fontSize: vertical ? 16 : 14, letterSpacing: "0.14em", color: landed ? C.ok : C.muted }}>
+                {landed ? "LANDED ✓ · SPAM 0" : "elena@kestrel.cloud"}
+              </span>
+            </>,
+            LAND_D + TARGET_HALF,
+            0,
+            vertical ? 460 : 360,
+            vertical ? 120 : 110,
+            {
+              borderRadius: 999,
+              borderColor: landed ? C.ok : C.lineStrong,
+              boxShadow: landed ? `0 0 ${lerp(frame, [LAND, LAND + 30], [90, 30])}px ${alpha(C.ok, 0.45)}` : "0 30px 70px -25px rgba(0,0,0,0.9)",
+            },
+          )}
+
+          {frame >= LAUNCH && !landed && (
+            <>
+              {[0, 2, 4, 6, 8, 10].map((lag, j) => {
+                const dd = dist(frame - lag * (frame > SLOW ? 0.5 : 1));
+                const p = P(dd, cross(dd));
+                const r = 9 - j * 1.3;
+                return <div key={j} style={{ position: "absolute", left: p.left - r, top: p.top - r, width: r * 2, height: r * 2, borderRadius: "50%", background: C.accent, opacity: 1 - j * 0.16 }} />;
+              })}
+              <div style={{ position: "absolute", left: tracer.left - 26, top: tracer.top - 26, width: 52, height: 52, borderRadius: "50%", background: `radial-gradient(${alpha(C.accent, 0.55)}, transparent 70%)` }} />
+              {frame > SLOW && (
+                <div
+                  style={{
+                    position: "absolute",
+                    left: tracer.left - 40,
+                    top: tracer.top - 40,
+                    width: 80,
+                    height: 80,
+                    borderRadius: "50%",
+                    border: `1.5px solid ${alpha(C.accent, 0.7)}`,
+                    transform: `scale(${1 + ((frame - SLOW) % 10) / 10})`,
+                    opacity: 1 - ((frame - SLOW) % 10) / 10,
+                  }}
+                />
+              )}
+            </>
+          )}
+          <Shockwave at={LAND} x={target.left} y={target.top} size={1100} color={C.ok} />
+
+          {frame < LAUNCH + 1 && (
+            <div
               style={{
-                borderRadius: 999,
-                borderColor: alpha(C.accent, 0.3 + 0.6 * flash),
-                boxShadow: `0 0 ${50 * flash}px ${alpha(C.accent, 0.35 * flash)}, 0 30px 70px -25px rgba(0,0,0,0.9)`,
-                gap: 6,
+                position: "absolute",
+                left: P(0, 0).left,
+                top: P(0, 0).top,
+                transform: `translate(-50%, -50%) scale(${0.15 + 0.85 * shrink})`,
+                opacity: lerp(shrink, [0, 0.2], [0, 1]),
               }}
             >
-              <span style={{ fontFamily: MONO, fontWeight: 700, fontSize: 22 * fs, letterSpacing: "0.14em", color: C.fg }}>PRIMARY INBOX</span>
-              <span style={{ fontFamily: MONO, fontSize: 14 * fs, letterSpacing: "0.14em", color: C.muted }}>
-                LANDED <span style={{ color: C.fg }}>{landed}</span> · SPAM <span style={{ color: C.fg }}>0</span>
-              </span>
-            </Box>
-          </div>
+              <div
+                style={{
+                  width: vertical ? 620 : 560,
+                  background: C.surface,
+                  border: `1px solid ${C.lineStrong}`,
+                  borderRadius: 14,
+                  padding: "20px 24px",
+                  boxShadow: "0 40px 100px -20px rgba(0,0,0,0.95)",
+                  opacity: enterAt(frame, fps, 0, 6),
+                }}
+              >
+                <div style={{ fontFamily: MONO, fontSize: 15, color: C.dim, letterSpacing: "0.12em" }}>TO ELENA VANCE · KESTREL CLOUD</div>
+                <div style={{ marginTop: 8, fontFamily: SANS, fontWeight: 600, fontSize: 28, color: C.fg }}>4 AEs, one pipeline gap</div>
+                <div style={{ marginTop: 18, display: "flex", justifyContent: "flex-end" }}>
+                  <span
+                    style={{
+                      fontFamily: MONO,
+                      fontWeight: 700,
+                      fontSize: 22,
+                      letterSpacing: "0.2em",
+                      color: frame >= sendClick ? C.bg : C.accent,
+                      background: frame >= sendClick ? C.accent : alpha(C.accent, 0.08),
+                      border: `1.5px solid ${C.accent}`,
+                      borderRadius: 10,
+                      padding: "12px 26px",
+                      transform: `scale(${frame >= sendClick && frame < sendClick + 4 ? 0.92 : 1})`,
+                      boxShadow: `0 0 ${frame >= sendClick ? 40 : 14}px ${alpha(C.accent, 0.5)}`,
+                    }}
+                  >
+                    SEND ▸
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            justifyContent: "center",
-            gap: vertical ? "14px 30px" : 40,
-            fontFamily: MONO,
-            fontSize: 18 * fs,
-            letterSpacing: "0.14em",
-            color: C.muted,
-            opacity: telemetry,
-            transform: `translateY(${(1 - telemetry) * 10}px)`,
-          }}
-        >
-          {["SPF", "DKIM", "DMARC"].map((k) => (
-            <span key={k}>
-              {k} <span style={{ color: C.ok }}>✓</span>
-            </span>
-          ))}
-          <span>WARMUP <span style={{ color: C.fg }}>21D</span></span>
-          <span>BOUNCE <span style={{ color: C.fg }}>0.4%</span></span>
-        </div>
+        <Stamp at={LAND + 4} text="DELIVERED" color={C.ok} size={vertical ? 72 : 76} rotate={-7} style={{ left: "50%", top: vertical ? "30%" : "24%" }} />
       </div>
     </ChapterFrame>
   );

@@ -1,8 +1,16 @@
-# Redfox Dynamics — launch video
+# Redfox Dynamics — "Operation: First Reply"
 
 A 75-second launch film (2250 frames @ 30fps) built in code with [Remotion](https://www.remotion.dev),
-React, TypeScript and Tailwind v4. Narration, sound effects and the music bed are generated with the
+React, TypeScript and Tailwind v4. It plays as a tactical mission: the buyer's inbox is under attack,
+Redfox finds the one account that is ready, arms a signal-grounded email, fires it through every
+filter, and lands the reply. Narration (two voices), sound design and the score are generated with the
 ElevenLabs API and committed, so rendering never spends credits.
+
+How it holds attention: a hook in the first second, a goal stated up front ("Operation: First Reply"),
+a challenge to the viewer ("Can you spot them?"), a real person with stakes (Elena, 147 unread),
+visual jokes, a suspense beat with the music cut out ("Elena is typing…") that releases on the score's
+return hit, and an open loop at the end (Operations 02 and 03 still classified). Word-by-word captions
+carry the story with the sound off.
 
 | Composition      | Size      | Use                                |
 | ---------------- | --------- | ---------------------------------- |
@@ -62,34 +70,39 @@ frame and the longest window they may occupy, sound-effect prompts, and the musi
 
 ```bash
 npm run audio                       # generate anything missing or changed (cached by content hash)
-npm run audio -- --redo=s03,sfx:tick,music   # regenerate specific items
+npm run audio -- --redo=n07,sfx:tick,music   # regenerate specific items
 npm run audio:force                 # regenerate everything (spends credits)
 ```
 
 The script writes mp3s to `public/audio/` and `src/audio/manifest.json` (start frames, durations and
-per-word timestamps). It fails if a narration line runs past its window; tighten the line or set a
-per-line `"speed"` (0.95–1.1).
+per-word timestamps). It fails if a line runs past its window; tighten the line or move its `startFrame`.
 
-- **Voice:** Brian (`nPczCjzI2devNBz1zQrb`), model `eleven_multilingual_v2`
-- **SFX:** `/v1/sound-generation`, 11 short clips
-- **Music:** `/v1/music`, `music_v2` composition plan sized to the scene lengths (75s), ducked under the voice
+- **Narrator:** Brian (`nPczCjzI2devNBz1zQrb`), `eleven_v4` with audio tags (`[whispers]`, `[excited]`, ...)
+- **Mission control:** Alice (`Xb7hH8MSUJpSbSDYk0k2`), `eleven_multilingual_v2`, radio-filtered with a local ffmpeg
+- **SFX:** `/v1/sound-generation`, 25 clips (stamps, radar pings, gates, launch, heartbeat, ...)
+- **Music:** `/v1/music`, `music_v2` composition plan; ducked under every line and pulled to near-silence
+  under the thesis so the logo lock-on lands as a drop
 
 On-screen beats are synced to the narration: `src/cues.ts` reads the word timestamps from the manifest
-(e.g. the signal feed rows land on "funding", "hires", "leadership"; the classifier snaps on "intent").
-Re-recording a line moves its visuals with it. `src/AudioLayer.tsx` lists every audio event with its frame.
+(the signals load on "Redfox", "writes", "one"; the gates open on "Through every filter"; WARM INTENT
+snaps on "Warm"). Re-recording a line moves its visuals with it. `src/AudioLayer.tsx` lists every audio
+event with its frame. Lines with `"caption": false` are carried by on-screen typography instead of captions.
 
 ## Timeline
 
 | Frames    | Scene             | Beat |
 | --------- | ----------------- | ---- |
-| 0–240     | `Scene01_Noise`   | Broken outbound piles up and glitches; hard cut at f140 to "Outbound isn't dead. **Blind** outbound is." |
-| 240–480   | `Scene02_Reveal`  | Chevron draws, `REDFOX DYNAMICS` tracks in, tag decodes |
-| 480–840   | `Scene03_Recon`   | `01 / RECON`: live signal feed, lock on Kestrel Cloud |
-| 840–1200  | `Scene04_Enrich`  | `02 / ENRICH`: enriched contact + signal-grounded email typewriter |
-| 1200–1530 | `Scene05_Execute` | `03 / EXECUTE`: engine → 4 isolated senders → primary inbox |
-| 1530–1860 | `Scene06_Handoff` | `04 / THE REPLY LINE`: reply → WARM INTENT → handoff brief |
-| 1860–2100 | `Scene07_Vision`  | Camera pulls back to the three moves; "One engine. Zero tool sprawl." |
-| 2100–2250 | `Scene08_Outro`   | Mark, wordmark, `redfoxdynamics.tech`, `Request Sandbox Access →` |
+| 0–400     | `Scene01_Attack`  | "This is your buyer's inbox. It's under attack." Spam missiles, "IT DIDN'T.", "×47 IDENTICAL", reply rate crashes to 1.4%, CRT power-off → "Outbound isn't dead. **Blind** outbound is." |
+| 400–600   | `Scene02_Reveal`  | Reticle locks into the chevron on the drop (f440); "It doesn't spray. It hunts." |
+| 600–960   | `Scene03_Recon`   | "OPERATION: FIRST REPLY" → radar: "Can you spot them?" → 3 signals flare → TARGET ACQUIRED |
+| 960–1290  | `Scene04_Enrich`  | Elena's dossier (147 unread, 3-second attention) → signals load like rounds → email writes itself → ARMED |
+| 1290–1530 | `Scene05_Execute` | SEND → chase cam through owned senders, SPF/DKIM/DMARC, spam wall → slow-mo → DELIVERED |
+| 1530–1902 | `Scene06_Handoff` | "Elena is typing…" (music out) → reply on the hit (f1678) → WARM INTENT → MISSION SUCCESS → handoff → "AI hunts. Humans close." |
+| 1902–2116 | `Scene07_Vision`  | Operations board: 01 MISSION COMPLETE, 02 and 03 declassify as named; "One engine. Zero tool sprawl." |
+| 2116–2250 | `Scene08_Outro`   | Mark, wordmark, `redfoxdynamics.tech`, "Your mission starts now.", `Request Sandbox Access →` |
+
+Overlays: `components/HUD.tsx` (corner brackets, mission clock, REC, phase), `components/Captions.tsx`,
+and global shakes/flashes from `SHAKES`/`FLASHES` in `src/cues.ts`.
 
 Scene boundaries live in `src/timeline.ts`; brand tokens in `src/theme.ts` and `src/index.css`.
 
@@ -97,8 +110,10 @@ Scene boundaries live in `src/timeline.ts`; brand tokens in `src/theme.ts` and `
 
 - Background `#050505`, surfaces `#0E0E10`, hairlines `#222226`, text `#F5F5F5` / `#8A8A93`.
 - Ember `#E84C1E` only for the mark, live/active signals and the CTA. Green `#22C55E` only for health/verified.
-- Motion: `spring({ damping: 200 })`, no overshoot; hard cuts between scenes; all randomness uses
-  Remotion's seeded `random()` so every render is frame-identical.
+- Mission accents stay in palette: stamps use the brand ember (targets, success), green (delivered,
+  complete) or muted red (spam); no new colors.
+- Motion: `spring({ damping: 200 })` entrances, camera shake and flashes only on story impacts; all
+  randomness uses Remotion's seeded `random()` so every render is frame-identical.
 
 ## Licensing
 

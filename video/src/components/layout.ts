@@ -9,8 +9,8 @@ export function useLayout() {
     width,
     height,
     padX: vertical ? 72 : 120,
-    // Reels/Shorts UI covers the top ~200px and bottom ~380px; keep content inside.
+    // Reels/Shorts UI covers the top ~200px and bottom ~380px; captions sit just above that.
     safeTop: vertical ? 210 : 96,
-    safeBottom: vertical ? 380 : 64,
+    safeBottom: vertical ? 500 : 150,
   };
 }

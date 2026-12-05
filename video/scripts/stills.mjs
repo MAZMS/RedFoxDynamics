@@ -13,7 +13,7 @@ const only = args.find((a) => a.startsWith("--only="))?.slice(7);
 const custom = args.filter((a) => /^\d+$/.test(a)).map(Number);
 const frames = custom.length
   ? custom
-  : [60, 130, 200, 236, 330, 460, 600, 700, 810, 960, 1100, 1190, 1300, 1420, 1600, 1700, 1820, 1890, 1990, 2090, 2200, 2249];
+  : [20, 100, 150, 207, 250, 276, 360, 446, 590, 630, 830, 870, 940, 1100, 1250, 1304, 1430, 1500, 1640, 1700, 1745, 1800, 1880, 1940, 2110, 2240];
 const ids = only ? [only] : ["RedfoxLaunch", "RedfoxVertical"];
 
 mkdirSync("out/stills", { recursive: true });

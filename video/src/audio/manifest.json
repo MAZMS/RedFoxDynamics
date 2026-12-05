@@ -1,743 +1,997 @@
 {
   "fps": 30,
-  "voice": "Brian",
+  "voices": {
+    "narrator": "Brian",
+    "ai": "Alice (mission control, radio-filtered)"
+  },
   "vo": {
-    "s01a": {
-      "file": "audio/vo/s01a.mp3",
-      "hash": "75e5e1e8422c6e8d",
-      "text": "A hundred cold emails a week. All of them sound the same.",
-      "startFrame": 12,
-      "maxFrames": 125,
+    "n01": {
+      "file": "audio/vo/n01.mp3",
+      "hash": "f0a94873f97b353a",
+      "voice": "narrator",
+      "caption": true,
+      "text": "This is your buyer's inbox.",
+      "startFrame": 2,
+      "maxFrames": 62,
+      "speechStart": 5,
+      "speechEnd": 60,
+      "words": [
+        {
+          "text": "This",
+          "start": 5,
+          "end": 10
+        },
+        {
+          "text": "is",
+          "start": 12,
+          "end": 14
+        },
+        {
+          "text": "your",
+          "start": 17,
+          "end": 22
+        },
+        {
+          "text": "buyer's",
+          "start": 24,
+          "end": 38
+        },
+        {
+          "text": "inbox.",
+          "start": 41,
+          "end": 60
+        }
+      ]
+    },
+    "n02": {
+      "file": "audio/vo/n02.mp3",
+      "hash": "3474346c170e1499",
+      "voice": "narrator",
+      "caption": true,
+      "text": "It's under attack.",
+      "startFrame": 64,
+      "maxFrames": 38,
+      "speechStart": 4,
+      "speechEnd": 34,
+      "words": [
+        {
+          "text": "It's",
+          "start": 4,
+          "end": 7
+        },
+        {
+          "text": "under",
+          "start": 10,
+          "end": 17
+        },
+        {
+          "text": "attack.",
+          "start": 19,
+          "end": 34
+        }
+      ]
+    },
+    "n03": {
+      "file": "audio/vo/n03.mp3",
+      "hash": "cf0376a519db1631",
+      "voice": "narrator",
+      "caption": true,
+      "text": "A hundred cold emails a day. All the same.",
+      "startFrame": 102,
+      "maxFrames": 116,
       "speechStart": 0,
-      "speechEnd": 93,
+      "speechEnd": 115,
       "words": [
         {
           "text": "A",
           "start": 0,
-          "end": 3
+          "end": 2
         },
         {
           "text": "hundred",
-          "start": 6,
-          "end": 14
+          "start": 7,
+          "end": 19
         },
         {
           "text": "cold",
-          "start": 16,
-          "end": 23
+          "start": 22,
+          "end": 31
         },
         {
           "text": "emails",
-          "start": 24,
-          "end": 34
+          "start": 34,
+          "end": 43
         },
         {
           "text": "a",
-          "start": 36,
-          "end": 37
+          "start": 46,
+          "end": 50
         },
         {
-          "text": "week.",
-          "start": 38,
-          "end": 46
+          "text": "day.",
+          "start": 64,
+          "end": 77
         },
         {
           "text": "All",
-          "start": 52,
-          "end": 57
-        },
-        {
-          "text": "of",
-          "start": 59,
-          "end": 60
-        },
-        {
-          "text": "them",
-          "start": 62,
-          "end": 65
-        },
-        {
-          "text": "sound",
-          "start": 68,
-          "end": 76
+          "start": 82,
+          "end": 84
         },
         {
           "text": "the",
-          "start": 77,
-          "end": 79
+          "start": 86,
+          "end": 91
         },
         {
           "text": "same.",
-          "start": 80,
-          "end": 93
+          "start": 103,
+          "end": 115
         }
       ]
     },
-    "s01b": {
-      "file": "audio/vo/s01b.mp3",
-      "hash": "3878cf2c0b6f5682",
-      "text": "Outbound isn't dead. Blind outbound is.",
-      "startFrame": 143,
-      "maxFrames": 95,
+    "ai01": {
+      "file": "audio/vo/ai01.mp3",
+      "hash": "e1b5463024941b3a",
+      "voice": "ai",
+      "caption": true,
+      "text": "Reply rate: one point four percent.",
+      "startFrame": 216,
+      "maxFrames": 69,
       "speechStart": 0,
-      "speechEnd": 92,
+      "speechEnd": 67,
       "words": [
         {
-          "text": "Outbound",
+          "text": "Reply",
           "start": 0,
-          "end": 16
+          "end": 11
         },
         {
-          "text": "isn't",
-          "start": 17,
-          "end": 24
+          "text": "rate:",
+          "start": 14,
+          "end": 23
         },
         {
-          "text": "dead.",
-          "start": 25,
+          "text": "one",
+          "start": 28,
           "end": 34
         },
         {
-          "text": "Blind",
-          "start": 50,
-          "end": 61
+          "text": "point",
+          "start": 36,
+          "end": 43
         },
         {
-          "text": "outbound",
-          "start": 63,
-          "end": 78
+          "text": "four",
+          "start": 45,
+          "end": 51
         },
         {
-          "text": "is.",
-          "start": 81,
-          "end": 92
+          "text": "percent.",
+          "start": 53,
+          "end": 67
         }
       ]
     },
-    "s02": {
-      "file": "audio/vo/s02.mp3",
-      "hash": "fe3dec992ca82a93",
-      "text": "Redfox Dynamics. Signal-first go-to-market intelligence.",
-      "startFrame": 300,
-      "maxFrames": 170,
+    "n04": {
+      "file": "audio/vo/n04.mp3",
+      "hash": "d914b7f264e97637",
+      "voice": "narrator",
+      "caption": false,
+      "text": "Outbound isn't dead. Blind outbound is.",
+      "startFrame": 292,
+      "maxFrames": 140,
       "speechStart": 0,
       "speechEnd": 101,
       "words": [
         {
-          "text": "Redfox",
+          "text": "Outbound",
           "start": 0,
-          "end": 16
+          "end": 19
         },
         {
-          "text": "Dynamics.",
-          "start": 17,
-          "end": 33
+          "text": "isn't",
+          "start": 24,
+          "end": 31
         },
         {
-          "text": "Signal-first",
-          "start": 45,
-          "end": 65
+          "text": "dead.",
+          "start": 36,
+          "end": 46
         },
         {
-          "text": "go-to-market",
-          "start": 66,
-          "end": 82
+          "text": "Blind",
+          "start": 62,
+          "end": 74
         },
         {
-          "text": "intelligence.",
-          "start": 83,
+          "text": "outbound",
+          "start": 77,
+          "end": 89
+        },
+        {
+          "text": "is.",
+          "start": 91,
           "end": 101
         }
       ]
     },
-    "s03": {
-      "file": "audio/vo/s03.mp3",
-      "hash": "3863427030d6f7f1",
-      "text": "Step one: recon. Redfox tracks the moments that matter. New funding, new hires, new leadership. And it scores every account by intent.",
-      "startFrame": 505,
-      "maxFrames": 325,
+    "n05": {
+      "file": "audio/vo/n05.mp3",
+      "hash": "248d104d0e12d638",
+      "voice": "narrator",
+      "caption": false,
+      "text": "Meet Redfox Dynamics.",
+      "startFrame": 452,
+      "maxFrames": 60,
       "speechStart": 0,
-      "speechEnd": 305,
+      "speechEnd": 48,
       "words": [
         {
-          "text": "Step",
+          "text": "Meet",
           "start": 0,
-          "end": 10
-        },
-        {
-          "text": "one:",
-          "start": 13,
-          "end": 25
-        },
-        {
-          "text": "recon.",
-          "start": 36,
-          "end": 53
+          "end": 7
         },
         {
           "text": "Redfox",
-          "start": 69,
-          "end": 84
-        },
-        {
-          "text": "tracks",
-          "start": 86,
-          "end": 96
-        },
-        {
-          "text": "the",
-          "start": 97,
-          "end": 99
-        },
-        {
-          "text": "moments",
-          "start": 101,
-          "end": 109
-        },
-        {
-          "text": "that",
-          "start": 110,
-          "end": 114
-        },
-        {
-          "text": "matter.",
-          "start": 115,
-          "end": 124
-        },
-        {
-          "text": "New",
-          "start": 138,
-          "end": 144
-        },
-        {
-          "text": "funding,",
-          "start": 146,
-          "end": 159
-        },
-        {
-          "text": "new",
-          "start": 168,
-          "end": 172
-        },
-        {
-          "text": "hires,",
-          "start": 174,
-          "end": 188
-        },
-        {
-          "text": "new",
-          "start": 199,
-          "end": 203
-        },
-        {
-          "text": "leadership.",
-          "start": 205,
-          "end": 220
-        },
-        {
-          "text": "And",
-          "start": 232,
-          "end": 236
-        },
-        {
-          "text": "it",
-          "start": 239,
-          "end": 241
-        },
-        {
-          "text": "scores",
-          "start": 243,
-          "end": 256
-        },
-        {
-          "text": "every",
-          "start": 261,
-          "end": 271
-        },
-        {
-          "text": "account",
-          "start": 272,
-          "end": 283
-        },
-        {
-          "text": "by",
-          "start": 285,
-          "end": 289
-        },
-        {
-          "text": "intent.",
-          "start": 292,
-          "end": 305
-        }
-      ]
-    },
-    "s04": {
-      "file": "audio/vo/s04.mp3",
-      "hash": "70918e5c83ab14ce",
-      "text": "Then it does the research. Verified contacts, real context, and an email built on the exact signal. Every line, grounded in proof.",
-      "startFrame": 865,
-      "maxFrames": 325,
-      "speechStart": 0,
-      "speechEnd": 275,
-      "words": [
-        {
-          "text": "Then",
-          "start": 0,
-          "end": 6
-        },
-        {
-          "text": "it",
-          "start": 7,
-          "end": 9
-        },
-        {
-          "text": "does",
           "start": 10,
-          "end": 16
+          "end": 26
         },
         {
-          "text": "the",
-          "start": 17,
-          "end": 19
-        },
-        {
-          "text": "research.",
-          "start": 21,
-          "end": 34
-        },
-        {
-          "text": "Verified",
-          "start": 51,
-          "end": 67
-        },
-        {
-          "text": "contacts,",
-          "start": 69,
-          "end": 89
-        },
-        {
-          "text": "real",
-          "start": 95,
-          "end": 102
-        },
-        {
-          "text": "context,",
-          "start": 104,
-          "end": 124
-        },
-        {
-          "text": "and",
-          "start": 134,
-          "end": 139
-        },
-        {
-          "text": "an",
-          "start": 140,
-          "end": 142
-        },
-        {
-          "text": "email",
-          "start": 145,
-          "end": 157
-        },
-        {
-          "text": "built",
-          "start": 160,
-          "end": 166
-        },
-        {
-          "text": "on",
-          "start": 168,
-          "end": 170
-        },
-        {
-          "text": "the",
-          "start": 171,
-          "end": 173
-        },
-        {
-          "text": "exact",
-          "start": 175,
-          "end": 185
-        },
-        {
-          "text": "signal.",
-          "start": 186,
-          "end": 197
-        },
-        {
-          "text": "Every",
-          "start": 214,
-          "end": 223
-        },
-        {
-          "text": "line,",
-          "start": 225,
-          "end": 240
-        },
-        {
-          "text": "grounded",
-          "start": 245,
-          "end": 258
-        },
-        {
-          "text": "in",
-          "start": 259,
-          "end": 262
-        },
-        {
-          "text": "proof.",
-          "start": 264,
-          "end": 275
+          "text": "Dynamics.",
+          "start": 29,
+          "end": 48
         }
       ]
     },
-    "s05": {
-      "file": "audio/vo/s05.mp3",
-      "hash": "f58c1c5815f85d85",
-      "text": "Delivery runs on infrastructure you own. Isolated inboxes, monitored health, built to land in the primary inbox.",
-      "startFrame": 1222,
-      "maxFrames": 300,
-      "speechStart": 0,
-      "speechEnd": 249,
-      "words": [
-        {
-          "text": "Delivery",
-          "start": 0,
-          "end": 14
-        },
-        {
-          "text": "runs",
-          "start": 16,
-          "end": 24
-        },
-        {
-          "text": "on",
-          "start": 26,
-          "end": 29
-        },
-        {
-          "text": "infrastructure",
-          "start": 32,
-          "end": 53
-        },
-        {
-          "text": "you",
-          "start": 54,
-          "end": 57
-        },
-        {
-          "text": "own.",
-          "start": 60,
-          "end": 67
-        },
-        {
-          "text": "Isolated",
-          "start": 92,
-          "end": 109
-        },
-        {
-          "text": "inboxes,",
-          "start": 111,
-          "end": 130
-        },
-        {
-          "text": "monitored",
-          "start": 146,
-          "end": 161
-        },
-        {
-          "text": "health,",
-          "start": 163,
-          "end": 172
-        },
-        {
-          "text": "built",
-          "start": 193,
-          "end": 200
-        },
-        {
-          "text": "to",
-          "start": 202,
-          "end": 204
-        },
-        {
-          "text": "land",
-          "start": 206,
-          "end": 214
-        },
-        {
-          "text": "in",
-          "start": 216,
-          "end": 218
-        },
-        {
-          "text": "the",
-          "start": 218,
-          "end": 220
-        },
-        {
-          "text": "primary",
-          "start": 222,
-          "end": 234
-        },
-        {
-          "text": "inbox.",
-          "start": 235,
-          "end": 249
-        }
-      ]
-    },
-    "s06": {
-      "file": "audio/vo/s06.mp3",
-      "hash": "6ee251d9fbc3c12d",
-      "text": "When a prospect replies, Redfox reads the intent, and hands your team a warm lead with the full brief. AI hunts. Humans close.",
-      "startFrame": 1552,
-      "maxFrames": 300,
-      "speechStart": 0,
-      "speechEnd": 258,
-      "words": [
-        {
-          "text": "When",
-          "start": 0,
-          "end": 6
-        },
-        {
-          "text": "a",
-          "start": 7,
-          "end": 8
-        },
-        {
-          "text": "prospect",
-          "start": 10,
-          "end": 24
-        },
-        {
-          "text": "replies,",
-          "start": 25,
-          "end": 43
-        },
-        {
-          "text": "Redfox",
-          "start": 53,
-          "end": 66
-        },
-        {
-          "text": "reads",
-          "start": 69,
-          "end": 75
-        },
-        {
-          "text": "the",
-          "start": 77,
-          "end": 79
-        },
-        {
-          "text": "intent,",
-          "start": 80,
-          "end": 94
-        },
-        {
-          "text": "and",
-          "start": 104,
-          "end": 109
-        },
-        {
-          "text": "hands",
-          "start": 111,
-          "end": 117
-        },
-        {
-          "text": "your",
-          "start": 118,
-          "end": 122
-        },
-        {
-          "text": "team",
-          "start": 123,
-          "end": 129
-        },
-        {
-          "text": "a",
-          "start": 130,
-          "end": 131
-        },
-        {
-          "text": "warm",
-          "start": 133,
-          "end": 140
-        },
-        {
-          "text": "lead",
-          "start": 141,
-          "end": 147
-        },
-        {
-          "text": "with",
-          "start": 148,
-          "end": 151
-        },
-        {
-          "text": "the",
-          "start": 152,
-          "end": 154
-        },
-        {
-          "text": "full",
-          "start": 155,
-          "end": 161
-        },
-        {
-          "text": "brief.",
-          "start": 162,
-          "end": 171
-        },
-        {
-          "text": "AI",
-          "start": 189,
-          "end": 201
-        },
-        {
-          "text": "hunts.",
-          "start": 202,
-          "end": 213
-        },
-        {
-          "text": "Humans",
-          "start": 228,
-          "end": 240
-        },
-        {
-          "text": "close.",
-          "start": 242,
-          "end": 258
-        }
-      ]
-    },
-    "s07": {
-      "file": "audio/vo/s07.mp3",
-      "hash": "58508236ec398a7b",
-      "text": "Move one is live. Voice is next. Then, one go-to-market OS. One engine. Zero tool sprawl.",
-      "startFrame": 1866,
-      "maxFrames": 228,
-      "speechStart": 0,
-      "speechEnd": 205,
-      "words": [
-        {
-          "text": "Move",
-          "start": 0,
-          "end": 9
-        },
-        {
-          "text": "one",
-          "start": 10,
-          "end": 14
-        },
-        {
-          "text": "is",
-          "start": 15,
-          "end": 17
-        },
-        {
-          "text": "live.",
-          "start": 20,
-          "end": 32
-        },
-        {
-          "text": "Voice",
-          "start": 40,
-          "end": 50
-        },
-        {
-          "text": "is",
-          "start": 51,
-          "end": 54
-        },
-        {
-          "text": "next.",
-          "start": 56,
-          "end": 67
-        },
-        {
-          "text": "Then,",
-          "start": 83,
-          "end": 88
-        },
-        {
-          "text": "one",
-          "start": 91,
-          "end": 98
-        },
-        {
-          "text": "go-to-market",
-          "start": 100,
-          "end": 115
-        },
-        {
-          "text": "OS.",
-          "start": 117,
-          "end": 127
-        },
-        {
-          "text": "One",
-          "start": 140,
-          "end": 147
-        },
-        {
-          "text": "engine.",
-          "start": 148,
-          "end": 160
-        },
-        {
-          "text": "Zero",
-          "start": 172,
-          "end": 183
-        },
-        {
-          "text": "tool",
-          "start": 185,
-          "end": 191
-        },
-        {
-          "text": "sprawl.",
-          "start": 193,
-          "end": 205
-        }
-      ]
-    },
-    "s08": {
-      "file": "audio/vo/s08.mp3",
-      "hash": "d33dd670c2acd3f4",
-      "text": "Redfox Dynamics. Request sandbox access.",
-      "startFrame": 2122,
-      "maxFrames": 120,
+    "n06": {
+      "file": "audio/vo/n06.mp3",
+      "hash": "9f8c7d274b2aed2c",
+      "voice": "narrator",
+      "caption": false,
+      "text": "It doesn't spray. It hunts.",
+      "startFrame": 516,
+      "maxFrames": 80,
       "speechStart": 0,
       "speechEnd": 70,
       "words": [
         {
-          "text": "Redfox",
+          "text": "It",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "text": "doesn't",
+          "start": 8,
+          "end": 17
+        },
+        {
+          "text": "spray.",
+          "start": 19,
+          "end": 46
+        },
+        {
+          "text": "It",
+          "start": 48,
+          "end": 53
+        },
+        {
+          "text": "hunts.",
+          "start": 55,
+          "end": 70
+        }
+      ]
+    },
+    "ai02": {
+      "file": "audio/vo/ai02.mp3",
+      "hash": "18b08878a969061d",
+      "voice": "ai",
+      "caption": true,
+      "text": "Operation First Reply. Begin recon.",
+      "startFrame": 602,
+      "maxFrames": 72,
+      "speechStart": 0,
+      "speechEnd": 70,
+      "words": [
+        {
+          "text": "Operation",
+          "start": 0,
+          "end": 17
+        },
+        {
+          "text": "First",
+          "start": 19,
+          "end": 28
+        },
+        {
+          "text": "Reply.",
+          "start": 29,
+          "end": 41
+        },
+        {
+          "text": "Begin",
+          "start": 45,
+          "end": 54
+        },
+        {
+          "text": "recon.",
+          "start": 56,
+          "end": 70
+        }
+      ]
+    },
+    "n07": {
+      "file": "audio/vo/n07.mp3",
+      "hash": "41dc5954757ccea6",
+      "voice": "narrator",
+      "caption": true,
+      "text": "Twelve thousand companies. Three are ready to buy. Can you spot them?",
+      "startFrame": 676,
+      "maxFrames": 152,
+      "speechStart": 0,
+      "speechEnd": 149,
+      "words": [
+        {
+          "text": "Twelve",
+          "start": 0,
+          "end": 12
+        },
+        {
+          "text": "thousand",
+          "start": 19,
+          "end": 31
+        },
+        {
+          "text": "companies.",
+          "start": 36,
+          "end": 55
+        },
+        {
+          "text": "Three",
+          "start": 70,
+          "end": 82
+        },
+        {
+          "text": "are",
+          "start": 84,
+          "end": 86
+        },
+        {
+          "text": "ready",
+          "start": 89,
+          "end": 94
+        },
+        {
+          "text": "to",
+          "start": 96,
+          "end": 97
+        },
+        {
+          "text": "buy.",
+          "start": 98,
+          "end": 110
+        },
+        {
+          "text": "Can",
+          "start": 125,
+          "end": 127
+        },
+        {
+          "text": "you",
+          "start": 130,
+          "end": 132
+        },
+        {
+          "text": "spot",
+          "start": 134,
+          "end": 142
+        },
+        {
+          "text": "them?",
+          "start": 145,
+          "end": 149
+        }
+      ]
+    },
+    "ai03": {
+      "file": "audio/vo/ai03.mp3",
+      "hash": "73015375c4aa28a9",
+      "voice": "ai",
+      "caption": true,
+      "text": "Signals detected.",
+      "startFrame": 850,
+      "maxFrames": 40,
+      "speechStart": 0,
+      "speechEnd": 31,
+      "words": [
+        {
+          "text": "Signals",
           "start": 0,
           "end": 13
         },
         {
-          "text": "Dynamics.",
+          "text": "detected.",
           "start": 15,
-          "end": 30
+          "end": 31
+        }
+      ]
+    },
+    "ai04": {
+      "file": "audio/vo/ai04.mp3",
+      "hash": "1e90884065580396",
+      "voice": "ai",
+      "caption": true,
+      "text": "Target locked. Kestrel Cloud.",
+      "startFrame": 900,
+      "maxFrames": 58,
+      "speechStart": 0,
+      "speechEnd": 57,
+      "words": [
+        {
+          "text": "Target",
+          "start": 0,
+          "end": 13
         },
         {
-          "text": "Request",
-          "start": 33,
+          "text": "locked.",
+          "start": 15,
+          "end": 26
+        },
+        {
+          "text": "Kestrel",
+          "start": 30,
           "end": 43
         },
         {
+          "text": "Cloud.",
+          "start": 45,
+          "end": 57
+        }
+      ]
+    },
+    "n08": {
+      "file": "audio/vo/n08.mp3",
+      "hash": "b9c7fc2c869fdd2d",
+      "voice": "narrator",
+      "caption": true,
+      "text": "Meet Elena. She's hiring four reps, and her inbox is a war zone.",
+      "startFrame": 964,
+      "maxFrames": 152,
+      "speechStart": 0,
+      "speechEnd": 151,
+      "words": [
+        {
+          "text": "Meet",
+          "start": 0,
+          "end": 7
+        },
+        {
+          "text": "Elena.",
+          "start": 10,
+          "end": 24
+        },
+        {
+          "text": "She's",
+          "start": 36,
+          "end": 43
+        },
+        {
+          "text": "hiring",
+          "start": 47,
+          "end": 55
+        },
+        {
+          "text": "four",
+          "start": 58,
+          "end": 65
+        },
+        {
+          "text": "reps,",
+          "start": 67,
+          "end": 79
+        },
+        {
+          "text": "and",
+          "start": 86,
+          "end": 89
+        },
+        {
+          "text": "her",
+          "start": 92,
+          "end": 96
+        },
+        {
+          "text": "inbox",
+          "start": 98,
+          "end": 113
+        },
+        {
+          "text": "is",
+          "start": 115,
+          "end": 120
+        },
+        {
+          "text": "a",
+          "start": 122,
+          "end": 125
+        },
+        {
+          "text": "war",
+          "start": 132,
+          "end": 139
+        },
+        {
+          "text": "zone.",
+          "start": 142,
+          "end": 151
+        }
+      ]
+    },
+    "n09": {
+      "file": "audio/vo/n09.mp3",
+      "hash": "e8cb4d9049a9b849",
+      "voice": "narrator",
+      "caption": true,
+      "text": "So Redfox writes the one email she'll actually read.",
+      "startFrame": 1120,
+      "maxFrames": 104,
+      "speechStart": 0,
+      "speechEnd": 101,
+      "words": [
+        {
+          "text": "So",
+          "start": 0,
+          "end": 5
+        },
+        {
+          "text": "Redfox",
+          "start": 10,
+          "end": 26
+        },
+        {
+          "text": "writes",
+          "start": 31,
+          "end": 36
+        },
+        {
+          "text": "the",
+          "start": 40,
+          "end": 43
+        },
+        {
+          "text": "one",
+          "start": 47,
+          "end": 50
+        },
+        {
+          "text": "email",
+          "start": 53,
+          "end": 65
+        },
+        {
+          "text": "she'll",
+          "start": 67,
+          "end": 74
+        },
+        {
+          "text": "actually",
+          "start": 77,
+          "end": 89
+        },
+        {
+          "text": "read.",
+          "start": 91,
+          "end": 101
+        }
+      ]
+    },
+    "ai05": {
+      "file": "audio/vo/ai05.mp3",
+      "hash": "af08fc42844a35f0",
+      "voice": "ai",
+      "caption": true,
+      "text": "Message armed.",
+      "startFrame": 1240,
+      "maxFrames": 48,
+      "speechStart": 0,
+      "speechEnd": 28,
+      "words": [
+        {
+          "text": "Message",
+          "start": 0,
+          "end": 13
+        },
+        {
+          "text": "armed.",
+          "start": 15,
+          "end": 28
+        }
+      ]
+    },
+    "n10": {
+      "file": "audio/vo/n10.mp3",
+      "hash": "56337b3a165434ee",
+      "voice": "narrator",
+      "caption": false,
+      "text": "Send it!",
+      "startFrame": 1292,
+      "maxFrames": 34,
+      "speechStart": 5,
+      "speechEnd": 22,
+      "words": [
+        {
+          "text": "Send",
+          "start": 5,
+          "end": 12
+        },
+        {
+          "text": "it!",
+          "start": 14,
+          "end": 22
+        }
+      ]
+    },
+    "n11": {
+      "file": "audio/vo/n11.mp3",
+      "hash": "5f0ee036597e305c",
+      "voice": "narrator",
+      "caption": true,
+      "text": "From inboxes you own. Through every filter.",
+      "startFrame": 1330,
+      "maxFrames": 125,
+      "speechStart": 0,
+      "speechEnd": 110,
+      "words": [
+        {
+          "text": "From",
+          "start": 0,
+          "end": 7
+        },
+        {
+          "text": "inboxes",
+          "start": 10,
+          "end": 29
+        },
+        {
+          "text": "you",
+          "start": 31,
+          "end": 38
+        },
+        {
+          "text": "own.",
+          "start": 41,
+          "end": 62
+        },
+        {
+          "text": "Through",
+          "start": 69,
+          "end": 72
+        },
+        {
+          "text": "every",
+          "start": 77,
+          "end": 84
+        },
+        {
+          "text": "filter.",
+          "start": 89,
+          "end": 110
+        }
+      ]
+    },
+    "n12": {
+      "file": "audio/vo/n12.mp3",
+      "hash": "f856221b298800df",
+      "voice": "narrator",
+      "caption": true,
+      "text": "Straight to primary.",
+      "startFrame": 1470,
+      "maxFrames": 56,
+      "speechStart": 0,
+      "speechEnd": 38,
+      "words": [
+        {
+          "text": "Straight",
+          "start": 0,
+          "end": 12
+        },
+        {
+          "text": "to",
+          "start": 14,
+          "end": 17
+        },
+        {
+          "text": "primary.",
+          "start": 19,
+          "end": 38
+        }
+      ]
+    },
+    "n13": {
+      "file": "audio/vo/n13.mp3",
+      "hash": "62dd4fa7d21ca371",
+      "voice": "narrator",
+      "caption": true,
+      "text": "And then...",
+      "startFrame": 1600,
+      "maxFrames": 60,
+      "speechStart": 5,
+      "speechEnd": 24,
+      "words": [
+        {
+          "text": "And",
+          "start": 5,
+          "end": 10
+        },
+        {
+          "text": "then...",
+          "start": 12,
+          "end": 24
+        }
+      ]
+    },
+    "ai06": {
+      "file": "audio/vo/ai06.mp3",
+      "hash": "9b9de7c4daaf307a",
+      "voice": "ai",
+      "caption": true,
+      "text": "Warm intent confirmed.",
+      "startFrame": 1722,
+      "maxFrames": 40,
+      "speechStart": 0,
+      "speechEnd": 38,
+      "words": [
+        {
+          "text": "Warm",
+          "start": 0,
+          "end": 8
+        },
+        {
+          "text": "intent",
+          "start": 10,
+          "end": 20
+        },
+        {
+          "text": "confirmed.",
+          "start": 22,
+          "end": 38
+        }
+      ]
+    },
+    "n15": {
+      "file": "audio/vo/n15.mp3",
+      "hash": "7889c26bdf4bb0d3",
+      "voice": "narrator",
+      "caption": true,
+      "text": "Full brief. Straight to your team.",
+      "startFrame": 1764,
+      "maxFrames": 66,
+      "speechStart": 0,
+      "speechEnd": 65,
+      "words": [
+        {
+          "text": "Full",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "text": "brief.",
+          "start": 12,
+          "end": 24
+        },
+        {
+          "text": "Straight",
+          "start": 36,
+          "end": 46
+        },
+        {
+          "text": "to",
+          "start": 47,
+          "end": 48
+        },
+        {
+          "text": "your",
+          "start": 50,
+          "end": 55
+        },
+        {
+          "text": "team.",
+          "start": 60,
+          "end": 65
+        }
+      ]
+    },
+    "n16": {
+      "file": "audio/vo/n16.mp3",
+      "hash": "f3a487614a6222c5",
+      "voice": "narrator",
+      "caption": false,
+      "text": "AI hunts. Humans close.",
+      "startFrame": 1828,
+      "maxFrames": 74,
+      "speechStart": 0,
+      "speechEnd": 72,
+      "words": [
+        {
+          "text": "AI",
+          "start": 0,
+          "end": 14
+        },
+        {
+          "text": "hunts.",
+          "start": 17,
+          "end": 31
+        },
+        {
+          "text": "Humans",
+          "start": 49,
+          "end": 55
+        },
+        {
+          "text": "close.",
+          "start": 58,
+          "end": 72
+        }
+      ]
+    },
+    "n17": {
+      "file": "audio/vo/n17.mp3",
+      "hash": "6bd522c27d21eed7",
+      "voice": "narrator",
+      "caption": true,
+      "text": "This was mission one.",
+      "startFrame": 1904,
+      "maxFrames": 38,
+      "speechStart": 0,
+      "speechEnd": 36,
+      "words": [
+        {
+          "text": "This",
+          "start": 0,
+          "end": 7
+        },
+        {
+          "text": "was",
+          "start": 11,
+          "end": 14
+        },
+        {
+          "text": "mission",
+          "start": 19,
+          "end": 24
+        },
+        {
+          "text": "one.",
+          "start": 29,
+          "end": 36
+        }
+      ]
+    },
+    "n18": {
+      "file": "audio/vo/n18.mp3",
+      "hash": "0a30dabcc0c92355",
+      "voice": "narrator",
+      "caption": false,
+      "text": "Voice is next. Then, one engine for everything.",
+      "startFrame": 1942,
+      "maxFrames": 128,
+      "speechStart": 0,
+      "speechEnd": 125,
+      "words": [
+        {
+          "text": "Voice",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "text": "is",
+          "start": 12,
+          "end": 17
+        },
+        {
+          "text": "next.",
+          "start": 19,
+          "end": 31
+        },
+        {
+          "text": "Then,",
+          "start": 48,
+          "end": 67
+        },
+        {
+          "text": "one",
+          "start": 74,
+          "end": 77
+        },
+        {
+          "text": "engine",
+          "start": 79,
+          "end": 89
+        },
+        {
+          "text": "for",
+          "start": 92,
+          "end": 96
+        },
+        {
+          "text": "everything.",
+          "start": 98,
+          "end": 125
+        }
+      ]
+    },
+    "n19": {
+      "file": "audio/vo/n19.mp3",
+      "hash": "727b819ee1c93f53",
+      "voice": "narrator",
+      "caption": false,
+      "text": "Zero tool sprawl.",
+      "startFrame": 2070,
+      "maxFrames": 44,
+      "speechStart": 0,
+      "speechEnd": 38,
+      "words": [
+        {
+          "text": "Zero",
+          "start": 0,
+          "end": 12
+        },
+        {
+          "text": "tool",
+          "start": 17,
+          "end": 24
+        },
+        {
+          "text": "sprawl.",
+          "start": 26,
+          "end": 38
+        }
+      ]
+    },
+    "n20": {
+      "file": "audio/vo/n20.mp3",
+      "hash": "d52664acd0ba86b1",
+      "voice": "narrator",
+      "caption": false,
+      "text": "Your mission starts now. Request sandbox access.",
+      "startFrame": 2124,
+      "maxFrames": 120,
+      "speechStart": 0,
+      "speechEnd": 113,
+      "words": [
+        {
+          "text": "Your",
+          "start": 0,
+          "end": 7
+        },
+        {
+          "text": "mission",
+          "start": 10,
+          "end": 19
+        },
+        {
+          "text": "starts",
+          "start": 22,
+          "end": 34
+        },
+        {
+          "text": "now.",
+          "start": 36,
+          "end": 48
+        },
+        {
+          "text": "Request",
+          "start": 70,
+          "end": 77
+        },
+        {
           "text": "sandbox",
-          "start": 44,
-          "end": 56
+          "start": 79,
+          "end": 94
         },
         {
           "text": "access.",
-          "start": 59,
-          "end": 70
+          "start": 96,
+          "end": 113
         }
       ]
     }
@@ -797,11 +1051,87 @@
       "file": "audio/sfx/boom.mp3",
       "hash": "b4e96847081cac9e",
       "durationFrames": 120
+    },
+    "alarm": {
+      "file": "audio/sfx/alarm.mp3",
+      "hash": "905e7bb5d4f61599",
+      "durationFrames": 48
+    },
+    "incoming": {
+      "file": "audio/sfx/incoming.mp3",
+      "hash": "f7c1f880e93d77aa",
+      "durationFrames": 21
+    },
+    "stamp": {
+      "file": "audio/sfx/stamp.mp3",
+      "hash": "6438b08217f9966a",
+      "durationFrames": 18
+    },
+    "powerdown": {
+      "file": "audio/sfx/powerdown.mp3",
+      "hash": "2917c131d6dd412c",
+      "durationFrames": 48
+    },
+    "riser": {
+      "file": "audio/sfx/riser.mp3",
+      "hash": "f77065645b6b765d",
+      "durationFrames": 75
+    },
+    "hit": {
+      "file": "audio/sfx/hit.mp3",
+      "hash": "d62176c8ef9e9e67",
+      "durationFrames": 75
+    },
+    "shockwave": {
+      "file": "audio/sfx/shockwave.mp3",
+      "hash": "067f82942bc4c38d",
+      "durationFrames": 45
+    },
+    "radio": {
+      "file": "audio/sfx/radio.mp3",
+      "hash": "8eeb72aff0a2e478",
+      "durationFrames": 15
+    },
+    "ping": {
+      "file": "audio/sfx/ping.mp3",
+      "hash": "f553c3ada73a9a25",
+      "durationFrames": 45
+    },
+    "load": {
+      "file": "audio/sfx/load.mp3",
+      "hash": "5dfa6c5586f0f7f7",
+      "durationFrames": 18
+    },
+    "gate": {
+      "file": "audio/sfx/gate.mp3",
+      "hash": "ff171ebe25bb8b73",
+      "durationFrames": 18
+    },
+    "launch": {
+      "file": "audio/sfx/launch.mp3",
+      "hash": "6eccef9e7f329d2f",
+      "durationFrames": 45
+    },
+    "ticking": {
+      "file": "audio/sfx/ticking.mp3",
+      "hash": "764e7c5c1ac4c7f8",
+      "durationFrames": 105
+    },
+    "heartbeat": {
+      "file": "audio/sfx/heartbeat.mp3",
+      "hash": "ad76cfac207b3dce",
+      "durationFrames": 75
     }
   },
   "music": {
     "file": "audio/music/bed.mp3",
-    "hash": "8d817385c2b83707",
-    "mode": "composition_plan"
+    "hash": "7ea6a99a93de2c11",
+    "mode": "composition_plan",
+    "beat": {
+      "bpm": 96,
+      "periodFrames": 18.75,
+      "phaseFrames": 12.5,
+      "confidence": 1.64
+    }
   }
 }
