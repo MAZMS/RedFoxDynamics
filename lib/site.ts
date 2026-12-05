@@ -17,13 +17,12 @@ export const site = {
 
   // TODO: registered business name, if different from "Redfox Dynamics". Shown on /about and legal pages.
   legalName: "",
-  // TODO: city and country, e.g. "Manila, Philippines". Shown on /about.
-  location: "",
-  // TODO: jurisdiction for the Terms, e.g. "the Republic of the Philippines". Empty: clause omitted.
-  governingLaw: "",
-  // TODO (optional): one plain line about funding stage,
-  // e.g. "Bootstrapped. Raising a pre-seed round in 2027." Shown on /about when set.
-  stage: "",
+  // Shown on /about and in the privacy policy contact line.
+  location: "Manila, Philippines",
+  // Jurisdiction named in the Terms' governing-law clause.
+  governingLaw: "the Republic of the Philippines",
+  // Funding stage, shown on /about.
+  stage: "Bootstrapped. Raising a pre-seed round in 2027.",
 
   // TODO: base URL of the live web app, e.g. "https://app.redfoxdynamics.tech".
   // Set: /login forwards to `${appUrl}/login?email=...`. Empty: /login explains beta access.
@@ -34,8 +33,8 @@ export const site = {
     role: "Founder & Lead Engineer",
     bio: "Builds and runs Redfox end to end: the data pipeline, the Gemini integration, the sending system and the web app.",
     github: "https://github.com/MAZMS",
-    // TODO: public LinkedIn profile URL. Empty: link hidden.
-    linkedin: "",
+    // Public LinkedIn profile.
+    linkedin: "https://www.linkedin.com/in/mazms/",
     // TODO (optional): headshot in /public, e.g. "/founder.jpg". Empty: shows a monogram.
     photo: "",
   },

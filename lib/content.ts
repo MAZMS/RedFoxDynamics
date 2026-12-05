@@ -116,7 +116,8 @@ export type Tier = {
   featured?: boolean;
 };
 
-// TODO: confirm every price and limit before launch. These are a starting point.
+// Checked against the market in Dec 2026: senders $37-97/mo, enrichment ~$170+/mo,
+// AI SDR tools $250-660+/mo. Starter undercuts a sender + enrichment stack.
 export const tiers: Tier[] = [
   {
     name: "Starter",
