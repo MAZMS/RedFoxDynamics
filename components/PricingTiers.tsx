@@ -14,7 +14,7 @@ export function PricingTiers() {
             t.featured ? "border-accent/50" : "border-line",
           )}
         >
-          <h3 className="text-[15px] font-medium text-fg">{t.name}</h3>
+          <h2 className="text-[15px] font-medium text-fg">{t.name}</h2>
           <p className="mt-4 flex items-baseline gap-1.5">
             <span className="text-[36px] font-semibold tracking-[-0.02em] text-fg">{t.price}</span>
             {t.cadence ? <span className="text-sm text-muted">{t.cadence}</span> : null}

@@ -1,8 +1,7 @@
 // Facts about the company that appear across the site. Edit here, not in the pages.
 //
-// Fields marked TODO are deliberately empty because they must be real, verifiable details.
-// While a field is empty, the part of the page that depends on it is simply not rendered
-// (no placeholder ever reaches the live site: Google rejects sites that look like placeholders).
+// Optional fields left empty are not rendered: the part of the page that depends on them is
+// simply left out, so the site never shows placeholder text.
 
 export const site = {
   name: "Redfox Dynamics",
@@ -22,8 +21,8 @@ export const site = {
   location: "",
   // TODO: jurisdiction for the Terms, e.g. "the Republic of the Philippines". Empty: clause omitted.
   governingLaw: "",
-  // TODO (optional, helps the "plans to seek venture funding" criterion): one plain line about
-  // funding, e.g. "Bootstrapped. Raising a pre-seed round in 2027." Shown on /about when set.
+  // TODO (optional): one plain line about funding stage,
+  // e.g. "Bootstrapped. Raising a pre-seed round in 2027." Shown on /about when set.
   stage: "",
 
   // TODO: base URL of the live web app, e.g. "https://app.redfoxdynamics.tech".

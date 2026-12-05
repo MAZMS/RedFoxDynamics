@@ -1,7 +1,6 @@
-// Product copy. Every statement here is a claim a reviewer may check against the running
-// product, so keep it matched to what the MVP does today. Anything not shipped yet carries a
-// roadmap tag (`v1.5`, `v2.0`) and stays tagged until it ships.
-// Keep sentences short and plain. Rewrite anything that doesn't sound like you.
+// Product copy. Keep it matched to what the product does today. Anything not shipped yet
+// carries a roadmap tag (`v1.5`, `v2.0`) and stays tagged until it ships.
+// Keep sentences short and plain.
 
 import { site } from "./site";
 

@@ -3,8 +3,8 @@ import { cx } from "./ui";
 /**
  * Browser-style frame around a real product screenshot.
  *
- * Renders nothing until `src` is set (see `site.screenshots` in lib/site.ts). Google rejects
- * sites that look like placeholders, so there is deliberately no "coming soon" state.
+ * Renders nothing until `src` is set (see `site.screenshots` in lib/site.ts). There is
+ * deliberately no "coming soon" state: the site only shows the real product.
  */
 export function ScreenshotSlot({
   src,

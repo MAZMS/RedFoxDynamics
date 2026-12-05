@@ -25,7 +25,7 @@ export function StepsDetail() {
             <p className="font-mono text-[12px] text-muted">
               {m.step} · {m.name}
             </p>
-            <h3 className="mt-3 text-xl font-medium tracking-[-0.01em] text-fg">{m.title}</h3>
+            <h2 className="mt-3 text-xl font-medium tracking-[-0.01em] text-fg">{m.title}</h2>
           </div>
           <div>
             <p className="text-[16px] leading-7 text-fg/90">{m.short}</p>

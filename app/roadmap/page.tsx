@@ -20,7 +20,7 @@ export default function RoadmapPage() {
         lede="v1.0 covers the full outbound loop. Each release after it adds a channel or a control on top of the same account data."
       />
       <Container className="pb-20 sm:pb-28">
-        <RoadmapTimeline />
+        <RoadmapTimeline headingLevel={2} />
       </Container>
 
       <Section>

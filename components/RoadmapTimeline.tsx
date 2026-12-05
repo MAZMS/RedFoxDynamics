@@ -18,7 +18,9 @@ function StatusDot({ status }: { status: string }) {
   );
 }
 
-export function RoadmapTimeline() {
+/** `headingLevel` 2 when the timeline sits directly under the page's h1 (the /roadmap page). */
+export function RoadmapTimeline({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
     <ol className="grid gap-10 lg:grid-cols-3 lg:gap-8">
       {roadmap.map((r) => (
@@ -32,7 +34,7 @@ export function RoadmapTimeline() {
               {r.version} · {r.target}
             </span>
           </div>
-          <h3 className="mt-4 text-lg font-medium text-fg">{r.title}</h3>
+          <Heading className="mt-4 text-lg font-medium text-fg">{r.title}</Heading>
           <ul className="mt-3 space-y-1.5">
             {r.items.map((item) => (
               <li key={item} className="text-[15px] leading-7 text-muted">

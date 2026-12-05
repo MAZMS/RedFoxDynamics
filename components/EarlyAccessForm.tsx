@@ -90,13 +90,23 @@ export function EarlyAccessForm() {
           <label htmlFor="ea-volume" className={labelCls}>
             Accounts you want to reach per month
           </label>
-          <select id="ea-volume" name="volume" defaultValue={volumes[1]} className={cx(field, "appearance-none")}>
-            {volumes.map((v) => (
-              <option key={v} value={v}>
-                {v}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select id="ea-volume" name="volume" defaultValue={volumes[1]} className={cx(field, "appearance-none pr-10")}>
+              {volumes.map((v) => (
+                <option key={v} value={v}>
+                  {v}
+                </option>
+              ))}
+            </select>
+            <svg
+              viewBox="0 0 16 16"
+              aria-hidden="true"
+              className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
+              fill="none"
+            >
+              <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
+          </div>
         </div>
       </div>
 

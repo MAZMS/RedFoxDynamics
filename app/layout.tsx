@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { tiers } from "@/lib/content";
 import { legalName, site } from "@/lib/site";
 import "./globals.css";
 
@@ -40,9 +41,9 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
-const organizationLd = {
-  "@context": "https://schema.org",
+const organization = {
   "@type": "Organization",
+  "@id": `${site.url}/#organization`,
   name: site.name,
   legalName,
   url: site.url,
@@ -57,6 +58,29 @@ const organizationLd = {
   },
   sameAs: [site.founder.github].filter(Boolean),
 };
+
+// The product and its published plans, so search engines can read the business model directly.
+const software = {
+  "@type": "SoftwareApplication",
+  name: site.productName,
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web",
+  description: site.description,
+  url: site.url,
+  publisher: { "@id": `${site.url}/#organization` },
+  offers: tiers
+    .filter((t) => t.price.startsWith("$"))
+    .map((t) => ({
+      "@type": "Offer",
+      name: t.name,
+      price: t.price.replace(/[^0-9.]/g, ""),
+      priceCurrency: "USD",
+      category: "subscription",
+      url: `${site.url}/pricing/`,
+    })),
+};
+
+const structuredData = { "@context": "https://schema.org", "@graph": [organization, software] };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
@@ -76,7 +100,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           type="application/ld+json"
           // Static, build-time JSON built from lib/site.ts.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </body>
     </html>
