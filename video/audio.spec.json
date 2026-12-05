@@ -1,0 +1,233 @@
+{
+  "fps": 30,
+  "voice": {
+    "name": "Brian",
+    "voiceId": "nPczCjzI2devNBz1zQrb",
+    "modelId": "eleven_multilingual_v2",
+    "outputFormat": "mp3_44100_128",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.8,
+      "style": 0.15,
+      "use_speaker_boost": true,
+      "speed": 1
+    }
+  },
+  "vo": [
+    {
+      "id": "s01a",
+      "startFrame": 12,
+      "maxFrames": 125,
+      "text": "A hundred cold emails a week. All of them sound the same."
+    },
+    {
+      "id": "s01b",
+      "startFrame": 143,
+      "maxFrames": 95,
+      "text": "Outbound isn't dead. Blind outbound is."
+    },
+    {
+      "id": "s02",
+      "startFrame": 300,
+      "maxFrames": 170,
+      "text": "Redfox Dynamics. Signal-first go-to-market intelligence."
+    },
+    {
+      "id": "s03",
+      "startFrame": 505,
+      "maxFrames": 325,
+      "text": "Step one: recon. Redfox tracks the moments that matter. New funding, new hires, new leadership. And it scores every account by intent."
+    },
+    {
+      "id": "s04",
+      "startFrame": 865,
+      "maxFrames": 325,
+      "text": "Then it does the research. Verified contacts, real context, and an email built on the exact signal. Every line, grounded in proof."
+    },
+    {
+      "id": "s05",
+      "startFrame": 1222,
+      "maxFrames": 300,
+      "text": "Delivery runs on infrastructure you own. Isolated inboxes, monitored health, built to land in the primary inbox."
+    },
+    {
+      "id": "s06",
+      "startFrame": 1552,
+      "maxFrames": 300,
+      "text": "When a prospect replies, Redfox reads the intent, and hands your team a warm lead with the full brief. AI hunts. Humans close."
+    },
+    {
+      "id": "s07",
+      "startFrame": 1866,
+      "maxFrames": 228,
+      "speed": 1.05,
+      "text": "Move one is live. Voice is next. Then, one go-to-market OS. One engine. Zero tool sprawl."
+    },
+    {
+      "id": "s08",
+      "startFrame": 2122,
+      "maxFrames": 120,
+      "text": "Redfox Dynamics. Request sandbox access."
+    }
+  ],
+  "sfx": [
+    {
+      "id": "tick",
+      "durationSeconds": 0.5,
+      "prompt": "Single soft minimal UI notification tick, short clean digital pop, dry, no reverb, modern software"
+    },
+    {
+      "id": "glitch",
+      "durationSeconds": 1.2,
+      "prompt": "Short harsh digital glitch static burst, data corruption crackle and stutter, electronic interference"
+    },
+    {
+      "id": "impact",
+      "durationSeconds": 2,
+      "prompt": "Deep cinematic sub bass hit, tight dark boom, trailer impact, short decay, no music"
+    },
+    {
+      "id": "shimmer",
+      "durationSeconds": 3,
+      "prompt": "Subtle airy rising whoosh with a faint metallic shimmer, clean cinematic logo reveal, premium technology"
+    },
+    {
+      "id": "click",
+      "durationSeconds": 0.5,
+      "prompt": "Crisp single mechanical UI click, precise and dry, high-end software interface, close mic"
+    },
+    {
+      "id": "lock",
+      "durationSeconds": 0.8,
+      "prompt": "Precise targeting lock-on sound, short double digital chirp, minimal, military instrument interface"
+    },
+    {
+      "id": "typing",
+      "durationSeconds": 6,
+      "prompt": "Soft fast steady typing on a quiet low-profile mechanical keyboard, close mic, dry room, no voices"
+    },
+    {
+      "id": "blip",
+      "durationSeconds": 0.5,
+      "prompt": "Soft short digital data blip, subtle clean sine ping, minimal, dry"
+    },
+    {
+      "id": "confirm",
+      "durationSeconds": 1.2,
+      "prompt": "Low minimal confirmation chime, two soft rising tones, modern premium software notification, dry"
+    },
+    {
+      "id": "whoosh",
+      "durationSeconds": 1,
+      "prompt": "Fast clean short air whoosh transition, subtle, modern, no rumble"
+    },
+    {
+      "id": "boom",
+      "durationSeconds": 4,
+      "prompt": "Deep resonant cinematic boom with a long dark reverberant tail, final logo hit, premium trailer ending"
+    }
+  ],
+  "music": {
+    "modelId": "music_v2",
+    "outputFormat": "mp3_44100_128",
+    "fallbackPrompt": "Dark minimal electronic score for a premium B2B software launch film. Pulsing analog synth bass, tight precise percussion, restrained and confident, cinematic tension building to a calm resolve. Instrumental only, no vocals.",
+    "chunks": [
+      {
+        "text": "[Intro]",
+        "duration_ms": 8000,
+        "positive_styles": [
+          "dark minimal electronic",
+          "cinematic technology product launch score",
+          "tense filtered noise and glitchy ticking hi-hats",
+          "sparse pulsing sub bass",
+          "instrumental",
+          "restrained, premium, precise",
+          "great production quality"
+        ],
+        "negative_styles": [
+          "vocals",
+          "singing",
+          "lyrics",
+          "cheesy corporate",
+          "ukulele",
+          "acoustic guitar",
+          "big EDM drop"
+        ]
+      },
+      {
+        "text": "[Reveal]",
+        "duration_ms": 8000,
+        "positive_styles": [
+          "slow swelling warm analog pad",
+          "deep sub bass enters",
+          "wide, confident reveal",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "drums fill",
+          "cheesy"
+        ]
+      },
+      {
+        "text": "[Main]",
+        "duration_ms": 24000,
+        "positive_styles": [
+          "steady dark driving pulse",
+          "tight muted kick and clicky percussion",
+          "pulsing analog synth bass sequence",
+          "focused, mechanical, precise",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "busy melody",
+          "cheesy"
+        ]
+      },
+      {
+        "text": "[Build]",
+        "duration_ms": 22000,
+        "positive_styles": [
+          "same groove with subtle added arpeggio layer",
+          "gradually building energy",
+          "controlled tension",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "drop",
+          "cheesy"
+        ]
+      },
+      {
+        "text": "[Lift]",
+        "duration_ms": 8000,
+        "positive_styles": [
+          "open and wide",
+          "percussion pulls back",
+          "sustained hopeful synth chords over sub bass",
+          "visionary",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "cheesy"
+        ]
+      },
+      {
+        "text": "[Outro]",
+        "duration_ms": 5000,
+        "positive_styles": [
+          "resolve to a single sustained low chord",
+          "clean ending, fade out",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "new melody"
+        ]
+      }
+    ]
+  }
+}

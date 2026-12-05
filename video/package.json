@@ -1,0 +1,33 @@
+{
+  "name": "redfox-launch-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Redfox Dynamics 75s launch video (Remotion). Narration, SFX and music generated with ElevenLabs.",
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio",
+    "audio": "node scripts/generate-audio.mjs",
+    "audio:force": "node scripts/generate-audio.mjs --force",
+    "typecheck": "tsc --noEmit",
+    "render": "npm run render:16x9 && npm run render:9x16",
+    "render:16x9": "remotion render RedfoxLaunch out/redfox-launch-16x9.mp4",
+    "render:9x16": "remotion render RedfoxVertical out/redfox-vertical-9x16.mp4",
+    "stills": "node scripts/stills.mjs",
+    "master": "node scripts/master.mjs",
+    "release": "npm run render && npm run master"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@remotion/tailwind-v4": "4.0.548",
+    "@types/react": "^19",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

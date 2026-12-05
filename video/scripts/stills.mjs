@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+// Renders review stills for both compositions from a single bundle.
+//   npm run stills                       default key frames
+//   npm run stills -- 140 236 1650       specific frames
+//   npm run stills -- --only=RedfoxVertical 900
+import { bundle } from "@remotion/bundler";
+import { renderStill, selectComposition } from "@remotion/renderer";
+import { enableTailwind } from "@remotion/tailwind-v4";
+import { mkdirSync } from "node:fs";
+
+const args = process.argv.slice(2);
+const only = args.find((a) => a.startsWith("--only="))?.slice(7);
+const custom = args.filter((a) => /^\d+$/.test(a)).map(Number);
+const frames = custom.length
+  ? custom
+  : [60, 130, 200, 236, 330, 460, 600, 700, 810, 960, 1100, 1190, 1300, 1420, 1600, 1700, 1820, 1890, 1990, 2090, 2200, 2249];
+const ids = only ? [only] : ["RedfoxLaunch", "RedfoxVertical"];
+
+mkdirSync("out/stills", { recursive: true });
+const serveUrl = await bundle({ entryPoint: "src/index.ts", webpackOverride: (c) => enableTailwind(c) });
+for (const id of ids) {
+  const composition = await selectComposition({ serveUrl, id });
+  for (const frame of frames) {
+    const output = `out/stills/${id}-${String(frame).padStart(4, "0")}.jpg`;
+    await renderStill({ composition, serveUrl, output, frame, imageFormat: "jpeg", jpegQuality: 88 });
+    console.log(output);
+  }
+}

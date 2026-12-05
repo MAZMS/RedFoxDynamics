@@ -1,0 +1,807 @@
+{
+  "fps": 30,
+  "voice": "Brian",
+  "vo": {
+    "s01a": {
+      "file": "audio/vo/s01a.mp3",
+      "hash": "75e5e1e8422c6e8d",
+      "text": "A hundred cold emails a week. All of them sound the same.",
+      "startFrame": 12,
+      "maxFrames": 125,
+      "speechStart": 0,
+      "speechEnd": 93,
+      "words": [
+        {
+          "text": "A",
+          "start": 0,
+          "end": 3
+        },
+        {
+          "text": "hundred",
+          "start": 6,
+          "end": 14
+        },
+        {
+          "text": "cold",
+          "start": 16,
+          "end": 23
+        },
+        {
+          "text": "emails",
+          "start": 24,
+          "end": 34
+        },
+        {
+          "text": "a",
+          "start": 36,
+          "end": 37
+        },
+        {
+          "text": "week.",
+          "start": 38,
+          "end": 46
+        },
+        {
+          "text": "All",
+          "start": 52,
+          "end": 57
+        },
+        {
+          "text": "of",
+          "start": 59,
+          "end": 60
+        },
+        {
+          "text": "them",
+          "start": 62,
+          "end": 65
+        },
+        {
+          "text": "sound",
+          "start": 68,
+          "end": 76
+        },
+        {
+          "text": "the",
+          "start": 77,
+          "end": 79
+        },
+        {
+          "text": "same.",
+          "start": 80,
+          "end": 93
+        }
+      ]
+    },
+    "s01b": {
+      "file": "audio/vo/s01b.mp3",
+      "hash": "3878cf2c0b6f5682",
+      "text": "Outbound isn't dead. Blind outbound is.",
+      "startFrame": 143,
+      "maxFrames": 95,
+      "speechStart": 0,
+      "speechEnd": 92,
+      "words": [
+        {
+          "text": "Outbound",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "text": "isn't",
+          "start": 17,
+          "end": 24
+        },
+        {
+          "text": "dead.",
+          "start": 25,
+          "end": 34
+        },
+        {
+          "text": "Blind",
+          "start": 50,
+          "end": 61
+        },
+        {
+          "text": "outbound",
+          "start": 63,
+          "end": 78
+        },
+        {
+          "text": "is.",
+          "start": 81,
+          "end": 92
+        }
+      ]
+    },
+    "s02": {
+      "file": "audio/vo/s02.mp3",
+      "hash": "fe3dec992ca82a93",
+      "text": "Redfox Dynamics. Signal-first go-to-market intelligence.",
+      "startFrame": 300,
+      "maxFrames": 170,
+      "speechStart": 0,
+      "speechEnd": 101,
+      "words": [
+        {
+          "text": "Redfox",
+          "start": 0,
+          "end": 16
+        },
+        {
+          "text": "Dynamics.",
+          "start": 17,
+          "end": 33
+        },
+        {
+          "text": "Signal-first",
+          "start": 45,
+          "end": 65
+        },
+        {
+          "text": "go-to-market",
+          "start": 66,
+          "end": 82
+        },
+        {
+          "text": "intelligence.",
+          "start": 83,
+          "end": 101
+        }
+      ]
+    },
+    "s03": {
+      "file": "audio/vo/s03.mp3",
+      "hash": "3863427030d6f7f1",
+      "text": "Step one: recon. Redfox tracks the moments that matter. New funding, new hires, new leadership. And it scores every account by intent.",
+      "startFrame": 505,
+      "maxFrames": 325,
+      "speechStart": 0,
+      "speechEnd": 305,
+      "words": [
+        {
+          "text": "Step",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "text": "one:",
+          "start": 13,
+          "end": 25
+        },
+        {
+          "text": "recon.",
+          "start": 36,
+          "end": 53
+        },
+        {
+          "text": "Redfox",
+          "start": 69,
+          "end": 84
+        },
+        {
+          "text": "tracks",
+          "start": 86,
+          "end": 96
+        },
+        {
+          "text": "the",
+          "start": 97,
+          "end": 99
+        },
+        {
+          "text": "moments",
+          "start": 101,
+          "end": 109
+        },
+        {
+          "text": "that",
+          "start": 110,
+          "end": 114
+        },
+        {
+          "text": "matter.",
+          "start": 115,
+          "end": 124
+        },
+        {
+          "text": "New",
+          "start": 138,
+          "end": 144
+        },
+        {
+          "text": "funding,",
+          "start": 146,
+          "end": 159
+        },
+        {
+          "text": "new",
+          "start": 168,
+          "end": 172
+        },
+        {
+          "text": "hires,",
+          "start": 174,
+          "end": 188
+        },
+        {
+          "text": "new",
+          "start": 199,
+          "end": 203
+        },
+        {
+          "text": "leadership.",
+          "start": 205,
+          "end": 220
+        },
+        {
+          "text": "And",
+          "start": 232,
+          "end": 236
+        },
+        {
+          "text": "it",
+          "start": 239,
+          "end": 241
+        },
+        {
+          "text": "scores",
+          "start": 243,
+          "end": 256
+        },
+        {
+          "text": "every",
+          "start": 261,
+          "end": 271
+        },
+        {
+          "text": "account",
+          "start": 272,
+          "end": 283
+        },
+        {
+          "text": "by",
+          "start": 285,
+          "end": 289
+        },
+        {
+          "text": "intent.",
+          "start": 292,
+          "end": 305
+        }
+      ]
+    },
+    "s04": {
+      "file": "audio/vo/s04.mp3",
+      "hash": "70918e5c83ab14ce",
+      "text": "Then it does the research. Verified contacts, real context, and an email built on the exact signal. Every line, grounded in proof.",
+      "startFrame": 865,
+      "maxFrames": 325,
+      "speechStart": 0,
+      "speechEnd": 275,
+      "words": [
+        {
+          "text": "Then",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "text": "it",
+          "start": 7,
+          "end": 9
+        },
+        {
+          "text": "does",
+          "start": 10,
+          "end": 16
+        },
+        {
+          "text": "the",
+          "start": 17,
+          "end": 19
+        },
+        {
+          "text": "research.",
+          "start": 21,
+          "end": 34
+        },
+        {
+          "text": "Verified",
+          "start": 51,
+          "end": 67
+        },
+        {
+          "text": "contacts,",
+          "start": 69,
+          "end": 89
+        },
+        {
+          "text": "real",
+          "start": 95,
+          "end": 102
+        },
+        {
+          "text": "context,",
+          "start": 104,
+          "end": 124
+        },
+        {
+          "text": "and",
+          "start": 134,
+          "end": 139
+        },
+        {
+          "text": "an",
+          "start": 140,
+          "end": 142
+        },
+        {
+          "text": "email",
+          "start": 145,
+          "end": 157
+        },
+        {
+          "text": "built",
+          "start": 160,
+          "end": 166
+        },
+        {
+          "text": "on",
+          "start": 168,
+          "end": 170
+        },
+        {
+          "text": "the",
+          "start": 171,
+          "end": 173
+        },
+        {
+          "text": "exact",
+          "start": 175,
+          "end": 185
+        },
+        {
+          "text": "signal.",
+          "start": 186,
+          "end": 197
+        },
+        {
+          "text": "Every",
+          "start": 214,
+          "end": 223
+        },
+        {
+          "text": "line,",
+          "start": 225,
+          "end": 240
+        },
+        {
+          "text": "grounded",
+          "start": 245,
+          "end": 258
+        },
+        {
+          "text": "in",
+          "start": 259,
+          "end": 262
+        },
+        {
+          "text": "proof.",
+          "start": 264,
+          "end": 275
+        }
+      ]
+    },
+    "s05": {
+      "file": "audio/vo/s05.mp3",
+      "hash": "f58c1c5815f85d85",
+      "text": "Delivery runs on infrastructure you own. Isolated inboxes, monitored health, built to land in the primary inbox.",
+      "startFrame": 1222,
+      "maxFrames": 300,
+      "speechStart": 0,
+      "speechEnd": 249,
+      "words": [
+        {
+          "text": "Delivery",
+          "start": 0,
+          "end": 14
+        },
+        {
+          "text": "runs",
+          "start": 16,
+          "end": 24
+        },
+        {
+          "text": "on",
+          "start": 26,
+          "end": 29
+        },
+        {
+          "text": "infrastructure",
+          "start": 32,
+          "end": 53
+        },
+        {
+          "text": "you",
+          "start": 54,
+          "end": 57
+        },
+        {
+          "text": "own.",
+          "start": 60,
+          "end": 67
+        },
+        {
+          "text": "Isolated",
+          "start": 92,
+          "end": 109
+        },
+        {
+          "text": "inboxes,",
+          "start": 111,
+          "end": 130
+        },
+        {
+          "text": "monitored",
+          "start": 146,
+          "end": 161
+        },
+        {
+          "text": "health,",
+          "start": 163,
+          "end": 172
+        },
+        {
+          "text": "built",
+          "start": 193,
+          "end": 200
+        },
+        {
+          "text": "to",
+          "start": 202,
+          "end": 204
+        },
+        {
+          "text": "land",
+          "start": 206,
+          "end": 214
+        },
+        {
+          "text": "in",
+          "start": 216,
+          "end": 218
+        },
+        {
+          "text": "the",
+          "start": 218,
+          "end": 220
+        },
+        {
+          "text": "primary",
+          "start": 222,
+          "end": 234
+        },
+        {
+          "text": "inbox.",
+          "start": 235,
+          "end": 249
+        }
+      ]
+    },
+    "s06": {
+      "file": "audio/vo/s06.mp3",
+      "hash": "6ee251d9fbc3c12d",
+      "text": "When a prospect replies, Redfox reads the intent, and hands your team a warm lead with the full brief. AI hunts. Humans close.",
+      "startFrame": 1552,
+      "maxFrames": 300,
+      "speechStart": 0,
+      "speechEnd": 258,
+      "words": [
+        {
+          "text": "When",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "text": "a",
+          "start": 7,
+          "end": 8
+        },
+        {
+          "text": "prospect",
+          "start": 10,
+          "end": 24
+        },
+        {
+          "text": "replies,",
+          "start": 25,
+          "end": 43
+        },
+        {
+          "text": "Redfox",
+          "start": 53,
+          "end": 66
+        },
+        {
+          "text": "reads",
+          "start": 69,
+          "end": 75
+        },
+        {
+          "text": "the",
+          "start": 77,
+          "end": 79
+        },
+        {
+          "text": "intent,",
+          "start": 80,
+          "end": 94
+        },
+        {
+          "text": "and",
+          "start": 104,
+          "end": 109
+        },
+        {
+          "text": "hands",
+          "start": 111,
+          "end": 117
+        },
+        {
+          "text": "your",
+          "start": 118,
+          "end": 122
+        },
+        {
+          "text": "team",
+          "start": 123,
+          "end": 129
+        },
+        {
+          "text": "a",
+          "start": 130,
+          "end": 131
+        },
+        {
+          "text": "warm",
+          "start": 133,
+          "end": 140
+        },
+        {
+          "text": "lead",
+          "start": 141,
+          "end": 147
+        },
+        {
+          "text": "with",
+          "start": 148,
+          "end": 151
+        },
+        {
+          "text": "the",
+          "start": 152,
+          "end": 154
+        },
+        {
+          "text": "full",
+          "start": 155,
+          "end": 161
+        },
+        {
+          "text": "brief.",
+          "start": 162,
+          "end": 171
+        },
+        {
+          "text": "AI",
+          "start": 189,
+          "end": 201
+        },
+        {
+          "text": "hunts.",
+          "start": 202,
+          "end": 213
+        },
+        {
+          "text": "Humans",
+          "start": 228,
+          "end": 240
+        },
+        {
+          "text": "close.",
+          "start": 242,
+          "end": 258
+        }
+      ]
+    },
+    "s07": {
+      "file": "audio/vo/s07.mp3",
+      "hash": "58508236ec398a7b",
+      "text": "Move one is live. Voice is next. Then, one go-to-market OS. One engine. Zero tool sprawl.",
+      "startFrame": 1866,
+      "maxFrames": 228,
+      "speechStart": 0,
+      "speechEnd": 205,
+      "words": [
+        {
+          "text": "Move",
+          "start": 0,
+          "end": 9
+        },
+        {
+          "text": "one",
+          "start": 10,
+          "end": 14
+        },
+        {
+          "text": "is",
+          "start": 15,
+          "end": 17
+        },
+        {
+          "text": "live.",
+          "start": 20,
+          "end": 32
+        },
+        {
+          "text": "Voice",
+          "start": 40,
+          "end": 50
+        },
+        {
+          "text": "is",
+          "start": 51,
+          "end": 54
+        },
+        {
+          "text": "next.",
+          "start": 56,
+          "end": 67
+        },
+        {
+          "text": "Then,",
+          "start": 83,
+          "end": 88
+        },
+        {
+          "text": "one",
+          "start": 91,
+          "end": 98
+        },
+        {
+          "text": "go-to-market",
+          "start": 100,
+          "end": 115
+        },
+        {
+          "text": "OS.",
+          "start": 117,
+          "end": 127
+        },
+        {
+          "text": "One",
+          "start": 140,
+          "end": 147
+        },
+        {
+          "text": "engine.",
+          "start": 148,
+          "end": 160
+        },
+        {
+          "text": "Zero",
+          "start": 172,
+          "end": 183
+        },
+        {
+          "text": "tool",
+          "start": 185,
+          "end": 191
+        },
+        {
+          "text": "sprawl.",
+          "start": 193,
+          "end": 205
+        }
+      ]
+    },
+    "s08": {
+      "file": "audio/vo/s08.mp3",
+      "hash": "d33dd670c2acd3f4",
+      "text": "Redfox Dynamics. Request sandbox access.",
+      "startFrame": 2122,
+      "maxFrames": 120,
+      "speechStart": 0,
+      "speechEnd": 70,
+      "words": [
+        {
+          "text": "Redfox",
+          "start": 0,
+          "end": 13
+        },
+        {
+          "text": "Dynamics.",
+          "start": 15,
+          "end": 30
+        },
+        {
+          "text": "Request",
+          "start": 33,
+          "end": 43
+        },
+        {
+          "text": "sandbox",
+          "start": 44,
+          "end": 56
+        },
+        {
+          "text": "access.",
+          "start": 59,
+          "end": 70
+        }
+      ]
+    }
+  },
+  "sfx": {
+    "tick": {
+      "file": "audio/sfx/tick.mp3",
+      "hash": "4f9ce93366578e1b",
+      "durationFrames": 15
+    },
+    "glitch": {
+      "file": "audio/sfx/glitch.mp3",
+      "hash": "dd2b87de0ba14900",
+      "durationFrames": 36
+    },
+    "impact": {
+      "file": "audio/sfx/impact.mp3",
+      "hash": "1ab1587c9f0fc733",
+      "durationFrames": 60
+    },
+    "shimmer": {
+      "file": "audio/sfx/shimmer.mp3",
+      "hash": "8fa76740eb5a632c",
+      "durationFrames": 90
+    },
+    "click": {
+      "file": "audio/sfx/click.mp3",
+      "hash": "2680b321c42ceb2d",
+      "durationFrames": 15
+    },
+    "lock": {
+      "file": "audio/sfx/lock.mp3",
+      "hash": "ab76205234177101",
+      "durationFrames": 24
+    },
+    "typing": {
+      "file": "audio/sfx/typing.mp3",
+      "hash": "10ded6fd9800e3dd",
+      "durationFrames": 180
+    },
+    "blip": {
+      "file": "audio/sfx/blip.mp3",
+      "hash": "f5ced2ade1ac0212",
+      "durationFrames": 15
+    },
+    "confirm": {
+      "file": "audio/sfx/confirm.mp3",
+      "hash": "ff65d0b04518992a",
+      "durationFrames": 36
+    },
+    "whoosh": {
+      "file": "audio/sfx/whoosh.mp3",
+      "hash": "2019ddc9d2de6ab3",
+      "durationFrames": 30
+    },
+    "boom": {
+      "file": "audio/sfx/boom.mp3",
+      "hash": "b4e96847081cac9e",
+      "durationFrames": 120
+    }
+  },
+  "music": {
+    "file": "audio/music/bed.mp3",
+    "hash": "8d817385c2b83707",
+    "mode": "composition_plan"
+  }
+}
