@@ -1,0 +1,10 @@
+# Files not uploaded by `gcloud run deploy --source .` (Cloud Build runs the Dockerfile).
+.gcloudignore
+.git
+.gitignore
+node_modules/
+.next/
+out/
+**/.env*
+# Separate Remotion project; not part of the site.
+video/
