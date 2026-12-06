@@ -10,6 +10,8 @@ export const site = {
   url: "https://redfoxdynamics.tech",
   email: "founder@redfoxdynamics.tech",
   founded: "2026",
+  // Company Page on LinkedIn.
+  linkedin: "https://www.linkedin.com/company/redfox-dynamics/",
 
   tagline: "Find, research and email your next B2B customers.",
   description:

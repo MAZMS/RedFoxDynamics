@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  /* LinkedIn Company Page cover: 6:1. Render at 1400x234 with device scale 3 for 4200x702. */
+  html, body { margin: 0; }
+  .b {
+    width: 1400px; height: 234px; position: relative; overflow: hidden; background: #050505;
+    font-family: "Geist", "Segoe UI", sans-serif; color: #F5F5F5;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(#141414 1px, transparent 1px), linear-gradient(90deg, #141414 1px, transparent 1px);
+    background-size: 39px 39px;
+    -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 90%);
+  }
+  /* The page logo overlaps the bottom-left of the cover, so content sits right of it. */
+  .content { position: absolute; left: 400px; top: 44px; right: 220px; }
+  .eyebrow { font-family: "Geist Mono", monospace; font-size: 13px; letter-spacing: 3px; color: #8A8A8A; }
+  h1 { margin: 14px 0 0; font-size: 40px; font-weight: 700; letter-spacing: -1.4px; line-height: 1.05; }
+  .steps { margin-top: 22px; font-family: "Geist Mono", monospace; font-size: 14px; color: #5c5c5c; letter-spacing: 2px; }
+  .steps b { color: #E84C1E; font-weight: 500; }
+  .mark { position: absolute; right: 84px; top: 52px; width: 92px; height: 103px; }
+</style>
+</head>
+<body>
+  <div class="b">
+    <div class="grid"></div>
+    <svg class="mark" viewBox="0 0 68 76" fill="none" overflow="visible">
+      <path d="M4 4L34 26.5L64 4L34 70Z" stroke="#E84C1E" stroke-width="3.4" stroke-linejoin="miter" stroke-miterlimit="10"/>
+    </svg>
+    <div class="content">
+      <div class="eyebrow">REDFOX DYNAMICS · B2B OUTBOUND ON GOOGLE CLOUD + GEMINI</div>
+      <h1>Find, research and email your next B2B customers.</h1>
+      <div class="steps"><b>FIND</b> → RESEARCH → SEND → SORT</div>
+    </div>
+  </div>
+</body>
+</html>

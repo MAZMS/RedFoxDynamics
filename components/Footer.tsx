@@ -18,6 +18,7 @@ const columns = [
       { label: "About", href: "/about/" },
       { label: "Request access", href: "/access/" },
       { label: "Sign in", href: "/login/" },
+      ...(site.linkedin ? [{ label: "LinkedIn", href: site.linkedin }] : []),
     ],
   },
   {
