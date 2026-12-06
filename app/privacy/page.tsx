@@ -75,8 +75,20 @@ export default function PrivacyPage() {
       <h2>5. AI processing</h2>
       <p>
         The Service uses Google&apos;s Gemini models through Google Cloud Vertex AI to extract information from public web
-        pages, write account briefs and draft text, and classify email replies. These requests are processed under
-        Google Cloud&apos;s data processing terms. Generated output is stored in the customer&apos;s workspace.
+        pages, write account briefs and draft text, and classify and answer email replies. These requests are processed
+        under Google Cloud&apos;s data processing terms. Generated output is stored in the customer&apos;s workspace.
+      </p>
+      <p>
+        If Gemini is unavailable, the same requests are sent to a backup model so the Service keeps working: OpenAI
+        first, then Anthropic. The text sent is the same in each case: public web page text, the workspace&apos;s own
+        description of what it sells, and the email conversation being answered. During the beta, requests sent to
+        OpenAI may be used by OpenAI to improve its models. Every request is logged in the workspace with the model
+        that handled it.
+      </p>
+      <p>
+        Replies can be answered automatically. When a workspace turns this on, simple replies (interest, questions and
+        objections) are answered without a person reviewing each one. Requests to stop are honoured without a reply,
+        and a message asking whether it is talking to an automated system is held for a person.
       </p>
 
       <h2>6. Customers&apos; role for business-contact data</h2>
@@ -96,6 +108,9 @@ export default function PrivacyPage() {
       <ul>
         <li>
           <strong>Google Cloud Platform</strong>: hosting, databases, storage, logging and AI model inference.
+        </li>
+        <li>
+          <strong>OpenAI and Anthropic</strong>: backup AI model inference when Gemini is unavailable.
         </li>
         <li>
           <strong>Email providers chosen by the customer</strong> (for example Google Workspace or Microsoft 365):

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const steps = [
   "Tell us what you sell and who you sell to.",
   "You get a sandbox workspace set to that market.",
-  "Review the researched accounts and drafts. Nothing sends until you turn it on.",
+  "Review the researched accounts and drafts. No first email sends until you approve it.",
 ];
 
 export default function AccessPage() {

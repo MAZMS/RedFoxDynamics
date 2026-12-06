@@ -38,7 +38,7 @@ export default function ProductPage() {
         <SectionHeading
           label="Architecture"
           title="Built on Google Cloud and Gemini."
-          lede="Every stage is a separate Cloud Run workload. Gemini on Vertex AI does the research and reply sorting. One Postgres database holds the full history of every account."
+          lede="Every stage runs on Cloud Run. Gemini on Vertex AI does the research and answers replies. One Postgres database holds the full history of every account."
         />
         <ArchitectureDiagram />
 
