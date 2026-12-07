@@ -12,7 +12,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const REMOTION_CLI = join(ROOT, "node_modules/@remotion/cli/remotion-cli.js");
 process.chdir(ROOT);
 
-const FILES = ["redfox-launch-16x9.mp4", "redfox-vertical-9x16.mp4"];
+// Pass file names to master other renders, e.g. `node scripts/master.mjs z-story-16x9.mp4`.
+const named = process.argv.slice(2).filter((a) => a.endsWith(".mp4"));
+const FILES = named.length ? named : ["redfox-launch-16x9.mp4", "redfox-vertical-9x16.mp4"];
 const TARGET = "I=-14:TP=-1.5:LRA=11";
 
 function ffmpeg(args) {

@@ -2,7 +2,7 @@
   "name": "redfox-launch-video",
   "version": "1.0.0",
   "private": true,
-  "description": "Redfox Dynamics 75s launch video (Remotion). Narration, SFX and music generated with ElevenLabs.",
+  "description": "Redfox Dynamics films built with Remotion: the 75s launch video and Z's origin story. Narration, SFX and music generated with ElevenLabs.",
   "type": "module",
   "scripts": {
     "dev": "remotion studio",
@@ -14,7 +14,12 @@
     "render:9x16": "remotion render RedfoxVertical out/redfox-vertical-9x16.mp4",
     "stills": "node scripts/stills.mjs",
     "master": "node scripts/master.mjs",
-    "release": "npm run render && npm run master"
+    "release": "npm run render && npm run master",
+    "story:audio": "node scripts/generate-story-audio.mjs",
+    "story:sheet": "node scripts/story-sheet.mjs",
+    "story:render": "remotion render ZStory out/z-story-16x9.mp4 && remotion render ZStoryVertical out/z-story-9x16.mp4",
+    "story:master": "node scripts/master.mjs z-story-16x9.mp4 z-story-9x16.mp4",
+    "story:release": "npm run story:render && npm run story:master"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",
@@ -28,6 +33,8 @@
     "@remotion/tailwind-v4": "4.0.548",
     "@types/react": "^19",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "topojson-client": "^3.1.0",
+    "typescript": "^5",
+    "world-atlas": "^2.0.2"
   }
 }

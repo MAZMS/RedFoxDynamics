@@ -120,3 +120,38 @@ Scene boundaries live in `src/timeline.ts`; brand tokens in `src/theme.ts` and `
 Remotion is free for individuals and companies with up to 3 employees; larger teams need a company
 license (see [remotion.dev/license](https://www.remotion.dev/license)). Audio generated with ElevenLabs is
 covered by your ElevenLabs plan's commercial terms.
+
+---
+
+# Z's origin story: "The Wrong Map"
+
+A second film in this project: Z's founder story, 3:45, in eight chapters. It lives in `src/story/` and
+does not touch the launch film. Script and answers: [`founder-story/SCRIPT.md`](founder-story/SCRIPT.md).
+
+| Composition      | Size      | Use                         |
+| ---------------- | --------- | --------------------------- |
+| `ZStory`         | 1920×1080 | YouTube, LinkedIn, the site |
+| `ZStoryVertical` | 1080×1920 | TikTok, Facebook, long Reels |
+
+How it works:
+
+- **The voice sets the timing.** `npm run story:audio` generates each narration line in Z's cloned voice
+  (ElevenLabs), then lays the lines end to end with the pauses set in `founder-story/story.spec.json`.
+  Scene lengths and every on-screen beat come from the word timestamps (`src/story/timeline.ts`), so
+  re-recording a line re-times the picture.
+- **The score is composed to the cut.** `npm run story:audio -- --music` asks for one music section per
+  story beat, each exactly as long as its scene. Run it again after any change that moves the timeline.
+- **The map is real.** `scripts/build-story-map.mjs` extracts coastlines from Natural Earth (public
+  domain) into `src/story/mapData.ts`.
+
+```bash
+npm run story:audio                  # narration + sfx (cached; only changed lines cost credits)
+npm run story:audio -- --redo=k1     # re-record one line
+npm run story:audio -- --music       # re-compose the score to the current timeline
+npm run story:audio -- --dry         # re-lay out the timeline from cached audio, no API calls
+npm run story:sheet -- check 300 900 # contact sheets of chosen frames, both cuts → out/story/sheets/
+npm run story:release                # render both cuts and master them → out/final/z-story-*.mp4
+```
+
+Narration pace is set by `tempo` in the spec (1.12 = 12% faster than recorded, pitch kept); single lines
+can override it.

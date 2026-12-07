@@ -1,0 +1,504 @@
+{
+  "fps": 30,
+  "voice": {
+    "name": "Z (cloned voice)",
+    "voiceId": "o6Ju5PeBBbUmUti5RBhC",
+    "modelId": "eleven_v4",
+    "outputFormat": "mp3_44100_128",
+    "settings": {
+      "stability": 0.4,
+      "similarity_boost": 0.85
+    }
+  },
+  "swap": {
+    "Holo": "Jolo"
+  },
+  "tempo": 1.12,
+  "defaultPre": 9,
+  "scenes": [
+    {
+      "id": "dream",
+      "lead": 30,
+      "tail": 92,
+      "lines": [
+        {
+          "id": "d1",
+          "pre": 0,
+          "text": "[softly] When I was a kid, I kept having the same dream.",
+          "tempo": 1.04
+        },
+        {
+          "id": "d2",
+          "pre": 12,
+          "text": "I was the best version of myself.",
+          "tempo": 1.04
+        },
+        {
+          "id": "d3",
+          "pre": 14,
+          "text": "And there was a mark I kept seeing. Like something big was coming.",
+          "tempo": 1.04
+        },
+        {
+          "id": "d4",
+          "pre": 24,
+          "text": "Then I'd wake up. A kid. In a new city. Again."
+        }
+      ]
+    },
+    {
+      "id": "kid",
+      "lead": 20,
+      "tail": 24,
+      "lines": [
+        {
+          "id": "k1",
+          "pre": 0,
+          "text": "I was born in Saudi Arabia. Then Manila. Davao. Holo, Sulu. Zamboanga City."
+        },
+        {
+          "id": "k2",
+          "pre": 13,
+          "text": "Every move, I started over. New school. New faces. New rules everybody knew but me."
+        },
+        {
+          "id": "k3",
+          "pre": 15,
+          "text": "[quietly] I felt like an alien. Like everyone had the same map, and mine was different."
+        }
+      ]
+    },
+    {
+      "id": "peso",
+      "lead": 20,
+      "tail": 26,
+      "lines": [
+        {
+          "id": "p1",
+          "pre": 0,
+          "text": "My father is an engineer. My mother is a nurse. They worked abroad for years, then built a business back home in Holo."
+        },
+        {
+          "id": "p2",
+          "pre": 10,
+          "text": "I copied them the only way a kid can."
+        },
+        {
+          "id": "p3",
+          "pre": 9,
+          "text": "[warmly] I sold candy and toys in grade school. More toys in high school."
+        },
+        {
+          "id": "p4",
+          "pre": 12,
+          "text": "I still remember holding money nobody gave me. I earned it."
+        },
+        {
+          "id": "p5",
+          "pre": 12,
+          "text": "I've been chasing that feeling ever since."
+        }
+      ]
+    },
+    {
+      "id": "lockdown",
+      "lead": 20,
+      "tail": 26,
+      "lines": [
+        {
+          "id": "l1",
+          "pre": 0,
+          "text": "Then the pandemic shut the world down. And I got a laptop."
+        },
+        {
+          "id": "l2",
+          "pre": 10,
+          "text": "This was before ChatGPT. Nobody to ask. Just me and the error messages."
+        },
+        {
+          "id": "l3",
+          "pre": 9,
+          "text": "[excited] I taught myself to code. Made games. Tried YouTube. 3D modeling. Music."
+        },
+        {
+          "id": "l4",
+          "pre": 12,
+          "text": "I also wanted to get rich fast. So I put my allowance and my gift money into crypto."
+        },
+        {
+          "id": "l5",
+          "pre": 24,
+          "text": "[flatly] It was a scam. That lesson, I paid for.",
+          "tempo": 1.03
+        },
+        {
+          "id": "l6",
+          "pre": 16,
+          "text": "At school, I was the honor student. At night, I was failing at things nobody knew I was trying."
+        }
+      ]
+    },
+    {
+      "id": "allowance",
+      "lead": 20,
+      "tail": 30,
+      "lines": [
+        {
+          "id": "a1",
+          "pre": 0,
+          "text": "In senior high, I wanted to build software companies. All I had was lunch money."
+        },
+        {
+          "id": "a2",
+          "pre": 10,
+          "text": "So I skipped lunch. I bought domains. Tools. Subscriptions."
+        },
+        {
+          "id": "a3",
+          "pre": 16,
+          "text": "[quietly] Most of it never launched."
+        },
+        {
+          "id": "a4",
+          "pre": 14,
+          "text": "In college, AI showed up. ChatGPT. Gemini. Claude. Now I could build as fast as I could think."
+        },
+        {
+          "id": "a5",
+          "pre": 13,
+          "text": "So I failed faster."
+        },
+        {
+          "id": "a6",
+          "pre": 10,
+          "text": "A clothing brand. Tool after tool. Names I bought domains for, then buried."
+        },
+        {
+          "id": "a7",
+          "pre": 14,
+          "text": "[tired] Big idea. Late nights. Nothing to show."
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "lead": 22,
+      "tail": 28,
+      "lines": [
+        {
+          "id": "t1",
+          "pre": 0,
+          "text": "[determined] So I took freelance work. Real clients. Real deadlines. Money I earned by writing code."
+        },
+        {
+          "id": "t2",
+          "pre": 10,
+          "text": "And I kept one idea alive. An AI library that could write any book you asked for."
+        },
+        {
+          "id": "t3",
+          "pre": 10,
+          "text": "It took nine beginnings. Four names. Thirteen months. More than three thousand commits in a single April."
+        },
+        {
+          "id": "t4",
+          "pre": 26,
+          "text": "[softly] This month, I let the library go.",
+          "tempo": 1.02
+        },
+        {
+          "id": "t5",
+          "pre": 22,
+          "text": "But what was hidden inside it survived. Keph. An AI that tells you the truth. It's live. Real people use it."
+        },
+        {
+          "id": "t6",
+          "pre": 12,
+          "text": "I saw it before I built it."
+        }
+      ]
+    },
+    {
+      "id": "army",
+      "lead": 22,
+      "tail": 64,
+      "lines": [
+        {
+          "id": "r1",
+          "pre": 0,
+          "text": "Then I saw what AI agents can do. And I recognized it."
+        },
+        {
+          "id": "r2",
+          "pre": 12,
+          "text": "I grew up on Company of Heroes. One general. A whole army. Every move on purpose."
+        },
+        {
+          "id": "r3",
+          "pre": 10,
+          "text": "That's what an agent is. A unit that takes an order and carries it out."
+        },
+        {
+          "id": "r4",
+          "pre": 14,
+          "text": "[confident] So I'm building Redfox Dynamics. It finds the companies worth talking to, studies each one, writes to them, and flags the replies that need a human."
+        },
+        {
+          "id": "r5",
+          "pre": 18,
+          "text": "The mark from my dreams? It's the logo."
+        },
+        {
+          "id": "r6",
+          "pre": 24,
+          "caption": false,
+          "text": "[with conviction] For the first time in my life, the army is real.",
+          "tempo": 1.03
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "lead": 26,
+      "tail": 118,
+      "lines": [
+        {
+          "id": "c1",
+          "pre": 0,
+          "text": "My full name is Mohammad Al-Ziyad M. Samsal. The initials spell M, A, Z, M, S. Some people call me Maz."
+        },
+        {
+          "id": "c2",
+          "pre": 22,
+          "caption": false,
+          "text": "[warmly] Call me Z.",
+          "tempo": 1.0
+        },
+        {
+          "id": "c3",
+          "pre": 22,
+          "text": "I'm nineteen. I turn twenty on December twentieth."
+        },
+        {
+          "id": "c4",
+          "pre": 12,
+          "text": "Born in Saudi Arabia. Raised across the Philippines. Next stop: Manila. Again."
+        },
+        {
+          "id": "c5",
+          "pre": 18,
+          "text": "I spent my whole life thinking I had the wrong map.",
+          "tempo": 1.04
+        },
+        {
+          "id": "c6",
+          "pre": 22,
+          "caption": false,
+          "text": "[softly] It wasn't wrong. It was mine.",
+          "tempo": 1.0
+        },
+        {
+          "id": "c7",
+          "pre": 26,
+          "caption": false,
+          "text": "And this is just the beginning.",
+          "tempo": 1.02
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "id": "coin",
+      "durationSeconds": 0.8,
+      "prompt": "Single metal coin dropped onto a wooden table, bright clean clink with a tiny ring, dry, close mic"
+    },
+    {
+      "id": "bell",
+      "durationSeconds": 1.5,
+      "prompt": "Soft warm single glass bell chime, gentle dreamlike shimmer, slow decay, no melody"
+    }
+  ],
+  "music": {
+    "modelId": "music_v2",
+    "outputFormat": "mp3_44100_128",
+    "fallbackPrompt": "Emotional cinematic underscore for a personal origin story: sparse piano and soft pads at the start, lonely and reflective, building through warm strings into a determined, triumphant orchestral-electronic finale, then a tender resolved ending. Instrumental only.",
+    "chunks": [
+      {
+        "name": "Dream",
+        "until": "scene:dream",
+        "positive_styles": [
+          "ethereal cinematic ambient intro",
+          "soft warm synth pads",
+          "slow sparse felt piano notes",
+          "dreamlike and mysterious",
+          "gentle sub bass swell",
+          "70 BPM",
+          "instrumental",
+          "great production quality"
+        ],
+        "negative_styles": [
+          "drums",
+          "vocals"
+        ]
+      },
+      {
+        "name": "New kid",
+        "until": "scene:kid",
+        "positive_styles": [
+          "lonely melancholic solo piano",
+          "sparse and intimate",
+          "soft sustained strings underneath",
+          "wistful",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "drums",
+          "vocals",
+          "upbeat"
+        ]
+      },
+      {
+        "name": "First hustle",
+        "until": "scene:peso",
+        "positive_styles": [
+          "warm hopeful piano motif",
+          "light plucked strings and soft marimba",
+          "gentle playful rhythm",
+          "childhood warmth",
+          "building optimism",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "dark"
+        ]
+      },
+      {
+        "name": "Lockdown build",
+        "until": "line:l5",
+        "positive_styles": [
+          "curious pulsing synth arpeggio",
+          "soft electronic beat entering",
+          "building momentum and wonder",
+          "late-night coding energy",
+          "rising",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals"
+        ]
+      },
+      {
+        "name": "The scam",
+        "until": "scene:lockdown",
+        "positive_styles": [
+          "music drops out suddenly",
+          "only a low dark drone",
+          "hollow and tense",
+          "near silence",
+          "distant single piano note"
+        ],
+        "negative_styles": [
+          "drums",
+          "melody",
+          "vocals"
+        ]
+      },
+      {
+        "name": "Allowance years",
+        "until": "scene:allowance",
+        "positive_styles": [
+          "somber slow piano with low cello",
+          "heavy and tired",
+          "quiet ticking pulse",
+          "repeating minor motif",
+          "struggle",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "upbeat",
+          "big drums"
+        ]
+      },
+      {
+        "name": "The turn",
+        "until": "line:t4",
+        "positive_styles": [
+          "determined rising strings ostinato",
+          "steady driving pulse returns",
+          "hopeful major lift",
+          "momentum building",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals"
+        ]
+      },
+      {
+        "name": "Letting go",
+        "until": "scene:turn",
+        "positive_styles": [
+          "music pulls back to a single tender piano line",
+          "bittersweet",
+          "then warm strings bloom gently",
+          "quiet hope",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "drums",
+          "vocals"
+        ]
+      },
+      {
+        "name": "The army",
+        "until": "line:r5",
+        "positive_styles": [
+          "epic cinematic build",
+          "marching snare and taiko groove",
+          "heroic brass and soaring synths",
+          "strategic and powerful",
+          "rising tension toward a drop",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "cheesy"
+        ]
+      },
+      {
+        "name": "The army is real",
+        "until": "scene:army",
+        "positive_styles": [
+          "huge triumphant hit on the first beat",
+          "full orchestra and driving drums",
+          "heroic theme at full power",
+          "victorious",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "cheesy"
+        ]
+      },
+      {
+        "name": "Call me Z",
+        "until": "scene:close",
+        "positive_styles": [
+          "emotional resolved piano and warm strings",
+          "tender and proud",
+          "gentle final swell",
+          "ends on a sustained hopeful chord that rings out",
+          "clean ending",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "new melody",
+          "big drums"
+        ]
+      }
+    ]
+  }
+}
