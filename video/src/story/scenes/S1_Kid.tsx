@@ -4,7 +4,7 @@ import { MONO, SANS } from "../../fonts";
 import { EASE, EASE_IN_OUT, lerp } from "../../components/anim";
 import { MapCard } from "../components/MapCard";
 import { RouteMap, mix, toScreen, views } from "../components/RouteMap";
-import { Art, Copy, Ground, Pop, Shot, useStage } from "../kit";
+import { Art, Copy, Ground, Note, Pop, Shot, useStage } from "../kit";
 import { S } from "../theme";
 import { SCENES, at } from "../timeline";
 
@@ -26,6 +26,9 @@ const B = {
   mine: at("k3", "mine"),
   different: at("k3", "different"),
   mapEnd: at("k3") - 6,
+  note: at("k4"),
+  friendly: at("k4", "friendly"),
+  and: at("k4", "And"),
 };
 
 /** 01. Four homes before most kids have had two. Then the feeling it left: the wrong map. */
@@ -93,10 +96,18 @@ export const S1_Kid: React.FC = () => {
             ],
             size: vertical ? 70 : 80,
           },
+          {
+            label: "What I decided",
+            lines: [
+              { t: "Friendly with everyone.", at: B.friendly },
+              { t: "Work alone.", at: B.and, color: S.cold },
+            ],
+            size: vertical ? 66 : 72,
+          },
         ]}
       />
 
-      <Shot from={B.mapEnd} to={D} fade={8}>
+      <Shot from={B.mapEnd} to={B.note - 10} fade={8}>
         <Art>
           <div style={{ position: "absolute", left: (900 - gw) / 2, top: (700 - gh) / 2, width: gw, height: gh }}>
             {Array.from({ length: cols * rows }, (_, i) => {
@@ -113,6 +124,18 @@ export const S1_Kid: React.FC = () => {
               );
             })}
           </div>
+        </Art>
+      </Shot>
+
+      {/* the rule Z wrote for themself back then */}
+      <Shot from={B.note - 10} to={D} fade={8}>
+        <Art>
+          <Pop at={B.note - 6} style={{ position: "absolute", left: 60, top: 200 }}>
+            <Note title="My strategist" meta="Notion · early teens" width={780} size={46}>
+              <div style={{ opacity: lerp(f, [B.friendly - 4, B.friendly + 6], [0.25, 1]) }}>Be friendly when with others.</div>
+              <div style={{ opacity: lerp(f, [B.and - 4, B.and + 6], [0.25, 1]), color: S.gold }}>And do your job alone.</div>
+            </Note>
+          </Pop>
         </Art>
       </Shot>
     </Ground>

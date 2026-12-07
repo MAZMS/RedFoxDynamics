@@ -41,7 +41,9 @@ const T = {
 
 export const HITS: Hit[] = [
   // ── 00 THE DREAM ──────────────────────────────────────────────────
-  { at: 6, id: "shimmer", volume: 0.25 },
+  ...many("stamp", 0.5, every(5, 4, 13)),
+  { at: 4 + 5 * 13, id: "impact", volume: 0.6 },
+  { at: 84, id: "shimmer", volume: 0.25 },
   { at: g("d2", "best"), id: "bell", volume: 0.3 },
   { at: g("d3", "mark"), id: "bell", volume: 0.35 },
   { at: T.wake - 70, id: "riser", volume: 0.35 },
@@ -59,6 +61,8 @@ export const HITS: Hit[] = [
   ...many("tick", 0.3, [g("k2", "school") - 5, g("k2", "faces") - 5, g("k2", "rules") - 5]),
   { at: g("k3", "alien"), id: "glitch", volume: 0.16 },
   { at: g("k3", "mine"), id: "shimmer", volume: 0.3 },
+  { at: g("k4") - 6, id: "whoosh", volume: 0.25 },
+  ...many("tick", 0.3, [g("k4", "friendly"), g("k4", "And")]),
   // ── 02 THE FIRST PESO ─────────────────────────────────────────────
   ...many("click", 0.3, [g("p1", "father") - 4, g("p1", "mother") - 4]),
   { at: g("p1", "abroad") - 4, id: "whoosh", volume: 0.25 },
@@ -93,7 +97,8 @@ export const HITS: Hit[] = [
   { at: g("a4", "fast") - 14, id: "riser", volume: 0.3 },
   { at: g("a5", "failed"), id: "glitch", volume: 0.3 },
   { at: g("a5", "failed"), id: "ticking", volume: 0.3, duration: 46 },
-  ...many("stamp", 0.3, [g("a6", "clothing") - 2, g("a6", "Tool") - 2, g("a6", "after") + 2, g("a6", "Names") - 2, g("a6", "for") - 2]),
+  ...many("tick", 0.3, [g("a6", "clothing") - 2, g("a6", "ebook") - 2, ...every(8, g("a6", "YouTube") - 2, 3), ...every(2, g("a6", "Games") - 2, 3), ...every(12, g("a6", "App") - 2, 3)]),
+  { at: g("a6", "buried"), id: "stamp", volume: 0.5 },
   { at: g("a6", "buried"), id: "boom", volume: 0.3 },
   ...many("tick", 0.3, [g("a7", "Big"), g("a7", "Late"), g("a7", "Nothing")]),
   // ── 05 THE TURN ───────────────────────────────────────────────────
@@ -119,6 +124,7 @@ export const HITS: Hit[] = [
   { at: g("r2", "strategy") - 6, id: "whoosh", volume: 0.3 },
   { at: g("r2", "Company") - 6, id: "stamp", volume: 0.4 },
   ...many("tick", 0.25, every(4, g("r2", "many") - 6, 4)),
+  { at: g("r2", "build") - 8, id: "load", volume: 0.4 },
   { at: g("r2", "general"), id: "ping", volume: 0.4 },
   ...many("load", 0.35, every(4, g("r2", "army"), 3)),
   { at: g("r2", "Every"), id: "launch", volume: 0.35 },
@@ -130,6 +136,7 @@ export const HITS: Hit[] = [
   { at: g("r4", "Redfox") - 2, id: "hit", volume: 0.5 },
   { at: g("r4", "Redfox"), id: "shimmer", volume: 0.35 },
   ...many("gate", 0.45, [g("r4", "finds"), g("r4", "studies"), g("r4", "writes"), g("r4", "flags")]),
+  ...many("gate", 0.35, [g("rf", "guess"), g("rf", "listens"), g("rf", "calculates"), g("rf", "dives")]),
   { at: g("r5", "mark") - 2, id: "bell", volume: 0.35 },
   { at: T.logo, id: "hit", volume: 0.7 },
   { at: T.logo, id: "shockwave", volume: 0.5 },
@@ -139,12 +146,16 @@ export const HITS: Hit[] = [
   { at: T.real, id: "shockwave", volume: 0.5 },
   { at: T.next - 10, id: "whoosh", volume: 0.3 },
   { at: g("r7", "sales"), id: "confirm", volume: 0.4 },
-  ...many("load", 0.4, [g("r7", "deep") - 6, g("r7", "Robots") - 6, g("r7", "Drones") - 6]),
+  ...many("load", 0.4, [g("r7", "Internet") - 6, g("r7", "drones") - 6, g("r7", "robots") - 6, g("r7", "deep") - 6]),
   { at: g("r7", "limitless"), id: "shimmer", volume: 0.4 },
+  { at: g("rb") - 8, id: "whoosh", volume: 0.25 },
+  ...many("load", 0.4, [g("rb", "code") - 14, g("rb", "domain") - 22]),
+  { at: g("rb", "bigger") - 8, id: "lock", volume: 0.5 },
   // ── 07 Z ──────────────────────────────────────────────────────────
   ...many("click", 0.25, [g("c1", "Mohammad"), g("c1", "Al-Ziyad"), g("c1", "M", 0), g("c1", "Samsal")]),
   ...many("load", 0.4, [g("c1", "M", 1), g("c1", "A"), g("c1", "Z"), g("c1", "M", 2), g("c1", "S")]),
-  ...many("load", 0.35, [g("cn", "Sam"), g("cn", "Mohammad"), g("cn", "Ziyad"), g("cn", "Maz"), g("cn", "Yad")]),
+  ...many("load", 0.35, [g("cn", "Sam"), g("cn", "Mohammad"), g("cn", "Al"), g("cn", "Al-Ziyad"), g("cn", "Ziyad"), g("cn", "Maz"), g("cn", "Yad")]),
+  { at: g("cn", "sweet"), id: "bell", volume: 0.4 },
   { at: T.z, id: "boom", volume: 0.55 },
   { at: T.z, id: "shockwave", volume: 0.5 },
   { at: g("c3", "nineteen"), id: "click", volume: 0.3 },
@@ -160,6 +171,8 @@ export const HITS: Hit[] = [
   { at: g("v2", "back"), id: "powerdown", volume: 0.3 },
   { at: g("v3", "won't"), id: "impact", volume: 0.45 },
   { at: T.calling, id: "hit", volume: 0.45 },
+  { at: g("v4") - 8, id: "whoosh", volume: 0.25 },
+  { at: g("v4", "page") - 4, id: "stamp", volume: 0.35 },
   { at: g("c7", "beginning") - 4, id: "shimmer", volume: 0.35 },
   { at: g("c7", "promise") - 4, id: "bell", volume: 0.4 },
 ];
@@ -181,6 +194,7 @@ export const SHAKES: { at: number; amp: number; dur: number }[] = [
 
 /** Full-frame flashes. */
 export const FLASHES: { at: number; color: string; peak: number; dur: number }[] = [
+  { at: 4 + 5 * 13, color: S.fox, peak: 0.3, dur: 8 },
   { at: T.title, color: S.gold, peak: 0.22, dur: 8 },
   { at: T.earned, color: S.gold, peak: 0.16, dur: 6 },
   { at: T.scam, color: S.bad, peak: 0.3, dur: 8 },

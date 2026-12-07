@@ -9,7 +9,7 @@ import { MapCard } from "../components/MapCard";
 import { Plate } from "../components/Plate";
 import { RouteMap, mix, views } from "../components/RouteMap";
 import { Icon } from "../icons";
-import { Copy, Ground, Mono, Pop, Shot, useStage } from "../kit";
+import { Copy, Ground, Mono, Note, Pop, Shot, useStage } from "../kit";
 import { S } from "../theme";
 import { SCENES, at, endOf } from "../timeline";
 import { Figure } from "./S0_Dream";
@@ -24,7 +24,8 @@ const B = {
   initials: at("c1", "initials"),
   letters: [at("c1", "M", 1), at("c1", "A"), at("c1", "Z"), at("c1", "M", 2), at("c1", "S")],
   nicks: at("cn"),
-  nick: [at("cn", "Sam"), at("cn", "Mohammad"), at("cn", "Ziyad"), at("cn", "Maz"), at("cn", "Yad")],
+  nick: [at("cn", "Sam"), at("cn", "Mohammad"), at("cn", "Al"), at("cn", "Al-Ziyad"), at("cn", "Ziyad"), at("cn", "Maz"), at("cn", "Yad")],
+  sweet: at("cn", "sweet"),
   z: at("c2", "Z"),
   nineteen: at("c3", "nineteen"),
   twenty: at("c3", "twenty"),
@@ -45,6 +46,9 @@ const B = {
   back: at("v2", "back"),
   wont: at("v3", "won't"),
   calling: at("v3", "This"),
+  empire: at("v4"),
+  page: at("v4", "page"),
+  called: at("v4", "called"),
   just: at("c7", "just"),
   beginning: at("c7", "beginning"),
   of: at("c7", "of"),
@@ -64,6 +68,8 @@ const NAME: { t: string; a: number; init: Record<number, number> }[] = [
 const NICKS: { t: string; from: [number, number][] }[] = [
   { t: "Sam", from: [[3, 0], [3, 1], [3, 2]] },
   { t: "Mohammad", from: [0, 1, 2, 3, 4, 5, 6, 7].map((c) => [0, c] as [number, number]) },
+  { t: "Al", from: [[1, 0], [1, 1]] },
+  { t: "Al-Ziyad", from: [0, 1, 2, 3, 4, 5, 6, 7].map((c) => [1, c] as [number, number]) },
   { t: "Ziyad", from: [[1, 3], [1, 4], [1, 5], [1, 6], [1, 7]] },
   { t: "Maz", from: [[0, 0], [1, 0], [1, 3]] },
   { t: "Yad", from: [[1, 5], [1, 6], [1, 7]] },
@@ -140,7 +146,7 @@ export const S7_Close: React.FC = () => {
             );
           })}
         </div>
-        <div style={{ position: "absolute", left: vertical ? 50 : 80, right: vertical ? 50 : 80, top: vertical ? 950 : 540, display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: vertical ? 34 : 54, rowGap: 6, fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 96 : 104, lineHeight: 1.1, letterSpacing: "-0.035em" }}>
+        <div style={{ position: "absolute", left: vertical ? 50 : 80, right: vertical ? 50 : 80, top: vertical ? 950 : 540, display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: vertical ? 30 : 46, rowGap: 6, alignItems: "center", fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 84 : 90, lineHeight: 1.12, letterSpacing: "-0.035em" }}>
           {NICKS.map((n, i) => {
             const a = B.nick[i];
             const p = lerp(f, [a, a + 6], [0, 1], EASE);
@@ -150,6 +156,13 @@ export const S7_Close: React.FC = () => {
               </span>
             );
           })}
+          {/* the one Z is not telling */}
+          {f >= B.sweet - 4 && (
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 14, padding: "6px 22px", borderRadius: 999, border: `2px dashed ${S.gold}`, opacity: lerp(f, [B.sweet - 4, B.sweet + 4], [0, 1]), transform: `scale(${1 + 0.12 * lerp(f, [B.sweet, B.sweet + 5, B.sweet + 14], [0, 1, 0])})` }}>
+              <Icon name="heart" size={vertical ? 54 : 58} color={S.gold} stroke={2} />
+              <span style={{ filter: "blur(13px)", color: S.gold }}>secret</span>
+            </span>
+          )}
         </div>
       </Shot>
 
@@ -212,7 +225,7 @@ export const S7_Close: React.FC = () => {
       </Shot>
 
       {/* the promise: every failure is a step, and there is no going back down */}
-      <Shot from={B.vow - 12} to={B.just - 10} fade={8}>
+      <Shot from={B.vow - 12} to={B.empire - 12} fade={8}>
         {STEPS.map((label, i) => {
           const a = B.vow - 4 + i * 8;
           const lit = lerp(f, [a, a + 8], [0, 1], EASE);
@@ -234,6 +247,20 @@ export const S7_Close: React.FC = () => {
         <div style={{ position: "absolute", left: 0, right: 0, top: baseY + (vertical ? 60 : 36), textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 92 : 88, lineHeight: 1.04, letterSpacing: "-0.04em", textTransform: "uppercase" }}>
           <div style={{ color: S.fg, opacity: f >= B.wont ? lerp(f, [B.wont, B.wont + 6], [0, 1]) : 0 }}>I won't give up.</div>
           <div style={{ color: S.gold, opacity: f >= B.calling ? lerp(f, [B.calling, B.calling + 6], [0, 1]) : 0, textShadow: `0 0 50px ${alpha(S.gold, 0.4)}` }}>This is my calling.</div>
+        </div>
+      </Shot>
+
+      {/* the page Z made at seventeen */}
+      <Shot from={B.empire - 12} to={B.just - 10} fade={8}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: vertical ? 470 : 230, display: "flex", justifyContent: "center" }}>
+          <Pop at={B.empire - 8} from={0.9}>
+            <Note title="Notion · Empire Building Plan" meta="April 2024 · age 17" width={vertical ? 940 : 1180} size={vertical ? 34 : 34} style={{ padding: vertical ? "30px 36px 36px" : "30px 40px 36px" }}>
+              <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 112 : 132, lineHeight: 1, letterSpacing: "-0.04em", color: S.gold, margin: "10px 0 26px", opacity: lerp(f, [B.page - 4, B.page + 6], [0.2, 1]), textShadow: `0 0 50px ${alpha(S.gold, 0.35)}` }}>MAZMS EMPIRE</div>
+              <div style={{ opacity: lerp(f, [B.called - 4, B.called + 8], [0.15, 1]) }}>
+                10. Remember that conquering a region is <span style={{ color: S.gold, fontWeight: 800 }}>just the beginning</span>, and that building a lasting empire will require dedication, perseverance, and a willingness to adapt to changing circumstances.
+              </div>
+            </Note>
+          </Pop>
         </div>
       </Shot>
 

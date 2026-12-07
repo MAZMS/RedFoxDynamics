@@ -57,7 +57,7 @@ const honor = at("l6", "honor");
 
 const EDL: Cut[] = [
   // "When I was a kid, I kept having the same dream..."
-  { name: "dream", scene: "dream", anchors: [[0, 30], [c("s1", "best"), at("d2", "best")], [c("s1", "mark"), at("d3", "mark")], [c("s1", "seeing", 0, "end"), at("d3", "seeing", 0, "end") + 6]] },
+  { name: "dream", scene: "dream", anchors: [[0, at("d1") - 4], [c("s1", "best"), at("d2", "best")], [c("s1", "mark"), at("d3", "mark")], [c("s1", "seeing", 0, "end"), at("d3", "seeing", 0, "end") + 6]] },
   // "Real life was different."
   { name: "awake", scene: "dream", anchors: [[c("s2", "Real"), at("d4", "wake")], [c("s2", "different"), at("d4", "Again")], [c("s2", "Born") - 3, at("d4", "Again") + 14]] },
   // "Born in Saudi Arabia. Then Manila, Jolo, Zamboanga."

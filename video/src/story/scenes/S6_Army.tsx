@@ -6,7 +6,7 @@ import { EASE, EASE_IN_OUT, lerp } from "../../components/anim";
 import { FoxMark } from "../../components/FoxMark";
 import { Plate } from "../components/Plate";
 import { Icon, type IconName } from "../icons";
-import { Ground, Mono, Pop, useStage } from "../kit";
+import { Ground, Mono, Note, Pop, useStage } from "../kit";
 import { S } from "../theme";
 import { SCENES, at } from "../timeline";
 import { StarMark } from "./S0_Dream";
@@ -19,6 +19,7 @@ const B = {
   strategy: at("r2", "strategy"),
   company: at("r2", "Company"),
   many: at("r2", "many"),
+  build: at("r2", "build"),
   general: at("r2", "general"),
   army: at("r2", "army"),
   every: at("r2", "Every"),
@@ -33,6 +34,8 @@ const B = {
   studies: at("r4", "studies"),
   writes: at("r4", "writes"),
   flags: at("r4", "flags"),
+  fox: at("rf", "fox"),
+  laws: [at("rf", "guess"), at("rf", "listens"), at("rf", "calculates"), at("rf", "dives")],
   mark: at("r5", "mark"),
   logo: at("r5", "logo"),
   first: at("r6", "first"),
@@ -42,21 +45,34 @@ const B = {
   next: at("r7"),
   sales: at("r7", "sales"),
   big: at("r7", "big"),
+  iot: at("r7", "Internet"),
+  drones: at("r7", "drones"),
+  robots: at("r7", "robots"),
   deep: at("r7", "deep"),
-  robots: at("r7", "Robots"),
-  drones: at("r7", "Drones"),
   limitless: at("r7", "limitless"),
+  bio: at("rb"),
+  biology: at("rb", "biology"),
+  code: at("rb", "code"),
+  domain: at("rb", "domain"),
+  bigger: at("rb", "bigger"),
 };
 
 /** Other strategy games Z names: Advance Wars from Z's own LinkedIn post, the rest from Z's profile. */
 const GAMES = ["Advance Wars", "Civilization VI", "Beyond All Reason", "and many more"];
 
-/** What Redfox could become. Only the first is real today; the rest are Z's maybes, and are shown as such. */
-const NEXT: { title: string; icon: IconName; at: number; live?: boolean }[] = [
-  { title: "AI sales rep", icon: "mail", at: B.sales, live: true },
-  { title: "Deep tech", icon: "chip", at: B.deep },
-  { title: "Robots", icon: "robot", at: B.robots },
-  { title: "Drones", icon: "drone", at: B.drones },
+/** The four laws from Z's Redfox Dynamics manifesto (Notion, May 2026). */
+const LAWS = ["The Redfox Leap", "The Lone Hunter", "Biological Architecture", "Continuous Kinematics"];
+
+/**
+ * What Redfox could become. Only the first is a product today. The middle three are things Z says they
+ * have tinkered with; deep tech is a maybe. Each card is labelled as what it is.
+ */
+const NEXT: { title: string; tag: string; icon: IconName; at: number; live?: boolean }[] = [
+  { title: "AI sales rep", tag: "Mission 01", icon: "mail", at: B.sales, live: true },
+  { title: "Internet of Things", tag: "Tinkered", icon: "chip", at: B.iot },
+  { title: "Drones", tag: "Tinkered", icon: "drone", at: B.drones },
+  { title: "Robots", tag: "Tinkered", icon: "robot", at: B.robots },
+  { title: "Deep tech", tag: "Next?", icon: "atom", at: B.deep },
 ];
 
 /** The four steps of the real Redfox pipeline, one squad each. */
@@ -93,6 +109,7 @@ export const S6_Army: React.FC = () => {
   const finale = armed && f < B.next - 4;
   const shelf = lerp(f, [B.strategy - 8, B.strategy + 2], [0, 1]) - lerp(f, [B.general - 12, B.general - 2], [0, 1]);
   const board = lerp(f, [B.next - 12, B.next + 2], [0, 1]);
+  const boardOut = lerp(f, [B.bio - 14, B.bio - 4], [1, 0]);
 
   const units = Array.from({ length: 12 }, (_, i) => {
     const j = Math.floor(i / 3);
@@ -117,8 +134,8 @@ export const S6_Army: React.FC = () => {
   return (
     <Ground duration={D} tint={f >= B.redfox ? S.fox : S.gold} strength={finale ? 0.16 : 0.09}>
       <Plate name="wartable" from={B.recognized} to={B.agent - 8} opacity={0.4} rate={0.5} />
-      <Plate name="hangar" from={B.deep - 14} to={D} opacity={0.42} rate={0.5} />
-      <AbsoluteFill style={{ transform: `scale(${1 + zoom * 1.15})`, transformOrigin: `${focus[0]}px ${focus[1]}px`, opacity: (1 - 0.55 * shelf) * (1 - 0.8 * board) }}>
+      <Plate name="hangar" from={B.iot - 14} to={B.bio - 4} opacity={0.42} rate={0.5} />
+      <AbsoluteFill style={{ transform: `scale(${1 + zoom * 1.15})`, transformOrigin: `${focus[0]}px ${focus[1]}px`, opacity: (1 - 0.8 * shelf) * (1 - 0.8 * board) }}>
         {/* terrain: contour lines, only once the map is recognized */}
         <svg width={width} height={height} style={{ position: "absolute", inset: 0, opacity: form * 0.9 }} fill="none">
           {[0, 1, 2, 3, 4].map((i) => {
@@ -223,6 +240,24 @@ export const S6_Army: React.FC = () => {
               </Pop>
             ))}
           </div>
+          <Pop at={B.build - 8}>
+            <Note title="COH" meta="Notion · build order · Jul 2024" width={vertical ? 760 : 820} size={vertical ? 30 : 30}>
+              3 Pioneer · 3 Motor · 3 MG · 3 Bazo · 3 Mortar
+            </Note>
+          </Pop>
+        </div>
+      )}
+
+      {/* why a fox: the four laws of the manifesto */}
+      {f >= B.fox - 6 && f < B.mark && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: lock[1] + (vertical ? 160 : 148), display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 12, padding: "0 40px", opacity: lerp(f, [B.fox - 6, B.fox + 2, B.mark - 8, B.mark - 1], [0, 1, 1, 0]) }}>
+          <Mono size={vertical ? 19 : 18} color={S.dim} style={{ padding: "10px 4px" }}>Manifesto · May 2026</Mono>
+          {LAWS.map((law, i) => {
+            const lit = f >= B.laws[i];
+            return (
+              <Mono key={law} size={vertical ? 20 : 19} color={lit ? S.fg : S.dim} style={{ padding: "10px 14px", border: `1.5px solid ${lit ? S.fox : S.lineStrong}`, borderRadius: 10, background: alpha(S.bg, 0.75), boxShadow: lit ? `0 0 18px ${alpha(S.fox, 0.3)}` : undefined }}>{`0${i + 1} ${law}`}</Mono>
+            );
+          })}
         </div>
       )}
 
@@ -262,38 +297,80 @@ export const S6_Army: React.FC = () => {
       )}
 
       {/* what it could become */}
-      {f >= B.next - 10 && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: lock[1] - (vertical ? 400 : 250), display: "flex", flexDirection: "column", alignItems: "center", opacity: board }}>
+      {f >= B.next - 10 && boardOut > 0 && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: lock[1] - (vertical ? 400 : 250), display: "flex", flexDirection: "column", alignItems: "center", opacity: board * boardOut }}>
           <div style={{ display: "flex", gap: 18, marginBottom: 26, maskImage: "linear-gradient(90deg, transparent, black 30%, black 70%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, black 30%, black 70%, transparent)" }}>
             {Array.from({ length: vertical ? 9 : 15 }, (_, i) => (
               <div key={i} style={{ width: 84, height: 84, borderRadius: 14, border: `2px dashed ${f >= B.limitless ? alpha(S.gold, 0.8) : S.lineStrong}`, opacity: lerp(f, [B.big - 4 + i, B.big + 8 + i], [0, 0.55]) + 0.45 * lerp(f, [B.limitless, B.limitless + 10], [0, 1]), transform: `scale(${1 + 0.08 * lerp(f, [B.limitless, B.limitless + 6, B.limitless + 18], [0, 1, 0])})` }} />
             ))}
           </div>
-          <Mono size={vertical ? 24 : 22} color={S.fg} style={{ marginBottom: 22 }}>What this could become</Mono>
-          <div style={{ display: "grid", gridTemplateColumns: vertical ? "repeat(2, 430px)" : "repeat(4, 330px)", gap: 22 }}>
+          <Mono size={vertical ? 24 : 22} color={S.fg} style={{ marginBottom: 12 }}>What this could become</Mono>
+          <div style={{ fontFamily: SANS, fontWeight: 500, fontStyle: "italic", fontSize: vertical ? 24 : 24, color: S.muted, marginBottom: 20, textAlign: "center", padding: "0 40px", opacity: lerp(f, [B.big - 4, B.big + 8], [0, 1]) }}>“One single mastermind can run a massive software empire.” <span style={{ fontStyle: "normal", color: S.dim }}>Redfox manifesto, May 2026</span></div>
+          <div style={{ display: "grid", gridTemplateColumns: vertical ? "repeat(3, 300px)" : "repeat(5, 300px)", gap: vertical ? 16 : 20, justifyContent: "center" }}>
             {NEXT.map((n, i) => {
               const lit = f >= n.at - 2;
               const tone = n.live ? S.fox : S.gold;
               return (
                 <Pop key={n.title} at={n.live ? B.next - 4 : n.at - 6} from={0.85}>
-                  <div style={{ height: vertical ? 270 : 290, padding: 26, borderRadius: 18, border: n.live ? `2px solid ${S.fox}` : `2px dashed ${lit ? alpha(S.gold, 0.7) : S.lineStrong}`, background: alpha(n.live ? S.fox : S.bg, n.live ? 0.12 : 0.72), boxShadow: n.live && lit ? `0 0 44px ${alpha(S.fox, 0.3)}` : undefined, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                  <div style={{ height: vertical ? 232 : 280, padding: vertical ? 18 : 24, borderRadius: 18, border: n.live ? `2px solid ${S.fox}` : `2px dashed ${lit ? alpha(S.gold, 0.7) : S.lineStrong}`, background: alpha(n.live ? S.fox : S.bg, n.live ? 0.12 : 0.72), boxShadow: n.live && lit ? `0 0 44px ${alpha(S.fox, 0.3)}` : undefined, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <Mono size={18} color={n.live ? S.fox : S.muted}>{n.live ? "Mission 01" : "Maybe"}</Mono>
+                      <Mono size={vertical ? 15 : 17} color={n.live ? S.fox : S.muted} spacing="0.12em">{n.tag}</Mono>
                       {n.live ? (
                         <div style={{ display: "flex", alignItems: "center", gap: 8, opacity: lit ? 1 : 0 }}>
                           <span style={{ width: 11, height: 11, borderRadius: "50%", background: S.fox, boxShadow: `0 0 10px ${S.fox}` }} />
                           <Mono size={17} color={S.fox}>Live</Mono>
                         </div>
                       ) : (
-                        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 30, color: lit ? S.gold : S.dim, lineHeight: 1 }}>?</div>
+                        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 30, color: lit ? S.gold : S.dim, lineHeight: 1 }}>{n.tag === "Next?" ? "?" : ""}</div>
                       )}
                     </div>
-                    <Icon name={n.icon} size={vertical ? 86 : 92} color={lit ? tone : S.dim} stroke={1.3} style={{ transform: `scale(${1 + 0.12 * lerp(f, [n.at - 2, n.at + 4, n.at + 12], [0, 1, 0])})` }} />
-                    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 40, letterSpacing: "-0.03em", color: lit ? S.fg : S.muted }}>{n.title}</div>
+                    <Icon name={n.icon} size={vertical ? 70 : 88} color={lit ? tone : S.dim} stroke={1.3} style={{ transform: `scale(${1 + 0.12 * lerp(f, [n.at - 2, n.at + 4, n.at + 12], [0, 1, 0])})` }} />
+                    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 27 : 32, letterSpacing: "-0.03em", lineHeight: 1.05, color: lit ? S.fg : S.muted }}>{n.title}</div>
                   </div>
                 </Pop>
               );
             })}
+          </div>
+        </div>
+      )}
+
+      {/* why biology: code was self-taught, the degree is the next domain, and both serve the plan */}
+      {f >= B.bio - 6 && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: lock[1] - (vertical ? 470 : 250), display: "flex", flexDirection: "column", alignItems: "center", gap: vertical ? 22 : 30, opacity: lerp(f, [B.bio - 6, B.bio + 4], [0, 1]) }}>
+          <Mono size={vertical ? 24 : 22} color={S.fg}>Why biology, not computer science</Mono>
+          <div style={{ display: "flex", flexDirection: vertical ? "column" : "row", alignItems: "center", gap: vertical ? 14 : 24 }}>
+            {[
+              { icon: "code" as IconName, tag: "Self-taught · since 2020", title: "Code", at: B.code - 14, tone: S.gold as string },
+              { icon: "dna" as IconName, tag: "BS Biology · AdZU", title: "Biology", at: B.domain - 22, tone: S.ok as string },
+            ].map((c, i) => (
+              <React.Fragment key={c.title}>
+                {i === 1 && <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 50 : 70, color: S.dim, lineHeight: 0.8, opacity: f >= c.at ? 1 : 0 }}>+</div>}
+                <Pop at={c.at} from={0.85}>
+                  <div style={{ width: vertical ? 760 : 350, height: vertical ? 150 : 300, padding: vertical ? "20px 30px" : 28, borderRadius: 18, border: `2px solid ${alpha(c.tone, 0.7)}`, background: alpha(c.tone, 0.07), display: "flex", flexDirection: vertical ? "row" : "column", alignItems: vertical ? "center" : "flex-start", justifyContent: vertical ? "flex-start" : "space-between", gap: vertical ? 30 : 20 }}>
+                    <Icon name={c.icon} size={vertical ? 96 : 96} color={c.tone} stroke={1.3} />
+                    <div>
+                      <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 54, letterSpacing: "-0.03em", lineHeight: 1 }}>{c.title}</div>
+                      <Mono size={17} spacing="0.12em" style={{ marginTop: 12 }}>{c.tag}</Mono>
+                    </div>
+                  </div>
+                </Pop>
+              </React.Fragment>
+            ))}
+            <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 50 : 70, color: S.dim, lineHeight: 0.8, opacity: f >= B.bigger - 8 ? 1 : 0 }}>=</div>
+            {/* Z's own lifetime plan, written at 17. Two lines are shown; the rest stays Z's to tell. */}
+            <Pop at={B.bigger - 8} from={0.85}>
+              <Note title="Lifetime plan" meta="Notion · Sep 2024 · age 17" width={vertical ? 760 : 560} size={vertical ? 30 : 28} style={{ border: `2px solid ${S.fox}`, boxShadow: `0 0 50px ${alpha(S.fox, 0.25)}`, minHeight: vertical ? undefined : 300 }}>
+                <div style={{ color: S.muted }}>Age 17 · startups</div>
+                <div style={{ color: S.fg, fontWeight: 800 }}>Age 30 · <span style={{ color: S.ok }}>major scientific breakthrough</span></div>
+                {["Age 35", "Age 50", "Age 60"].map((age, i) => (
+                  <div key={age} style={{ display: "flex", alignItems: "center", gap: 12, color: S.dim }}>
+                    {age} ·
+                    <span style={{ display: "inline-block", width: 150 + i * 46, height: 20, borderRadius: 5, background: S.lineStrong }} />
+                  </div>
+                ))}
+                <Mono size={15} color={S.fox} style={{ marginTop: 10 }}>The rest: classified</Mono>
+              </Note>
+            </Pop>
           </div>
         </div>
       )}

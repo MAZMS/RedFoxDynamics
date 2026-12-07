@@ -6,10 +6,22 @@ import { EASE, lerp } from "../../components/anim";
 import { useLayout } from "../../components/layout";
 import { Plate } from "../components/Plate";
 import { Icon } from "../icons";
+import { Note } from "../kit";
 import { S } from "../theme";
 import { SCENES, at, endOf } from "../timeline";
 
 const D = SCENES.dream.duration;
+
+/** The film opens on six facts, one per beat, before the dream fades up. All true on 2026-12-08. */
+const HOOK_END = 84;
+const HOOK: { n: string; t: string; fox?: boolean }[] = [
+  { n: "19", t: "years old" },
+  { n: "4", t: "homes" },
+  { n: "45", t: "repositories" },
+  { n: "14,818", t: "contributions this year" },
+  { n: "0", t: "employees" },
+  { n: "1", t: "army", fox: true },
+];
 
 const B = {
   best: at("d2", "best"),
@@ -58,18 +70,19 @@ export const S0_Dream: React.FC = () => {
   const awake = f >= B.wake;
   const title = f >= B.title;
 
-  const dreamIn = lerp(f, [0, 34], [0, 1]);
+  const dreamIn = lerp(f, [HOOK_END, HOOK_END + 30], [0, 1]);
+  const hook = Math.min(HOOK.length - 1, Math.floor((f - 4) / 13));
   const best = lerp(f, [B.best - 4, B.best + 26], [0, 1], EASE);
   const draw = lerp(f, [B.mark, B.seeing + 6], [0, 1]);
   const swell = lerp(f, [B.big, B.wake], [0, 1]);
   const markH = (vertical ? 270 : 210) * (1 + swell * 0.18);
-  const push = 1 + lerp(f, [0, B.wake], [0, 0.07]);
+  const push = 1 + lerp(f, [HOOK_END, B.wake], [0, 0.07]);
 
   return (
     <AbsoluteFill style={{ background: S.bg }}>
       {!awake && (
         <AbsoluteFill style={{ opacity: dreamIn, transform: `scale(${push})` }}>
-          <Plate name="dream" from={0} to={B.wake + 1} opacity={0.8} rate={0.5} fade={1} />
+          <Plate name="dream" from={HOOK_END} to={B.wake + 1} opacity={0.8} rate={0.5} fade={1} />
           <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 65% at 50% 38%, ${alpha(S.dream, 0.34)} 0%, ${alpha("#1B1440", 0.5)} 45%, transparent 78%)` }} />
           {Array.from({ length: 90 }, (_, i) => {
             const x = random(`sx${i}`) * width;
@@ -82,7 +95,7 @@ export const S0_Dream: React.FC = () => {
           <div style={{ position: "absolute", left: 0, right: 0, top: groundY, height: 1, background: `linear-gradient(90deg, transparent, ${alpha("#CFC6FF", 0.5)}, transparent)` }} />
 
           {/* the kid */}
-          <div style={{ position: "absolute", left: cx - (vertical ? 250 : 380), top: groundY - kidH, transform: "translateX(-50%)", opacity: lerp(f, [8, 30], [0, 0.9]) }}>
+          <div style={{ position: "absolute", left: cx - (vertical ? 250 : 380), top: groundY - kidH, transform: "translateX(-50%)", opacity: lerp(f, [HOOK_END + 8, HOOK_END + 30], [0, 0.9]) }}>
             <Figure h={kidH} color="#B9B2D9" />
           </div>
 
@@ -99,6 +112,25 @@ export const S0_Dream: React.FC = () => {
             </div>
           )}
         </AbsoluteFill>
+      )}
+
+      {/* the hook: one fact per beat */}
+      {f >= 4 && f < HOOK_END && hook >= 0 && (
+        <AbsoluteFill style={{ alignItems: "center", justifyContent: "center" }}>
+          <div key={hook} style={{ textAlign: "center", transform: `scale(${lerp((f - 4) % 13, [0, 3], [1.18, 1], EASE)})` }}>
+            <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 300 : 320, lineHeight: 0.9, letterSpacing: "-0.05em", color: HOOK[hook].fox ? S.fox : S.gold, fontVariantNumeric: "tabular-nums", textShadow: `0 0 80px ${alpha(HOOK[hook].fox ? S.fox : S.gold, 0.45)}` }}>{HOOK[hook].n}</div>
+            <div style={{ fontFamily: MONO, fontSize: vertical ? 40 : 38, letterSpacing: "0.3em", color: S.fg, textTransform: "uppercase", marginTop: 26, paddingLeft: "0.3em" }}>{HOOK[hook].t}</div>
+          </div>
+        </AbsoluteFill>
+      )}
+
+      {/* what Z wrote down about that dream, years later */}
+      {!awake && f >= B.best + 4 && (
+        <div style={{ position: "absolute", left: vertical ? 60 : 110, top: vertical ? 290 : 150, opacity: lerp(f, [B.best + 4, B.best + 16, B.wake - 8, B.wake - 1], [0, 1, 1, 0]) }}>
+          <Note title="My purpose" meta="Notion · Jul 2024" width={vertical ? 640 : 560} size={vertical ? 32 : 30}>
+            “To become the best version of myself.”
+          </Note>
+        </div>
       )}
 
       {/* awake */}

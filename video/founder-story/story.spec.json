@@ -15,10 +15,11 @@
   },
   "tempo": 1.12,
   "defaultPre": 9,
+  "gapScale": 0.86,
   "scenes": [
     {
       "id": "dream",
-      "lead": 30,
+      "lead": 118,
       "tail": 92,
       "lines": [
         {
@@ -65,6 +66,11 @@
           "id": "k3",
           "pre": 15,
           "text": "[quietly] I felt like an alien. Like everyone had the same map, and mine was different."
+        },
+        {
+          "id": "k4",
+          "pre": 16,
+          "text": "My notes from back then say it plainly. Be friendly with everyone. And do your job alone."
         }
       ]
     },
@@ -171,7 +177,7 @@
         {
           "id": "a6",
           "pre": 10,
-          "text": "A clothing brand. Tool after tool. Names I bought domains for, then buried."
+          "text": "A clothing brand. An ebook store. YouTube channels. Games. App after app. More than twenty projects. Most of them, buried."
         },
         {
           "id": "a7",
@@ -231,7 +237,7 @@
         {
           "id": "r2",
           "pre": 12,
-          "text": "I grew up on strategy games. Company of Heroes, and many more. One general. A whole army. Every move on purpose."
+          "text": "I grew up on strategy games. Company of Heroes, and many more. I still have my build orders saved in my notes. One general. A whole army. Every move on purpose."
         },
         {
           "id": "r3",
@@ -242,6 +248,11 @@
           "id": "r4",
           "pre": 14,
           "text": "[confident] So I'm building Redfox Dynamics. It finds the companies worth talking to, studies each one, writes to them, and flags the replies that need a human."
+        },
+        {
+          "id": "rf",
+          "pre": 16,
+          "text": "I named it after the red fox. It doesn't guess. It listens, calculates, and dives."
         },
         {
           "id": "r5",
@@ -258,7 +269,12 @@
         {
           "id": "r7",
           "pre": 40,
-          "text": "And an AI sales rep is just the beginning. I want to grow this into a big company. Maybe deep tech. Robots. Drones. The possibilities are limitless."
+          "text": "And an AI sales rep is just the beginning. I want to grow this into a big company. I've already tinkered with the Internet of Things, drones, and robots. Maybe deep tech is next. The possibilities are limitless."
+        },
+        {
+          "id": "rb",
+          "pre": 22,
+          "text": "People ask why I study biology, and not computer science. I taught myself to code. Biology is the next domain to explore. It's part of the bigger plan."
         }
       ]
     },
@@ -275,7 +291,7 @@
         {
           "id": "cn",
           "pre": 14,
-          "text": "People call me Sam. Mohammad. Ziyad. Maz. Yad."
+          "text": "People call me Sam. Mohammad. Al. Al-Ziyad. Ziyad. Maz. Yad. [playfully] And one sweet name I'm keeping to myself."
         },
         {
           "id": "c2",
@@ -324,6 +340,11 @@
           "text": "[with conviction] One thing is for sure. I won't give up on it. This is my calling."
         },
         {
+          "id": "v4",
+          "pre": 22,
+          "text": "At seventeen, I had a page in my notes called my empire."
+        },
+        {
           "id": "c7",
           "pre": 30,
           "caption": false,
@@ -350,6 +371,24 @@
     "outputFormat": "mp3_44100_128",
     "fallbackPrompt": "Emotional cinematic underscore for a personal origin story: sparse piano and soft pads at the start, lonely and reflective, building through warm strings into a determined, triumphant orchestral-electronic finale, then a tender resolved ending. Instrumental only.",
     "chunks": [
+      {
+        "name": "Hook",
+        "until": "line:d1",
+        "positive_styles": [
+          "tense cinematic intro",
+          "sharp ticking percussion hits one per beat",
+          "low pulsing sub bass",
+          "building anticipation",
+          "ends with a single big hit then silence",
+          "120 BPM",
+          "instrumental",
+          "great production quality"
+        ],
+        "negative_styles": [
+          "vocals",
+          "melody"
+        ]
+      },
       {
         "name": "Dream",
         "until": "scene:dream",

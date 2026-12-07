@@ -205,15 +205,18 @@ async function generateVo() {
 function layout(vo) {
   const scenes = {};
   let cursor = 0;
-  for (const scene of spec.scenes) {
+  // gapScale tightens (or loosens) every pause at once; the opening lead and the final hold are kept.
+  const k = spec.gapScale ?? 1;
+  const last = spec.scenes.length - 1;
+  for (const [n, scene] of spec.scenes.entries()) {
     const from = cursor;
-    cursor += scene.lead ?? 20;
+    cursor += Math.round((scene.lead ?? 20) * (n === 0 ? 1 : k));
     for (const line of scene.lines) {
       const clip = vo[line.id];
-      clip.startFrame = Math.max(0, cursor + (line.pre ?? spec.defaultPre) - clip.speechStart);
+      clip.startFrame = Math.max(0, cursor + Math.round((line.pre ?? spec.defaultPre) * k) - clip.speechStart);
       cursor = clip.startFrame + clip.speechEnd;
     }
-    cursor += scene.tail ?? 20;
+    cursor += Math.round((scene.tail ?? 20) * (n === last ? 1 : k));
     scenes[scene.id] = { from, duration: cursor - from };
   }
   return { scenes, totalFrames: cursor };

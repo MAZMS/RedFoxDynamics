@@ -5,7 +5,7 @@ import { alpha } from "../../theme";
 import { EASE, lerp } from "../../components/anim";
 import { Plate } from "../components/Plate";
 import { Coin, Icon, type IconName } from "../icons";
-import { Art, Card, Copy, Ground, Mono, Pop, Shot, Slam } from "../kit";
+import { Art, Card, Copy, Ground, Mono, Note, Pop, Shot, Slam } from "../kit";
 import { S } from "../theme";
 import { SCENES, at } from "../timeline";
 
@@ -28,10 +28,11 @@ const B = {
   think: at("a4", "think"),
   failed: at("a5", "failed"),
   clothing: at("a6", "clothing"),
-  tool: at("a6", "Tool"),
-  after: at("a6", "after"),
-  names: at("a6", "Names"),
-  for: at("a6", "for"),
+  ebook: at("a6", "ebook"),
+  youtube: at("a6", "YouTube"),
+  games: at("a6", "Games"),
+  app: at("a6", "App"),
+  twenty: at("a6", "twenty"),
   buried: at("a6", "buried"),
   big: at("a7", "Big"),
   late: at("a7", "Late"),
@@ -44,12 +45,18 @@ const RECEIPTS = [
   { t: "Subscriptions", a: B.subs },
 ];
 
-const STONES: { label: string; a: number }[] = [
-  { label: "PureMonoWear", a: B.clothing },
-  { label: "Tool", a: B.tool },
-  { label: "Tool", a: B.after + 4 },
-  { label: ".com", a: B.names },
-  { label: ".ai", a: B.for },
+/**
+ * Z's real projects, as named in Z's own Notion and GitHub (read 2026-12-08). "live" marks the ones whose
+ * page carries a public shop, store or app link. The library, Keph and Redfox are left out: they are
+ * the next chapters.
+ */
+const PROJECTS: { name: string; a: number; live?: boolean }[] = [
+  { name: "PureMonoWear", a: B.clothing, live: true },
+  { name: "SecretLibraryVault", a: B.ebook, live: true },
+  ...["GoldCoinSprint", "AI Will Take Over The World", "mazms short story", "AI Mastermind", "ReviveHealthJourney", "Maz Learn & Play", "MoneyMatrixHacks", "Epic Soul Studios"].map((name, i) => ({ name, a: B.youtube + i * 3 })),
+  ...["PLAY ME OR ELSE", "Orb Games"].map((name, i) => ({ name, a: B.games + i * 3 })),
+  { name: "AI-NIZER", a: B.app, live: true },
+  ...["AutomousAppBuilder", "ToolsThatMakeTools", "AI eBook Generator", "BuzzSpot AI", "Stix Savvy", "Sticker Maker", "PinkPixelPurr", "Roastinator 3000", "Whiteboard", "Voice SaaS", "ProductivitySleep"].map((name, i) => ({ name, a: B.app + 3 + i * 3 })),
 ];
 
 const LOOP: { icon: IconName; label: string; a: number; x: number; y: number }[] = [
@@ -85,7 +92,7 @@ export const S4_Allowance: React.FC = () => {
           { lines: [{ t: "Most never", at: B.never - 8, color: S.muted }, { t: "launched.", at: B.never, color: S.cold }] },
           { label: "College", lines: [{ t: "Then AI", at: B.ai - 2 }, { t: "showed up.", at: B.ai + 8, color: S.gold }] },
           { lines: [{ t: "So I failed", at: B.failed - 6 }, { t: "faster.", at: B.failed + 6, color: S.bad }] },
-          { lines: [{ t: "A clothing brand.", at: B.clothing - 2 }, { t: "Tool after tool.", at: B.tool - 2 }, { t: "Buried.", at: B.buried, color: S.cold }], size: 74 },
+          { label: "From my notes and my GitHub", lines: [{ t: "A brand. A store.", at: B.clothing - 2 }, { t: "Channels. Games. Apps.", at: B.youtube - 2 }, { t: "20+ projects.", at: B.twenty - 4, color: S.gold }, { t: "Most, buried.", at: B.buried - 6, color: S.cold }], size: 64 },
           { lines: [{ t: "Big idea.", at: B.big }, { t: "Late nights.", at: B.late, color: S.muted }, { t: "Nothing to show.", at: B.nothing, color: S.cold }], size: 78 },
         ]}
       />
@@ -93,11 +100,12 @@ export const S4_Allowance: React.FC = () => {
       <Art>
         {/* lunch money → receipts */}
         <Shot from={0} to={B.never - 12}>
-          <Pop at={B.software - 6} out={B.skipped - 2} style={{ position: "absolute", left: 470, top: 70 }}>
-            <div style={{ width: 400, height: 250, borderRadius: 18, border: `2px dashed ${S.lineStrong}`, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 16 }}>
-              <Icon name="code" size={90} color={S.muted} stroke={1.3} />
-              <Mono size={22}>My software company</Mono>
-            </div>
+          <Pop at={B.software - 6} out={B.skipped - 2} style={{ position: "absolute", left: 440, top: 60 }}>
+            <Note title="Vision in my teen years" meta="Notion · early teens" width={440} size={30}>
+              <div style={{ color: S.muted }}>16 · Learn high income skill</div>
+              <div style={{ color: S.gold, fontWeight: 800 }}>18 · START EARNING MONEY</div>
+              <div style={{ color: S.muted }}>from the digital world</div>
+            </Note>
           </Pop>
           <Pop at={B.all - 4} style={{ position: "absolute", left: 30, top: 150 }}>
             <Card tone={skipped ? S.cold : S.line} style={{ width: 380, height: 400, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 22 }}>
@@ -161,23 +169,22 @@ export const S4_Allowance: React.FC = () => {
           </div>
         </Shot>
 
-        {/* the graveyard */}
+        {/* the wall: every project by its real name */}
         <Shot from={B.clothing - 10} to={B.big - 1} fade={5}>
-          <div style={{ position: "absolute", left: 20, right: 20, top: 540, height: 2, background: S.lineStrong }} />
-          {/* a back row appears when it sinks in how many there were */}
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <div key={i} style={{ position: "absolute", left: 90 + i * 130, top: 250, opacity: sunk * 0.3 }}>
-              <Icon name="tomb" size={110} color={S.dim} stroke={1.2} />
-            </div>
-          ))}
-          {STONES.map((st, i) => (
-            <Pop key={i} at={st.a - 2} from={0.7} y={40} style={{ position: "absolute", left: 20 + i * 172, top: 360 + sunk * 16 }}>
-              <div style={{ width: 170, display: "flex", flexDirection: "column", alignItems: "center", opacity: 1 - sunk * 0.4 }}>
-                <Icon name="tomb" size={180} color={i === 0 ? S.fg : S.muted} stroke={1.1} />
-                <Mono size={i === 0 ? 17 : 20} spacing="0.08em" color={i === 0 ? S.fg : S.muted} style={{ marginTop: 14, textTransform: "none" }}>{st.label}</Mono>
-              </div>
-            </Pop>
-          ))}
+          <div style={{ position: "absolute", left: 6, top: 30, width: 888, display: "grid", gridTemplateColumns: "repeat(4, 210px)", gap: 16 }}>
+            {PROJECTS.map((pr) => (
+              <Pop key={pr.name} at={pr.a - 2} from={0.7} dur={9}>
+                <div style={{ height: 98, padding: "10px 14px", borderRadius: 12, border: `1.5px solid ${pr.live ? alpha(S.gold, 0.7) : S.lineStrong}`, background: pr.live ? alpha(S.gold, 0.08) : S.surface, display: "flex", flexDirection: "column", justifyContent: "space-between", opacity: 1 - sunk * (pr.live ? 0.45 : 0.72) }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ width: 9, height: 9, borderRadius: "50%", background: pr.live ? S.gold : S.dim }} />
+                    <Mono size={12} color={pr.live ? S.gold : S.dim} spacing="0.14em">{pr.live ? "Launched" : "Built or tried"}</Mono>
+                  </div>
+                  <div style={{ fontFamily: SANS, fontWeight: 700, fontSize: pr.name.length > 20 ? 17 : pr.name.length > 15 ? 20 : 24, letterSpacing: "-0.02em", lineHeight: 1.1, color: S.fg }}>{pr.name}</div>
+                </div>
+              </Pop>
+            ))}
+          </div>
+          <Slam at={B.buried} x={450} y={350} text="BURIED" color={S.cold} size={96} rotate={-6} />
         </Shot>
 
         {/* the loop */}
@@ -189,6 +196,16 @@ export const S4_Allowance: React.FC = () => {
             })}
             {f >= B.nothing + 6 && <circle cx={from.x + (to.x - from.x) * k} cy={from.y + (to.y - from.y) * k} r={11} fill={S.cold} style={{ filter: `drop-shadow(0 0 12px ${S.cold})` }} />}
           </svg>
+          <Pop at={B.late - 4} style={{ position: "absolute", left: 290, top: 318 }}>
+            <Note title="Achievement" meta="Notion · Jun 2024" width={320} size={22}>
+              {["Work 110 hours a week", "Do handstand moves"].map((t) => (
+                <div key={t} style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  <span style={{ width: 18, height: 18, border: `2px solid ${S.muted}`, borderRadius: 4, flexShrink: 0 }} />
+                  {t}
+                </div>
+              ))}
+            </Note>
+          </Pop>
           {LOOP.map((n) => {
             const lit = f >= n.a;
             return (

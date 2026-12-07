@@ -1,105 +1,110 @@
 {
   "fps": 30,
-  "totalFrames": 7658,
+  "totalFrames": 8801,
   "scenes": {
     "dream": {
       "from": 0,
-      "duration": 575
+      "duration": 643
     },
     "kid": {
-      "from": 575,
-      "duration": 554
+      "from": 643,
+      "duration": 721
     },
     "peso": {
-      "from": 1129,
-      "duration": 668
+      "from": 1364,
+      "duration": 655
     },
     "lockdown": {
-      "from": 1797,
-      "duration": 961
+      "from": 2019,
+      "duration": 945
     },
     "allowance": {
-      "from": 2758,
-      "duration": 963
+      "from": 2964,
+      "duration": 1073
     },
     "turn": {
-      "from": 3721,
-      "duration": 1034
+      "from": 4037,
+      "duration": 1014
     },
     "army": {
-      "from": 4755,
-      "duration": 1389
+      "from": 5051,
+      "duration": 1994
     },
     "close": {
-      "from": 6144,
-      "duration": 1514
+      "from": 7045,
+      "duration": 1756
     }
   },
   "sections": [
     {
-      "name": "Dream",
+      "name": "Hook",
       "from": 0,
-      "to": 575
+      "to": 118
+    },
+    {
+      "name": "Dream",
+      "from": 118,
+      "to": 643
     },
     {
       "name": "New kid",
-      "from": 575,
-      "to": 1129
+      "from": 643,
+      "to": 1364
     },
     {
       "name": "First hustle",
-      "from": 1129,
-      "to": 1797
+      "from": 1364,
+      "to": 2019
     },
     {
       "name": "Lockdown build",
-      "from": 1797,
-      "to": 2443
+      "from": 2019,
+      "to": 2655
     },
     {
       "name": "The scam",
-      "from": 2443,
-      "to": 2758
+      "from": 2655,
+      "to": 2964
     },
     {
       "name": "Allowance years",
-      "from": 2758,
-      "to": 3721
+      "from": 2964,
+      "to": 4037
     },
     {
       "name": "The turn",
-      "from": 3721,
-      "to": 4347
+      "from": 4037,
+      "to": 4652
     },
     {
       "name": "Letting go",
-      "from": 4347,
-      "to": 4755
+      "from": 4652,
+      "to": 5051
     },
     {
       "name": "The army",
-      "from": 4755,
-      "to": 5568
+      "from": 5051,
+      "to": 6113
     },
     {
       "name": "The army is real",
-      "from": 5568,
-      "to": 5802
+      "from": 6113,
+      "to": 6338
     },
     {
       "name": "Possibility",
-      "from": 5802,
-      "to": 6144
+      "from": 6338,
+      "to": 7045
     },
     {
       "name": "Call me Z",
-      "from": 6144,
-      "to": 7115
+      "from": 7045,
+      "to": 8137
     },
     {
       "name": "The promise",
-      "from": 7115,
-      "to": 7658
+      "from": 8137,
+      "to": 8801
     }
   ],
   "vo": {
@@ -110,7 +115,7 @@
       "scene": "dream",
       "caption": true,
       "text": "When I was a kid, I kept having the same dream.",
-      "startFrame": 25,
+      "startFrame": 113,
       "speechStart": 5,
       "speechEnd": 90,
       "words": [
@@ -178,7 +183,7 @@
       "scene": "dream",
       "caption": true,
       "text": "I was the best version of myself.",
-      "startFrame": 127,
+      "startFrame": 213,
       "speechStart": 0,
       "speechEnd": 62,
       "words": [
@@ -226,7 +231,7 @@
       "scene": "dream",
       "caption": true,
       "text": "And there was a mark I kept seeing. Like something big was coming.",
-      "startFrame": 203,
+      "startFrame": 287,
       "speechStart": 0,
       "speechEnd": 134,
       "words": [
@@ -304,7 +309,7 @@
       "scene": "dream",
       "caption": true,
       "text": "Then I'd wake up. A kid. In a new city. Again.",
-      "startFrame": 361,
+      "startFrame": 442,
       "speechStart": 0,
       "speechEnd": 122,
       "words": [
@@ -372,7 +377,7 @@
       "scene": "kid",
       "caption": true,
       "text": "I was born in Saudi Arabia. Then Manila. Jolo, Sulu. Zamboanga City.",
-      "startFrame": 595,
+      "startFrame": 660,
       "speechStart": 0,
       "speechEnd": 159,
       "words": [
@@ -445,7 +450,7 @@
       "scene": "kid",
       "caption": true,
       "text": "Every move, I started over. New school. New faces. New rules everybody knew but me.",
-      "startFrame": 767,
+      "startFrame": 830,
       "speechStart": 0,
       "speechEnd": 186,
       "words": [
@@ -533,7 +538,7 @@
       "scene": "kid",
       "caption": true,
       "text": "I felt like an alien. Like everyone had the same map, and mine was different.",
-      "startFrame": 966,
+      "startFrame": 1027,
       "speechStart": 2,
       "speechEnd": 139,
       "words": [
@@ -614,6 +619,104 @@
         }
       ]
     },
+    "k4": {
+      "file": "audio/story/vo/k4.mp3",
+      "hash": "c820d1743a53ac41",
+      "tempo": 1.12,
+      "scene": "kid",
+      "caption": true,
+      "text": "My notes from back then say it plainly. Be friendly with everyone. And do your job alone.",
+      "startFrame": 1180,
+      "speechStart": 0,
+      "speechEnd": 163,
+      "words": [
+        {
+          "text": "My",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "notes",
+          "start": 9,
+          "end": 13
+        },
+        {
+          "text": "from",
+          "start": 15,
+          "end": 17
+        },
+        {
+          "text": "back",
+          "start": 19,
+          "end": 24
+        },
+        {
+          "text": "then",
+          "start": 26,
+          "end": 32
+        },
+        {
+          "text": "say",
+          "start": 34,
+          "end": 39
+        },
+        {
+          "text": "it",
+          "start": 41,
+          "end": 43
+        },
+        {
+          "text": "plainly.",
+          "start": 47,
+          "end": 58
+        },
+        {
+          "text": "Be",
+          "start": 73,
+          "end": 75
+        },
+        {
+          "text": "friendly",
+          "start": 79,
+          "end": 90
+        },
+        {
+          "text": "with",
+          "start": 92,
+          "end": 96
+        },
+        {
+          "text": "everyone.",
+          "start": 99,
+          "end": 114
+        },
+        {
+          "text": "And",
+          "start": 125,
+          "end": 129
+        },
+        {
+          "text": "do",
+          "start": 131,
+          "end": 133
+        },
+        {
+          "text": "your",
+          "start": 135,
+          "end": 139
+        },
+        {
+          "text": "job",
+          "start": 144,
+          "end": 148
+        },
+        {
+          "text": "alone.",
+          "start": 150,
+          "end": 163
+        }
+      ]
+    },
     "p1": {
       "file": "audio/story/vo/p1.mp3",
       "hash": "12383c2cbacbb6fa",
@@ -621,7 +724,7 @@
       "scene": "peso",
       "caption": true,
       "text": "My father is an engineer. My mother is a nurse. They worked abroad for years, then built a business back home in Jolo.",
-      "startFrame": 1149,
+      "startFrame": 1381,
       "speechStart": 0,
       "speechEnd": 204,
       "words": [
@@ -749,7 +852,7 @@
       "scene": "peso",
       "caption": true,
       "text": "I copied them the only way a kid can.",
-      "startFrame": 1363,
+      "startFrame": 1594,
       "speechStart": 0,
       "speechEnd": 75,
       "words": [
@@ -807,7 +910,7 @@
       "scene": "peso",
       "caption": true,
       "text": "I sold candy and toys in grade school. More toys in high school.",
-      "startFrame": 1443,
+      "startFrame": 1673,
       "speechStart": 4,
       "speechEnd": 111,
       "words": [
@@ -885,7 +988,7 @@
       "scene": "peso",
       "caption": true,
       "text": "I still remember holding money nobody gave me. I earned it.",
-      "startFrame": 1566,
+      "startFrame": 1794,
       "speechStart": 0,
       "speechEnd": 116,
       "words": [
@@ -953,7 +1056,7 @@
       "scene": "peso",
       "caption": true,
       "text": "I've been chasing that feeling ever since.",
-      "startFrame": 1694,
+      "startFrame": 1920,
       "speechStart": 0,
       "speechEnd": 77,
       "words": [
@@ -1001,7 +1104,7 @@
       "scene": "lockdown",
       "caption": true,
       "text": "Then the pandemic shut the world down. And I got a laptop.",
-      "startFrame": 1817,
+      "startFrame": 2036,
       "speechStart": 0,
       "speechEnd": 118,
       "words": [
@@ -1074,7 +1177,7 @@
       "scene": "lockdown",
       "caption": true,
       "text": "This was before ChatGPT. Nobody to ask. Just me and the error messages.",
-      "startFrame": 1945,
+      "startFrame": 2163,
       "speechStart": 0,
       "speechEnd": 154,
       "words": [
@@ -1152,7 +1255,7 @@
       "scene": "lockdown",
       "caption": true,
       "text": "I taught myself to code. Made games. Tried YouTube. 3D modeling. Music.",
-      "startFrame": 2104,
+      "startFrame": 2321,
       "speechStart": 4,
       "speechEnd": 144,
       "words": [
@@ -1225,7 +1328,7 @@
       "scene": "lockdown",
       "caption": true,
       "text": "I also wanted to get rich fast. So I put my allowance and my gift money into crypto.",
-      "startFrame": 2260,
+      "startFrame": 2475,
       "speechStart": 0,
       "speechEnd": 159,
       "words": [
@@ -1328,7 +1431,7 @@
       "scene": "lockdown",
       "caption": true,
       "text": "It was a scam. That lesson, I paid for.",
-      "startFrame": 2439,
+      "startFrame": 2651,
       "speechStart": 4,
       "speechEnd": 93,
       "words": [
@@ -1386,7 +1489,7 @@
       "scene": "lockdown",
       "caption": true,
       "text": "At school, I was the honor student. At night, I was failing at things nobody knew I was trying.",
-      "startFrame": 2548,
+      "startFrame": 2758,
       "speechStart": 0,
       "speechEnd": 184,
       "words": [
@@ -1494,7 +1597,7 @@
       "scene": "allowance",
       "caption": true,
       "text": "In senior high, I wanted to build software companies. All I had was lunch money.",
-      "startFrame": 2778,
+      "startFrame": 2981,
       "speechStart": 0,
       "speechEnd": 148,
       "words": [
@@ -1582,7 +1685,7 @@
       "scene": "allowance",
       "caption": true,
       "text": "So I skipped lunch. I bought domains. Tools. Subscriptions.",
-      "startFrame": 2936,
+      "startFrame": 3138,
       "speechStart": 0,
       "speechEnd": 120,
       "words": [
@@ -1640,7 +1743,7 @@
       "scene": "allowance",
       "caption": true,
       "text": "Most of it never launched.",
-      "startFrame": 3070,
+      "startFrame": 3270,
       "speechStart": 2,
       "speechEnd": 41,
       "words": [
@@ -1678,7 +1781,7 @@
       "scene": "allowance",
       "caption": true,
       "text": "In college, AI showed up. ChatGPT. Gemini. Claude. Now I could build as fast as I could think.",
-      "startFrame": 3125,
+      "startFrame": 3323,
       "speechStart": 0,
       "speechEnd": 221,
       "words": [
@@ -1781,7 +1884,7 @@
       "scene": "allowance",
       "caption": true,
       "text": "So I failed faster.",
-      "startFrame": 3359,
+      "startFrame": 3555,
       "speechStart": 0,
       "speechEnd": 47,
       "words": [
@@ -1809,14 +1912,14 @@
     },
     "a6": {
       "file": "audio/story/vo/a6.mp3",
-      "hash": "326d3722ca4b7c3f",
+      "hash": "44ed658069aa495a",
       "tempo": 1.12,
       "scene": "allowance",
       "caption": true,
-      "text": "A clothing brand. Tool after tool. Names I bought domains for, then buried.",
-      "startFrame": 3416,
+      "text": "A clothing brand. An ebook store. YouTube channels. Games. App after app. More than twenty projects. Most of them, buried.",
+      "startFrame": 3611,
       "speechStart": 0,
-      "speechEnd": 167,
+      "speechEnd": 294,
       "words": [
         {
           "text": "A",
@@ -1831,57 +1934,92 @@
         {
           "text": "brand.",
           "start": 17,
-          "end": 28
+          "end": 41
         },
         {
-          "text": "Tool",
-          "start": 45,
+          "text": "An",
+          "start": 44,
+          "end": 45
+        },
+        {
+          "text": "ebook",
+          "start": 47,
           "end": 56
         },
         {
-          "text": "after",
-          "start": 60,
-          "end": 66
-        },
-        {
-          "text": "tool.",
-          "start": 71,
+          "text": "store.",
+          "start": 58,
           "end": 81
         },
         {
-          "text": "Names",
-          "start": 101,
-          "end": 107
+          "text": "YouTube",
+          "start": 89,
+          "end": 92
         },
         {
-          "text": "I",
-          "start": 108,
-          "end": 109
+          "text": "channels.",
+          "start": 105,
+          "end": 118
         },
         {
-          "text": "bought",
-          "start": 111,
-          "end": 116
+          "text": "Games.",
+          "start": 136,
+          "end": 146
         },
         {
-          "text": "domains",
-          "start": 118,
-          "end": 129
+          "text": "App",
+          "start": 148,
+          "end": 156
         },
         {
-          "text": "for,",
-          "start": 131,
-          "end": 139
+          "text": "after",
+          "start": 159,
+          "end": 167
         },
         {
-          "text": "then",
-          "start": 151,
-          "end": 154
+          "text": "app.",
+          "start": 171,
+          "end": 189
+        },
+        {
+          "text": "More",
+          "start": 191,
+          "end": 195
+        },
+        {
+          "text": "than",
+          "start": 198,
+          "end": 201
+        },
+        {
+          "text": "twenty",
+          "start": 204,
+          "end": 212
+        },
+        {
+          "text": "projects.",
+          "start": 214,
+          "end": 242
+        },
+        {
+          "text": "Most",
+          "start": 246,
+          "end": 249
+        },
+        {
+          "text": "of",
+          "start": 251,
+          "end": 253
+        },
+        {
+          "text": "them,",
+          "start": 261,
+          "end": 270
         },
         {
           "text": "buried.",
-          "start": 157,
-          "end": 167
+          "start": 272,
+          "end": 294
         }
       ]
     },
@@ -1892,7 +2030,7 @@
       "scene": "allowance",
       "caption": true,
       "text": "Big idea. Late nights. Nothing to show.",
-      "startFrame": 3595,
+      "startFrame": 3915,
       "speechStart": 2,
       "speechEnd": 96,
       "words": [
@@ -1940,7 +2078,7 @@
       "scene": "turn",
       "caption": true,
       "text": "So I took freelance work. Real clients. Real deadlines. Money I earned by writing code.",
-      "startFrame": 3739,
+      "startFrame": 4052,
       "speechStart": 4,
       "speechEnd": 171,
       "words": [
@@ -2028,7 +2166,7 @@
       "scene": "turn",
       "caption": true,
       "text": "And I kept one idea alive. An AI library that could write any book you asked for.",
-      "startFrame": 3920,
+      "startFrame": 4232,
       "speechStart": 0,
       "speechEnd": 163,
       "words": [
@@ -2126,7 +2264,7 @@
       "scene": "turn",
       "caption": true,
       "text": "It took nine beginnings. Four names. Thirteen months. More than three thousand commits in a single April.",
-      "startFrame": 4093,
+      "startFrame": 4404,
       "speechStart": 0,
       "speechEnd": 214,
       "words": [
@@ -2224,7 +2362,7 @@
       "scene": "turn",
       "caption": true,
       "text": "This month, I let the library go.",
-      "startFrame": 4345,
+      "startFrame": 4650,
       "speechStart": 2,
       "speechEnd": 73,
       "words": [
@@ -2272,7 +2410,7 @@
       "scene": "turn",
       "caption": true,
       "text": "But what was hidden inside it survived. Keph. An AI that tells you the truth. It's live. Real people use it.",
-      "startFrame": 4440,
+      "startFrame": 4742,
       "speechStart": 0,
       "speechEnd": 234,
       "words": [
@@ -2390,7 +2528,7 @@
       "scene": "turn",
       "caption": true,
       "text": "I saw it before I built it.",
-      "startFrame": 4686,
+      "startFrame": 4986,
       "speechStart": 0,
       "speechEnd": 41,
       "words": [
@@ -2438,7 +2576,7 @@
       "scene": "army",
       "caption": true,
       "text": "Then I saw what AI agents can do. And I recognized it.",
-      "startFrame": 4777,
+      "startFrame": 5070,
       "speechStart": 0,
       "speechEnd": 111,
       "words": [
@@ -2506,14 +2644,14 @@
     },
     "r2": {
       "file": "audio/story/vo/r2.mp3",
-      "hash": "a836146c078a1f3b",
+      "hash": "41c5022e913c5f98",
       "tempo": 1.12,
       "scene": "army",
       "caption": true,
-      "text": "I grew up on strategy games. Company of Heroes, and many more. One general. A whole army. Every move on purpose.",
-      "startFrame": 4900,
+      "text": "I grew up on strategy games. Company of Heroes, and many more. I still have my build orders saved in my notes. One general. A whole army. Every move on purpose.",
+      "startFrame": 5191,
       "speechStart": 0,
-      "speechEnd": 255,
+      "speechEnd": 332,
       "words": [
         {
           "text": "I",
@@ -2537,32 +2675,32 @@
         },
         {
           "text": "strategy",
-          "start": 26,
-          "end": 32
+          "start": 21,
+          "end": 34
         },
         {
           "text": "games.",
-          "start": 34,
-          "end": 45
+          "start": 46,
+          "end": 58
         },
         {
           "text": "Company",
-          "start": 63,
+          "start": 65,
           "end": 69
         },
         {
           "text": "of",
-          "start": 70,
-          "end": 71
+          "start": 71,
+          "end": 73
         },
         {
           "text": "Heroes,",
-          "start": 73,
+          "start": 80,
           "end": 88
         },
         {
           "text": "and",
-          "start": 94,
+          "start": 90,
           "end": 96
         },
         {
@@ -2572,53 +2710,103 @@
         },
         {
           "text": "more.",
-          "start": 115,
-          "end": 126
+          "start": 105,
+          "end": 124
         },
         {
-          "text": "One",
+          "text": "I",
+          "start": 129,
+          "end": 130
+        },
+        {
+          "text": "still",
           "start": 131,
           "end": 135
         },
         {
-          "text": "general.",
+          "text": "have",
           "start": 137,
-          "end": 161
+          "end": 139
         },
         {
-          "text": "A",
-          "start": 164,
-          "end": 165
+          "text": "my",
+          "start": 141,
+          "end": 146
         },
         {
-          "text": "whole",
-          "start": 167,
-          "end": 176
+          "text": "build",
+          "start": 149,
+          "end": 152
         },
         {
-          "text": "army.",
-          "start": 178,
-          "end": 201
+          "text": "orders",
+          "start": 154,
+          "end": 163
         },
         {
-          "text": "Every",
-          "start": 208,
+          "text": "saved",
+          "start": 166,
+          "end": 169
+        },
+        {
+          "text": "in",
+          "start": 170,
+          "end": 171
+        },
+        {
+          "text": "my",
+          "start": 174,
+          "end": 178
+        },
+        {
+          "text": "notes.",
+          "start": 191,
+          "end": 204
+        },
+        {
+          "text": "One",
+          "start": 206,
           "end": 212
         },
         {
+          "text": "general.",
+          "start": 224,
+          "end": 236
+        },
+        {
+          "text": "A",
+          "start": 238,
+          "end": 242
+        },
+        {
+          "text": "whole",
+          "start": 244,
+          "end": 253
+        },
+        {
+          "text": "army.",
+          "start": 255,
+          "end": 279
+        },
+        {
+          "text": "Every",
+          "start": 281,
+          "end": 289
+        },
+        {
           "text": "move",
-          "start": 214,
-          "end": 223
+          "start": 291,
+          "end": 300
         },
         {
           "text": "on",
-          "start": 225,
-          "end": 229
+          "start": 302,
+          "end": 306
         },
         {
           "text": "purpose.",
-          "start": 242,
-          "end": 255
+          "start": 319,
+          "end": 332
         }
       ]
     },
@@ -2629,7 +2817,7 @@
       "scene": "army",
       "caption": true,
       "text": "That's what an agent is. A unit that takes an order and carries it out.",
-      "startFrame": 5165,
+      "startFrame": 5532,
       "speechStart": 0,
       "speechEnd": 124,
       "words": [
@@ -2717,7 +2905,7 @@
       "scene": "army",
       "caption": true,
       "text": "So I'm building Redfox Dynamics. It finds the companies worth talking to, studies each one, writes to them, and flags the replies that need a human.",
-      "startFrame": 5301,
+      "startFrame": 5666,
       "speechStart": 2,
       "speechEnd": 249,
       "words": [
@@ -2853,6 +3041,94 @@
         }
       ]
     },
+    "rf": {
+      "file": "audio/story/vo/rf.mp3",
+      "hash": "148e8f82e04bf24a",
+      "tempo": 1.12,
+      "scene": "army",
+      "caption": true,
+      "text": "I named it after the red fox. It doesn't guess. It listens, calculates, and dives.",
+      "startFrame": 5929,
+      "speechStart": 0,
+      "speechEnd": 169,
+      "words": [
+        {
+          "text": "I",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "text": "named",
+          "start": 4,
+          "end": 11
+        },
+        {
+          "text": "it",
+          "start": 12,
+          "end": 13
+        },
+        {
+          "text": "after",
+          "start": 15,
+          "end": 21
+        },
+        {
+          "text": "the",
+          "start": 22,
+          "end": 24
+        },
+        {
+          "text": "red",
+          "start": 26,
+          "end": 30
+        },
+        {
+          "text": "fox.",
+          "start": 32,
+          "end": 45
+        },
+        {
+          "text": "It",
+          "start": 57,
+          "end": 58
+        },
+        {
+          "text": "doesn't",
+          "start": 60,
+          "end": 66
+        },
+        {
+          "text": "guess.",
+          "start": 73,
+          "end": 79
+        },
+        {
+          "text": "It",
+          "start": 90,
+          "end": 92
+        },
+        {
+          "text": "listens,",
+          "start": 94,
+          "end": 107
+        },
+        {
+          "text": "calculates,",
+          "start": 116,
+          "end": 137
+        },
+        {
+          "text": "and",
+          "start": 141,
+          "end": 144
+        },
+        {
+          "text": "dives.",
+          "start": 146,
+          "end": 169
+        }
+      ]
+    },
     "r5": {
       "file": "audio/story/vo/r5.mp3",
       "hash": "311b8c24259946f4",
@@ -2860,7 +3136,7 @@
       "scene": "army",
       "caption": true,
       "text": "The mark from my dreams? It's the logo.",
-      "startFrame": 5568,
+      "startFrame": 6113,
       "speechStart": 0,
       "speechEnd": 69,
       "words": [
@@ -2913,7 +3189,7 @@
       "scene": "army",
       "caption": false,
       "text": "For the first time in my life, the army is real.",
-      "startFrame": 5659,
+      "startFrame": 6201,
       "speechStart": 2,
       "speechEnd": 103,
       "words": [
@@ -2976,14 +3252,14 @@
     },
     "r7": {
       "file": "audio/story/vo/r7.mp3",
-      "hash": "4d15b16d4bb11a98",
+      "hash": "cd40c51f70c3b478",
       "tempo": 1.12,
       "scene": "army",
       "caption": true,
-      "text": "And an AI sales rep is just the beginning. I want to grow this into a big company. Maybe deep tech. Robots. Drones. The possibilities are limitless.",
-      "startFrame": 5802,
+      "text": "And an AI sales rep is just the beginning. I want to grow this into a big company. I've already tinkered with the Internet of Things, drones, and robots. Maybe deep tech is next. The possibilities are limitless.",
+      "startFrame": 6338,
       "speechStart": 0,
-      "speechEnd": 298,
+      "speechEnd": 369,
       "words": [
         {
           "text": "And",
@@ -3002,7 +3278,7 @@
         },
         {
           "text": "sales",
-          "start": 21,
+          "start": 24,
           "end": 28
         },
         {
@@ -3012,113 +3288,321 @@
         },
         {
           "text": "is",
-          "start": 41,
-          "end": 45
+          "start": 40,
+          "end": 43
         },
         {
           "text": "just",
-          "start": 47,
+          "start": 45,
           "end": 51
         },
         {
           "text": "the",
-          "start": 54,
-          "end": 56
+          "start": 52,
+          "end": 54
         },
         {
           "text": "beginning.",
-          "start": 60,
-          "end": 81
+          "start": 56,
+          "end": 79
         },
         {
           "text": "I",
-          "start": 84,
-          "end": 85
+          "start": 81,
+          "end": 83
         },
         {
           "text": "want",
-          "start": 86,
-          "end": 88
+          "start": 84,
+          "end": 86
         },
         {
           "text": "to",
-          "start": 90,
-          "end": 92
+          "start": 88,
+          "end": 90
         },
         {
           "text": "grow",
-          "start": 95,
-          "end": 99
+          "start": 93,
+          "end": 96
         },
         {
           "text": "this",
-          "start": 101,
-          "end": 103
+          "start": 99,
+          "end": 101
         },
         {
           "text": "into",
-          "start": 105,
-          "end": 111
+          "start": 103,
+          "end": 109
         },
         {
           "text": "a",
-          "start": 118,
-          "end": 120
+          "start": 116,
+          "end": 118
         },
         {
           "text": "big",
-          "start": 122,
-          "end": 124
+          "start": 120,
+          "end": 122
         },
         {
           "text": "company.",
-          "start": 137,
-          "end": 150
+          "start": 135,
+          "end": 148
+        },
+        {
+          "text": "I've",
+          "start": 150,
+          "end": 152
+        },
+        {
+          "text": "already",
+          "start": 154,
+          "end": 163
+        },
+        {
+          "text": "tinkered",
+          "start": 164,
+          "end": 174
+        },
+        {
+          "text": "with",
+          "start": 176,
+          "end": 178
+        },
+        {
+          "text": "the",
+          "start": 179,
+          "end": 180
+        },
+        {
+          "text": "Internet",
+          "start": 182,
+          "end": 191
+        },
+        {
+          "text": "of",
+          "start": 193,
+          "end": 195
+        },
+        {
+          "text": "Things,",
+          "start": 197,
+          "end": 214
+        },
+        {
+          "text": "drones,",
+          "start": 216,
+          "end": 227
+        },
+        {
+          "text": "and",
+          "start": 229,
+          "end": 231
+        },
+        {
+          "text": "robots.",
+          "start": 234,
+          "end": 257
         },
         {
           "text": "Maybe",
-          "start": 152,
-          "end": 165
+          "start": 259,
+          "end": 268
         },
         {
           "text": "deep",
-          "start": 168,
-          "end": 171
+          "start": 270,
+          "end": 274
         },
         {
-          "text": "tech.",
-          "start": 180,
-          "end": 189
+          "text": "tech",
+          "start": 276,
+          "end": 281
         },
         {
-          "text": "Robots.",
-          "start": 191,
-          "end": 210
+          "text": "is",
+          "start": 283,
+          "end": 285
         },
         {
-          "text": "Drones.",
-          "start": 212,
-          "end": 236
+          "text": "next.",
+          "start": 287,
+          "end": 304
         },
         {
           "text": "The",
-          "start": 237,
-          "end": 238
+          "start": 307,
+          "end": 309
         },
         {
           "text": "possibilities",
-          "start": 240,
-          "end": 259
+          "start": 312,
+          "end": 330
         },
         {
           "text": "are",
-          "start": 261,
-          "end": 266
+          "start": 332,
+          "end": 339
         },
         {
           "text": "limitless.",
-          "start": 268,
-          "end": 298
+          "start": 343,
+          "end": 369
+        }
+      ]
+    },
+    "rb": {
+      "file": "audio/story/vo/rb.mp3",
+      "hash": "03a131d33a094fde",
+      "tempo": 1.12,
+      "scene": "army",
+      "caption": true,
+      "text": "People ask why I study biology, and not computer science. I taught myself to code. Biology is the next domain to explore. It's part of the bigger plan.",
+      "startFrame": 6726,
+      "speechStart": 0,
+      "speechEnd": 281,
+      "words": [
+        {
+          "text": "People",
+          "start": 0,
+          "end": 9
+        },
+        {
+          "text": "ask",
+          "start": 13,
+          "end": 17
+        },
+        {
+          "text": "why",
+          "start": 19,
+          "end": 21
+        },
+        {
+          "text": "I",
+          "start": 24,
+          "end": 26
+        },
+        {
+          "text": "study",
+          "start": 30,
+          "end": 34
+        },
+        {
+          "text": "biology,",
+          "start": 43,
+          "end": 51
+        },
+        {
+          "text": "and",
+          "start": 61,
+          "end": 64
+        },
+        {
+          "text": "not",
+          "start": 66,
+          "end": 71
+        },
+        {
+          "text": "computer",
+          "start": 76,
+          "end": 81
+        },
+        {
+          "text": "science.",
+          "start": 84,
+          "end": 96
+        },
+        {
+          "text": "I",
+          "start": 114,
+          "end": 116
+        },
+        {
+          "text": "taught",
+          "start": 117,
+          "end": 120
+        },
+        {
+          "text": "myself",
+          "start": 122,
+          "end": 131
+        },
+        {
+          "text": "to",
+          "start": 133,
+          "end": 135
+        },
+        {
+          "text": "code.",
+          "start": 139,
+          "end": 144
+        },
+        {
+          "text": "Biology",
+          "start": 157,
+          "end": 174
+        },
+        {
+          "text": "is",
+          "start": 176,
+          "end": 178
+        },
+        {
+          "text": "the",
+          "start": 180,
+          "end": 184
+        },
+        {
+          "text": "next",
+          "start": 186,
+          "end": 193
+        },
+        {
+          "text": "domain",
+          "start": 198,
+          "end": 204
+        },
+        {
+          "text": "to",
+          "start": 205,
+          "end": 206
+        },
+        {
+          "text": "explore.",
+          "start": 208,
+          "end": 231
+        },
+        {
+          "text": "It's",
+          "start": 234,
+          "end": 238
+        },
+        {
+          "text": "part",
+          "start": 240,
+          "end": 242
+        },
+        {
+          "text": "of",
+          "start": 243,
+          "end": 244
+        },
+        {
+          "text": "the",
+          "start": 246,
+          "end": 249
+        },
+        {
+          "text": "bigger",
+          "start": 251,
+          "end": 255
+        },
+        {
+          "text": "plan.",
+          "start": 257,
+          "end": 281
         }
       ]
     },
@@ -3129,7 +3613,7 @@
       "scene": "close",
       "caption": true,
       "text": "My full name is Mohammad Al-Ziyad M. Samsal. The initials spell M, A, Z, M, S.",
-      "startFrame": 6170,
+      "startFrame": 7067,
       "speechStart": 0,
       "speechEnd": 204,
       "words": [
@@ -3217,14 +3701,14 @@
     },
     "cn": {
       "file": "audio/story/vo/cn.mp3",
-      "hash": "59c53ac69615fd85",
+      "hash": "4d38cc6287a72a1e",
       "tempo": 1.12,
       "scene": "close",
       "caption": true,
-      "text": "People call me Sam. Mohammad. Ziyad. Maz. Yad.",
-      "startFrame": 6388,
+      "text": "People call me Sam. Mohammad. Al. Al-Ziyad. Ziyad. Maz. Yad. And one sweet name I'm keeping to myself.",
+      "startFrame": 7283,
       "speechStart": 0,
-      "speechEnd": 129,
+      "speechEnd": 274,
       "words": [
         {
           "text": "People",
@@ -3233,7 +3717,7 @@
         },
         {
           "text": "call",
-          "start": 12,
+          "start": 11,
           "end": 15
         },
         {
@@ -3252,19 +3736,69 @@
           "end": 62
         },
         {
+          "text": "Al.",
+          "start": 80,
+          "end": 86
+        },
+        {
+          "text": "Al-Ziyad.",
+          "start": 101,
+          "end": 120
+        },
+        {
           "text": "Ziyad.",
-          "start": 72,
-          "end": 84
+          "start": 132,
+          "end": 146
         },
         {
           "text": "Maz.",
-          "start": 95,
-          "end": 107
+          "start": 157,
+          "end": 169
         },
         {
           "text": "Yad.",
-          "start": 119,
-          "end": 129
+          "start": 179,
+          "end": 191
+        },
+        {
+          "text": "And",
+          "start": 204,
+          "end": 210
+        },
+        {
+          "text": "one",
+          "start": 214,
+          "end": 221
+        },
+        {
+          "text": "sweet",
+          "start": 225,
+          "end": 229
+        },
+        {
+          "text": "name",
+          "start": 231,
+          "end": 238
+        },
+        {
+          "text": "I'm",
+          "start": 240,
+          "end": 244
+        },
+        {
+          "text": "keeping",
+          "start": 246,
+          "end": 253
+        },
+        {
+          "text": "to",
+          "start": 255,
+          "end": 257
+        },
+        {
+          "text": "myself.",
+          "start": 260,
+          "end": 274
         }
       ]
     },
@@ -3275,7 +3809,7 @@
       "scene": "close",
       "caption": false,
       "text": "In the startup world, call me Z.",
-      "startFrame": 6535,
+      "startFrame": 7572,
       "speechStart": 2,
       "speechEnd": 62,
       "words": [
@@ -3323,7 +3857,7 @@
       "scene": "close",
       "caption": true,
       "text": "I'm nineteen. I turn twenty on December twentieth.",
-      "startFrame": 6619,
+      "startFrame": 7653,
       "speechStart": 0,
       "speechEnd": 86,
       "words": [
@@ -3376,7 +3910,7 @@
       "scene": "close",
       "caption": true,
       "text": "Born in Saudi Arabia. Raised across the Philippines. Next stop: Manila. Again.",
-      "startFrame": 6717,
+      "startFrame": 7749,
       "speechStart": 0,
       "speechEnd": 161,
       "words": [
@@ -3449,7 +3983,7 @@
       "scene": "close",
       "caption": true,
       "text": "I spent my whole life thinking I had the wrong map.",
-      "startFrame": 6896,
+      "startFrame": 7925,
       "speechStart": 0,
       "speechEnd": 97,
       "words": [
@@ -3517,7 +4051,7 @@
       "scene": "close",
       "caption": false,
       "text": "It wasn't wrong. It was mine.",
-      "startFrame": 7013,
+      "startFrame": 8039,
       "speechStart": 2,
       "speechEnd": 72,
       "words": [
@@ -3560,7 +4094,7 @@
       "scene": "close",
       "caption": true,
       "text": "Every failure built me for this moment.",
-      "startFrame": 7115,
+      "startFrame": 8137,
       "speechStart": 0,
       "speechEnd": 66,
       "words": [
@@ -3608,7 +4142,7 @@
       "scene": "close",
       "caption": true,
       "text": "I've seen too much to go back.",
-      "startFrame": 7195,
+      "startFrame": 8215,
       "speechStart": 0,
       "speechEnd": 49,
       "words": [
@@ -3656,7 +4190,7 @@
       "scene": "close",
       "caption": true,
       "text": "One thing is for sure. I won't give up on it. This is my calling.",
-      "startFrame": 7257,
+      "startFrame": 8274,
       "speechStart": 5,
       "speechEnd": 131,
       "words": [
@@ -3737,6 +4271,79 @@
         }
       ]
     },
+    "v4": {
+      "file": "audio/story/vo/v4.mp3",
+      "hash": "d5980bbef58848d9",
+      "tempo": 1.12,
+      "scene": "close",
+      "caption": true,
+      "text": "At seventeen, I had a page in my notes called my empire.",
+      "startFrame": 8424,
+      "speechStart": 0,
+      "speechEnd": 111,
+      "words": [
+        {
+          "text": "At",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "seventeen,",
+          "start": 6,
+          "end": 24
+        },
+        {
+          "text": "I",
+          "start": 32,
+          "end": 34
+        },
+        {
+          "text": "had",
+          "start": 36,
+          "end": 39
+        },
+        {
+          "text": "a",
+          "start": 41,
+          "end": 43
+        },
+        {
+          "text": "page",
+          "start": 47,
+          "end": 51
+        },
+        {
+          "text": "in",
+          "start": 52,
+          "end": 54
+        },
+        {
+          "text": "my",
+          "start": 56,
+          "end": 58
+        },
+        {
+          "text": "notes",
+          "start": 60,
+          "end": 69
+        },
+        {
+          "text": "called",
+          "start": 71,
+          "end": 81
+        },
+        {
+          "text": "my",
+          "start": 86,
+          "end": 92
+        },
+        {
+          "text": "empire.",
+          "start": 94,
+          "end": 111
+        }
+      ]
+    },
     "c7": {
       "file": "audio/story/vo/c7.mp3",
       "hash": "4124cec1c81f0ff1",
@@ -3744,7 +4351,7 @@
       "scene": "close",
       "caption": false,
       "text": "This is just the beginning of my little empire. I promise.",
-      "startFrame": 7416,
+      "startFrame": 8559,
       "speechStart": 2,
       "speechEnd": 118,
       "words": [
@@ -3945,73 +4552,78 @@
   },
   "music": {
     "file": "audio/story/music/bed.mp3",
-    "hash": "2b155dd5293c794f",
+    "hash": "0ba2ab3a99b68929",
     "mode": "composition_plan",
     "sections": [
       {
-        "name": "Dream",
+        "name": "Hook",
         "from": 0,
-        "to": 575
+        "to": 118
+      },
+      {
+        "name": "Dream",
+        "from": 118,
+        "to": 643
       },
       {
         "name": "New kid",
-        "from": 575,
-        "to": 1129
+        "from": 643,
+        "to": 1364
       },
       {
         "name": "First hustle",
-        "from": 1129,
-        "to": 1797
+        "from": 1364,
+        "to": 2019
       },
       {
         "name": "Lockdown build",
-        "from": 1797,
-        "to": 2443
+        "from": 2019,
+        "to": 2655
       },
       {
         "name": "The scam",
-        "from": 2443,
-        "to": 2758
+        "from": 2655,
+        "to": 2964
       },
       {
         "name": "Allowance years",
-        "from": 2758,
-        "to": 3721
+        "from": 2964,
+        "to": 4037
       },
       {
         "name": "The turn",
-        "from": 3721,
-        "to": 4347
+        "from": 4037,
+        "to": 4652
       },
       {
         "name": "Letting go",
-        "from": 4347,
-        "to": 4755
+        "from": 4652,
+        "to": 5051
       },
       {
         "name": "The army",
-        "from": 4755,
-        "to": 5568
+        "from": 5051,
+        "to": 6113
       },
       {
         "name": "The army is real",
-        "from": 5568,
-        "to": 5802
+        "from": 6113,
+        "to": 6338
       },
       {
         "name": "Possibility",
-        "from": 5802,
-        "to": 6144
+        "from": 6338,
+        "to": 7045
       },
       {
         "name": "Call me Z",
-        "from": 6144,
-        "to": 7115
+        "from": 7045,
+        "to": 8137
       },
       {
         "name": "The promise",
-        "from": 7115,
-        "to": 7658
+        "from": 8137,
+        "to": 8801
       }
     ]
   }

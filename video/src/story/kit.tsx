@@ -144,6 +144,27 @@ export const Copy: React.FC<{ pages: CopyPage[]; end: number }> = ({ pages, end 
   );
 };
 
+/**
+ * A page from Z's own notes, shown as a card: the page's title, where and when it is from, and the
+ * words themselves. Everything inside one of these is quoted from Z's Notion, not written for the film.
+ */
+export const Note: React.FC<{ title: string; meta: string; width?: number; size?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({
+  title,
+  meta,
+  width = 420,
+  size = 26,
+  style,
+  children,
+}) => (
+  <div style={{ width, background: "#14151B", border: `1.5px solid ${S.lineStrong}`, borderRadius: 14, padding: "18px 22px 20px", boxShadow: "0 18px 50px rgba(0,0,0,0.55)", ...style }}>
+    <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", columnGap: 16, rowGap: 4, marginBottom: 12, overflow: "hidden" }}>
+      <Mono size={Math.round(size * 0.58)} color={S.gold} spacing="0.12em">{title}</Mono>
+      <Mono size={Math.round(size * 0.5)} color={S.dim} spacing="0.1em">{meta}</Mono>
+    </div>
+    <div style={{ fontFamily: SANS, fontSize: size, fontWeight: 500, lineHeight: 1.36, letterSpacing: "-0.01em", color: S.fg }}>{children}</div>
+  </div>
+);
+
 /** Every scene sits on this: the film's dark ground, a quick fade from black, and a mood tint. */
 export const Ground: React.FC<{ duration: number; tint?: string; strength?: number; children: React.ReactNode }> = ({ duration, tint = S.cold, strength = 0.1, children }) => {
   const f = useCurrentFrame();
