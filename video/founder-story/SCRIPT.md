@@ -129,6 +129,30 @@ Built as an edit of the main film: the same pictures, re-timed to this narration
 
 ---
 
+## Public-safe 60-second cut (0:55)
+
+Made for posting (`ZShortSafe`, `ZShortSafeWide`; narration in `short-safe.spec.json`). Same story, with
+nothing that identifies Z beyond the name "Z".
+
+> When I was a kid, I kept having the same dream. I was the best version of myself. And there was a mark I kept seeing.
+> Real life was different. We moved from city to city. Always the new kid. Always the alien.
+> So I sold things. Candy and toys in grade school. I got hooked on earning my own money.
+> In lockdown I got a laptop and taught myself to code, before ChatGPT. I put my allowance into a crypto scam. I kept my honors.
+> In senior high I skipped lunch to buy domains. Most of what I built never launched.
+> I didn't stop. I freelanced. One idea took nine beginnings to ship. That's Keph.
+> Now AI agents exist. One person gives the orders. Software carries them out.
+> So I'm building Redfox Dynamics. The mark from my dreams is its logo.
+> I'm Z. This is just the beginning of my little empire. I promise.
+
+Left out of this cut: the full name and every nickname; age and birthday; country of birth, every city
+and the map; family; school; every Notion note; GitHub and LinkedIn handles; the client's country and
+the prospect count. Still in it: the name "Z", Z's voice, the story itself, and the public product names
+Keph and Redfox Dynamics with redfoxdynamics.tech.
+
+Scenes know they are in a public-safe cut through the `Safe` context in `src/story/kit.tsx`.
+
+---
+
 ## What Z asked for, and where it went
 
 | Z said | In the film |

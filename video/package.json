@@ -25,7 +25,11 @@
     "short:master": "node scripts/master.mjs z-short-9x16.mp4 z-short-16x9.mp4",
     "short:release": "npm run short:render && npm run short:master",
     "story:sections": "node scripts/render-sections.mjs",
-    "story:plates": "node scripts/extract-plates.mjs"
+    "story:plates": "node scripts/extract-plates.mjs",
+    "safe:audio": "node scripts/generate-story-audio.mjs --cut=short-safe",
+    "safe:render": "remotion render ZShortSafe out/z-public-9x16.mp4 && remotion render ZShortSafeWide out/z-public-16x9.mp4",
+    "safe:master": "node scripts/master.mjs z-public-9x16.mp4 z-public-16x9.mp4",
+    "safe:release": "npm run safe:render && npm run safe:master"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",

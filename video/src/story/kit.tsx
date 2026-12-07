@@ -145,6 +145,13 @@ export const Copy: React.FC<{ pages: CopyPage[]; end: number }> = ({ pages, end 
 };
 
 /**
+ * Public-safe mode. When on, nothing that identifies Z beyond the name "Z" is drawn: no private notes,
+ * no account handles, no client details. Cuts made for posting wrap themselves in <Safe.Provider value>.
+ */
+export const Safe = React.createContext(false);
+export const useSafe = () => React.useContext(Safe);
+
+/**
  * A page from Z's own notes, shown as a card: the page's title, where and when it is from, and the
  * words themselves. Everything inside one of these is quoted from Z's Notion, not written for the film.
  */
@@ -155,7 +162,10 @@ export const Note: React.FC<{ title: string; meta: string; width?: number; size?
   size = 26,
   style,
   children,
-}) => (
+}) => {
+  // Private notes never appear in a public-safe cut.
+  if (useSafe()) return null;
+  return (
   <div style={{ width, background: "#14151B", border: `1.5px solid ${S.lineStrong}`, borderRadius: 14, padding: "18px 22px 20px", boxShadow: "0 18px 50px rgba(0,0,0,0.55)", ...style }}>
     <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", columnGap: 16, rowGap: 4, marginBottom: 12, overflow: "hidden" }}>
       <Mono size={Math.round(size * 0.58)} color={S.gold} spacing="0.12em">{title}</Mono>
@@ -163,7 +173,8 @@ export const Note: React.FC<{ title: string; meta: string; width?: number; size?
     </div>
     <div style={{ fontFamily: SANS, fontSize: size, fontWeight: 500, lineHeight: 1.36, letterSpacing: "-0.01em", color: S.fg }}>{children}</div>
   </div>
-);
+  );
+};
 
 /** Every scene sits on this: the film's dark ground, a quick fade from black, and a mood tint. */
 export const Ground: React.FC<{ duration: number; tint?: string; strength?: number; children: React.ReactNode }> = ({ duration, tint = S.cold, strength = 0.1, children }) => {

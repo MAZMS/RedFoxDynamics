@@ -9,7 +9,7 @@ import { MapCard } from "../components/MapCard";
 import { Plate } from "../components/Plate";
 import { RouteMap, mix, views } from "../components/RouteMap";
 import { Icon } from "../icons";
-import { Copy, Ground, Mono, Note, Pop, Shot, useStage } from "../kit";
+import { Copy, Ground, Mono, Note, Pop, Shot, useSafe, useStage } from "../kit";
 import { S } from "../theme";
 import { SCENES, at, endOf } from "../timeline";
 import { Figure } from "./S0_Dream";
@@ -82,6 +82,7 @@ const STEPS = ["Scammed", "Never launched", "Buried", "Let it go", "Nine restart
 export const S7_Close: React.FC = () => {
   const f = useCurrentFrame();
   const { vertical, width } = useStage();
+  const safe = useSafe();
   const cx = width / 2;
   const V = views(vertical);
   const zoom = lerp(f, [B.raised - 2, B.raised + 26], [0, 1], EASE_IN_OUT);
@@ -284,7 +285,7 @@ export const S7_Close: React.FC = () => {
             <FoxMark height={38} strokeWidth={7} />
             <div style={{ fontFamily: MONO, fontSize: vertical ? 34 : 28, letterSpacing: "0.08em", color: S.fg }}>redfoxdynamics.tech</div>
           </div>
-          <Mono size={vertical ? 21 : 18} spacing="0.14em" style={{ textTransform: "none" }}>github.com/MAZMS · linkedin.com/in/mazms</Mono>
+          {!safe && <Mono size={vertical ? 21 : 18} spacing="0.14em" style={{ textTransform: "none" }}>github.com/MAZMS · linkedin.com/in/mazms</Mono>}
         </Pop>
         <AbsoluteFill style={{ background: "#000", opacity: lerp(f, [D - 26, D - 2], [0, 1]) }} />
       </Shot>

@@ -3,7 +3,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { RedfoxLaunch } from "./Composition";
 import { FPS, TOTAL_FRAMES } from "./timeline";
-import { SHORT_FRAMES, ZShort } from "./story/Short";
+import { SHORT_FRAMES, SHORT_SAFE_FRAMES, ZShort, ZShortSafe } from "./story/Short";
 import { ZStory } from "./story/Story";
 import { TOTAL_FRAMES as STORY_FRAMES } from "./story/timeline";
 
@@ -19,5 +19,8 @@ export const RemotionRoot: React.FC = () => (
     {/* The 60-second cut: an edit of the main film to its own narration */}
     <Composition id="ZShort" component={ZShort} durationInFrames={SHORT_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ZShortWide" component={ZShort} durationInFrames={SHORT_FRAMES} fps={FPS} width={1920} height={1080} />
+    {/* The public-safe 60-second cut: no places, age, private notes, handles or client details */}
+    <Composition id="ZShortSafe" component={ZShortSafe} durationInFrames={SHORT_SAFE_FRAMES} fps={FPS} width={1080} height={1920} />
+    <Composition id="ZShortSafeWide" component={ZShortSafe} durationInFrames={SHORT_SAFE_FRAMES} fps={FPS} width={1920} height={1080} />
   </>
 );

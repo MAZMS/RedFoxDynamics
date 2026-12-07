@@ -5,7 +5,7 @@ import { alpha } from "../../theme";
 import { EASE, lerp } from "../../components/anim";
 import gh from "../github.json";
 import { Icon } from "../icons";
-import { Art, Card, Copy, Ground, Mono, Pop, Shot, Slam } from "../kit";
+import { Art, Card, Copy, Ground, Mono, Pop, Shot, Slam, useSafe } from "../kit";
 import { S } from "../theme";
 import { SCENES, at } from "../timeline";
 
@@ -89,6 +89,7 @@ const STATS: { n: number; label: string; a: number }[] = [
 /** 05. The turn: real paid work, one idea rebuilt nine times, the library let go, and what survived it. */
 export const S5_Turn: React.FC = () => {
   const f = useCurrentFrame();
+  const safe = useSafe();
   const typed = "A book that does not exist yet".slice(0, Math.max(0, Math.floor((f - (B.book - 26)) * 1.1)));
   const dreamy = lerp(f, [B.saw - 6, B.saw + 12], [0, 1]);
 
@@ -113,9 +114,9 @@ export const S5_Turn: React.FC = () => {
             <Card style={{ width: 580, height: 600, padding: 40 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 54, letterSpacing: "-0.03em" }}>Invoice</div>
-                <Mono size={20}>Client · Australia</Mono>
+                <Mono size={20}>{safe ? "Client work" : "Client · Australia"}</Mono>
               </div>
-              {[{ t: "Full-stack web build", a: B.clients }, { t: "1,205 B2B prospects delivered", a: B.deadlines }].map((r) => (
+              {[{ t: "Full-stack web build", a: B.clients }, { t: safe ? "B2B lead generation" : "1,205 B2B prospects delivered", a: B.deadlines }].map((r) => (
                 <div key={r.t} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "30px 0", borderBottom: `1.5px solid ${S.line}`, marginTop: 14, opacity: f >= r.a - 2 ? 1 : 0.2 }}>
                   <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 29, whiteSpace: "nowrap" }}>{r.t}</div>
                   <Icon name="check" size={38} color={S.ok} stroke={2.6} />
@@ -163,7 +164,7 @@ export const S5_Turn: React.FC = () => {
           <Pop at={B.nine - 8} style={{ position: "absolute", left: 10, top: 196 }}>
             <Card style={{ width: 880, height: 484, padding: "24px 26px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                <Mono size={20} color={S.gold}>GitHub · MAZMS</Mono>
+                <Mono size={20} color={S.gold}>{safe ? "GitHub" : "GitHub · MAZMS"}</Mono>
                 <Mono size={17}>Dec 2025 – Dec 2026</Mono>
               </div>
               <svg width={WEEKS * 15} height={7 * 15} style={{ display: "block", marginTop: 22 }}>

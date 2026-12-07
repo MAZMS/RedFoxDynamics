@@ -161,6 +161,10 @@ edit of the main film. `src/story/Short.tsx` holds an edit list where each entry
 main-film scene, re-timed so the beat lands on the word that names it. Sound effects, shakes and flashes
 follow their pictures across. Change a scene in the main film and the short picks it up.
 
+`ZShortSafe` and `ZShortSafeWide` are the public-safe version of the short, for posting: no places, age,
+private notes, account handles or client details. Narration: `founder-story/short-safe.spec.json`;
+`npm run safe:audio`, `npm run safe:release` → `out/final/z-public-*.mp4`.
+
 ```bash
 npm run short:audio                  # the short's narration (add -- --music to re-compose its score)
 npm run short:release                # render both formats and master them → out/final/z-short-*.mp4
