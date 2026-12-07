@@ -1,10 +1,11 @@
 import React from "react";
-import { AbsoluteFill, random, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Img, random, staticFile, useCurrentFrame } from "remotion";
 import { MONO, SANS } from "../../fonts";
 import { alpha } from "../../theme";
 import { EASE, EASE_IN_OUT, lerp } from "../../components/anim";
 import { FoxMark } from "../../components/FoxMark";
-import { Icon } from "../icons";
+import { Plate } from "../components/Plate";
+import { Icon, type IconName } from "../icons";
 import { Ground, Mono, Pop, useStage } from "../kit";
 import { S } from "../theme";
 import { SCENES, at } from "../timeline";
@@ -15,6 +16,9 @@ const D = SCENES.army.duration;
 const B = {
   agents: at("r1", "agents"),
   recognized: at("r1", "recognized"),
+  strategy: at("r2", "strategy"),
+  company: at("r2", "Company"),
+  many: at("r2", "many"),
   general: at("r2", "general"),
   army: at("r2", "army"),
   every: at("r2", "Every"),
@@ -35,7 +39,25 @@ const B = {
   theArmy: at("r6", "the", 1),
   is: at("r6", "is"),
   real: at("r6", "real"),
+  next: at("r7"),
+  sales: at("r7", "sales"),
+  big: at("r7", "big"),
+  deep: at("r7", "deep"),
+  robots: at("r7", "Robots"),
+  drones: at("r7", "Drones"),
+  limitless: at("r7", "limitless"),
 };
+
+/** Other strategy games Z names: Advance Wars from Z's own LinkedIn post, the rest from Z's profile. */
+const GAMES = ["Advance Wars", "Civilization VI", "Beyond All Reason", "and many more"];
+
+/** What Redfox could become. Only the first is real today; the rest are Z's maybes, and are shown as such. */
+const NEXT: { title: string; icon: IconName; at: number; live?: boolean }[] = [
+  { title: "AI sales rep", icon: "mail", at: B.sales, live: true },
+  { title: "Deep tech", icon: "chip", at: B.deep },
+  { title: "Robots", icon: "robot", at: B.robots },
+  { title: "Drones", icon: "drone", at: B.drones },
+];
 
 /** The four steps of the real Redfox pipeline, one squad each. */
 const SQUADS = [
@@ -52,8 +74,9 @@ const FOCUS = 4; // the unit the camera pushes in on
 const mixP = (a: [number, number], b: [number, number], t: number): [number, number] => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 
 /**
- * 06. The payoff. Agents are scattered dots until Z recognizes the shape: a general's map. One unit
- * takes an order; the four squads become Redfox's pipeline; the mark from the dream lands as the logo.
+ * 06. The payoff. Agents are scattered dots until Z recognizes the shape: a general's map, from the
+ * strategy games Z grew up on. One unit takes an order; the four squads become Redfox's pipeline; the
+ * mark from the dream lands as the logo. Then what it could become.
  */
 export const S6_Army: React.FC = () => {
   const f = useCurrentFrame();
@@ -66,7 +89,10 @@ export const S6_Army: React.FC = () => {
   const form = lerp(f, [B.recognized, B.recognized + 16], [0, 1], EASE);
   const move = lerp(f, [B.every, B.purpose + 14], [0, 1], EASE_IN_OUT);
   const zoom = lerp(f, [B.agent - 8, B.unit], [0, 1], EASE) - lerp(f, [B.redfox - 20, B.redfox - 4], [0, 1], EASE);
-  const finale = f >= B.first - 4;
+  const armed = f >= B.first - 4;
+  const finale = armed && f < B.next - 4;
+  const shelf = lerp(f, [B.strategy - 8, B.strategy + 2], [0, 1]) - lerp(f, [B.general - 12, B.general - 2], [0, 1]);
+  const board = lerp(f, [B.next - 12, B.next + 2], [0, 1]);
 
   const units = Array.from({ length: 12 }, (_, i) => {
     const j = Math.floor(i / 3);
@@ -90,7 +116,9 @@ export const S6_Army: React.FC = () => {
 
   return (
     <Ground duration={D} tint={f >= B.redfox ? S.fox : S.gold} strength={finale ? 0.16 : 0.09}>
-      <AbsoluteFill style={{ transform: `scale(${1 + zoom * 1.15})`, transformOrigin: `${focus[0]}px ${focus[1]}px` }}>
+      <Plate name="wartable" from={B.recognized} to={B.agent - 8} opacity={0.4} rate={0.5} />
+      <Plate name="hangar" from={B.deep - 14} to={D} opacity={0.42} rate={0.5} />
+      <AbsoluteFill style={{ transform: `scale(${1 + zoom * 1.15})`, transformOrigin: `${focus[0]}px ${focus[1]}px`, opacity: (1 - 0.55 * shelf) * (1 - 0.8 * board) }}>
         {/* terrain: contour lines, only once the map is recognized */}
         <svg width={width} height={height} style={{ position: "absolute", inset: 0, opacity: form * 0.9 }} fill="none">
           {[0, 1, 2, 3, 4].map((i) => {
@@ -113,7 +141,7 @@ export const S6_Army: React.FC = () => {
             return d > 0 ? <line key={un.i} x1={a[0]} y1={a[1]} x2={a[0] + (b[0] - a[0]) * d} y2={a[1] + (b[1] - a[1]) * d} stroke={alpha(un.fox ? S.fox : S.gold, 0.35)} strokeWidth={1.5} strokeDasharray="5 9" /> : null;
           })}
           {/* chain of command, lit for the finale */}
-          {finale &&
+          {armed &&
             units.map((un) => {
               const d = lerp(f, [B.theArmy + un.i, B.theArmy + 12 + un.i], [0, 1], EASE);
               return <line key={`c${un.i}`} x1={cmd[0]} y1={cmd[1]} x2={cmd[0] + (un.p[0] - cmd[0]) * d} y2={cmd[1] + (un.p[1] - cmd[1]) * d} stroke={S.fox} strokeWidth={2} opacity={0.5} style={{ filter: `drop-shadow(0 0 6px ${S.fox})` }} />;
@@ -170,13 +198,33 @@ export const S6_Army: React.FC = () => {
         {/* the general */}
         <Pop at={B.recognized + 10} from={0.5} style={{ position: "absolute", left: cmd[0], top: cmd[1], transform: "translate(-50%, -50%)" }}>
           <div style={{ width: 84, height: 84, borderRadius: "50%", border: `2.5px solid ${f >= B.redfox ? S.fox : S.gold}`, background: S.bg, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 ${24 + 30 * lerp(f, [B.general, B.general + 5, B.general + 16], [0, 1, 0])}px ${alpha(f >= B.redfox ? S.fox : S.gold, 0.6)}`, transform: `scale(${1 + 0.25 * lerp(f, [B.general, B.general + 5, B.general + 16], [0, 1, 0])})` }}>
-            {finale ? <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 46, color: S.gold, lineHeight: 1 }}>Z</div> : <Icon name="star" size={44} color={S.gold} stroke={1.8} />}
+            {armed ? <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 46, color: S.gold, lineHeight: 1 }}>Z</div> : <Icon name="star" size={44} color={S.gold} stroke={1.8} />}
           </div>
         </Pop>
         {f >= B.general && f < B.agent - 8 && (
           <Mono size={20} color={S.gold} style={{ position: "absolute", left: cmd[0] + 62, top: cmd[1] - 12, opacity: lerp(f, [B.general, B.general + 6], [0, 1]) }}>One general</Mono>
         )}
       </AbsoluteFill>
+
+      {/* the games */}
+      {shelf > 0 && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: R.y + R.h * 0.1, display: "flex", flexDirection: "column", alignItems: "center", gap: 26, opacity: shelf }}>
+          <Mono size={vertical ? 24 : 22}>The games I grew up on</Mono>
+          <Pop at={B.company - 6} from={0.8}>
+            {/* Company of Heroes logo: property of its publisher, shown to name the game Z plays. */}
+            <div style={{ position: "relative", width: 620, height: 190, overflow: "hidden" }}>
+              <Img src={staticFile("story/coh-logo.png")} style={{ position: "absolute", left: 0, top: -76, width: 620, filter: "invert(1) brightness(1.35) contrast(1.05)" }} />
+            </div>
+          </Pop>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 14, maxWidth: vertical ? 920 : 1300 }}>
+            {GAMES.map((game, i) => (
+              <Pop key={game} at={B.many - 6 + i * 4}>
+                <Mono size={vertical ? 24 : 22} color={i === GAMES.length - 1 ? S.gold : S.fg} style={{ padding: "12px 18px", border: `1.5px solid ${i === GAMES.length - 1 ? alpha(S.gold, 0.6) : S.lineStrong}`, borderRadius: 10, background: alpha(S.bg, 0.7) }}>{game}</Mono>
+              </Pop>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Redfox Dynamics, and the mark from the dream */}
       {f >= B.redfox - 4 && lockupO > 0 && (
@@ -196,7 +244,7 @@ export const S6_Army: React.FC = () => {
 
       {/* the line the whole film was heading for */}
       {finale && (
-        <div style={{ position: "absolute", left: 0, right: 0, top: lock[1], transform: "translateY(-50%)", textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 170 : 190, lineHeight: 0.95, letterSpacing: "-0.05em", textTransform: "uppercase" }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: lock[1], transform: "translateY(-50%)", textAlign: "center", fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 170 : 190, lineHeight: 0.95, letterSpacing: "-0.05em", textTransform: "uppercase", opacity: lerp(f, [B.next - 14, B.next - 5], [1, 0]) }}>
           {[
             { t: "The army", a: B.theArmy, c: S.fg as string, br: vertical },
             { t: "is", a: B.is, c: S.fg as string, br: false },
@@ -210,6 +258,43 @@ export const S6_Army: React.FC = () => {
               </React.Fragment>
             );
           })}
+        </div>
+      )}
+
+      {/* what it could become */}
+      {f >= B.next - 10 && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: lock[1] - (vertical ? 400 : 250), display: "flex", flexDirection: "column", alignItems: "center", opacity: board }}>
+          <div style={{ display: "flex", gap: 18, marginBottom: 26, maskImage: "linear-gradient(90deg, transparent, black 30%, black 70%, transparent)", WebkitMaskImage: "linear-gradient(90deg, transparent, black 30%, black 70%, transparent)" }}>
+            {Array.from({ length: vertical ? 9 : 15 }, (_, i) => (
+              <div key={i} style={{ width: 84, height: 84, borderRadius: 14, border: `2px dashed ${f >= B.limitless ? alpha(S.gold, 0.8) : S.lineStrong}`, opacity: lerp(f, [B.big - 4 + i, B.big + 8 + i], [0, 0.55]) + 0.45 * lerp(f, [B.limitless, B.limitless + 10], [0, 1]), transform: `scale(${1 + 0.08 * lerp(f, [B.limitless, B.limitless + 6, B.limitless + 18], [0, 1, 0])})` }} />
+            ))}
+          </div>
+          <Mono size={vertical ? 24 : 22} color={S.fg} style={{ marginBottom: 22 }}>What this could become</Mono>
+          <div style={{ display: "grid", gridTemplateColumns: vertical ? "repeat(2, 430px)" : "repeat(4, 330px)", gap: 22 }}>
+            {NEXT.map((n, i) => {
+              const lit = f >= n.at - 2;
+              const tone = n.live ? S.fox : S.gold;
+              return (
+                <Pop key={n.title} at={n.live ? B.next - 4 : n.at - 6} from={0.85}>
+                  <div style={{ height: vertical ? 270 : 290, padding: 26, borderRadius: 18, border: n.live ? `2px solid ${S.fox}` : `2px dashed ${lit ? alpha(S.gold, 0.7) : S.lineStrong}`, background: alpha(n.live ? S.fox : S.bg, n.live ? 0.12 : 0.72), boxShadow: n.live && lit ? `0 0 44px ${alpha(S.fox, 0.3)}` : undefined, display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <Mono size={18} color={n.live ? S.fox : S.muted}>{n.live ? "Mission 01" : "Maybe"}</Mono>
+                      {n.live ? (
+                        <div style={{ display: "flex", alignItems: "center", gap: 8, opacity: lit ? 1 : 0 }}>
+                          <span style={{ width: 11, height: 11, borderRadius: "50%", background: S.fox, boxShadow: `0 0 10px ${S.fox}` }} />
+                          <Mono size={17} color={S.fox}>Live</Mono>
+                        </div>
+                      ) : (
+                        <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 30, color: lit ? S.gold : S.dim, lineHeight: 1 }}>?</div>
+                      )}
+                    </div>
+                    <Icon name={n.icon} size={vertical ? 86 : 92} color={lit ? tone : S.dim} stroke={1.3} style={{ transform: `scale(${1 + 0.12 * lerp(f, [n.at - 2, n.at + 4, n.at + 12], [0, 1, 0])})` }} />
+                    <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 40, letterSpacing: "-0.03em", color: lit ? S.fg : S.muted }}>{n.title}</div>
+                  </div>
+                </Pop>
+              );
+            })}
+          </div>
         </div>
       )}
     </Ground>

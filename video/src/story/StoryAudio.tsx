@@ -3,7 +3,7 @@ import { Audio } from "@remotion/media";
 import { interpolate, staticFile, useCurrentFrame } from "remotion";
 import manifest from "./manifest.json";
 import { S } from "./theme";
-import { SCENES, TOTAL_FRAMES, VO, g } from "./timeline";
+import { TOTAL_FRAMES, VO, g } from "./timeline";
 
 /*
  * AUDIO MAP — all frames are GLOBAL @ 30fps, read from the narration's word timestamps (timeline.ts).
@@ -35,6 +35,8 @@ const T = {
   real: g("r6", "real"),
   z: g("c2", "Z"),
   mine: g("c6", "mine"),
+  next: g("r7"),
+  calling: g("v3", "This"),
 };
 
 export const HITS: Hit[] = [
@@ -52,8 +54,8 @@ export const HITS: Hit[] = [
   // ── 01 THE NEW KID ────────────────────────────────────────────────
   { at: g("k1", "Saudi"), id: "ping", volume: 0.35 },
   { at: g("k1", "Saudi") + 16, id: "whoosh", volume: 0.25 },
-  ...many("ping", 0.35, [g("k1", "Manila") + 2, g("k1", "Davao") + 8, g("k1", "Jolo") + 8, g("k1", "Zamboanga") + 8]),
-  ...many("click", 0.4, [g("k2", "Every"), g("k2", "Every") + 7, g("k2", "Every") + 14, g("k2", "over")]),
+  ...many("ping", 0.35, [g("k1", "Manila") + 2, g("k1", "Jolo") + 8, g("k1", "Zamboanga") + 8]),
+  ...many("click", 0.4, [g("k2", "Every"), g("k2", "Every") + 9, g("k2", "over")]),
   ...many("tick", 0.3, [g("k2", "school") - 5, g("k2", "faces") - 5, g("k2", "rules") - 5]),
   { at: g("k3", "alien"), id: "glitch", volume: 0.16 },
   { at: g("k3", "mine"), id: "shimmer", volume: 0.3 },
@@ -114,6 +116,9 @@ export const HITS: Hit[] = [
   ...many("blip", 0.25, every(6, g("r1", "agents") - 14, 4)),
   { at: g("r1", "recognized"), id: "whoosh", volume: 0.3 },
   { at: g("r1", "recognized") + 14, id: "lock", volume: 0.5 },
+  { at: g("r2", "strategy") - 6, id: "whoosh", volume: 0.3 },
+  { at: g("r2", "Company") - 6, id: "stamp", volume: 0.4 },
+  ...many("tick", 0.25, every(4, g("r2", "many") - 6, 4)),
   { at: g("r2", "general"), id: "ping", volume: 0.4 },
   ...many("load", 0.35, every(4, g("r2", "army"), 3)),
   { at: g("r2", "Every"), id: "launch", volume: 0.35 },
@@ -132,10 +137,14 @@ export const HITS: Hit[] = [
   { at: g("r6", "is"), id: "impact", volume: 0.4 },
   { at: T.real, id: "boom", volume: 0.6 },
   { at: T.real, id: "shockwave", volume: 0.5 },
+  { at: T.next - 10, id: "whoosh", volume: 0.3 },
+  { at: g("r7", "sales"), id: "confirm", volume: 0.4 },
+  ...many("load", 0.4, [g("r7", "deep") - 6, g("r7", "Robots") - 6, g("r7", "Drones") - 6]),
+  { at: g("r7", "limitless"), id: "shimmer", volume: 0.4 },
   // ── 07 Z ──────────────────────────────────────────────────────────
   ...many("click", 0.25, [g("c1", "Mohammad"), g("c1", "Al-Ziyad"), g("c1", "M", 0), g("c1", "Samsal")]),
   ...many("load", 0.4, [g("c1", "M", 1), g("c1", "A"), g("c1", "Z"), g("c1", "M", 2), g("c1", "S")]),
-  { at: g("c1", "Maz"), id: "tick", volume: 0.3 },
+  ...many("load", 0.35, [g("cn", "Sam"), g("cn", "Mohammad"), g("cn", "Ziyad"), g("cn", "Maz"), g("cn", "Yad")]),
   { at: T.z, id: "boom", volume: 0.55 },
   { at: T.z, id: "shockwave", volume: 0.5 },
   { at: g("c3", "nineteen"), id: "click", volume: 0.3 },
@@ -147,7 +156,12 @@ export const HITS: Hit[] = [
   { at: g("c6", "wasn't"), id: "tick", volume: 0.3 },
   { at: T.mine, id: "hit", volume: 0.5 },
   { at: T.mine, id: "shimmer", volume: 0.4 },
+  ...many("tick", 0.3, every(5, g("v1") - 4, 8)),
+  { at: g("v2", "back"), id: "powerdown", volume: 0.3 },
+  { at: g("v3", "won't"), id: "impact", volume: 0.45 },
+  { at: T.calling, id: "hit", volume: 0.45 },
   { at: g("c7", "beginning") - 4, id: "shimmer", volume: 0.35 },
+  { at: g("c7", "promise") - 4, id: "bell", volume: 0.4 },
 ];
 
 /** Camera shakes on the hardest beats. */
@@ -162,6 +176,7 @@ export const SHAKES: { at: number; amp: number; dur: number }[] = [
   { at: T.real, amp: 18, dur: 16 },
   { at: T.z, amp: 12, dur: 12 },
   { at: T.mine, amp: 8, dur: 10 },
+  { at: T.calling, amp: 6, dur: 8 },
 ];
 
 /** Full-frame flashes. */
@@ -174,6 +189,7 @@ export const FLASHES: { at: number; color: string; peak: number; dur: number }[]
   { at: T.real, color: S.fox, peak: 0.34, dur: 10 },
   { at: T.z, color: S.gold, peak: 0.3, dur: 8 },
   { at: T.mine, color: S.gold, peak: 0.2, dur: 8 },
+  { at: T.calling, color: S.gold, peak: 0.16, dur: 8 },
 ];
 
 /** 1 while any narration line is being spoken (short attack and release), else 0. */
@@ -196,7 +212,7 @@ export const StoryAudio: React.FC = () => {
   const frame = useCurrentFrame();
   const fade = interpolate(frame, [0, 20, TOTAL_FRAMES - 70, TOTAL_FRAMES - 4], [0, 1, 1, 0], clamp);
   // The finale is allowed to be loud: the score stays up under "the army is real".
-  const finale = interpolate(frame, [T.theArmy - 6, T.theArmy, SCENES.close.from - 10, SCENES.close.from + 20], [0, 0.12, 0.12, 0], clamp);
+  const finale = interpolate(frame, [T.theArmy - 6, T.theArmy, T.next - 40, T.next - 10], [0, 0.12, 0.12, 0], clamp);
   const musicVolume = (MUSIC_FULL - (MUSIC_FULL - MUSIC_DUCKED) * speaking(frame) + finale) * fade;
   const music = (manifest as { music: { file: string } | null }).music;
   const sfx = manifest.sfx as Record<string, { file: string; durationFrames: number }>;

@@ -2,44 +2,42 @@
 
 Z's origin story. The film is built in this project (`src/story/`) and narrated in Z's own cloned voice.
 
-- **Main cut:** 3:45, eight chapters, rendered in 16:9 and 9:16.
+- **Main cut:** 4:15, eight chapters, rendered in 16:9 and 9:16.
 - **60-second cut:** 0:58, rendered in 9:16 and 16:9.
 - **Throughline:** the map. A kid who felt like everyone else had been handed a different map, a mark
-  seen in a dream, and an army that finally exists.
+  seen in a dream, an army that finally exists, and a promise.
 
-Every fact comes from Z's own notes and answers, keph.me/history and the live Redfox site.
+Every fact comes from Z's own notes and answers, Z's GitHub and LinkedIn, keph.me/history and the live
+Redfox site.
 
-The narration below is exactly what is recorded. The text the voice model reads lives in
-`story.spec.json`; it differs only in audio tags like `[softly]` and in spelling "Jolo" as "Holo" so it
-is pronounced the local way.
+The narration below is exactly what is recorded (this file is generated from the recordings). The text
+the voice model reads lives in `story.spec.json`; it differs only in audio tags like `[softly]` and in
+spelling "Jolo" as "Holo" so it is pronounced the local way.
 
 ---
 
-## Main cut (3:45)
+## Main cut (4:15)
 
 ### Cold open · the dream (0:00–0:19)
 
-*A purple dream. A small figure, and ahead of it a larger one in gold. Above it, four stars join into a
-chevron. Hard cut to black on "wake". Title card: **Z · The Wrong Map**.*
+*An AI-generated night sky over still water. A small figure, and ahead of it a larger one in gold. Above it, four stars join into a chevron. Hard cut to black on "wake". Title card: **Z · The Wrong Map**.*
 
 > When I was a kid, I kept having the same dream.
 > I was the best version of myself.
 > And there was a mark I kept seeing. Like something big was coming.
 > Then I'd wake up. A kid. In a new city. Again.
 
-### 01 · The new kid (0:19–0:38) · down
+### 01 · The new kid · down (0:19–0:37)
 
-*A real map. The route draws from Saudi Arabia to Manila, Davao, Jolo and Zamboanga. A counter:
-"started over ×4". Then a grid of identical map cards, and one that is different.*
+*A real map. The route draws from Saudi Arabia to Manila, Jolo and Zamboanga. A counter: "started over ×3". Then a grid of identical map cards, and one that is different.*
 
-> I was born in Saudi Arabia. Then Manila. Davao. Jolo, Sulu. Zamboanga City.
+> I was born in Saudi Arabia. Then Manila. Jolo, Sulu. Zamboanga City.
 > Every move, I started over. New school. New faces. New rules everybody knew but me.
 > I felt like an alien. Like everyone had the same map, and mine was different.
 
-### 02 · The first peso (0:38–1:00) · up
+### 02 · The first peso · up (0:37–0:59)
 
-*Two cards, Engineer and Nurse. A plane goes abroad and comes home; a shop is built in Jolo. A small
-copy of the shop. Candy and toys sell; coins stack. One big coin, stamped EARNED.*
+*Two cards, Engineer and Nurse. A plane goes abroad and comes home; a shop is built in Jolo. Candy and toys sell over a clip of a child's hands at a school desk; coins stack. One big coin, stamped EARNED.*
 
 > My father is an engineer. My mother is a nurse. They worked abroad for years, then built a business back home in Jolo.
 > I copied them the only way a kid can.
@@ -47,10 +45,9 @@ copy of the shop. Candy and toys sell; coins stack. One big coin, stamped EARNED
 > I still remember holding money nobody gave me. I earned it.
 > I've been chasing that feeling ever since.
 
-### 03 · Lockdown (1:00–1:32) · up, then down
+### 03 · Lockdown · up, then down (0:59–1:31)
 
-*Windows go dark; one stays lit and becomes a laptop. A terminal full of errors. Five skills light up.
-A chart climbs, then SCAM: the music drops out. Two cards: honors by day, failed attempts by night.*
+*Windows go dark; one stays lit and becomes a laptop, over a clip of a teenager at a desk at night. A terminal full of errors. Five skills light up. A chart climbs, then SCAM: the music drops out. Two cards: honors by day, failed attempts by night.*
 
 > Then the pandemic shut the world down. And I got a laptop.
 > This was before ChatGPT. Nobody to ask. Just me and the error messages.
@@ -59,10 +56,9 @@ A chart climbs, then SCAM: the music drops out. Two cards: honors by day, failed
 > It was a scam. That lesson, I paid for.
 > At school, I was the honor student. At night, I was failing at things nobody knew I was trying.
 
-### 04 · Lunch money (1:32–2:04) · down
+### 04 · Lunch money · down (1:31–2:04)
 
-*A bowl, crossed out. Receipts: domains, tools, subscriptions, stamped NEVER LAUNCHED. Three AI names;
-a speed bar that turns into a failure bar. A row of tombstones. A loop that keeps going round.*
+*A bowl, crossed out, over a clip of a hand counting coins. Receipts stamped NEVER LAUNCHED. Three AI names; a speed bar that turns into a failure bar. A row of tombstones. A loop that keeps going round.*
 
 > In senior high, I wanted to build software companies. All I had was lunch money.
 > So I skipped lunch. I bought domains. Tools. Subscriptions.
@@ -72,10 +68,9 @@ a speed bar that turns into a failure bar. A row of tombstones. A loop that keep
 > A clothing brand. Tool after tool. Names I bought domains for, then buried.
 > Big idea. Late nights. Nothing to show.
 
-### 05 · The turn (2:04–2:38) · up, with one loss
+### 05 · The turn · up, with one loss (2:04–2:38)
 
-*An invoice, stamped PAID. A library of spines with one lit. Four numbers: 9, 4, 13, 3,128. The shelves
-go dark. One light stays, and becomes Keph. The dream's purple returns.*
+*An invoice (client in Australia, 1,205 prospects delivered), stamped PAID. A library with one spine lit. Four numbers, then Z's real GitHub calendar: 14,818 contributions in 2026. The shelves go dark. One light stays, and becomes Keph.*
 
 > So I took freelance work. Real clients. Real deadlines. Money I earned by writing code.
 > And I kept one idea alive. An AI library that could write any book you asked for.
@@ -84,72 +79,94 @@ go dark. One light stays, and becomes Keph. The dream's purple returns.*
 > But what was hidden inside it survived. Keph. An AI that tells you the truth. It's live. Real people use it.
 > I saw it before I built it.
 
-### 06 · The army (2:38–3:12) · climax
+### 06 · The army · climax (2:38–3:24)
 
-*Scattered dots snap into a general's map. Units advance. The camera pushes in on one unit taking an
-order. Four squads become Find, Research, Send, Sort. The stars from the dream land on the Redfox mark.
-THE ARMY IS REAL.*
+*Scattered dots snap into a general's map over a war-table clip. The games Z grew up on, with the Company of Heroes logo. One unit takes an order. Four squads become Find, Research, Send, Sort. The stars from the dream land on the Redfox mark. THE ARMY IS REAL. Then four cards over a hangar clip: one live mission and three maybes.*
 
 > Then I saw what AI agents can do. And I recognized it.
-> I grew up on Company of Heroes. One general. A whole army. Every move on purpose.
+> I grew up on strategy games. Company of Heroes, and many more. One general. A whole army. Every move on purpose.
 > That's what an agent is. A unit that takes an order and carries it out.
 > So I'm building Redfox Dynamics. It finds the companies worth talking to, studies each one, writes to them, and flags the replies that need a human.
 > The mark from my dreams? It's the logo.
 > For the first time in my life, the army is real.
+> And an AI sales rep is just the beginning. I want to grow this into a big company. Maybe deep tech. Robots. Drones. The possibilities are limitless.
 
-### 07 · Z (3:12–3:45) · steady
+### 07 · Z · the promise (3:24–4:15)
 
-*The full name; five letters turn gold and become MAZMS, then MAZ, then one giant Z. 19 → 20. The map
-again, with a dashed line back to Manila. The odd map card grows: it was the route all along. End card.*
+*The full name; five letters become MAZMS; then each nickname lights the letters it comes from; then one giant Z. 19 → 20. The map again, with a dashed line back to Manila. The odd map card grows: it was the route all along. A staircase built from every failure, the gold figure from the dream at the top. End card over a sunrise.*
 
-> My full name is Mohammad Al-Ziyad M. Samsal. The initials spell M, A, Z, M, S. Some people call me Maz.
-> Call me Z.
+> My full name is Mohammad Al-Ziyad M. Samsal. The initials spell M, A, Z, M, S.
+> People call me Sam. Mohammad. Ziyad. Maz. Yad.
+> In the startup world, call me Z.
 > I'm nineteen. I turn twenty on December twentieth.
 > Born in Saudi Arabia. Raised across the Philippines. Next stop: Manila. Again.
 > I spent my whole life thinking I had the wrong map.
 > It wasn't wrong. It was mine.
-> And this is just the beginning.
+> Every failure built me for this moment.
+> I've seen too much to go back.
+> One thing is for sure. I won't give up on it. This is my calling.
+> This is just the beginning of my little empire. I promise.
 
 ---
 
 ## 60-second cut (0:58)
 
 Built as an edit of the main film: the same pictures, re-timed to this narration (`src/story/Short.tsx`).
-Rendered in 9:16 for Reels, Shorts and TikTok, and in 16:9.
 
 > When I was a kid, I kept having the same dream. I was the best version of myself. And there was a mark I kept seeing.
-> Real life was different. Born in Saudi Arabia. Then Manila, Davao, Jolo, Zamboanga. Always the new kid. Always the alien.
+> Real life was different. Born in Saudi Arabia. Then Manila, Jolo, Zamboanga. Always the new kid. Always the alien.
 > So I sold things. Candy and toys in grade school. I got hooked on earning my own money.
 > In lockdown I got a laptop and taught myself to code, before ChatGPT. I put my allowance into a crypto scam. I kept my honors.
 > In senior high I skipped lunch to buy domains. Most of what I built never launched.
 > I didn't stop. I freelanced. One idea took nine beginnings to ship. That's Keph.
 > Now AI agents exist. One person gives the orders. Software carries them out.
 > So I'm building Redfox Dynamics. The mark from my dreams is its logo.
-> I'm Z. I'm nineteen. And this is just the beginning.
+> I'm Z. I'm nineteen. This is just the beginning of my little empire. I promise.
 
 ---
 
-## Z's answers, and what changed
+## What Z asked for, and where it went
 
-| Question | Answer | In the film |
-| --- | --- | --- |
-| Lunch or launch? | Skipped lunch to pay for tools. | "So I skipped lunch. I bought domains." |
-| The dream | Z as the best version of themself; the Redfox logo is one of the things in the dream; this is the beginning. | New cold open, the mark's return in chapter 06, and the last line. |
-| The scams | Get-rich-fast crypto, paid for with allowance and gift money. | "I put my allowance and my gift money into crypto. It was a scam." |
-| The library line | Not objected to. | Kept: "This month, I let the library go." |
-| Age | 19 now, 20 on December 20. | "I'm nineteen. I turn twenty on December twentieth." |
+| Z said | In the film |
+| --- | --- |
+| Skipped lunch to pay for tools. | "So I skipped lunch. I bought domains." |
+| The dream: the best version of myself; the Redfox logo is in it. | The cold open, and "The mark from my dreams? It's the logo." |
+| Get-rich-fast crypto, paid for with allowance and gift money. | "I put my allowance and my gift money into crypto. It was a scam." |
+| Davao was holidays, not a home. | Davao is off the route: Saudi Arabia, Manila, Jolo, Zamboanga. |
+| I play Company of Heroes and many more strategy games. | "I grew up on strategy games. Company of Heroes, and many more." with the game's logo. |
+| People call me Sam, Mohammad, Ziyad, Maz, Yad. In the startup world, Z. | The nickname sequence, then "In the startup world, call me Z." |
+| The AI SDR is just the beginning: maybe deep tech, robots, drones. | "And an AI sales rep is just the beginning..." Shown as one live mission and three maybes. |
+| I won't give up. Every failure made me. I've seen too much to go back. | The staircase: "Every failure built me for this moment." |
+| This is the beginning of my little empire. I promise. | The last line. |
+
+## Real data on screen
+
+- **GitHub (MAZMS), read 2026-12-08 as the account owner:** 14,818 contributions in 2026, a busiest day
+  of 1,262 (April 15), 45 repositories. These counts include private repositories, so the public
+  profile page may show less unless private contributions are switched on. Saved in `src/story/github.json`.
+- **LinkedIn (mazms):** ScreenNote on the Microsoft Store, a client in Australia, and Advance Wars as a
+  childhood game, all from Z's own posts.
+- **Z's profile:** 1,205 B2B prospects delivered; Civilization VI and Beyond All Reason.
+- **keph.me/history:** nine beginnings, four names, thirteen months, 3,128 commits in April 2026.
+
+## AI-generated clips
+
+Seven five-second clips made with fal.ai (model `alibaba/happy-wan/text-to-video`) sit dimmed behind the
+graphics: a night sky, a child's hands at a school desk, a teenager at a laptop seen from behind, a hand
+counting coins, a war table, a hangar of machines, and a sunrise. They are illustrations, not footage of
+Z or of real events, and none shows a face. Sources: `public/story/plates/*.mp4`.
 
 ## Still to check by ear
 
 The narration is generated, so nobody has listened to it for these yet:
 
-- The names: Jolo, Davao, Zamboanga, Al-Ziyad, Samsal, Keph, Maz.
+- The names: Jolo, Zamboanga, Al-Ziyad, Samsal, Keph, and the nicknames Sam, Ziyad, Maz, Yad.
 - "Call me Z" (it should be "zee").
-- The emotional lines: "It was a scam", "I let the library go", "It was mine".
+- The emotional lines: "It was a scam", "I let the library go", "It was mine", "I promise".
 
-To re-record one line, edit it in `story.spec.json` and run `npm run story:audio -- --redo=<id>`. The
-picture re-times itself to the new recording. The 60-second cut has its own recording: edit
-`short.spec.json` and run `npm run short:audio -- --redo=<id>`.
+To re-record one line, edit it in `story.spec.json` and run `npm run story:audio -- --redo=<id>`; for
+the short, `short.spec.json` and `npm run short:audio -- --redo=<id>`. The picture re-times itself.
+Then re-compose the score (`-- --music`) and render again.
 
 If the films go out after December 20, change line `c3` to "I just turned twenty." (and `s9` in the
 short to "I'm twenty.") and re-render.
@@ -159,10 +176,6 @@ short to "I'm twenty.") and re-render.
 - No claim that the company is SEC or DTI registered, and no paying-customer or revenue claim.
 - The word "agency" never appears. No client is named.
 - GreatLibrary.ai is only mentioned as closed.
-- No game footage: the tactical map is original.
-
-## Sources for the numbers
-
-- keph.me/history: nine beginnings, four names, thirteen months, 3,128 commits in April 2026.
-- keph.me: "Keph only speaks the truth."
-- redfoxdynamics.tech: find, research, send, sort.
+- Deep tech, robots and drones are shown as "maybe", because they are ideas, not products.
+- The Company of Heroes logo belongs to its publisher (Relic / SEGA). It is shown once to name a game Z
+  plays. No game footage is used; the tactical map is original.

@@ -60,7 +60,7 @@ const EDL: Cut[] = [
   { name: "dream", scene: "dream", anchors: [[0, 30], [c("s1", "best"), at("d2", "best")], [c("s1", "mark"), at("d3", "mark")], [c("s1", "seeing", 0, "end"), at("d3", "seeing", 0, "end") + 6]] },
   // "Real life was different."
   { name: "awake", scene: "dream", anchors: [[c("s2", "Real"), at("d4", "wake")], [c("s2", "different"), at("d4", "Again")], [c("s2", "Born") - 3, at("d4", "Again") + 14]] },
-  // "Born in Saudi Arabia. Then Manila, Davao, Jolo, Zamboanga."
+  // "Born in Saudi Arabia. Then Manila, Jolo, Zamboanga."
   {
     name: "route",
     scene: "kid",
@@ -68,7 +68,6 @@ const EDL: Cut[] = [
       [c("s2", "Born") - 3, at("k1", "Saudi") - 8],
       [c("s2", "Saudi"), at("k1", "Saudi")],
       [c("s2", "Manila"), at("k1", "Manila")],
-      [c("s2", "Davao"), at("k1", "Davao")],
       [c("s2", "Jolo"), at("k1", "Jolo")],
       [c("s2", "Zamboanga"), at("k1", "Zamboanga")],
       [c("s2", "Always") - 2, at("k1", "Zamboanga") + 22],
@@ -160,18 +159,20 @@ const EDL: Cut[] = [
       [c("s9", "Z"), at("c2", "Z")],
       [c("s9", "I'm", 1) - 3, at("c3", "nineteen") - 8],
       [c("s9", "nineteen"), at("c3", "nineteen")],
-      [c("s9", "And") - 3, at("c3", "December") + 12],
+      [c("s9", "This") - 3, at("c3", "December") + 12],
     ],
   },
-  // "And this is just the beginning."  (runs to the main film's own fade to black)
+  // "This is just the beginning of my little empire. I promise."  (runs to the main film's own fade to black)
   {
     name: "beginning",
     scene: "close",
     anchors: [
-      [c("s9", "And") - 3, at("c7", "just") - 10],
+      [c("s9", "This") - 3, at("c7", "just") - 10],
       [c("s9", "just"), at("c7", "just")],
       [c("s9", "beginning"), at("c7", "beginning")],
-      [c("s9", "beginning", 0, "end") + 12, endOf("c7") + 14],
+      [c("s9", "of"), at("c7", "of")],
+      [c("s9", "promise"), at("c7", "promise")],
+      [c("s9", "promise", 0, "end") + 12, endOf("c7") + 14],
       [SHORT_FRAMES, SCENES.close.duration],
     ],
   },

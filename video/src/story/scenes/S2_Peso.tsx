@@ -3,6 +3,7 @@ import { random, useCurrentFrame } from "remotion";
 import { SANS } from "../../fonts";
 import { alpha } from "../../theme";
 import { EASE, EASE_IN_OUT, lerp } from "../../components/anim";
+import { Plate } from "../components/Plate";
 import { Coin, Icon, type IconName } from "../icons";
 import { Art, Card, Copy, Ground, Mono, Pop, Shot, Slam } from "../kit";
 import { S } from "../theme";
@@ -63,6 +64,7 @@ export const S2_Peso: React.FC = () => {
 
   return (
     <Ground duration={D} tint={S.gold} strength={0.08}>
+      <Plate name="candy" from={B.candy - 8} to={B.money - 8} opacity={0.34} rate={0.5} />
       <Copy
         end={D}
         pages={[

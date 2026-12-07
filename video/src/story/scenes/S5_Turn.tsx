@@ -3,6 +3,7 @@ import { AbsoluteFill, random, useCurrentFrame } from "remotion";
 import { MONO, SANS } from "../../fonts";
 import { alpha } from "../../theme";
 import { EASE, lerp } from "../../components/anim";
+import gh from "../github.json";
 import { Icon } from "../icons";
 import { Art, Card, Copy, Ground, Mono, Pop, Shot, Slam } from "../kit";
 import { S } from "../theme";
@@ -21,6 +22,7 @@ const B = {
   nine: at("t3", "nine"),
   four: at("t3", "Four"),
   thirteen: at("t3", "Thirteen"),
+  more: at("t3", "More"),
   three: at("t3", "three"),
   april: at("t3", "April"),
   thisMonth: at("t4", "This"),
@@ -70,6 +72,13 @@ const Shelf: React.FC<{ lit: (i: number) => number; glow?: number }> = ({ lit, g
   </>
 );
 
+/** Z's real contribution calendar, saved from the GitHub API (github.json). */
+const DAYS = gh.days as unknown as [string, number][];
+const DOW0 = new Date(`${DAYS[0][0]}T00:00:00Z`).getUTCDay();
+const WEEKS = Math.ceil((DAYS.length + DOW0) / 7);
+const BUSIEST = DAYS.reduce((m, d) => (d[1] > m[1] ? d : m), DAYS[0]);
+const BUSIEST_LABEL = `${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(BUSIEST[0].slice(5, 7)) - 1]} ${Number(BUSIEST[0].slice(8, 10))}`;
+
 const STATS: { n: number; label: string; a: number }[] = [
   { n: 9, label: "Beginnings", a: B.nine },
   { n: 4, label: "Names", a: B.four },
@@ -104,11 +113,11 @@ export const S5_Turn: React.FC = () => {
             <Card style={{ width: 580, height: 600, padding: 40 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 54, letterSpacing: "-0.03em" }}>Invoice</div>
-                <Mono size={20}>Freelance</Mono>
+                <Mono size={20}>Client · Australia</Mono>
               </div>
-              {[{ t: "Full-stack web build", a: B.clients }, { t: "B2B lead generation", a: B.deadlines }].map((r) => (
+              {[{ t: "Full-stack web build", a: B.clients }, { t: "1,205 B2B prospects delivered", a: B.deadlines }].map((r) => (
                 <div key={r.t} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "30px 0", borderBottom: `1.5px solid ${S.line}`, marginTop: 14, opacity: f >= r.a - 2 ? 1 : 0.2 }}>
-                  <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 32 }}>{r.t}</div>
+                  <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 29, whiteSpace: "nowrap" }}>{r.t}</div>
                   <Icon name="check" size={38} color={S.ok} stroke={2.6} />
                 </div>
               ))}
@@ -138,19 +147,50 @@ export const S5_Turn: React.FC = () => {
           </Pop>
         </Shot>
 
-        {/* the numbers */}
+        {/* the numbers, and the real commit calendar behind them */}
         <Shot from={B.nine - 10} to={B.thisMonth - 12}>
-          {STATS.map((s, i) => {
-            const n = Math.round(s.n * lerp(f, [s.a - 2, s.a + (s.n > 100 ? 22 : 8)], [0, 1], EASE));
+          {STATS.map((st, i) => {
+            const n = Math.round(st.n * lerp(f, [st.a - 2, st.a + (st.n > 100 ? 22 : 8)], [0, 1], EASE));
             return (
-              <Pop key={s.label} at={s.a - 4} from={0.8} style={{ position: "absolute", left: 20 + (i % 2) * 440, top: 40 + Math.floor(i / 2) * 320 }}>
-                <Card tone={alpha(S.gold, 0.45)} style={{ width: 420, height: 300, padding: "34px 36px", display: "flex", flexDirection: "column", justifyContent: "space-between", background: alpha(S.gold, 0.05) }}>
-                  <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: s.n > 100 ? 130 : 170, lineHeight: 0.9, letterSpacing: "-0.05em", color: S.gold, fontVariantNumeric: "tabular-nums" }}>{n.toLocaleString("en-US")}</div>
-                  <Mono size={22} color={S.fg}>{s.label}</Mono>
+              <Pop key={st.label} at={st.a - 4} from={0.8} style={{ position: "absolute", left: 10 + i * 222, top: 8 }}>
+                <Card tone={alpha(S.gold, 0.45)} style={{ width: 205, height: 168, padding: "18px 20px", display: "flex", flexDirection: "column", justifyContent: "space-between", background: alpha(S.gold, 0.05) }}>
+                  <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: st.n > 100 ? 62 : 92, lineHeight: 0.95, letterSpacing: "-0.05em", color: S.gold, fontVariantNumeric: "tabular-nums" }}>{n.toLocaleString("en-US")}</div>
+                  <Mono size={15} color={S.fg} spacing="0.12em" style={{ whiteSpace: "normal", lineHeight: 1.25 }}>{st.label}</Mono>
                 </Card>
               </Pop>
             );
           })}
+          <Pop at={B.nine - 8} style={{ position: "absolute", left: 10, top: 196 }}>
+            <Card style={{ width: 880, height: 484, padding: "24px 26px" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <Mono size={20} color={S.gold}>GitHub · MAZMS</Mono>
+                <Mono size={17}>Dec 2025 – Dec 2026</Mono>
+              </div>
+              <svg width={WEEKS * 15} height={7 * 15} style={{ display: "block", marginTop: 22 }}>
+                {DAYS.map(([date, n], i) => {
+                  const k = i + DOW0;
+                  const col = Math.floor(k / 7);
+                  const on = n > 0 && col <= lerp(f, [B.more - 2, B.more + 28], [0, WEEKS]);
+                  const april = date.startsWith("2026-04") ? lerp(f, [B.april - 2, B.april + 8], [0, 1]) : 0;
+                  const level = 0.22 + 0.78 * Math.min(1, Math.log(1 + n) / Math.log(400));
+                  return <rect key={date} x={col * 15} y={(k % 7) * 15} width={12} height={12} rx={2.5} fill={on ? alpha(S.gold, level + (1 - level) * april) : S.surface2} stroke={april > 0 && on ? S.fg : "none"} strokeWidth={1} />;
+                })}
+              </svg>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginTop: 30, opacity: lerp(f, [B.more - 2, B.more + 8], [0, 1]) }}>
+                <div>
+                  <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 124, lineHeight: 0.9, letterSpacing: "-0.05em", color: S.gold, fontVariantNumeric: "tabular-nums" }}>
+                    {Math.round(gh.total2026 * lerp(f, [B.more - 2, B.more + 30], [0, 1], EASE)).toLocaleString("en-US")}
+                  </div>
+                  <Mono size={20} color={S.fg} style={{ marginTop: 14 }}>Contributions in 2026</Mono>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 62, lineHeight: 0.95, letterSpacing: "-0.04em" }}>{BUSIEST[1].toLocaleString("en-US")}</div>
+                  <Mono size={17} style={{ marginTop: 10 }}>{`In one day · ${BUSIEST_LABEL}`}</Mono>
+                  <Mono size={17} style={{ marginTop: 8 }}>{`${gh.repos} repositories`}</Mono>
+                </div>
+              </div>
+            </Card>
+          </Pop>
         </Shot>
 
         {/* letting it go */}
@@ -192,6 +232,9 @@ export const S5_Turn: React.FC = () => {
                 })}
               </div>
             </Card>
+          </Pop>
+          <Pop at={B.people + 10} style={{ position: "absolute", left: 100, top: 576, width: 700, display: "flex", justifyContent: "center" }}>
+            <Mono size={19} style={{ padding: "10px 16px", border: `1.5px solid ${S.lineStrong}`, borderRadius: 10, background: S.bg }}>Also shipped · ScreenNote · Microsoft Store</Mono>
           </Pop>
         </Shot>
       </Art>

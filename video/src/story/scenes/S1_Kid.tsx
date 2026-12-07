@@ -13,7 +13,6 @@ const D = SCENES.kid.duration;
 const B = {
   saudi: at("k1", "Saudi"),
   manila: at("k1", "Manila"),
-  davao: at("k1", "Davao"),
   jolo: at("k1", "Jolo"),
   zambo: at("k1", "Zamboanga"),
   every: at("k2", "Every"),
@@ -29,17 +28,18 @@ const B = {
   mapEnd: at("k3") - 6,
 };
 
-/** 01. Five homes before most kids have had two. Then the feeling it left: the wrong map. */
+/** 01. Four homes before most kids have had two. Then the feeling it left: the wrong map. */
 export const S1_Kid: React.FC = () => {
   const f = useCurrentFrame();
   const { vertical } = useStage();
   const V = views(vertical);
-  const zoom = lerp(f, [B.manila - 6, B.davao - 2], [0, 1], EASE_IN_OUT);
+  const zoom = lerp(f, [B.manila - 6, B.jolo - 2], [0, 1], EASE_IN_OUT);
   const cam = mix(V.wide, V.ph, zoom);
   const drawn = (a: number, len: number) => lerp(f, [a, a + len], [0, 1], EASE);
-  const legs = [drawn(B.saudi + 16, B.manila - B.saudi - 14), drawn(B.davao - 4, 14), drawn(B.jolo - 4, 14), drawn(B.zambo - 4, 14)];
+  const legs = [drawn(B.saudi + 16, B.manila - B.saudi - 14), drawn(B.jolo - 6, 16), drawn(B.zambo - 4, 14)];
   const pin = (a: number) => lerp(f, [a, a + 8], [0, 1]);
-  const restarts = [B.every, B.every + 7, B.every + 14, B.over].filter((x) => f >= x).length;
+  const RESTARTS = [B.every, B.every + 9, B.over];
+  const restarts = RESTARTS.filter((x) => f >= x).length;
   const [rx, ry] = toScreen(V.ph, 126.2, 17.6);
 
   // The alien grid: everyone holds the same map. One card is not like the others.
@@ -57,7 +57,7 @@ export const S1_Kid: React.FC = () => {
         <RouteMap
           cam={cam}
           legs={legs}
-          pins={{ saudi: pin(B.saudi), manila: pin(B.manila + 2), davao: pin(B.davao + 8), jolo: pin(B.jolo + 8), zamboanga: pin(B.zambo + 8) }}
+          pins={{ saudi: pin(B.saudi), manila: pin(B.manila + 2), jolo: pin(B.jolo + 8), zamboanga: pin(B.zambo + 8) }}
           notes={{ saudi: "Born · 2006" }}
           opacity={lerp(f, [B.every - 8, B.every + 6], [1, 0.42])}
           labels={lerp(f, [B.every - 8, B.every + 6], [1, 0.5])}
@@ -66,7 +66,7 @@ export const S1_Kid: React.FC = () => {
         {f >= B.every - 2 && (
           <div style={{ position: "absolute", left: rx, top: ry, transform: "translate(-50%, 0)", textAlign: "center", opacity: lerp(f, [B.every - 2, B.every + 6], [0, 1]) }}>
             <div style={{ fontFamily: MONO, fontSize: vertical ? 20 : 18, letterSpacing: "0.22em", color: S.muted }}>STARTED OVER</div>
-            <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 120 : 110, lineHeight: 1, letterSpacing: "-0.04em", color: S.cold, transform: `scale(${1 + 0.18 * lerp(f - [B.every, B.every + 7, B.every + 14, B.over][Math.max(0, restarts - 1)], [0, 8], [1, 0], EASE)})` }}>
+            <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: vertical ? 120 : 110, lineHeight: 1, letterSpacing: "-0.04em", color: S.cold, transform: `scale(${1 + 0.18 * lerp(f - RESTARTS[Math.max(0, restarts - 1)], [0, 8], [1, 0], EASE)})` }}>
               ×{restarts}
             </div>
           </div>

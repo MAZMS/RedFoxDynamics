@@ -4,6 +4,7 @@ import { MONO, SANS } from "../../fonts";
 import { alpha } from "../../theme";
 import { EASE, lerp } from "../../components/anim";
 import { useLayout } from "../../components/layout";
+import { Plate } from "../components/Plate";
 import { Icon } from "../icons";
 import { S } from "../theme";
 import { SCENES, at, endOf } from "../timeline";
@@ -23,7 +24,7 @@ const B = {
 };
 
 /** A person, reduced to a head and shoulders. */
-const Figure: React.FC<{ h: number; color: string; glow?: number; fill?: number }> = ({ h, color, glow = 0, fill = 0.12 }) => (
+export const Figure: React.FC<{ h: number; color: string; glow?: number; fill?: number }> = ({ h, color, glow = 0, fill = 0.12 }) => (
   <svg viewBox="0 0 40 100" height={h} width={h * 0.4} overflow="visible" style={{ display: "block", filter: glow > 0 ? `drop-shadow(0 0 ${glow}px ${alpha(color, 0.75)})` : undefined }}>
     <circle cx={20} cy={14} r={11} fill={alpha(color, fill)} stroke={color} strokeWidth={2} />
     <path d="M3 100C3 58 8 34 20 34C32 34 37 58 37 100Z" fill={alpha(color, fill)} stroke={color} strokeWidth={2} strokeLinejoin="round" />
@@ -68,6 +69,7 @@ export const S0_Dream: React.FC = () => {
     <AbsoluteFill style={{ background: S.bg }}>
       {!awake && (
         <AbsoluteFill style={{ opacity: dreamIn, transform: `scale(${push})` }}>
+          <Plate name="dream" from={0} to={B.wake + 1} opacity={0.8} rate={0.5} fade={1} />
           <AbsoluteFill style={{ background: `radial-gradient(ellipse 75% 65% at 50% 38%, ${alpha(S.dream, 0.34)} 0%, ${alpha("#1B1440", 0.5)} 45%, transparent 78%)` }} />
           {Array.from({ length: 90 }, (_, i) => {
             const x = random(`sx${i}`) * width;

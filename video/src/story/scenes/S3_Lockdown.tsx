@@ -3,6 +3,7 @@ import { random, useCurrentFrame } from "remotion";
 import { MONO, SANS } from "../../fonts";
 import { alpha } from "../../theme";
 import { EASE, lerp } from "../../components/anim";
+import { Plate } from "../components/Plate";
 import { Icon, type IconName } from "../icons";
 import { Art, Card, Copy, Ground, Mono, Pop, Shot, Slam } from "../kit";
 import { S } from "../theme";
@@ -69,6 +70,7 @@ export const S3_Lockdown: React.FC = () => {
 
   return (
     <Ground duration={D} tint={scammed && f < B.school - 10 ? S.bad : S.cold} strength={0.09}>
+      <Plate name="laptop" from={B.laptop - 10} to={B.code - 10} opacity={0.38} rate={0.5} />
       <Copy
         end={D}
         pages={[

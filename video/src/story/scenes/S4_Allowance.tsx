@@ -3,6 +3,7 @@ import { useCurrentFrame } from "remotion";
 import { SANS } from "../../fonts";
 import { alpha } from "../../theme";
 import { EASE, lerp } from "../../components/anim";
+import { Plate } from "../components/Plate";
 import { Coin, Icon, type IconName } from "../icons";
 import { Art, Card, Copy, Ground, Mono, Pop, Shot, Slam } from "../kit";
 import { S } from "../theme";
@@ -75,6 +76,7 @@ export const S4_Allowance: React.FC = () => {
 
   return (
     <Ground duration={D} tint={S.cold} strength={0.1}>
+      <Plate name="coins" from={0} to={B.never - 12} opacity={0.3} rate={0.5} />
       <Copy
         end={D}
         pages={[

@@ -3,3 +3,6 @@ out/
 .env
 .env.*
 !.env.example
+
+# Image sequences extracted from the background clips (scripts/extract-plates.mjs)
+public/story/plates/*/

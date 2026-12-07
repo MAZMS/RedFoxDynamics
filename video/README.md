@@ -166,15 +166,26 @@ npm run short:audio                  # the short's narration (add -- --music to 
 npm run short:release                # render both formats and master them → out/final/z-short-*.mp4
 ```
 
-If the machine is short on memory, render with fewer browser tabs, or in sections that are joined
-afterwards (this is how the first release was made, split at scene cuts):
+## Background clips, real data and the logo
+
+- **AI clips.** Seven clips generated with fal.ai live in `public/story/plates/*.mp4`. The film plays
+  them from image sequences, so run `npm run story:plates` once after cloning (the frames are
+  gitignored). They are dimmed illustrations behind the graphics, not footage of real events.
+- **GitHub data.** `src/story/github.json` is Z's contribution calendar, read with `gh api graphql` as the
+  account owner on 2026-12-08. The turn chapter draws it.
+- **Company of Heroes logo.** `public/story/coh-logo.png` is the publisher's logo (Relic / SEGA), shown
+  once to name a game Z plays.
+
+## Rendering on a machine that is short on memory
+
+A full-speed render was once stopped by the system for low memory. `npm run story:sections` renders the
+main film in three sections split at scene cuts, renders the soundtrack once, and joins them. It is
+resumable: each run does the next missing piece.
 
 ```bash
-npx remotion bundle src/index.ts --out-dir=out/story/bundle
-npx remotion render out/story/bundle ZStory out/story/audio.wav --concurrency=6          # soundtrack, once
-npx remotion render out/story/bundle ZStory out/story/parts/a.mp4 --frames=0-1819 --muted --concurrency=6
-npx remotion render out/story/bundle ZStory out/story/parts/b.mp4 --frames=1820-6778 --muted --concurrency=6
-# then: ffmpeg concat the parts (-c:v copy), add audio.wav, and run `npm run story:master`
+npm run story:sections -- --clean    # after any change
+npm run story:sections -- --all      # or run it repeatedly without --all, one piece per run
+npm run story:master                 # → out/final/
 ```
 
 Narration pace is set by `tempo` in the spec (1.12 = 12% faster than recorded, pitch kept); single lines

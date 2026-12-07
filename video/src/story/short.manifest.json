@@ -1,10 +1,10 @@
 {
   "fps": 30,
-  "totalFrames": 1737,
+  "totalFrames": 1757,
   "scenes": {
     "short": {
       "from": 0,
-      "duration": 1737
+      "duration": 1757
     }
   },
   "sections": [
@@ -16,27 +16,27 @@
     {
       "name": "Kid",
       "from": 228,
-      "to": 661
+      "to": 629
     },
     {
       "name": "Low",
-      "from": 661,
-      "to": 1080
+      "from": 629,
+      "to": 1048
     },
     {
       "name": "Turn",
-      "from": 1080,
-      "to": 1249
+      "from": 1048,
+      "to": 1217
     },
     {
       "name": "Army",
-      "from": 1249,
-      "to": 1533
+      "from": 1217,
+      "to": 1501
     },
     {
       "name": "Z",
-      "from": 1533,
-      "to": 1737
+      "from": 1501,
+      "to": 1757
     }
   ],
   "vo": {
@@ -185,19 +185,19 @@
     },
     "s2": {
       "file": "audio/story-short/vo/s2.mp3",
-      "hash": "d8770dc1dabf35b7",
+      "hash": "258142366666ca45",
       "tempo": 1.14,
       "scene": "short",
       "caption": true,
-      "text": "Real life was different. Born in Saudi Arabia. Then Manila, Davao, Jolo, Zamboanga. Always the new kid. Always the alien.",
+      "text": "Real life was different. Born in Saudi Arabia. Then Manila, Jolo, Zamboanga. Always the new kid. Always the alien.",
       "startFrame": 228,
       "speechStart": 0,
-      "speechEnd": 274,
+      "speechEnd": 242,
       "words": [
         {
           "text": "Real",
           "start": 0,
-          "end": 6
+          "end": 4
         },
         {
           "text": "life",
@@ -211,88 +211,83 @@
         },
         {
           "text": "different.",
-          "start": 28,
-          "end": 36
+          "start": 34,
+          "end": 46
         },
         {
           "text": "Born",
-          "start": 52,
-          "end": 55
+          "start": 48,
+          "end": 53
         },
         {
           "text": "in",
-          "start": 57,
-          "end": 59
+          "start": 55,
+          "end": 57
         },
         {
           "text": "Saudi",
-          "start": 61,
-          "end": 67
+          "start": 59,
+          "end": 65
         },
         {
           "text": "Arabia.",
-          "start": 69,
-          "end": 84
+          "start": 67,
+          "end": 88
         },
         {
           "text": "Then",
-          "start": 97,
-          "end": 99
+          "start": 91,
+          "end": 93
         },
         {
           "text": "Manila,",
-          "start": 102,
-          "end": 114
-        },
-        {
-          "text": "Davao,",
-          "start": 124,
-          "end": 139
+          "start": 95,
+          "end": 116
         },
         {
           "text": "Jolo,",
-          "start": 147,
-          "end": 158
+          "start": 117,
+          "end": 133
         },
         {
           "text": "Zamboanga.",
-          "start": 165,
-          "end": 183
+          "start": 134,
+          "end": 164
         },
         {
           "text": "Always",
-          "start": 202,
-          "end": 211
+          "start": 166,
+          "end": 175
         },
         {
           "text": "the",
-          "start": 213,
-          "end": 215
+          "start": 177,
+          "end": 178
         },
         {
           "text": "new",
-          "start": 217,
-          "end": 221
+          "start": 179,
+          "end": 185
         },
         {
           "text": "kid.",
-          "start": 223,
-          "end": 229
+          "start": 194,
+          "end": 202
         },
         {
           "text": "Always",
-          "start": 244,
-          "end": 257
+          "start": 206,
+          "end": 215
         },
         {
           "text": "the",
-          "start": 259,
-          "end": 261
+          "start": 217,
+          "end": 219
         },
         {
           "text": "alien.",
-          "start": 263,
-          "end": 274
+          "start": 221,
+          "end": 242
         }
       ]
     },
@@ -303,7 +298,7 @@
       "scene": "short",
       "caption": true,
       "text": "So I sold things. Candy and toys in grade school. I got hooked on earning my own money.",
-      "startFrame": 508,
+      "startFrame": 476,
       "speechStart": 2,
       "speechEnd": 145,
       "words": [
@@ -406,7 +401,7 @@
       "scene": "short",
       "caption": true,
       "text": "In lockdown I got a laptop and taught myself to code, before ChatGPT. I put my allowance into a crypto scam. I kept my honors.",
-      "startFrame": 661,
+      "startFrame": 629,
       "speechStart": 0,
       "speechEnd": 248,
       "words": [
@@ -544,7 +539,7 @@
       "scene": "short",
       "caption": true,
       "text": "In senior high I skipped lunch to buy domains. Most of what I built never launched.",
-      "startFrame": 917,
+      "startFrame": 885,
       "speechStart": 0,
       "speechEnd": 154,
       "words": [
@@ -637,7 +632,7 @@
       "scene": "short",
       "caption": true,
       "text": "I didn't stop. I freelanced. One idea took nine beginnings to ship. That's Keph.",
-      "startFrame": 1078,
+      "startFrame": 1046,
       "speechStart": 2,
       "speechEnd": 162,
       "words": [
@@ -720,7 +715,7 @@
       "scene": "short",
       "caption": true,
       "text": "Now AI agents exist. One person gives the orders. Software carries them out.",
-      "startFrame": 1249,
+      "startFrame": 1217,
       "speechStart": 0,
       "speechEnd": 143,
       "words": [
@@ -798,7 +793,7 @@
       "scene": "short",
       "caption": true,
       "text": "So I'm building Redfox Dynamics. The mark from my dreams is its logo.",
-      "startFrame": 1399,
+      "startFrame": 1367,
       "speechStart": 2,
       "speechEnd": 122,
       "words": [
@@ -871,14 +866,14 @@
     },
     "s9": {
       "file": "audio/story-short/vo/s9.mp3",
-      "hash": "ab199b3c30424e73",
+      "hash": "ba263ad6e093f46e",
       "tempo": 1.06,
       "scene": "short",
       "caption": true,
-      "text": "I'm Z. I'm nineteen. And this is just the beginning.",
-      "startFrame": 1533,
+      "text": "I'm Z. I'm nineteen. This is just the beginning of my little empire. I promise.",
+      "startFrame": 1501,
       "speechStart": 0,
-      "speechEnd": 120,
+      "speechEnd": 172,
       "words": [
         {
           "text": "I'm",
@@ -888,47 +883,72 @@
         {
           "text": "Z.",
           "start": 9,
-          "end": 18
+          "end": 16
         },
         {
           "text": "I'm",
-          "start": 29,
+          "start": 28,
           "end": 32
         },
         {
           "text": "nineteen.",
           "start": 34,
-          "end": 52
+          "end": 50
         },
         {
-          "text": "And",
-          "start": 67,
+          "text": "This",
+          "start": 68,
           "end": 70
         },
         {
-          "text": "this",
-          "start": 72,
-          "end": 82
-        },
-        {
           "text": "is",
-          "start": 86,
-          "end": 93
+          "start": 72,
+          "end": 75
         },
         {
           "text": "just",
-          "start": 95,
-          "end": 102
+          "start": 77,
+          "end": 79
         },
         {
           "text": "the",
-          "start": 103,
-          "end": 104
+          "start": 82,
+          "end": 84
         },
         {
-          "text": "beginning.",
-          "start": 106,
-          "end": 120
+          "text": "beginning",
+          "start": 88,
+          "end": 97
+        },
+        {
+          "text": "of",
+          "start": 100,
+          "end": 102
+        },
+        {
+          "text": "my",
+          "start": 104,
+          "end": 109
+        },
+        {
+          "text": "little",
+          "start": 112,
+          "end": 115
+        },
+        {
+          "text": "empire.",
+          "start": 118,
+          "end": 140
+        },
+        {
+          "text": "I",
+          "start": 147,
+          "end": 155
+        },
+        {
+          "text": "promise.",
+          "start": 164,
+          "end": 172
         }
       ]
     }
@@ -1072,7 +1092,7 @@
   },
   "music": {
     "file": "audio/story-short/music/bed.mp3",
-    "hash": "f416e61fdd52903d",
+    "hash": "734ce5e7e7273fb6",
     "mode": "composition_plan",
     "sections": [
       {
@@ -1083,27 +1103,27 @@
       {
         "name": "Kid",
         "from": 228,
-        "to": 661
+        "to": 629
       },
       {
         "name": "Low",
-        "from": 661,
-        "to": 1080
+        "from": 629,
+        "to": 1048
       },
       {
         "name": "Turn",
-        "from": 1080,
-        "to": 1249
+        "from": 1048,
+        "to": 1217
       },
       {
         "name": "Army",
-        "from": 1249,
-        "to": 1533
+        "from": 1217,
+        "to": 1501
       },
       {
         "name": "Z",
-        "from": 1533,
-        "to": 1737
+        "from": 1501,
+        "to": 1757
       }
     ]
   }

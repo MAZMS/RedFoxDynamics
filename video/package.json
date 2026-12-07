@@ -23,7 +23,9 @@
     "short:audio": "node scripts/generate-story-audio.mjs --cut=short",
     "short:render": "remotion render ZShort out/z-short-9x16.mp4 && remotion render ZShortWide out/z-short-16x9.mp4",
     "short:master": "node scripts/master.mjs z-short-9x16.mp4 z-short-16x9.mp4",
-    "short:release": "npm run short:render && npm run short:master"
+    "short:release": "npm run short:render && npm run short:master",
+    "story:sections": "node scripts/render-sections.mjs",
+    "story:plates": "node scripts/extract-plates.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",

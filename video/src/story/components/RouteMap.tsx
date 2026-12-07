@@ -32,13 +32,12 @@ const OUTSIDE_D = `M-200 -200H200V200H-200Z${BOX_D}`;
 export const PLACES = {
   saudi: { lon: 45.1, lat: 23.9, name: "Saudi Arabia", dx: 0, dy: -30, anchor: "middle" },
   manila: { lon: 120.98, lat: 14.6, name: "Manila", dx: 20, dy: 7, anchor: "start" },
-  davao: { lon: 125.61, lat: 7.07, name: "Davao", dx: 20, dy: 7, anchor: "start" },
   jolo: { lon: 121.0, lat: 6.05, name: "Jolo, Sulu", dx: -18, dy: 34, anchor: "end" },
-  zamboanga: { lon: 122.07, lat: 6.91, name: "Zamboanga City", dx: -20, dy: -18, anchor: "end" },
+  zamboanga: { lon: 122.07, lat: 6.91, name: "Zamboanga City", dx: 22, dy: 2, anchor: "start" },
 } as const;
 export type PlaceId = keyof typeof PLACES;
-/** The order Z lived in them. */
-export const ROUTE: PlaceId[] = ["saudi", "manila", "davao", "jolo", "zamboanga"];
+/** The places Z has lived, in order. (Davao was holidays, so it is not on the route.) */
+export const ROUTE: PlaceId[] = ["saudi", "manila", "jolo", "zamboanga"];
 
 /** A view of the map: geographic point (lon, lat) sits at screen point (x, y), at k pixels per degree. */
 export type Camera = { x: number; y: number; lon: number; lat: number; k: number };
@@ -84,7 +83,7 @@ const along = ([a, c, b]: [Pt, Pt, Pt], t: number): Pt => [
 
 export const RouteMap: React.FC<{
   cam: Camera;
-  /** Draw progress (0..1) of each leg: Saudi→Manila, Manila→Davao, Davao→Jolo, Jolo→Zamboanga. */
+  /** Draw progress (0..1) of each leg: Saudi→Manila, Manila→Jolo, Jolo→Zamboanga. */
   legs: number[];
   /** Visibility (0..1) of each pin and its label. */
   pins: Partial<Record<PlaceId, number>>;

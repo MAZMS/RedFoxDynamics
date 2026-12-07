@@ -54,7 +54,7 @@
         {
           "id": "k1",
           "pre": 0,
-          "text": "I was born in Saudi Arabia. Then Manila. Davao. Holo, Sulu. Zamboanga City."
+          "text": "I was born in Saudi Arabia. Then Manila. Holo, Sulu. Zamboanga City."
         },
         {
           "id": "k2",
@@ -202,7 +202,7 @@
         },
         {
           "id": "t4",
-          "pre": 26,
+          "pre": 40,
           "text": "[softly] This month, I let the library go.",
           "tempo": 1.02
         },
@@ -221,7 +221,7 @@
     {
       "id": "army",
       "lead": 22,
-      "tail": 64,
+      "tail": 44,
       "lines": [
         {
           "id": "r1",
@@ -231,7 +231,7 @@
         {
           "id": "r2",
           "pre": 12,
-          "text": "I grew up on Company of Heroes. One general. A whole army. Every move on purpose."
+          "text": "I grew up on strategy games. Company of Heroes, and many more. One general. A whole army. Every move on purpose."
         },
         {
           "id": "r3",
@@ -254,24 +254,34 @@
           "caption": false,
           "text": "[with conviction] For the first time in my life, the army is real.",
           "tempo": 1.03
+        },
+        {
+          "id": "r7",
+          "pre": 40,
+          "text": "And an AI sales rep is just the beginning. I want to grow this into a big company. Maybe deep tech. Robots. Drones. The possibilities are limitless."
         }
       ]
     },
     {
       "id": "close",
       "lead": 26,
-      "tail": 118,
+      "tail": 124,
       "lines": [
         {
           "id": "c1",
           "pre": 0,
-          "text": "My full name is Mohammad Al-Ziyad M. Samsal. The initials spell M, A, Z, M, S. Some people call me Maz."
+          "text": "My full name is Mohammad Al-Ziyad M. Samsal. The initials spell M, A, Z, M, S."
+        },
+        {
+          "id": "cn",
+          "pre": 14,
+          "text": "People call me Sam. Mohammad. Ziyad. Maz. Yad."
         },
         {
           "id": "c2",
-          "pre": 22,
+          "pre": 20,
           "caption": false,
-          "text": "[warmly] Call me Z.",
+          "text": "[warmly] In the startup world, call me Z.",
           "tempo": 1.0
         },
         {
@@ -298,11 +308,27 @@
           "tempo": 1.0
         },
         {
+          "id": "v1",
+          "pre": 30,
+          "text": "Every failure built me for this moment."
+        },
+        {
+          "id": "v2",
+          "pre": 14,
+          "text": "I've seen too much to go back."
+        },
+        {
+          "id": "v3",
+          "pre": 18,
+          "tempo": 1.06,
+          "text": "[with conviction] One thing is for sure. I won't give up on it. This is my calling."
+        },
+        {
           "id": "c7",
-          "pre": 26,
+          "pre": 30,
           "caption": false,
-          "text": "And this is just the beginning.",
-          "tempo": 1.02
+          "text": "[softly] This is just the beginning of my little empire. I promise.",
+          "tempo": 1.0
         }
       ]
     }
@@ -469,7 +495,7 @@
       },
       {
         "name": "The army is real",
-        "until": "scene:army",
+        "until": "line:r7",
         "positive_styles": [
           "huge triumphant hit on the first beat",
           "full orchestra and driving drums",
@@ -483,12 +509,44 @@
         ]
       },
       {
+        "name": "Possibility",
+        "until": "scene:army",
+        "positive_styles": [
+          "wide open expansive cinematic synths",
+          "sense of wonder and scale",
+          "steady forward pulse",
+          "hopeful and vast",
+          "building",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "cheesy"
+        ]
+      },
+      {
         "name": "Call me Z",
-        "until": "scene:close",
+        "until": "line:v1",
         "positive_styles": [
           "emotional resolved piano and warm strings",
           "tender and proud",
-          "gentle final swell",
+          "reflective",
+          "gentle swell",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "new melody",
+          "big drums"
+        ]
+      },
+      {
+        "name": "The promise",
+        "until": "scene:close",
+        "positive_styles": [
+          "resolute rising strings and piano",
+          "quiet determination growing into a warm full swell",
+          "a vow",
           "ends on a sustained hopeful chord that rings out",
           "clean ending",
           "instrumental"

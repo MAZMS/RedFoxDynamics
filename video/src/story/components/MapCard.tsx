@@ -2,8 +2,8 @@ import React from "react";
 import { alpha } from "../../theme";
 import { S } from "../theme";
 
-/** Z's route as a little glyph: Saudi Arabia, then the four stops in the Philippines. */
-const MINE = "M12 38 L68 24 L90 74 L52 86 L66 62";
+/** Z's route as a little glyph: Saudi Arabia, then Manila, Jolo and Zamboanga. */
+const MINE = "M12 42 L72 22 L54 84 L78 66";
 const SAME = "M18 50 L82 50";
 
 /**
@@ -19,7 +19,7 @@ export const MapCard: React.FC<{ mine?: boolean; size?: number; color?: string; 
   glow = 0,
 }) => {
   const c = color ?? (mine ? S.gold : S.dim);
-  const dots: [number, number][] = mine ? [[12, 38], [68, 24], [90, 74], [52, 86], [66, 62]] : [[18, 50], [82, 50]];
+  const dots: [number, number][] = mine ? [[12, 42], [72, 22], [54, 84], [78, 66]] : [[18, 50], [82, 50]];
   return (
     <div
       style={{
