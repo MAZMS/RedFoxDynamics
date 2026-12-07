@@ -1,0 +1,68 @@
+{
+  "fps": 30,
+  "voice": {
+    "name": "Z (cloned voice)",
+    "voiceId": "o6Ju5PeBBbUmUti5RBhC",
+    "modelId": "eleven_v4",
+    "outputFormat": "mp3_44100_128",
+    "settings": { "stability": 0.4, "similarity_boost": 0.85 }
+  },
+  "swap": { "Holo": "Jolo" },
+  "tempo": 1.14,
+  "defaultPre": 8,
+  "scenes": [
+    {
+      "id": "short",
+      "lead": 4,
+      "tail": 84,
+      "lines": [
+        { "id": "s1", "pre": 0, "tempo": 1.08, "text": "[softly] When I was a kid, I kept having the same dream. I was the best version of myself. And there was a mark I kept seeing." },
+        { "id": "s2", "pre": 10, "text": "Real life was different. Born in Saudi Arabia. Then Manila, Davao, Holo, Zamboanga. Always the new kid. Always the alien." },
+        { "id": "s3", "pre": 8, "text": "[warmly] So I sold things. Candy and toys in grade school. I got hooked on earning my own money." },
+        { "id": "s4", "pre": 8, "text": "In lockdown I got a laptop and taught myself to code, before ChatGPT. I put my allowance into a crypto scam. I kept my honors." },
+        { "id": "s5", "pre": 8, "text": "In senior high I skipped lunch to buy domains. Most of what I built never launched." },
+        { "id": "s6", "pre": 9, "text": "[determined] I didn't stop. I freelanced. One idea took nine beginnings to ship. That's Keph." },
+        { "id": "s7", "pre": 9, "text": "Now AI agents exist. One person gives the orders. Software carries them out." },
+        { "id": "s8", "pre": 9, "text": "[confident] So I'm building Redfox Dynamics. The mark from my dreams is its logo." },
+        { "id": "s9", "pre": 12, "tempo": 1.06, "text": "I'm Z. I'm nineteen. And this is just the beginning." }
+      ]
+    }
+  ],
+  "music": {
+    "modelId": "music_v2",
+    "outputFormat": "mp3_44100_128",
+    "fallbackPrompt": "Sixty-second emotional cinematic underscore for a personal origin story: dreamy pads, then a hopeful piano pulse, a dark tense dip, a determined rising build into a triumphant orchestral-electronic hit, and a warm resolved ending. Instrumental only.",
+    "chunks": [
+      {
+        "name": "Dream", "until": "line:s2",
+        "positive_styles": ["ethereal cinematic ambient intro", "soft warm synth pads", "sparse felt piano notes", "dreamlike and mysterious", "gentle sub bass swell", "instrumental", "great production quality"],
+        "negative_styles": ["drums", "vocals"]
+      },
+      {
+        "name": "Kid", "until": "line:s4",
+        "positive_styles": ["wistful piano motif that turns warm and hopeful", "light plucked strings", "gentle playful pulse enters", "building optimism", "instrumental"],
+        "negative_styles": ["vocals", "dark"]
+      },
+      {
+        "name": "Low", "until": "line:s6",
+        "positive_styles": ["curious pulsing synth arpeggio that darkens", "tense low strings", "hollow and heavy", "quiet ticking pulse", "struggle", "instrumental"],
+        "negative_styles": ["vocals", "upbeat"]
+      },
+      {
+        "name": "Turn", "until": "line:s7",
+        "positive_styles": ["determined rising strings ostinato", "steady driving pulse returns", "hopeful major lift", "momentum building", "instrumental"],
+        "negative_styles": ["vocals"]
+      },
+      {
+        "name": "Army", "until": "line:s9",
+        "positive_styles": ["epic cinematic build", "marching snare and taiko groove", "heroic brass and soaring synths", "rising to a huge triumphant hit", "instrumental"],
+        "negative_styles": ["vocals", "cheesy"]
+      },
+      {
+        "name": "Z", "until": "scene:short",
+        "positive_styles": ["emotional resolved piano and warm strings", "tender and proud", "final swell on the first beat", "ends on a sustained hopeful chord that rings out", "clean ending", "instrumental"],
+        "negative_styles": ["vocals", "new melody"]
+      }
+    ]
+  }
+}

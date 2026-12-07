@@ -153,6 +153,19 @@ npm run story:sheet -- check 300 900 # contact sheets of chosen frames, both cut
 npm run story:release                # render both cuts and master them → out/final/z-story-*.mp4
 ```
 
+## The 60-second cut
+
+`ZShort` (1080×1920) and `ZShortWide` (1920×1080) are a 58-second version for Reels, Shorts and TikTok.
+It has its own narration and score (`founder-story/short.spec.json`) but no pictures of its own: it is an
+edit of the main film. `src/story/Short.tsx` holds an edit list where each entry plays a stretch of one
+main-film scene, re-timed so the beat lands on the word that names it. Sound effects, shakes and flashes
+follow their pictures across. Change a scene in the main film and the short picks it up.
+
+```bash
+npm run short:audio                  # the short's narration (add -- --music to re-compose its score)
+npm run short:release                # render both formats and master them → out/final/z-short-*.mp4
+```
+
 If the machine is short on memory, render with fewer browser tabs, or in sections that are joined
 afterwards (this is how the first release was made, split at scene cuts):
 

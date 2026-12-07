@@ -19,7 +19,11 @@
     "story:sheet": "node scripts/story-sheet.mjs",
     "story:render": "remotion render ZStory out/z-story-16x9.mp4 && remotion render ZStoryVertical out/z-story-9x16.mp4",
     "story:master": "node scripts/master.mjs z-story-16x9.mp4 z-story-9x16.mp4",
-    "story:release": "npm run story:render && npm run story:master"
+    "story:release": "npm run story:render && npm run story:master",
+    "short:audio": "node scripts/generate-story-audio.mjs --cut=short",
+    "short:render": "remotion render ZShort out/z-short-9x16.mp4 && remotion render ZShortWide out/z-short-16x9.mp4",
+    "short:master": "node scripts/master.mjs z-short-9x16.mp4 z-short-16x9.mp4",
+    "short:release": "npm run short:render && npm run short:master"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",

@@ -3,7 +3,7 @@
 Z's origin story. The film is built in this project (`src/story/`) and narrated in Z's own cloned voice.
 
 - **Main cut:** 3:45, eight chapters, rendered in 16:9 and 9:16.
-- **60-second cut:** scripted below, not built yet.
+- **60-second cut:** 0:58, rendered in 9:16 and 16:9.
 - **Throughline:** the map. A kid who felt like everyone else had been handed a different map, a mark
   seen in a dream, and an army that finally exists.
 
@@ -112,14 +112,17 @@ again, with a dashed line back to Manila. The odd map card grows: it was the rou
 
 ---
 
-## 60-second cut (not built yet)
+## 60-second cut (0:58)
+
+Built as an edit of the main film: the same pictures, re-timed to this narration (`src/story/Short.tsx`).
+Rendered in 9:16 for Reels, Shorts and TikTok, and in 16:9.
 
 > When I was a kid, I kept having the same dream. I was the best version of myself. And there was a mark I kept seeing.
 > Real life was different. Born in Saudi Arabia. Then Manila, Davao, Jolo, Zamboanga. Always the new kid. Always the alien.
 > So I sold things. Candy and toys in grade school. I got hooked on earning my own money.
 > In lockdown I got a laptop and taught myself to code, before ChatGPT. I put my allowance into a crypto scam. I kept my honors.
 > In senior high I skipped lunch to buy domains. Most of what I built never launched.
-> I didn't stop. I freelanced. I rebuilt one idea nine times until it shipped. That's Keph.
+> I didn't stop. I freelanced. One idea took nine beginnings to ship. That's Keph.
 > Now AI agents exist. One person gives the orders. Software carries them out.
 > So I'm building Redfox Dynamics. The mark from my dreams is its logo.
 > I'm Z. I'm nineteen. And this is just the beginning.
@@ -145,9 +148,11 @@ The narration is generated, so nobody has listened to it for these yet:
 - The emotional lines: "It was a scam", "I let the library go", "It was mine".
 
 To re-record one line, edit it in `story.spec.json` and run `npm run story:audio -- --redo=<id>`. The
-picture re-times itself to the new recording.
+picture re-times itself to the new recording. The 60-second cut has its own recording: edit
+`short.spec.json` and run `npm run short:audio -- --redo=<id>`.
 
-If the film goes out after December 20, change line `c3` to "I just turned twenty." and re-render.
+If the films go out after December 20, change line `c3` to "I just turned twenty." (and `s9` in the
+short to "I'm twenty.") and re-render.
 
 ## Rules kept in every cut
 

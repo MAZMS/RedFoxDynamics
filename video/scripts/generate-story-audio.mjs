@@ -7,6 +7,7 @@
 //   npm run story:audio -- --music          also (re)generate the score to the current timeline
 //   npm run story:audio -- --redo=k1,p3     regenerate specific lines (or sfx:coin)
 //   npm run story:audio -- --dry            lay out the timeline from cached audio, no API calls
+//   npm run story:audio -- --cut=short      the 60-second cut (founder-story/short.spec.json)
 //
 // Reads founder-story/story.spec.json, writes public/audio/story/** and src/story/manifest.json.
 // Zero npm dependencies: Node >= 20.12. Uses a system ffmpeg (if present) to level the narration.
@@ -19,10 +20,16 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const API = "https://api.elevenlabs.io";
-const MANIFEST_PATH = join(ROOT, "src/story/manifest.json");
+const STORY_MANIFEST = join(ROOT, "src/story/manifest.json");
 const LAUNCH_MANIFEST = join(ROOT, "src/audio/manifest.json");
 
 const args = process.argv.slice(2);
+// --cut=short builds the 60-second cut: its own spec, manifest and audio folder.
+const CUT = (args.find((a) => a.startsWith("--cut=")) ?? "--cut=story").slice(6);
+const MAIN = CUT === "story";
+const SPEC_PATH = join(ROOT, MAIN ? "founder-story/story.spec.json" : `founder-story/${CUT}.spec.json`);
+const MANIFEST_PATH = MAIN ? STORY_MANIFEST : join(ROOT, `src/story/${CUT}.manifest.json`);
+const AUDIO = MAIN ? "audio/story" : `audio/story-${CUT}`;
 const DRY = args.includes("--dry");
 const MUSIC = args.includes("--music");
 const REDO = new Set((args.find((a) => a.startsWith("--redo=")) ?? "--redo=").slice(7).split(",").filter(Boolean));
@@ -34,7 +41,7 @@ if (!KEY && !DRY) {
   process.exit(1);
 }
 
-const spec = JSON.parse(readFileSync(join(ROOT, "founder-story/story.spec.json"), "utf8"));
+const spec = JSON.parse(readFileSync(SPEC_PATH, "utf8"));
 const FPS = spec.fps;
 const previous = existsSync(MANIFEST_PATH) ? JSON.parse(readFileSync(MANIFEST_PATH, "utf8")) : {};
 
@@ -148,9 +155,9 @@ async function generateVo() {
   const voice = spec.voice;
   const out = {};
   for (const [i, line] of allLines.entries()) {
-    const file = `audio/story/vo/${line.id}.mp3`;
-    const rawFile = `audio/story/vo/raw/${line.id}.mp3`;
-    const alignFile = `audio/story/vo/raw/${line.id}.alignment.json`;
+    const file = `${AUDIO}/vo/${line.id}.mp3`;
+    const rawFile = `${AUDIO}/vo/raw/${line.id}.mp3`;
+    const alignFile = `${AUDIO}/vo/raw/${line.id}.alignment.json`;
     const settings = { ...voice.settings, ...(line.speed ? { speed: line.speed } : {}) };
     const h = hash({ text: line.text, voice: voice.voiceId, model: voice.modelId, s: settings, f: voice.outputFormat });
     const prev = previous.vo?.[line.id];
@@ -215,8 +222,10 @@ function layout(vo) {
 async function generateSfx() {
   // The launch film's sound effects are reused as they are; the story adds a few of its own.
   const out = existsSync(LAUNCH_MANIFEST) ? { ...JSON.parse(readFileSync(LAUNCH_MANIFEST, "utf8")).sfx } : {};
+  // Other cuts also reuse the main story's own effects (coin, bell).
+  if (!MAIN && existsSync(STORY_MANIFEST)) Object.assign(out, JSON.parse(readFileSync(STORY_MANIFEST, "utf8")).sfx);
   for (const fx of spec.sfx ?? []) {
-    const file = `audio/story/sfx/${fx.id}.mp3`;
+    const file = `${AUDIO}/sfx/${fx.id}.mp3`;
     const h = hash(fx);
     const prev = previous.sfx?.[fx.id];
     if ((DRY || (!REDO.has(`sfx:${fx.id}`) && prev?.hash === h)) && existsSync(pub(file))) {
@@ -247,7 +256,7 @@ function musicSections(vo, scenes) {
 
 async function generateMusic(sections) {
   const m = spec.music;
-  const file = "audio/story/music/bed.mp3";
+  const file = `${AUDIO}/music/bed.mp3`;
   const chunks = m.chunks.map((c, i) => ({
     text: `[${c.name}]`,
     duration_ms: Math.round(((sections[i].to - sections[i].from) / FPS) * 1000),

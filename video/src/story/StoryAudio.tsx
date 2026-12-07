@@ -17,7 +17,7 @@ import { SCENES, TOTAL_FRAMES, VO, g } from "./timeline";
  */
 
 type SfxId = keyof typeof manifest.sfx;
-type Hit = { at: number; id: SfxId; volume: number; duration?: number };
+export type Hit = { at: number; id: SfxId; volume: number; duration?: number };
 
 const many = (id: SfxId, volume: number, frames: number[]): Hit[] => frames.map((at) => ({ at, id, volume }));
 const every = (n: number, from: number, step: number) => Array.from({ length: n }, (_, i) => Math.round(from + i * step));
@@ -37,7 +37,7 @@ const T = {
   mine: g("c6", "mine"),
 };
 
-const HITS: Hit[] = [
+export const HITS: Hit[] = [
   // ── 00 THE DREAM ──────────────────────────────────────────────────
   { at: 6, id: "shimmer", volume: 0.25 },
   { at: g("d2", "best"), id: "bell", volume: 0.3 },

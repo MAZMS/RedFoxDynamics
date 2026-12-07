@@ -5,36 +5,38 @@ import { alpha } from "../../theme";
 import { lerp } from "../../components/anim";
 import { useLayout } from "../../components/layout";
 import { S } from "../theme";
-import { VO, type Word } from "../timeline";
+import { VO, type Clip, type Word } from "../timeline";
 
 type Phrase = { words: Word[]; from: number; to: number };
 
 /** Splits every narration line into sentence-sized phrases with global frame ranges. */
-const PHRASES: Phrase[] = Object.values(VO)
-  .filter((c) => c.caption)
-  .flatMap((c) => {
-    const groups: Word[][] = [[]];
-    c.words.forEach((w, i) => {
-      const cur = groups[groups.length - 1];
-      cur.push({ text: w.text, start: c.startFrame + w.start, end: c.startFrame + w.end });
-      const last = i === c.words.length - 1;
-      const stop = /[.?!:]$/.test(w.text) || (/,$/.test(w.text) && cur.length >= 6);
-      // Very short sentences ("Davao.") stay with their neighbours so the caption does not flicker.
-      if (!last && stop && cur.length >= 3) groups.push([]);
+const phrasesOf = (vo: Record<string, Clip>): Phrase[] =>
+  Object.values(vo)
+    .filter((c) => c.caption)
+    .flatMap((c) => {
+      const groups: Word[][] = [[]];
+      c.words.forEach((w, i) => {
+        const cur = groups[groups.length - 1];
+        cur.push({ text: w.text, start: c.startFrame + w.start, end: c.startFrame + w.end });
+        const last = i === c.words.length - 1;
+        const stop = /[.?!:]$/.test(w.text) || (/,$/.test(w.text) && cur.length >= 6);
+        // Very short sentences ("Davao.") stay with their neighbours so the caption does not flicker.
+        if (!last && stop && cur.length >= 3) groups.push([]);
+      });
+      return groups
+        .filter((gr) => gr.length)
+        .map((gr, i, all) => ({ words: gr, from: gr[0].start - 2, to: i + 1 < all.length ? all[i + 1][0].start - 2 : gr[gr.length - 1].end + 16 }));
     });
-    return groups
-      .filter((gr) => gr.length)
-      .map((gr, i, all) => ({ words: gr, from: gr[0].start - 2, to: i + 1 < all.length ? all[i + 1][0].start - 2 : gr[gr.length - 1].end + 16 }));
-  });
 
 /**
  * Word-by-word captions, one phrase at a time, for sound-off viewing. Lines marked "caption": false
  * in the spec are carried by the big on-screen type instead.
  */
-export const StoryCaptions: React.FC = () => {
+export const StoryCaptions: React.FC<{ vo?: Record<string, Clip> }> = ({ vo = VO }) => {
   const frame = useCurrentFrame();
   const { vertical } = useLayout();
-  const p = PHRASES.find((x) => frame >= x.from && frame < x.to);
+  const phrases = React.useMemo(() => phrasesOf(vo), [vo]);
+  const p = phrases.find((x) => frame >= x.from && frame < x.to);
   if (!p) return null;
   const o = lerp(frame, [p.from, p.from + 4, p.to - 4, p.to], [0, 1, 1, 0.4]);
   return (
