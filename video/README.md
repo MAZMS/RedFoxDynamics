@@ -153,5 +153,16 @@ npm run story:sheet -- check 300 900 # contact sheets of chosen frames, both cut
 npm run story:release                # render both cuts and master them → out/final/z-story-*.mp4
 ```
 
+If the machine is short on memory, render with fewer browser tabs, or in sections that are joined
+afterwards (this is how the first release was made, split at scene cuts):
+
+```bash
+npx remotion bundle src/index.ts --out-dir=out/story/bundle
+npx remotion render out/story/bundle ZStory out/story/audio.wav --concurrency=6          # soundtrack, once
+npx remotion render out/story/bundle ZStory out/story/parts/a.mp4 --frames=0-1819 --muted --concurrency=6
+npx remotion render out/story/bundle ZStory out/story/parts/b.mp4 --frames=1820-6778 --muted --concurrency=6
+# then: ffmpeg concat the parts (-c:v copy), add audio.wav, and run `npm run story:master`
+```
+
 Narration pace is set by `tempo` in the spec (1.12 = 12% faster than recorded, pitch kept); single lines
 can override it.
