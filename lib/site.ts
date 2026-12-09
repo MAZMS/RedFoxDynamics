@@ -44,7 +44,7 @@ export const site = {
   founder: {
     name: "MAZMS",
     role: "Founder & Lead Engineer",
-    bio: "Builds and runs Redfox end to end: the data pipeline, the Gemini integration, the sending system and the web app.",
+    bio: "Self-taught: learned to code in lockdown, before ChatGPT. Freelanced, then started Redfox in 2026. Builds and runs every part of it.",
     github: "https://github.com/MAZMS",
     // Public LinkedIn profile.
     linkedin: "https://www.linkedin.com/in/mazms/",

@@ -38,15 +38,27 @@ export default function AboutPage() {
       <Container className="pb-20 sm:pb-28">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
           <div className="max-w-xl space-y-5 text-[16px] leading-8 text-muted">
-            <h2 className="text-[22px] font-semibold tracking-[-0.01em] text-fg">Why we built it</h2>
+            <h2 className="text-[22px] font-semibold tracking-[-0.01em] text-fg">Why I built it</h2>
             <p>
-              Most outbound setups are four or five tools stitched together with spreadsheets: one for lists, one for
-              enrichment, one for sending, one for warm-up, and an inbox someone checks by hand. Data goes stale between
-              each tool, and nothing remembers why a company was contacted.
+              I&apos;ve been selling things since grade school. Candy and toys first. I still remember holding money
+              nobody gave me. I earned it.
             </p>
             <p>
-              {site.productName} replaces that with one pipeline and one record per account. When a reply comes in, the
-              research behind it is already there.
+              In lockdown I got a laptop and taught myself to code, before ChatGPT. Nobody to ask, just me and the error
+              messages. In senior high I skipped lunch to buy domains and tools. Most of what I built never launched.
+            </p>
+            <p>
+              So I freelanced. Real clients, real deadlines. One of those jobs was building a list of B2B prospects, one
+              company at a time, by hand.
+            </p>
+            <p>
+              I grew up on strategy games. One general, a whole army, every move on purpose. When AI agents showed up, I
+              recognized it: a unit that takes an order and carries it out.
+            </p>
+            <p>
+              {site.productName} is that army for outbound. It finds the companies worth talking to, studies each one,
+              writes to them, and flags the replies that need a person. I named it after the red fox. It doesn&apos;t
+              guess. It listens, calculates, and dives. The logo is a mark I kept seeing in a dream when I was a kid.
             </p>
             <p>We sell it as a subscription. Customers connect their own inboxes and own their data.</p>
           </div>
