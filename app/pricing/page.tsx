@@ -24,7 +24,7 @@ export default function PricingPage() {
       <Container className="pb-20 sm:pb-28">
         <PricingTiers />
         <p className="mt-6 text-[13px] leading-6 text-muted">
-          Every plan starts with a {site.trialDays}-day free trial: sign in with Google, no card needed. Prices in USD,
+          Try it free for {site.trialDays} days: sign in with Google, no card needed. Prices in USD,
           billed monthly through PayPal, plus applicable taxes. Items marked with a version ship in that release (see
           the{" "}
           <Link href="/roadmap/" className="text-fg underline decoration-line-strong underline-offset-4">

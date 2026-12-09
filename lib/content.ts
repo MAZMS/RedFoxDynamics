@@ -126,7 +126,7 @@ export const tiers: Tier[] = [
     cadence: "/ month",
     audience: "One person working one market.",
     headline: "2,000 accounts / month",
-    cta: { label: "Start free trial", href: site.trialUrl },
+    cta: { label: "Try it free", href: site.trialUrl },
     limits: [
       { label: "Researched accounts / month", value: "2,000" },
       { label: "Connected inboxes", value: "3" },
@@ -144,7 +144,7 @@ export const tiers: Tier[] = [
     cadence: "/ month",
     audience: "A small team working several markets.",
     headline: "10,000 accounts / month",
-    cta: { label: "Start free trial", href: site.trialUrl },
+    cta: { label: "Try it free", href: site.trialUrl },
     featured: true,
     limits: [
       { label: "Researched accounts / month", value: "10,000" },
@@ -181,8 +181,8 @@ export const tiers: Tier[] = [
 
 export const pricingNotes = [
   {
-    q: "How does the free trial work?",
-    a: `Sign in with Google and you get your own workspace for ${site.trialDays} days with everything switched on. No card. When it ends, pick a plan to keep working; your accounts and replies stay readable either way.`,
+    q: "Can I try it for free?",
+    a: `Yes. Sign in with Google and you get your own workspace for ${site.trialDays} days with everything switched on, no card. Quick start finds 5 real companies in your market and drafts a first email for each in about a minute. When the ${site.trialDays} days end, pick a plan to keep working; your accounts and replies stay readable either way.`,
   },
   {
     q: "How do I pay?",

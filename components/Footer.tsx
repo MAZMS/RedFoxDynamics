@@ -16,9 +16,9 @@ const columns = [
     title: "Company",
     links: [
       { label: "About", href: "/about/" },
-      { label: "Start free trial", href: site.trialUrl },
-      { label: "Request access", href: "/access/" },
-      { label: "Sign in", href: "/login/" },
+      { label: "Try it free", href: site.trialUrl },
+      { label: "Sign in", href: `${site.appUrl}/login` },
+      { label: "Contact sales", href: "/access/" },
       ...(site.linkedin ? [{ label: "LinkedIn", href: site.linkedin }] : []),
       ...site.founder.channels.map((c) => ({ label: c.label, href: c.href })),
     ],

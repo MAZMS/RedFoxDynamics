@@ -23,7 +23,7 @@ export function EarlyAccessForm() {
     const get = (k: string) => String(data.get(k) ?? "").trim();
 
     const company = get("company");
-    const subject = `Sandbox access request: ${company || get("name")}`;
+    const subject = `Redfox enquiry: ${company || get("name")}`;
     const body = [
       `Name: ${get("name")}`,
       `Work email: ${get("email")}`,
@@ -119,7 +119,7 @@ export function EarlyAccessForm() {
           .
         </p>
         <button type="submit" className={buttonClass("primary", "md", "shrink-0")}>
-          Request sandbox access
+          Email the founder
         </button>
       </div>
 

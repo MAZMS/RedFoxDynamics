@@ -53,11 +53,11 @@ export function Header() {
 
         <div className="ml-auto flex items-center gap-2">
           <SiteSearch />
-          <ButtonLink href="/login/" variant="ghost" size="sm" className="max-sm:hidden">
+          <ButtonLink href={`${site.appUrl}/login`} variant="ghost" size="sm" className="max-sm:hidden">
             Sign in
           </ButtonLink>
           <ButtonLink href={site.trialUrl} size="sm">
-            Start free trial
+            Try it free
           </ButtonLink>
           <button
             type="button"
@@ -84,7 +84,7 @@ export function Header() {
         className={cx("border-t border-line bg-bg lg:hidden", open ? "block" : "hidden")}
       >
         <ul className="mx-auto max-w-6xl px-4 py-2 sm:px-6">
-          {[...nav, { label: "Sign in", href: "/login/" }].map((item) => (
+          {[...nav, { label: "Sign in", href: `${site.appUrl}/login` }].map((item) => (
             <li key={item.href}>
               <Link
                 href={item.href}

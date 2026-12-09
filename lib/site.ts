@@ -26,7 +26,7 @@ export const site = {
   // Funding stage, shown on /about.
   stage: "Bootstrapped. Raising a pre-seed round in 2027.",
 
-  // Self-serve trial: "Start free trial" buttons go to the app's sign-in page (Sign in with Google).
+  // Self-serve trial: "Try it free" buttons go to the app's sign-in page (Sign in with Google).
   trialDays: 7,
   trialUrl: "https://app.redfoxdynamics.tech/login",
 

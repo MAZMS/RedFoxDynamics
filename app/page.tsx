@@ -58,7 +58,7 @@ export default function Home() {
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(800)}>
                 <ButtonLink href={site.trialUrl} className="btn-sheen">
-                  Start free trial
+                  Try it free
                 </ButtonLink>
                 <ButtonLink href="/product/" variant="secondary">
                   See how it works
@@ -192,7 +192,7 @@ export default function Home() {
             </p>
             <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row">
               <ButtonLink href={site.trialUrl} className="btn-sheen">
-                Start free trial
+                Try it free
               </ButtonLink>
               <ButtonLink href={`mailto:${site.email}`} variant="secondary">
                 Email the founder
