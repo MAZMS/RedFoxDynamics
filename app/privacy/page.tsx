@@ -46,8 +46,10 @@ export default function PrivacyPage() {
         include, such as your name, work email, company and what you sell.
       </p>
       <p>
-        <strong>Customer accounts.</strong> Name, work email, company, workspace settings, and billing details. Card
-        payments are handled by our payment processor; we do not store full card numbers.
+        <strong>Customer accounts.</strong> Name, work email, company and workspace settings. If you sign in with
+        Google, we receive your Google account&apos;s name, email address, profile picture and account ID; we never see
+        your Google password. Payments are handled by PayPal: we receive the subscription&apos;s plan, status and
+        billing dates, never your card or bank details.
       </p>
       <p>
         <strong>Workspace data.</strong> Data a customer collects or creates in the Service: company names, websites
@@ -82,8 +84,8 @@ export default function PrivacyPage() {
         If Gemini is unavailable, the same requests are sent to a backup model so the Service keeps working: OpenAI
         first, then Anthropic. The text sent is the same in each case: public web page text, the workspace&apos;s own
         description of what it sells, and the email conversation being answered. During the beta, requests sent to
-        OpenAI may be used by OpenAI to improve its models. Every request is logged in the workspace with the model
-        that handled it.
+        OpenAI may be used by OpenAI to improve its models, so email read through a Gmail connection is never sent to
+        OpenAI (see section 6). Every request is logged in the workspace with the model that handled it.
       </p>
       <p>
         Replies can be answered automatically. When a workspace turns this on, simple replies (interest, questions and
@@ -91,7 +93,43 @@ export default function PrivacyPage() {
         and a message asking whether it is talking to an automated system is held for a person.
       </p>
 
-      <h2>6. Customers&apos; role for business-contact data</h2>
+      <h2>6. Google sign-in and Gmail</h2>
+      <p>
+        <strong>Sign in with Google</strong> asks Google only for your name, email address and profile picture, to
+        create and open your account.
+      </p>
+      <p>
+        <strong>Connect Gmail</strong> lets a workspace send from and read a Gmail or Google Workspace inbox. It asks
+        for two permissions: to send email (gmail.send) and to read email (gmail.readonly). We use them only to:
+      </p>
+      <ul>
+        <li>send the emails a customer approved, and the replies the customer&apos;s settings allow;</li>
+        <li>
+          check new messages in the inbox for replies from people the workspace emailed (or from test senders, or from
+          anyone if the customer turns that on), store those replies in the workspace, and label and draft answers to
+          them;
+        </li>
+        <li>detect bounces and opt-out requests so those addresses are never emailed again.</li>
+      </ul>
+      <p>
+        Other messages are skipped: only their sender and headers are read to decide that, and they are not stored. We
+        never change or delete anything in the mailbox. Gmail data is not used for advertising, is not sold, is not
+        used to train AI models, and is not read by people at {site.name} except with the customer&apos;s permission, for
+        security, or where the law requires it. Reply text from Gmail is sent only to Gemini on Google Cloud Vertex AI
+        and, as a backup, to Anthropic, to label and draft answers.
+      </p>
+      <p>
+        {site.name}&apos;s use and transfer of information received from Google APIs to any other app will adhere to the{" "}
+        <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+      <p>
+        You can remove access at any time by disconnecting the inbox in {site.productName} (we delete the stored token
+        and revoke it with Google) or at{" "}
+        <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
+      </p>
+
+      <h2>7. Customers&apos; role for business-contact data</h2>
       <p>
         For workspace data about business contacts, the customer decides who to contact and why, and we process that
         data on the customer&apos;s behalf. Customers are responsible for having a lawful basis to contact people and for
@@ -103,14 +141,15 @@ export default function PrivacyPage() {
         workspace, and we will pass your request on to the customer.
       </p>
 
-      <h2>7. Service providers</h2>
+      <h2>8. Service providers</h2>
       <p>We use the following providers to run the Service:</p>
       <ul>
         <li>
-          <strong>Google Cloud Platform</strong>: hosting, storage, logging, search and AI model inference.
+          <strong>Google Cloud Platform</strong>: hosting, the application database (Cloud SQL for PostgreSQL, in the
+          United States), storage, logging, search and AI model inference.
         </li>
         <li>
-          <strong>Neon</strong>: the application database (PostgreSQL), hosted in the United States.
+          <strong>Google sign-in and the Gmail API</strong>: signing in, and the inboxes customers connect with Google.
         </li>
         <li>
           <strong>OpenAI and Anthropic</strong>: backup AI model inference when Gemini is unavailable.
@@ -120,26 +159,27 @@ export default function PrivacyPage() {
           sending and receiving through connected mailboxes.
         </li>
         <li>
-          <strong>Payment processor</strong>: subscription billing.
+          <strong>PayPal</strong>: subscription billing and payments.
         </li>
       </ul>
 
-      <h2>8. Retention</h2>
+      <h2>9. Retention</h2>
       <ul>
         <li>Account and workspace data: kept while the account is active, and deleted within 30 days after it closes.</li>
         <li>Data export: available for 30 days after cancellation.</li>
         <li>Website request logs: kept for up to 30 days.</li>
+        <li>Mailbox passwords and Google access tokens: deleted as soon as the inbox is disconnected or the account closes.</li>
         <li>Billing records: kept as long as tax and accounting law requires.</li>
       </ul>
 
-      <h2>9. Security</h2>
+      <h2>10. Security</h2>
       <p>
-        Data is encrypted in transit with TLS and at rest by our hosting providers. Mailbox credentials are encrypted
-        before they are stored, with a key kept in a secrets manager. Access to production systems is limited to the people who operate
+        Data is encrypted in transit with TLS and at rest by our hosting providers. Mailbox passwords and Google access tokens are
+        encrypted before they are stored, with a key kept in a secrets manager. Access to production systems is limited to the people who operate
         the Service.
       </p>
 
-      <h2>10. Your rights</h2>
+      <h2>11. Your rights</h2>
       <p>
         Depending on where you live, you may have the right to access, correct, delete or export your personal
         information, and to object to or restrict how it is used. To make a request, write to {mail}. We respond within
@@ -147,22 +187,22 @@ export default function PrivacyPage() {
         answer it.
       </p>
 
-      <h2>11. International transfers</h2>
+      <h2>12. International transfers</h2>
       <p>
-        The Service runs on Google Cloud and Neon infrastructure, which may be located in a different country from yours. We
+        The Service runs on Google Cloud infrastructure, which may be located in a different country from yours. We
         rely on our providers&apos; contractual safeguards for these transfers.
       </p>
 
-      <h2>12. Children</h2>
+      <h2>13. Children</h2>
       <p>The Service is for businesses and is not directed at anyone under 16.</p>
 
-      <h2>13. Changes</h2>
+      <h2>14. Changes</h2>
       <p>
         We will update this page when our practices change and change the date at the top. If a change materially
         affects customers, we will tell them by email before it takes effect.
       </p>
 
-      <h2>14. Contact</h2>
+      <h2>15. Contact</h2>
       <p>
         {legalName}
         {site.location ? `, ${site.location}` : ""}. Email: {mail}.

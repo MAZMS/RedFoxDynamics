@@ -21,7 +21,7 @@ export default function TermsPage() {
   );
 
   return (
-    <LegalPage eyebrow="Legal" title="Terms of Service" updated="6 December 2026">
+    <LegalPage eyebrow="Legal" title="Terms of Service" updated="10 December 2026">
       {h("Agreement")}
       <p>
         These terms are an agreement between you and {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;,
@@ -79,7 +79,8 @@ export default function TermsPage() {
 
       {h("Connected services")}
       <p>
-        Mailboxes, CRMs and other services you connect are governed by their own terms. We are not responsible for
+        Mailboxes (including Gmail and Google Workspace inboxes connected through Google), CRMs and other services you
+        connect are governed by their own terms. We are not responsible for
         their availability or for actions they take on your account, such as a provider limiting a mailbox.
       </p>
 
@@ -90,12 +91,18 @@ export default function TermsPage() {
         queue exists for this purpose.
       </p>
 
+      {h("Free trial")}
+      <p>
+        A new workspace gets a {site.trialDays}-day free trial with no payment details. When the trial ends, the
+        workspace stays readable, but finding, research, sending and reading mail stop until you choose a paid plan.
+        We may change or end the trial offer, and may suspend trials that are abused, for example to send spam.
+      </p>
       {h("Fees and billing")}
       <p>
-        Paid plans are billed monthly in advance at the prices shown on our <Link href="/pricing/">pricing page</Link>{" "}
-        or in your order, plus applicable taxes. Plan limits reset each billing cycle. When a limit is reached,
-        enrichment pauses until the next cycle or until you change plan. You can cancel at any time; cancellation takes
-        effect at the end of the current billing period, and fees already paid are not refunded except where the law
+        Paid plans are billed monthly in advance through PayPal at the prices shown on our{" "}
+        <Link href="/pricing/">pricing page</Link> or in your order, plus applicable taxes. Plan limits reset each billing cycle. When a limit is reached,
+        enrichment pauses until the next cycle or until you change plan. You can cancel at any time from the Billing page in
+        the app or in your PayPal account; cancellation takes effect at the end of the current billing period, and fees already paid are not refunded except where the law
         requires it. We will give at least 30 days&apos; notice before changing the price of an active subscription.
       </p>
 

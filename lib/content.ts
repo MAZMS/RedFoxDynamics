@@ -61,10 +61,10 @@ export const architecture = {
     { key: "Send", detail: "Paced sending per inbox, every 15 minutes", services: ["Cloud Run", "Cloud Scheduler"] },
     { key: "Sort", detail: "Gemini labels and answers replies", services: ["Gemini", "Cloud Run"], model: true },
   ],
-  dataPlane: "PostgreSQL on Neon",
+  dataPlane: "Cloud SQL for PostgreSQL",
   stack: [
     { layer: "Compute", value: "Cloud Run" },
-    { layer: "Database", value: "PostgreSQL on Neon" },
+    { layer: "Database", value: "Cloud SQL for PostgreSQL" },
     { layer: "AI models", value: "Gemini on Vertex AI" },
     { layer: "Fit ranking", value: "Agent Search Ranking API" },
     { layer: "Scheduling", value: "Cloud Scheduler" },
@@ -126,7 +126,7 @@ export const tiers: Tier[] = [
     cadence: "/ month",
     audience: "One person working one market.",
     headline: "2,000 accounts / month",
-    cta: { label: "Request access", href: "/access/" },
+    cta: { label: "Start free trial", href: site.trialUrl },
     limits: [
       { label: "Researched accounts / month", value: "2,000" },
       { label: "Connected inboxes", value: "3" },
@@ -144,7 +144,7 @@ export const tiers: Tier[] = [
     cadence: "/ month",
     audience: "A small team working several markets.",
     headline: "10,000 accounts / month",
-    cta: { label: "Request access", href: "/access/" },
+    cta: { label: "Start free trial", href: site.trialUrl },
     featured: true,
     limits: [
       { label: "Researched accounts / month", value: "10,000" },
@@ -180,6 +180,14 @@ export const tiers: Tier[] = [
 ];
 
 export const pricingNotes = [
+  {
+    q: "How does the free trial work?",
+    a: `Sign in with Google and you get your own workspace for ${site.trialDays} days with everything switched on. No card. When it ends, pick a plan to keep working; your accounts and replies stay readable either way.`,
+  },
+  {
+    q: "How do I pay?",
+    a: "Monthly through PayPal, by card or PayPal balance. Cancel any time from the Billing page in the app; you keep access to the end of the month you paid for.",
+  },
   {
     q: "What counts as a researched account?",
     a: "A company that has been found, checked and scored. Researching the same company again within 30 days doesn't count twice.",

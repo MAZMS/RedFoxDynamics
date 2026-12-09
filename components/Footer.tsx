@@ -16,6 +16,7 @@ const columns = [
     title: "Company",
     links: [
       { label: "About", href: "/about/" },
+      { label: "Start free trial", href: site.trialUrl },
       { label: "Request access", href: "/access/" },
       { label: "Sign in", href: "/login/" },
       ...(site.linkedin ? [{ label: "LinkedIn", href: site.linkedin }] : []),

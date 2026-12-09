@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { nav } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 import { Wordmark } from "./Logo";
 import { SiteSearch } from "./SiteSearch";
 import { ButtonLink, cx } from "./ui";
@@ -56,8 +56,8 @@ export function Header() {
           <ButtonLink href="/login/" variant="ghost" size="sm" className="max-sm:hidden">
             Sign in
           </ButtonLink>
-          <ButtonLink href="/access/" size="sm">
-            Request access
+          <ButtonLink href={site.trialUrl} size="sm">
+            Start free trial
           </ButtonLink>
           <button
             type="button"

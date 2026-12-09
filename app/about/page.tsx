@@ -78,7 +78,7 @@ export default function AboutPage() {
           ))}
         </ul>
         <div className="mt-14 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href="/access/">Request access</ButtonLink>
+          <ButtonLink href={site.trialUrl}>Start free trial</ButtonLink>
           <ButtonLink href={`mailto:${site.email}`} variant="secondary">
             Email the founder
           </ButtonLink>

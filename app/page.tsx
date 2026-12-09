@@ -57,13 +57,16 @@ export default function Home() {
               </p>
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(800)}>
-                <ButtonLink href="/access/" className="btn-sheen">
-                  Request access
+                <ButtonLink href={site.trialUrl} className="btn-sheen">
+                  Start free trial
                 </ButtonLink>
                 <ButtonLink href="/product/" variant="secondary">
                   See how it works
                 </ButtonLink>
               </div>
+              <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(900)}>
+                {site.trialDays} days free · No card · Sign in with Google
+              </p>
             </div>
 
             {/* Behind the copy on phones, its own column on desktop. */}
@@ -100,7 +103,7 @@ export default function Home() {
           <SectionHeading
             label="Architecture"
             title="Runs on Google Cloud. Gemini does the reading."
-            lede="Each stage runs on Cloud Run. Gemini on Vertex AI researches accounts and sorts replies. Data lives in PostgreSQL on Neon."
+            lede="Each stage runs on Cloud Run. Gemini on Vertex AI researches accounts and sorts replies. Data lives in Cloud SQL for PostgreSQL."
             aside={<MoreLink href="/product/#architecture">Full architecture</MoreLink>}
           />
         </div>
@@ -184,12 +187,12 @@ export default function Home() {
               Try it on your market.
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-[16px] leading-7 text-muted">
-              Request access and you get a sandbox workspace. Review the researched accounts and drafts before
-              anything is sent.
+              Sign in with Google and get {site.trialDays} days free, no card. Review the researched accounts and
+              drafts before anything is sent.
             </p>
             <div className="mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row">
-              <ButtonLink href="/access/" className="btn-sheen">
-                Request access
+              <ButtonLink href={site.trialUrl} className="btn-sheen">
+                Start free trial
               </ButtonLink>
               <ButtonLink href={`mailto:${site.email}`} variant="secondary">
                 Email the founder

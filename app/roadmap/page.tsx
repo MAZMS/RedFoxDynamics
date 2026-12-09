@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { RoadmapTimeline } from "@/components/RoadmapTimeline";
+import { site } from "@/lib/site";
 import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/components/ui";
 import { roadmap } from "@/lib/content";
 
@@ -55,7 +56,7 @@ export default function RoadmapPage() {
       <Section className="pb-24 sm:pb-32">
         <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[22px] font-semibold tracking-[-0.01em] text-fg">v1.0 is live today.</p>
-          <ButtonLink href="/access/">Request access</ButtonLink>
+          <ButtonLink href={site.trialUrl}>Start free trial</ButtonLink>
         </div>
       </Section>
     </>

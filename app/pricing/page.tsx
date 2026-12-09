@@ -24,7 +24,8 @@ export default function PricingPage() {
       <Container className="pb-20 sm:pb-28">
         <PricingTiers />
         <p className="mt-6 text-[13px] leading-6 text-muted">
-          Prices in USD, billed monthly, plus applicable taxes. Items marked with a version ship in that release (see
+          Every plan starts with a {site.trialDays}-day free trial: sign in with Google, no card needed. Prices in USD,
+          billed monthly through PayPal, plus applicable taxes. Items marked with a version ship in that release (see
           the{" "}
           <Link href="/roadmap/" className="text-fg underline decoration-line-strong underline-offset-4">
             roadmap
@@ -53,7 +54,9 @@ export default function PricingPage() {
             <p className="text-[22px] font-semibold tracking-[-0.01em] text-fg">Need a different plan?</p>
             <p className="mt-1 text-[15px] text-muted">Email {site.email} with your volume.</p>
           </div>
-          <ButtonLink href="/access/">Request access</ButtonLink>
+          <ButtonLink href="/access/" variant="secondary">
+            Contact us
+          </ButtonLink>
         </div>
       </Section>
     </>
