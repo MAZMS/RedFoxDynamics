@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { FounderCard } from "@/components/FounderCard";
+import { LiveDemo } from "@/components/LiveDemo";
 import { StepsOverview } from "@/components/ModuleGrid";
 import { PricingSummary } from "@/components/PricingTiers";
 import { Radar } from "@/components/Radar";
@@ -16,6 +18,26 @@ import { site } from "@/lib/site";
 
 /** Entrance delay for an .intro element, in ms. */
 const after = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+/** What happens when someone emails Sam. Matches redfox-app lib/demo.ts; change both together. */
+const demoSteps = [
+  {
+    title: "You write.",
+    body: "Anything, even “hi”. From a work address Sam knows your company; from Gmail or similar it asks for your website.",
+  },
+  {
+    title: "Sam answers in seconds.",
+    body: "It says it is an AI agent, answers your question, and starts reading your company's website.",
+  },
+  {
+    title: "About a minute later, the write-up.",
+    body: "What your company sells, companies that would buy it, and the first email Sam would send the best one. It contacts none of them.",
+  },
+  {
+    title: "Reply to keep going.",
+    body: "Ask anything, name a different market for one more search, or say “stop”.",
+  },
+];
 
 export default function Home() {
   const words = site.tagline.split(" ");
@@ -61,8 +83,8 @@ export default function Home() {
                 <ButtonLink href={site.trialUrl} className="btn-sheen">
                   Try it free
                 </ButtonLink>
-                <ButtonLink href="/product/" variant="secondary">
-                  See how it works
+                <ButtonLink href="#demo" variant="secondary">
+                  Email our AI agent
                 </ButtonLink>
               </div>
               <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(900)}>
@@ -87,6 +109,38 @@ export default function Home() {
       </section>
 
       <StackMarquee />
+
+      <Section id="demo">
+        <div className="reveal">
+          <SectionHeading
+            label="Live demo"
+            title="Email Sam. Get an answer in seconds."
+            lede="Sam is an AI agent running on Redfox. Write anything. Sam answers, reads your company's website, finds companies that would buy from you, and sends the first email it would write to the best of them."
+          />
+        </div>
+        <div className="reveal grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+          <LiveDemo />
+          <ol className="space-y-6">
+            {demoSteps.map((s, i) => (
+              <li key={s.title} className="flex gap-5 border-t border-line pt-5">
+                <span className="pt-0.5 font-mono text-[12px] text-muted">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <p className="text-[16px] font-medium text-fg">{s.title}</p>
+                  <p className="mt-1.5 text-[15px] leading-7 text-muted">{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="reveal mt-10 max-w-3xl text-[13px] leading-6 text-muted">
+          Sam writes only to people who write to it first, never contacts the companies it finds, and deletes demo
+          threads after 30 days. In your own workspace nothing is sent until you approve it, and automatic answers stay
+          off unless you switch them on.{" "}
+          <Link href="/sending-policy/" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
+            Sending policy
+          </Link>
+        </p>
+      </Section>
 
       <Section id="how-it-works">
         <div className="reveal">

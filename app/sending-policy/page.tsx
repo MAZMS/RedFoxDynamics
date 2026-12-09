@@ -11,7 +11,8 @@ export const metadata: Metadata = {
 };
 
 // Every rule on this page is enforced in the app's code (redfox-app: lib/outbound.ts, lib/inboxes.ts,
-// lib/inbound.ts, lib/contacts.ts, lib/replies.ts). Change the page when the code changes, never before.
+// lib/inbound.ts, lib/contacts.ts, lib/replies.ts, and lib/demo.ts for Sam, the live demo, whose caps are
+// the DEMO_PER_ADDRESS_DAY and DEMO_DAILY_EMAILS defaults). Change the page when the code changes, never before.
 const enforced = [
   {
     title: "A person approves every first email.",
@@ -50,6 +51,10 @@ const enforced = [
     body: "Redfox labels replies and drafts answers. Nothing is sent until a person presses Send, unless the workspace switches automatic answers on. Unsubscribes and out-of-office messages never get an answer.",
   },
   {
+    title: "Sam, the live demo, only answers.",
+    body: "Sam, the AI agent at sam@redfoxdynamics.tech, writes only to people who emailed it first, and only to that address; mail whose sender fails SPF, DKIM or DMARC checks is skipped. It says it is an AI agent, never contacts the companies it finds for you, ends every email with a stop line, sends at most 12 emails a day to one person and 80 in total, and stops for good when you reply “stop”.",
+  },
+  {
     title: "Domain checks before sending.",
     body: "Each connected inbox shows whether its domain publishes SPF and DMARC records and, for Google Workspace, a DKIM key, so problems are visible before the first send.",
   },
@@ -78,7 +83,8 @@ export default function SendingPolicyPage() {
       <p>
         Customers send from mailboxes they connect on their own domains. {site.productName} does not send customer
         outreach from {site.domain} and does not run shared sending servers, so one customer&apos;s mistakes never land
-        on another customer&apos;s reputation.
+        on another customer&apos;s reputation. The one address that sends from {site.domain} is Sam, the live demo, and
+        it only answers people who wrote to it.
       </p>
 
       <h2>3. What customers agree to</h2>

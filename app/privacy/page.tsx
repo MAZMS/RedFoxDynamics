@@ -39,11 +39,21 @@ export default function PrivacyPage() {
       <p>
         <strong>Website.</strong> This website sets no cookies and runs no analytics or advertising trackers. Fonts are
         served from our own domain. Our hosting provider keeps standard request logs (IP address, browser user agent,
-        requested URL and time) for security and operations.
+        requested URL and time) for security and operations. The live demo section asks app.redfoxdynamics.tech for
+        Sam&apos;s status, and pressing a button there tells it someone is about to write; neither request carries
+        personal information.
       </p>
       <p>
         <strong>Access requests and email.</strong> When you request access or write to us, we receive the details you
         include, such as your name, work email, company and what you sell.
+      </p>
+      <p>
+        <strong>Live demo (Sam).</strong> When you email sam@redfoxdynamics.tech, we receive your message, your email
+        address and the name your mail program sends, and anything else you write in the thread. Sam, an AI agent
+        running on {site.productName}, reads your company&apos;s public website (from your email&apos;s domain, or a site
+        you name), works out who might buy from you, finds companies that fit and emails you a write-up. Sam writes only
+        to the address that wrote to it, says it is an AI agent, never contacts the companies it lists, and stops for
+        good if you reply &ldquo;stop&rdquo;.
       </p>
       <p>
         <strong>Customer accounts.</strong> Name, work email, company and workspace settings. If you sign in with
@@ -90,7 +100,9 @@ export default function PrivacyPage() {
       <p>
         Replies can be answered automatically. When a workspace turns this on, simple replies (interest, questions and
         objections) are answered without a person reviewing each one. Requests to stop are honoured without a reply,
-        and a message asking whether it is talking to an automated system is held for a person.
+        and a message asking whether it is talking to an automated system is held for a person. The live demo is the
+        exception: Sam answers automatically, including when asked whether it is automated, and says plainly that it
+        is an AI agent.
       </p>
 
       <h2>6. Google sign-in and Gmail</h2>
@@ -161,6 +173,10 @@ export default function PrivacyPage() {
         <li>
           <strong>PayPal</strong>: subscription billing and payments.
         </li>
+        <li>
+          <strong>Titan</strong>: the mailbox the live demo&apos;s agent, Sam, sends from and reads
+          (sam@redfoxdynamics.tech).
+        </li>
       </ul>
 
       <h2>9. Retention</h2>
@@ -168,6 +184,10 @@ export default function PrivacyPage() {
         <li>Account and workspace data: kept while the account is active, and deleted within 30 days after it closes.</li>
         <li>Data export: available for 30 days after cancellation.</li>
         <li>Website request logs: kept for up to 30 days.</li>
+        <li>
+          Live demo conversations with Sam, and the research for them: deleted from the Service 30 days after the last
+          message. Opt-out records are kept so we never write again.
+        </li>
         <li>Mailbox passwords and Google access tokens: deleted as soon as the inbox is disconnected or the account closes.</li>
         <li>Billing records: kept as long as tax and accounting law requires.</li>
       </ul>
