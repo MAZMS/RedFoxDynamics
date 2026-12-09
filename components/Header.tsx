@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { nav } from "@/lib/site";
 import { Wordmark } from "./Logo";
+import { SiteSearch } from "./SiteSearch";
 import { ButtonLink, cx } from "./ui";
 
 function isActive(pathname: string, href: string) {
@@ -51,6 +52,7 @@ export function Header() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2">
+          <SiteSearch />
           <ButtonLink href="/login/" variant="ghost" size="sm" className="max-sm:hidden">
             Sign in
           </ButtonLink>

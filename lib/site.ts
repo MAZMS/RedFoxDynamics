@@ -30,6 +30,11 @@ export const site = {
   // Leave empty to make /login explain beta access instead.
   appUrl: "https://app.redfoxdynamics.tech",
 
+  // Google Agent Search widget config (app "Redfox site search", GCP project redfox-dynamics-site,
+  // public access for redfoxdynamics.tech). Searches are paid by the $1,000 GenAI App Builder
+  // trial credit on the billing account. Leave empty to hide the Search button.
+  searchWidgetConfigId: "00e48ecb-5a1b-4400-9a1c-fd5f1e6a2815",
+
   founder: {
     name: "MAZMS",
     role: "Founder & Lead Engineer",
