@@ -26,6 +26,7 @@ const columns = [
   {
     title: "Legal",
     links: [
+      { label: "Sending policy", href: "/sending-policy/" },
       { label: "Privacy", href: "/privacy/" },
       { label: "Terms", href: "/terms/" },
     ],

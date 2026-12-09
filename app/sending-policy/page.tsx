@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalPage } from "@/components/LegalPage";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Sending policy",
+  description: `The sending rules ${site.productName} enforces on every workspace: human approval, published contacts only, ramped caps, opt-outs and automatic pauses.`,
+  alternates: { canonical: "/sending-policy/" },
+  openGraph: { url: "/sending-policy/" },
+};
+
+// Every rule on this page is enforced in the app's code (redfox-app: lib/outbound.ts, lib/inboxes.ts,
+// lib/inbound.ts, lib/contacts.ts, lib/replies.ts). Change the page when the code changes, never before.
+const enforced = [
+  {
+    title: "A person approves every first email.",
+    body: "Nothing is queued until someone in the workspace approves it, on every plan. If the draft or the address changes after approval, what goes out is the version on screen at send time.",
+  },
+  {
+    title: "Only addresses the company publishes.",
+    body: "Contact addresses come from the company's own website. None are guessed, constructed or bought. Addresses meant for something else, such as privacy@, legal@, careers@ or noreply@, are skipped.",
+  },
+  {
+    title: "One first email per company.",
+    body: "The database allows one live first email per account. A send is recorded before the mail server is contacted, and a send interrupted midway is closed, not retried, in case it went out.",
+  },
+  {
+    title: "Caps that ramp up.",
+    body: "A new inbox sends at most 10 first emails a day in its first week, 15 in its second and 25 in its third, then up to its own daily cap: 30 by default, never more than 50.",
+  },
+  {
+    title: "Slow, uneven pacing.",
+    body: "Emails go out only inside the workspace's send window, at least two minutes apart, with random gaps in between.",
+  },
+  {
+    title: "A way out in every email.",
+    body: "Every first email ends with a line telling the reader to reply “stop” to be left alone, and carries a List-Unsubscribe header.",
+  },
+  {
+    title: "Opt-outs and bounces are final.",
+    body: "A stop reply or a bounce adds the address to the workspace's suppression list at once. Suppressed addresses are never emailed again from that workspace.",
+  },
+  {
+    title: "Inboxes pause themselves.",
+    body: "If 3 or more of an inbox's last 100 first emails bounce (over 3%), or the mail provider rejects its login, the inbox stops sending until a person checks it.",
+  },
+  {
+    title: "Replies wait for a person.",
+    body: "Redfox labels replies and drafts answers. Nothing is sent until a person presses Send, unless the workspace switches automatic answers on. Unsubscribes and out-of-office messages never get an answer.",
+  },
+  {
+    title: "Domain checks before sending.",
+    body: "Each connected inbox shows whether its domain publishes SPF and DMARC records and, for Google Workspace, a DKIM key, so problems are visible before the first send.",
+  },
+];
+
+export default function SendingPolicyPage() {
+  const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
+  return (
+    <LegalPage eyebrow="Trust" title="Sending policy" updated="10 December 2026">
+      <p>
+        {site.productName} sends business email for its customers, from their own inboxes. This page lists the rules
+        the software enforces on every workspace, what customers agree to, and how to report an email you did not
+        want.
+      </p>
+
+      <h2>1. What the software enforces</h2>
+      <ul>
+        {enforced.map((r) => (
+          <li key={r.title}>
+            <strong>{r.title}</strong> {r.body}
+          </li>
+        ))}
+      </ul>
+
+      <h2>2. Where the mail comes from</h2>
+      <p>
+        Customers send from mailboxes they connect on their own domains. {site.productName} does not send customer
+        outreach from {site.domain} and does not run shared sending servers, so one customer&apos;s mistakes never land
+        on another customer&apos;s reputation.
+      </p>
+
+      <h2>3. What customers agree to</h2>
+      <p>
+        The <Link href="/terms/">Terms of Service</Link> require every customer to follow the anti-spam, privacy and
+        marketing laws that apply to their outreach, to identify themselves and offer a working opt-out, to honour every
+        opt-out, and to contact businesses and people only in their professional capacity. Getting around sending
+        limits, suppression lists or other safety controls is not allowed, and we can pause sending for any workspace
+        that puts recipients or deliverability at risk.
+      </p>
+
+      <h2>4. AI research and drafts</h2>
+      <p>
+        Research reads only the company&apos;s own website, and every account stores the pages it was researched from.
+        AI drafts can be wrong; that is why a person reviews each first email before it is queued. Email read from a
+        connected Gmail inbox is never sent to OpenAI. Details are in the <Link href="/privacy/">Privacy Policy</Link>.
+      </p>
+
+      <h2>5. Report unwanted email</h2>
+      <p>
+        If you received an email sent through {site.productName} that you did not want, reply &ldquo;stop&rdquo; to it
+        and that workspace will not email you again. To report the sender, forward the email with its headers to {mail}.
+        We read every report and can pause or suspend the sending workspace.
+      </p>
+    </LegalPage>
+  );
+}

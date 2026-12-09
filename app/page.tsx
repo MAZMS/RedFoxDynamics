@@ -8,6 +8,7 @@ import { RoadmapTimeline } from "@/components/RoadmapTimeline";
 import { ScreenshotSlot } from "@/components/ScreenshotSlot";
 import { StackMarquee } from "@/components/StackMarquee";
 import { ButtonLink, Container, MoreLink, Section, SectionHeading } from "@/components/ui";
+import { sendingRules } from "@/lib/content";
 import { site } from "@/lib/site";
 
 // Motion on this page is CSS only (globals.css): the hero plays once on load, sections fade in
@@ -96,6 +97,25 @@ export default function Home() {
           />
         </div>
         <StepsOverview />
+      </Section>
+
+      <Section id="sending-rules">
+        <div className="reveal">
+          <SectionHeading
+            label="Sending rules"
+            title="A person decides who gets an email."
+            lede="Redfox does the research and the first draft. These limits are enforced in code on every plan, not left as settings to remember."
+            aside={<MoreLink href="/sending-policy/">Sending policy</MoreLink>}
+          />
+        </div>
+        <ul className="reveal grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {sendingRules.map((r) => (
+            <li key={r.title} className="border-t border-line pt-6">
+              <p className="text-[17px] font-medium text-fg">{r.title}</p>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{r.body}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section id="architecture">

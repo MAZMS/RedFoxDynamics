@@ -8,3 +8,6 @@ out/
 **/.env*
 # Separate Remotion project; not part of the site.
 video/
+# Local-only grant research; never uploaded or committed.
+research_notes/
+reports/

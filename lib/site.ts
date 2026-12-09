@@ -20,7 +20,8 @@ export const site = {
   // TODO: registered business name, if different from "Redfox Dynamics". Shown on /about and legal pages.
   legalName: "",
   // Shown on /about and in the privacy policy contact line.
-  location: "Manila, Philippines",
+  // Country only, by choice: no city on public pages.
+  location: "Philippines",
   // Jurisdiction named in the Terms' governing-law clause.
   governingLaw: "the Republic of the Philippines",
   // Funding stage, shown on /about.

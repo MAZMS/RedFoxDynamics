@@ -45,11 +45,11 @@ export const modules = [
     step: "04",
     name: "Sort",
     title: "Reply handling",
-    short: "Gemini labels every reply and answers the simple ones. The rest go to a person with the account notes attached.",
+    short: "Gemini labels every reply and drafts an answer. A person reads it and presses Send, with the account notes attached.",
     points: [
       "Labels: interested, question, objection, not interested, wrong person, out of office, unsubscribe.",
       "Unsubscribes are blocked across the whole workspace straight away, and never get a reply.",
-      "Automatic answers can be switched off, or held as drafts for you to send.",
+      "Answers wait as drafts by default. Automatic answers are off unless you switch them on.",
     ],
   },
 ] as const;
@@ -59,7 +59,7 @@ export const architecture = {
     { key: "Find", detail: "Live web search builds the account list", services: ["Cloud Run", "Gemini"], model: true },
     { key: "Research", detail: "Gemini reads each site and writes notes", services: ["Vertex AI", "Gemini"], model: true },
     { key: "Send", detail: "Paced sending per inbox, every 15 minutes", services: ["Cloud Run", "Cloud Scheduler"] },
-    { key: "Sort", detail: "Gemini labels and answers replies", services: ["Gemini", "Cloud Run"], model: true },
+    { key: "Sort", detail: "Gemini labels replies and drafts answers", services: ["Gemini", "Cloud Run"], model: true },
   ],
   dataPlane: "Cloud SQL for PostgreSQL",
   stack: [
@@ -78,6 +78,14 @@ export const architecture = {
   ],
 } as const;
 
+/** Sending rules shown on the home page. Each one is enforced in the app; the full list is /sending-policy/. */
+export const sendingRules = [
+  { title: "Human approval", body: "Nothing is queued until a person approves the first email. Every plan, no exceptions." },
+  { title: "Published contacts only", body: "Addresses come from the company's own website. None are guessed or bought." },
+  { title: "Ramped, capped sending", body: "A new inbox starts at 10 emails a day and steps up over three weeks. No inbox goes above 50." },
+  { title: "Opt-outs are final", body: "A stop reply or a bounce blocks the address across the workspace. An inbox pauses if bounces pass 3%." },
+] as const;
+
 export const roadmap = [
   {
     phase: "Now",
@@ -93,7 +101,7 @@ export const roadmap = [
     target: "Q1 2027",
     status: "In development",
     title: "Voice and CRM",
-    items: ["AI voice calls to qualify warm leads", "Two-way CRM sync", "Route replies to the right rep"],
+    items: ["AI voice calls, only to leads who replied and asked for one", "Two-way CRM sync", "Route replies to the right rep"],
   },
   {
     phase: "Later",
@@ -134,6 +142,7 @@ export const tiers: Tier[] = [
     ],
     features: [
       { label: "Discovery, research and scoring" },
+      { label: "You approve every first email" },
       { label: "Multi-inbox email with safety limits" },
       { label: "Reply labels and email handoff" },
     ],
@@ -154,7 +163,6 @@ export const tiers: Tier[] = [
     features: [
       { label: "Everything in Starter" },
       { label: "Custom scoring rules" },
-      { label: "Approve drafts before sending" },
       { label: "Two-way CRM sync", tag: "v1.5" },
     ],
   },
