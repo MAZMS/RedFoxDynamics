@@ -58,11 +58,12 @@ export const site = {
     ],
   },
 
-  // TODO: real, unedited screenshots of the working MVP, placed in /public/screenshots/.
+  // Real screenshots of the live app (founder workspace, 10 Dec 2026), in /public/screenshots/.
+  // Only change made: the prospect's staff email addresses on the account record are blurred.
   // Each frame on the site only appears once its path is set.
   screenshots: {
-    dashboard: "", // e.g. "/screenshots/dashboard.png": accounts list with scores
-    account: "", // e.g. "/screenshots/account.png": one account record
+    dashboard: "/screenshots/dashboard.png", // researched accounts with fit scores and status
+    account: "/screenshots/account.png", // Tubo's record: research, draft email, fit score
   },
 } as const;
 
