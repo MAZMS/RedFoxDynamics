@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="6 December 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="10 December 2026">
       <h2>1. Who we are</h2>
       <p>
         {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates the website at{" "}
@@ -107,7 +107,10 @@ export default function PrivacyPage() {
       <p>We use the following providers to run the Service:</p>
       <ul>
         <li>
-          <strong>Google Cloud Platform</strong>: hosting, databases, storage, logging and AI model inference.
+          <strong>Google Cloud Platform</strong>: hosting, storage, logging, search and AI model inference.
+        </li>
+        <li>
+          <strong>Neon</strong>: the application database (PostgreSQL), hosted in the United States.
         </li>
         <li>
           <strong>OpenAI and Anthropic</strong>: backup AI model inference when Gemini is unavailable.
@@ -131,8 +134,8 @@ export default function PrivacyPage() {
 
       <h2>9. Security</h2>
       <p>
-        Data is encrypted in transit with TLS and at rest by Google Cloud. Mailbox credentials are stored in a secrets
-        manager, not in the application database. Access to production systems is limited to the people who operate
+        Data is encrypted in transit with TLS and at rest by our hosting providers. Mailbox credentials are encrypted
+        before they are stored, with a key kept in a secrets manager. Access to production systems is limited to the people who operate
         the Service.
       </p>
 
@@ -146,7 +149,7 @@ export default function PrivacyPage() {
 
       <h2>11. International transfers</h2>
       <p>
-        The Service runs on Google Cloud infrastructure, which may be located in a different country from yours. We
+        The Service runs on Google Cloud and Neon infrastructure, which may be located in a different country from yours. We
         rely on our providers&apos; contractual safeguards for these transfers.
       </p>
 

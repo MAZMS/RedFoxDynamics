@@ -58,14 +58,15 @@ export const architecture = {
   stages: [
     { key: "Find", detail: "Live web search builds the account list", services: ["Cloud Run", "Gemini"], model: true },
     { key: "Research", detail: "Gemini reads each site and writes notes", services: ["Vertex AI", "Gemini"], model: true },
-    { key: "Send", detail: "Paced sending per inbox, every minute", services: ["Cloud Run", "Cloud Scheduler"] },
+    { key: "Send", detail: "Paced sending per inbox, every 15 minutes", services: ["Cloud Run", "Cloud Scheduler"] },
     { key: "Sort", detail: "Gemini labels and answers replies", services: ["Gemini", "Cloud Run"], model: true },
   ],
-  dataPlane: "Cloud SQL for PostgreSQL",
+  dataPlane: "PostgreSQL on Neon",
   stack: [
     { layer: "Compute", value: "Cloud Run" },
-    { layer: "Database", value: "Cloud SQL for PostgreSQL" },
+    { layer: "Database", value: "PostgreSQL on Neon" },
     { layer: "AI models", value: "Gemini on Vertex AI" },
+    { layer: "Fit ranking", value: "Agent Search Ranking API" },
     { layer: "Scheduling", value: "Cloud Scheduler" },
     { layer: "Secrets", value: "Secret Manager" },
     { layer: "Build and logs", value: "Cloud Build, Cloud Logging" },

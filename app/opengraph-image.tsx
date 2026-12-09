@@ -42,7 +42,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, color: "#8A8A8A" }}>
           <span>{site.domain}</span>
-          <span>Cloud Run · Cloud SQL · Gemini on Vertex AI</span>
+          <span>Cloud Run · Gemini on Vertex AI · PostgreSQL</span>
         </div>
       </div>
     ),

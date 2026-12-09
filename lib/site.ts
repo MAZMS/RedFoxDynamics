@@ -33,7 +33,9 @@ export const site = {
   // Google Agent Search widget config (app "Redfox site search", GCP project redfox-dynamics-site,
   // public access for redfoxdynamics.tech). Searches are paid by the $1,000 GenAI App Builder
   // trial credit on the billing account. Leave empty to hide the Search button.
-  searchWidgetConfigId: "00e48ecb-5a1b-4400-9a1c-fd5f1e6a2815",
+  // Hidden until Google finishes the first crawl (an empty search looks broken). To turn it back on,
+  // set it to "00e48ecb-5a1b-4400-9a1c-fd5f1e6a2815".
+  searchWidgetConfigId: "",
 
   founder: {
     name: "MAZMS",

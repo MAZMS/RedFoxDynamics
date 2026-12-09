@@ -61,7 +61,7 @@ export default function Home() {
         <SectionHeading
           label="Architecture"
           title="Runs on Google Cloud. Gemini does the reading."
-          lede="Each stage runs on Cloud Run. Gemini on Vertex AI researches accounts and sorts replies. All data lives in Cloud SQL for PostgreSQL."
+          lede="Each stage runs on Cloud Run. Gemini on Vertex AI researches accounts and sorts replies. Data lives in PostgreSQL on Neon."
           aside={<MoreLink href="/product/#architecture">Full architecture</MoreLink>}
         />
         <ArchitectureDiagram />
