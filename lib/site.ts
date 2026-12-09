@@ -46,6 +46,12 @@ export const site = {
     linkedin: "https://www.linkedin.com/in/mazms/",
     // TODO (optional): headshot in /public, e.g. "/founder.jpg". Empty: shows a monogram.
     photo: "",
+    // Where the founder posts the build. Each card shows that account's own profile picture,
+    // copied into /public/social/ (download it again if the picture changes).
+    channels: [
+      { label: "YouTube", handle: "@mazmsdev", href: "https://www.youtube.com/@mazmsdev", avatar: "/social/youtube.jpg" },
+      { label: "X", handle: "@mazmsdev", href: "https://x.com/mazmsdev", avatar: "/social/x.jpg" },
+    ],
   },
 
   // TODO: real, unedited screenshots of the working MVP, placed in /public/screenshots/.

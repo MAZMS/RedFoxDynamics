@@ -64,8 +64,9 @@ export function PricingSummary() {
         <Link
           key={t.name}
           href="/pricing/"
+          data-glow
           className={cx(
-            "group rounded-xl border bg-surface p-6 transition-colors hover:border-line-strong",
+            "glow-card group rounded-xl border bg-surface p-6 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong",
             t.featured ? "border-accent/50" : "border-line",
           )}
         >

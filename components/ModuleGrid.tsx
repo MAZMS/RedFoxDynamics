@@ -1,17 +1,31 @@
+import type { CSSProperties } from "react";
 import { modules } from "@/lib/content";
 
-/** Short four-step overview for the home page. */
+/**
+ * Short four-step overview for the home page. On wide screens one line runs under all four
+ * steps and a signal travels along it, lighting each step as it passes (.pipe-* in globals.css).
+ */
 export function StepsOverview() {
   return (
-    <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-      {modules.map((m) => (
-        <li key={m.step} className="border-t border-line pt-6">
-          <p className="font-mono text-[12px] text-muted">{m.step}</p>
-          <h3 className="mt-3 text-lg font-medium text-fg">{m.name}</h3>
-          <p className="mt-2 text-[15px] leading-7 text-muted">{m.short}</p>
-        </li>
-      ))}
-    </ol>
+    <div className="relative">
+      <div aria-hidden="true" className="pipe-track hidden lg:block">
+        <span className="pipe-beam" />
+      </div>
+      <ol className="reveal-stagger grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {modules.map((m, i) => (
+          <li
+            key={m.step}
+            className="pipe-step relative border-t border-line pt-6 lg:border-t-0"
+            style={{ "--i": i } as CSSProperties}
+          >
+            <span aria-hidden="true" className="pipe-node hidden lg:block" />
+            <p className="pipe-num font-mono text-[12px] text-muted">{m.step}</p>
+            <h3 className="mt-3 text-lg font-medium text-fg">{m.name}</h3>
+            <p className="mt-2 text-[15px] leading-7 text-muted">{m.short}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 

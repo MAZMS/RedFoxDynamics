@@ -19,6 +19,7 @@ const columns = [
       { label: "Request access", href: "/access/" },
       { label: "Sign in", href: "/login/" },
       ...(site.linkedin ? [{ label: "LinkedIn", href: site.linkedin }] : []),
+      ...site.founder.channels.map((c) => ({ label: c.label, href: c.href })),
     ],
   },
   {

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { PointerGlow } from "@/components/PointerGlow";
 import { tiers } from "@/lib/content";
 import { legalName, site } from "@/lib/site";
 import "./globals.css";
@@ -31,6 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    creator: site.founder.channels.find((c) => c.label === "X")?.handle,
     title: `${site.name}: ${site.tagline}`,
     description: site.description,
   },
@@ -54,7 +56,7 @@ const organization = {
     "@type": "Person",
     name: site.founder.name,
     jobTitle: site.founder.role,
-    sameAs: [site.founder.github, site.founder.linkedin].filter(Boolean),
+    sameAs: [site.founder.github, site.founder.linkedin, ...site.founder.channels.map((c) => c.href)].filter(Boolean),
   },
   sameAs: [site.linkedin, site.founder.github].filter(Boolean),
 };
@@ -97,6 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <PointerGlow />
         <script
           type="application/ld+json"
           // Static, build-time JSON built from lib/site.ts.
