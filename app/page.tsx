@@ -22,15 +22,15 @@ import { site } from "@/lib/site";
 const demoSteps = [
   {
     title: "You write.",
-    body: "Anything, even “hi”. From a work address Sam knows your company; from Gmail or similar it asks for your website.",
+    body: "Anything, even “hi”. From a work address Sam knows your company; from Gmail or similar she asks for your website.",
   },
   {
     title: "Sam answers in seconds.",
-    body: "It says it is an AI agent, answers your question, and starts reading your company's website.",
+    body: "She says she is an AI agent, answers your question, and starts reading your company's website.",
   },
   {
     title: "About a minute later, the write-up.",
-    body: "What your company sells, companies that would buy it, and the first email Sam would send the best one. It contacts none of them.",
+    body: "What your company sells, companies that would buy it, and the first email Sam would send the best one. She contacts none of them.",
   },
   {
     title: "Reply to keep going.",
@@ -114,7 +114,7 @@ export default function Home() {
         <SectionHeading
           label="Live demo"
           title="Email Sam. Get an answer in seconds."
-          lede="Sam is an AI agent running on Redfox. Write anything. Sam answers, reads your company's website, finds companies that would buy from you, and sends the first email it would write to the best of them."
+          lede="Sam is an AI agent running on Redfox. Write anything. Sam answers, reads your company's website, finds companies that would buy from you, and sends the first email she would write to the best of them."
         />
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
           <div data-reveal="up">
@@ -139,7 +139,7 @@ export default function Home() {
           </div>
         </div>
         <p data-reveal="up" className="mt-12 max-w-3xl text-[13px] leading-6 text-muted">
-          Sam writes only to people who write to it first, never contacts the companies it finds, and deletes demo
+          Sam writes only to people who write to her first, never contacts the companies it finds, and deletes demo
           threads after 30 days. In your own workspace nothing is sent until you approve it, and automatic answers stay
           off unless you switch them on.{" "}
           <Link href="/sending-policy/" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">

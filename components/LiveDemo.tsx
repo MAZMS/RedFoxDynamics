@@ -2,11 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { fetchDemoStats, SAM_EMAIL, samLinks, wakeSam, type DemoStats } from "@/lib/demo-client";
+import { Picture } from "./Picture";
 import { buttonClass, cx } from "./ui";
 
-// The live demo card: Sam's address, ways to write to it, and Sam's measured numbers.
+// The live demo card: who Sam is, her address, ways to write to it, and her measured numbers.
 // Every way of writing from here (mail app, Gmail, copying the address) first wakes Sam, so the
 // inbox is watched closely and the answer lands in seconds.
+
+/** Sam's portrait, written by scripts/make-sam-avatar.mjs. The same picture is her mailbox photo. */
+const samPhoto = {
+  avif: "/sam/sam-128.avif 128w, /sam/sam-256.avif 256w",
+  webp: "/sam/sam-256.webp",
+  src: "/sam/sam-256.jpg",
+};
 
 function LiveDot({ on }: { on: boolean }) {
   return (
@@ -56,7 +64,27 @@ export function LiveDemo() {
 
   return (
     <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
-      <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Sam&apos;s inbox</p>
+      <div className="flex items-center gap-4">
+        <Picture
+          sources={samPhoto}
+          width={64}
+          height={64}
+          sizes="64px"
+          alt="Sam, the AI agent who answers this inbox"
+          className="h-16 w-16 shrink-0 rounded-full border border-line-strong object-cover"
+        />
+        <div className="min-w-0">
+          <p className="text-[17px] font-medium text-fg">Sam</p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">AI agent, Redfox Dynamics</p>
+        </div>
+      </div>
+      <p className="mt-5 text-[15px] leading-7 text-fg">
+        &ldquo;Tell me what you sell. I&apos;ll find who should be buying it and write the first email.&rdquo;
+      </p>
+
+      <p className="mt-7 border-t border-line pt-6 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+        Sam&apos;s inbox
+      </p>
       <p className="mt-3 break-all font-mono text-[20px] text-fg sm:text-[24px]">{SAM_EMAIL}</p>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
