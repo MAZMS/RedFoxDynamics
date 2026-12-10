@@ -85,7 +85,7 @@ export default function Home() {
                   Try it free
                 </ButtonLink>
                 <ButtonLink href="#demo" variant="secondary">
-                  Email our AI agent
+                  Email our agent
                 </ButtonLink>
               </div>
               <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(500)}>
@@ -114,7 +114,7 @@ export default function Home() {
         <SectionHeading
           label="Live demo"
           title="Email Sam. Get an answer in seconds."
-          lede="Sam is an AI agent running on Redfox. Write anything. Sam answers, reads your company's website, finds companies that would buy from you, and sends the first email she would write to the best of them."
+          lede="Sam is an agent running on Redfox. Write anything. Sam answers, reads your company's website, finds companies that would buy from you, and sends the first email she would write to the best of them."
         />
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
           <div data-reveal="up">
