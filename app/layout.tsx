@@ -58,7 +58,7 @@ const organization = {
     jobTitle: site.founder.role,
     sameAs: [site.founder.github, site.founder.linkedin, ...site.founder.channels.map((c) => c.href)].filter(Boolean),
   },
-  sameAs: [site.linkedin, site.founder.github].filter(Boolean),
+  sameAs: [site.linkedin, site.youtube, site.founder.github].filter(Boolean),
 };
 
 // The product and its published plans, so search engines can read the business model directly.

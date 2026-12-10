@@ -12,6 +12,12 @@ export const site = {
   founded: "2026",
   // Company Page on LinkedIn.
   linkedin: "https://www.linkedin.com/company/redfox-dynamics/",
+  // Company channel on YouTube (a separate channel from the founder's own, listed below).
+  youtube: "https://www.youtube.com/@redfox-dynamics",
+  // "Fog of War", the film about what Redfox does. It plays on the home page, just above the
+  // live demo (components/FilmEmbed.tsx). The video must be Public or Unlisted on YouTube to play
+  // there. Leave youtubeId empty to take the film off the page.
+  film: { title: "Fog of War", youtubeId: "ft3VGQXEwj0", length: "72 seconds" },
 
   tagline: "Find, research and email your next B2B customers.",
   description:

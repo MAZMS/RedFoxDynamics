@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { FilmEmbed } from "@/components/FilmEmbed";
 import { FounderCard } from "@/components/FounderCard";
 import { LiveDemo } from "@/components/LiveDemo";
 import { PricingSummary } from "@/components/PricingTiers";
@@ -109,6 +110,21 @@ export default function Home() {
       </section>
 
       <StackMarquee />
+
+      {/* The film sits in its own band just above the live demo, so "Email our agent" (#demo)
+          still lands on Sam. Shows only while site.film.youtubeId (lib/site.ts) is set. */}
+      {site.film.youtubeId ? (
+        <Section id="film">
+          <SectionHeading
+            label="Film"
+            title={`${site.film.title}.`}
+            lede="Every market is a battlefield, and most of us fight it blind. A 72-second animated film about the four things Redfox does."
+          />
+          <div data-reveal="up">
+            <FilmEmbed />
+          </div>
+        </Section>
+      ) : null}
 
       <Section id="demo">
         <SectionHeading

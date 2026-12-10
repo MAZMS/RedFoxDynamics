@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="10 December 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="11 December 2026">
       <h2>1. Who we are</h2>
       <p>
         {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates the website at{" "}
@@ -41,7 +41,9 @@ export default function PrivacyPage() {
         served from our own domain. Our hosting provider keeps standard request logs (IP address, browser user agent,
         requested URL and time) for security and operations. The live demo section asks app.redfoxdynamics.tech for
         Sam&apos;s status, and pressing a button there tells it someone is about to write; neither request carries
-        personal information.
+        personal information. The film on the home page is hosted by YouTube. Nothing is requested from YouTube until
+        you press play; from then on the player loads from youtube-nocookie.com, and Google receives your IP address
+        and what you play, under Google&apos;s privacy policy.
       </p>
       <p>
         <strong>Access requests and email.</strong> When you request access or write to us, we receive the details you
