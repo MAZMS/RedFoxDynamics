@@ -1,0 +1,1209 @@
+{
+  "project": "redfox-dynamics",
+  "bucket": "redfox-dynamics-genmedia",
+  "media": "story/anime",
+  "cap": 70,
+  "image": {
+    "model": "gemini-3-pro-image",
+    "location": "global",
+    "size": "2K"
+  },
+  "video": {
+    "location": "us-central1",
+    "durationSeconds": 6,
+    "personGeneration": "allow_adult",
+    "tiers": {
+      "final": {
+        "model": "veo-3.1-lite-generate-001",
+        "resolution": "1080p"
+      }
+    },
+    "hero": {
+      "model": "veo-3.1-generate-001",
+      "resolution": "1080p"
+    },
+    "suffix": "Hand-painted 2D anime film animation, cel-shaded characters over painterly backgrounds, matching the first frame exactly in style, colour and character design. The main character's face is never shown: the camera stays behind them, or their head stays out of frame, for the whole shot. Other people stay turned away, distant or out of focus, and nobody turns to face the camera or walks towards it. Smooth, deliberate motion. No text, no subtitles, no logos.",
+    "negative": "a visible face, a character turning around to face the camera, close-up of a face, text, letters, subtitles, captions, watermark, logo, photorealistic, live action, 3D render, flicker, morphing, extra limbs, extra fingers, new characters appearing, colour shift",
+    "heroTall": false
+  },
+  "style": "A still from a Japanese theatrical 2D anime film. Clean thin linework, flat cel shading with one soft shadow tone, and richly hand-painted gouache background art with atmospheric depth and volumetric light. Not a comic, not an ink sketch, not photorealistic, not 3D. The picture fills the whole frame edge to edge: no letterbox bars, no borders, no panels. No legible writing anywhere: screens, papers, books, signs and labels carry only abstract marks. No logos and no brand names. The main character's face is never visible: they are always seen from behind, from above, in silhouette, or with their head outside the frame. Other people are distant, turned away or out of focus, and no face is drawn in detail.",
+  "palettes": {
+    "dream": "Colour: deep night purple and indigo with soft warm gold light. Stars, mist and glassy reflections.",
+    "cold": "Colour: muted cold blue-grey daylight, overcast and a little lonely.",
+    "warm": "Colour: warm late-afternoon gold and amber, soft and nostalgic.",
+    "night": "Colour: a dark navy room lit almost only by one cold blue-white screen glow.",
+    "dim": "Colour: dim and desaturated, tired brown-greys with a little cold light.",
+    "hope": "Colour: soft early light, pale blue turning to gold.",
+    "war": "Colour: a dark navy war room with warm lamp gold. One accent colour, a vivid ember orange (#E84C1E), appears only on: {accent}.",
+    "sunrise": "Colour: sunrise gold breaking over deep blue, warm light spreading across the land."
+  },
+  "characters": {
+    "kid": "The main character as a child of about nine: small and slight, short messy black hair, a plain white school shirt and dark shorts, and a faded blue backpack a little too big for them. Seen only from behind or from above; the face is never visible.",
+    "teen": "The main character as a teenager of about sixteen: lean, short black hair grown a little shaggy, a dark hoodie with the hood down, and the same faded blue backpack, now worn and patched. Seen only from behind, in deep shadow, or as hands and forearms; the face is never visible.",
+    "now": "The main character at nineteen: lean, short black hair, a dark jacket over a plain shirt, standing straight, the same worn blue backpack nearby. Seen only from behind or in silhouette; the face is never visible.",
+    "gold": "The figure from the dream: the main character grown tall and sure, drawn entirely as warm gold light with no features at all, like a silhouette cut out of sunlight."
+  },
+  "refs": [
+    {
+      "id": "world",
+      "palette": "warm",
+      "uses": [
+        "kid"
+      ],
+      "prompt": "Establishing shot that sets the film's look. A quiet tropical seaside town at dusk seen from a low hill: tin roofs, palm trees, a small harbour with a few boats, warm windows coming on. In the foreground, seen from behind, the child with the blue backpack stands looking down at the town. Wide shot."
+    },
+    {
+      "id": "kid",
+      "palette": "warm",
+      "uses": [
+        "kid"
+      ],
+      "prompt": "Character reference sheet on a plain, flat, pale cream studio background that fills the whole image. No scenery, no sky, no landscape and no buildings anywhere. The same child drawn three times with identical design, every drawing from behind: a full-body back view, a full-body three-quarter back view turned left, and a full-body three-quarter back view turned right. Beside them, a close-up of the child's small hands gripping the backpack straps. No face is visible in any drawing. Even neutral lighting.",
+      "refs": []
+    },
+    {
+      "id": "teen",
+      "palette": "cold",
+      "uses": [
+        "teen"
+      ],
+      "prompt": "Character reference sheet on a plain, flat, pale cream studio background that fills the whole image. No scenery, no sky, no landscape and no buildings anywhere. The same teenager drawn three times with identical design, every drawing from behind: a full-body back view, a full-body three-quarter back view turned left, and a seated back view hunched at a desk. Beside them, a close-up of the teenager's hands on a laptop keyboard, the sleeves of the dark hoodie pushed up. No face is visible in any drawing. Even neutral lighting.",
+      "refs": []
+    },
+    {
+      "id": "now",
+      "palette": "warm",
+      "uses": [
+        "now",
+        "gold"
+      ],
+      "prompt": "An animation model sheet (a character turnaround) drawn on one blank sheet of pale cream paper. The paper is empty apart from the figures: no scenery, no sky, no city, no room, no railing, no other people. On the left, the nineteen-year-old drawn twice with identical design, both full-body and both from behind: a straight back view and a three-quarter back view, the worn blue backpack on one shoulder. On the right, standing apart, the dream figure: the same build and posture drawn only as flat warm gold light with no features. No face is visible in any drawing. Even neutral lighting.",
+      "refs": []
+    }
+  ],
+  "shots": [
+    {
+      "id": "lake",
+      "act": "dream",
+      "palette": "dream",
+      "refs": [
+        "world",
+        "kid",
+        "now"
+      ],
+      "uses": [
+        "kid",
+        "gold"
+      ],
+      "hero": true,
+      "seconds": 8,
+      "focusX": 0.5,
+      "frame": "Night. A vast, perfectly still lake like dark glass under a sky full of stars. In the foreground, seen from behind and small in the frame, the child stands at the water's edge. Far ahead, standing on the water, is the tall figure made of warm gold light; its reflection runs towards the child as one long gold line across the lake. Thin mist on the water. Wide shot.",
+      "motion": "The gold figure glows slowly brighter and its reflection ripples towards the child. The stars drift. The child, still seen from behind, takes one small step forward to the very edge of the water. Slow push-in.",
+      "vertical": true
+    },
+    {
+      "id": "goldfigure",
+      "act": "dream",
+      "palette": "dream",
+      "refs": [
+        "world",
+        "kid",
+        "now"
+      ],
+      "uses": [
+        "kid",
+        "gold"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Night at the still lake. Closer now: the tall figure made of warm gold light stands on the water in the middle of the frame, featureless and calm, its reflection glowing beneath it. In the lower corner, small and seen from behind, the child looks up at it. Stars above, thin mist on the water.",
+      "motion": "The gold figure slowly raises one arm and opens its hand towards the child, its light pulsing gently. The reflection ripples. The child stays still, seen from behind. Slow push-in."
+    },
+    {
+      "id": "starmark",
+      "act": "dream",
+      "palette": "dream",
+      "refs": [
+        "world"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "The night sky above the lake, filling almost the whole frame: deep indigo and purple, thousands of small stars, a faint band of light. Along the very bottom edge, the dark line of distant hills and a strip of still water. No figures. Looking up.",
+      "motion": "The stars drift very slowly across the sky and shimmer. A soft wave of light passes through the sky from the horizon upward. Slow tilt up.",
+      "vertical": true
+    },
+    {
+      "id": "wake",
+      "act": "dream",
+      "palette": "cold",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A bare bedroom at grey dawn. The child sits up on a thin mattress on the floor, seen from behind, the blanket fallen to the waist. Cardboard moving boxes are stacked against the wall, some still taped shut, the blue backpack on top of one. Through the window, the rooftops of an unfamiliar city.",
+      "motion": "The child, seen from behind, sits up slowly and looks towards the window. Thin curtains move in a draught. Grey light grows a little. Static camera with a very slow push-in.",
+      "vertical": true
+    },
+    {
+      "id": "desert",
+      "act": "kid",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Seen from the back seat of a moving car: in the foreground the child's head and shoulders from behind, looking out of the side window. Outside, a wide desert city at dusk, pale flat-roofed buildings, a line of palms, a huge orange sun low over sand.",
+      "motion": "The city slides past the car window as the car drives; the sun flickers between buildings. The child, seen from behind, leans closer to the glass. Smooth sideways travelling motion."
+    },
+    {
+      "id": "capital",
+      "act": "kid",
+      "palette": "cold",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Seen from behind, the child stands on a crowded pavement holding the straps of the blue backpack, very small beneath a dense wall of tall apartment blocks, tangled overhead wires and traffic. Other people are blurred shapes passing by. Low angle looking up past the child.",
+      "motion": "Traffic and blurred passers-by stream past in both directions. The child, seen from behind, tilts their head back to look up at the towers. Slow tilt up.",
+      "vertical": true
+    },
+    {
+      "id": "island",
+      "act": "kid",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Seen from behind, the child stands at the rail of a small ferry, backpack on, looking ahead at a low green island: a town of wooden houses on stilts over shallow turquoise water, small boats, palm trees.",
+      "motion": "The ferry moves forward and the island town grows nearer. Wind moves the child's hair and shirt; water slides past below the rail. Gentle forward motion."
+    },
+    {
+      "id": "port",
+      "act": "kid",
+      "palette": "cold",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Seen from behind, the child walks down a gangway onto a busy port quay under a grey sky, backpack on and a small suitcase in one hand. Ahead, a port city climbs a hillside behind cranes, fishing boats and stacked crates.",
+      "motion": "The child, seen from behind, walks down the gangway onto the quay. Gulls wheel overhead and a crane swings slowly in the distance. Static camera."
+    },
+    {
+      "id": "schoolgate",
+      "act": "kid",
+      "palette": "cold",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Morning. Seen from behind, the child stands outside a tall school gate, small against a large school building. Groups of other pupils, all seen from behind, walk in through the gate together.",
+      "motion": "Groups of pupils walk in past the child through the gate. The child, seen from behind, hesitates, then takes one step forward. Slow push-in."
+    },
+    {
+      "id": "corridor",
+      "act": "kid",
+      "palette": "cold",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A long school corridor in cold daylight, seen from a low angle. In the middle, seen from behind, the child with the blue backpack stands still. A crowd of other pupils, all seen from behind or as blurred shapes, flows past on both sides walking away down the corridor together. The child is the only one standing alone.",
+      "motion": "The crowd of pupils keeps walking away from the camera down the corridor on both sides of the child, all seen from behind, until the corridor ahead is empty. Nobody turns round and nobody faces the camera. The child stays still in the middle, seen from behind, and slowly tightens both hands on the backpack straps. Slow push-in.",
+      "vertical": true
+    },
+    {
+      "id": "classroom",
+      "act": "kid",
+      "palette": "cold",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A classroom seen from the very back row. Rows of pupils sit at desks, all seen from behind, every one of them holding up the same identical printed map. In the nearest desk, seen from behind, the child holds a different one: a creased, hand-drawn map.",
+      "motion": "All the pupils lower their identical maps to their desks at the same moment. The child, seen from behind, keeps holding the different, hand-drawn map. Static camera."
+    },
+    {
+      "id": "oddmap",
+      "act": "kid",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up from over the child's shoulder: two small hands hold a creased, hand-drawn map on a school desk. One winding zig-zag route is drawn across it in pencil, joining four marked points. On the neighbouring desks, out of focus, identical printed maps. Only the hands and the edge of a white sleeve are in frame.",
+      "motion": "The child's finger slowly traces the zig-zag route across the hand-drawn map from one marked point to the next. Static close-up with shallow depth of field."
+    },
+    {
+      "id": "notebook",
+      "act": "kid",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up at a small desk by a window at dusk: the child's hand writes with a pencil in a lined notebook, filling the page with neat rows of abstract marks. A desk lamp, an eraser, the blue backpack leaning against the desk leg. Only the hand and forearm are in frame.",
+      "motion": "The hand writes steadily across the page, line after line, then stops and underlines the last line twice. Static close-up."
+    },
+    {
+      "id": "alone",
+      "act": "kid",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A school playground at golden hour. Far across it, a group of children play together, small and blurred. In the foreground, seen from behind, the child sits alone on a low concrete step, bent over something they are building in their lap, the backpack beside them.",
+      "motion": "The distant children run and play, blurred. The child, seen from behind, keeps working on the thing in their lap without looking up. Long shadows. Static wide shot."
+    },
+    {
+      "id": "parents",
+      "act": "peso",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "Seen from inside a doorway at dawn: in the foreground, the child's small hand rests on the door frame. Outside, two adults seen from behind walk away down a path, each pulling a suitcase, one in work clothes and one in a pale uniform. A waiting car at the end of the path.",
+      "motion": "The two adults, seen from behind, walk away down the path towards the car. One of them lifts a hand in a wave without turning round. The child's hand tightens on the door frame. Static camera."
+    },
+    {
+      "id": "shop",
+      "act": "peso",
+      "palette": "warm",
+      "refs": [
+        "world"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A small family shop on a quiet street in a tropical seaside town at golden hour: a wooden front, shelves of goods, a striped awning, a hand-painted sign with only abstract marks. Two adults, small and seen from behind, are rolling up the metal shutter.",
+      "motion": "The two adults, seen from behind, roll the metal shutter up and warm light spills out of the shop onto the street. The awning moves in the breeze. Slow push-in."
+    },
+    {
+      "id": "stall",
+      "act": "peso",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A classroom at break time. Seen from behind, the child kneels on a chair at their own desk, setting out neat rows of wrapped sweets and a few small toys on the desk top like a tiny shop. Two other pupils, seen from behind, wait beside the desk.",
+      "motion": "The child, seen from behind, sets down the last row of sweets and straightens them. One waiting pupil points at something on the desk. Static camera."
+    },
+    {
+      "id": "selling",
+      "act": "peso",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "Close-up across a school desk covered in wrapped sweets and small toys: one small hand holds out a wrapped sweet, another child's hand holds out a coin in exchange. Only hands and white shirt cuffs are in frame.",
+      "motion": "The two hands exchange the sweet and the coin. The first hand drops the coin into a small tin already half full, then holds out another sweet as a third hand reaches in. Static close-up."
+    },
+    {
+      "id": "coin",
+      "act": "peso",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "hero": true,
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "Extreme close-up in warm afternoon light: a child's small open palm holding one large silver coin. Behind it, out of focus, a wooden school desk with a few wrapped sweets and a small toy. Only the hand and the cuff of a white school shirt are in frame.",
+      "motion": "The small fingers slowly close around the coin and hold it tight. Dust drifts through the warm light. Static close-up with shallow depth of field."
+    },
+    {
+      "id": "running",
+      "act": "peso",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A sunlit street in a tropical town in late afternoon. Seen from behind, the child runs down the middle of it, the blue backpack bouncing, a long shadow stretching ahead on the road. Wide shot from behind.",
+      "motion": "The child runs away from the camera down the street, the backpack bouncing, dust kicked up in the golden light. The camera follows smoothly from behind."
+    },
+    {
+      "id": "windows",
+      "act": "lockdown",
+      "palette": "night",
+      "refs": [
+        "world"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Night. A wall of apartment blocks seen from across an empty street, dozens of lit windows, shuttered shops below, no people and no cars. One window near the centre glows a little differently: cold blue-white.",
+      "motion": "One after another the lit windows go dark across the whole block until only the single blue-white window is left lit. The street stays empty. Slow push-in towards that window."
+    },
+    {
+      "id": "laptop",
+      "act": "lockdown",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "hero": true,
+      "seconds": 8,
+      "focusX": 0.45,
+      "frame": "A small dark bedroom at night. Seen from behind, the teenager sits hunched at a desk in front of an open laptop whose cold glow is the only light in the room; the screen shows only abstract glowing lines. Through the window beside the desk, a city of dark apartment blocks with every window unlit. Medium-wide shot from behind.",
+      "motion": "Lines scroll up the laptop screen and its glow flickers on the walls. The teenager, seen from behind, types, stops, and the shoulders drop with a long breath before the hands go back to the keys. Very slow push-in.",
+      "vertical": true
+    },
+    {
+      "id": "errors",
+      "act": "lockdown",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Over-the-shoulder close-up in a dark bedroom: a laptop screen filled with rows of abstract glowing red lines and symbols, like error after error. In the foreground, out of focus, the teenager's shoulder in a dark hoodie and one hand hovering over the keyboard. The head is out of frame.",
+      "motion": "More red lines appear on the screen, row after row. The hand hovers, types a few keys, and the red lines keep coming. The red glow flickers on the sleeve. Static close-up."
+    },
+    {
+      "id": "making",
+      "act": "lockdown",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A cluttered desk seen from directly above, lit by a laptop screen and a small lamp: a laptop, a drawing tablet with a stylus, a small music keyboard, headphones, a webcam on a tiny tripod, scattered notes. The teenager's two hands are on the laptop keys. Only hands and hoodie sleeves are in frame.",
+      "motion": "Seen from directly above. The hands move from the laptop keys to the drawing tablet, sketch a few strokes, then press keys on the small music keyboard, then go back to the laptop. Static top-down shot."
+    },
+    {
+      "id": "envelope",
+      "act": "lockdown",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up on the desk at night: the teenager's hands tip a small paper envelope so that a few folded notes and coins slide out onto the desk beside a phone lying face up. Only the hands and hoodie sleeves are in frame.",
+      "motion": "The hands shake the last coins out of the envelope, gather the notes and coins into one small pile and push the pile towards the phone. Static close-up."
+    },
+    {
+      "id": "chart",
+      "act": "lockdown",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up of a phone held in both of the teenager's hands in a dark room. On the screen, one bright green line climbs steeply up a dark chart with no writing. The green glow lights the fingers and the hoodie cuffs.",
+      "motion": "The bright green line on the phone screen climbs higher and higher, faster, until it reaches the top of the screen. The thumbs grip the phone tighter. Static close-up."
+    },
+    {
+      "id": "scam",
+      "act": "lockdown",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "hero": true,
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "The dark bedroom, seen from behind the teenager, who sits on the edge of the bed holding a phone. The line on the phone screen has turned red and points straight down, and the whole room is flooded with its red light. The laptop on the desk is dark.",
+      "motion": "The red light pulses once through the room and then fades as the phone screen goes black. The teenager, seen from behind, slowly lowers the phone onto the bed and their shoulders sink. Static camera.",
+      "vertical": true
+    },
+    {
+      "id": "honors",
+      "act": "lockdown",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A school hall in bright daylight, seen from behind the audience: rows of blurred heads from behind. On the stage, small and seen from behind, the teenager in school uniform is handed a rolled certificate by an adult who is only a blurred shape.",
+      "motion": "The teenager, seen from behind on the stage, takes the certificate and gives a small bow. The blurred audience claps. Static wide shot.",
+      "vertical": true
+    },
+    {
+      "id": "nightfail",
+      "act": "lockdown",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "The same dark bedroom late at night, seen from behind. The teenager is slumped forward over the desk with their head resting on folded arms beside the open laptop, whose screen shows only abstract lines. Crumpled paper on the floor, the rolled certificate forgotten on a shelf.",
+      "motion": "The laptop screen dims and goes dark, leaving only faint moonlight. The teenager, seen from behind, does not move except for slow breathing. Very slow pull-back."
+    },
+    {
+      "id": "dreamdesk",
+      "act": "allowance",
+      "palette": "dim",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A classroom in dull daylight, seen from behind the teenager at a window desk. While the class in front is a blur of backs, the teenager is drawing boxes joined by arrows in a notebook: a plan, in abstract marks. Rain on the window.",
+      "motion": "The teenager's hand draws another box and joins it to the others with an arrow, then another. The blurred class carries on in front. Slow push-in over the shoulder."
+    },
+    {
+      "id": "tray",
+      "act": "allowance",
+      "palette": "dim",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A school canteen table seen from directly above. A full lunch tray has been pushed to one side, untouched. In the centre, the teenager's two hands count a few plain coins and small folded banknotes into a neat pile. The coins and notes are blank: they carry no numbers, letters or characters of any kind. Only the hands and the forearms in dark hoodie sleeves are in frame.",
+      "motion": "Seen from directly above. The hands count the coins one by one onto the pile, pause, then slide the whole pile away off the edge of the frame, leaving the untouched tray. Static top-down shot."
+    },
+    {
+      "id": "receipts",
+      "act": "allowance",
+      "palette": "dim",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up on a bedroom desk at night: a growing pile of small paper receipts with only abstract marks, a phone face up beside it. The teenager's hand adds another receipt to the pile. Only the hand and hoodie sleeve are in frame.",
+      "motion": "The hand lays down one receipt after another onto the pile, three in a row, as the phone screen lights up briefly each time. Static close-up."
+    },
+    {
+      "id": "shelf",
+      "act": "allowance",
+      "palette": "dim",
+      "refs": [
+        "world"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A shelf in a dim bedroom crowded with unfinished things: small boxes, a half-built gadget with loose wires, a stack of blank notebooks, a model with parts missing, all under a thin layer of dust. A desk lamp below lights them.",
+      "motion": "The desk lamp below flickers and switches off, and the shelf of unfinished things falls into shadow. Dust drifts in the last light. Static camera.",
+      "vertical": true
+    },
+    {
+      "id": "aiscreen",
+      "act": "allowance",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "The dark bedroom, seen from behind the teenager at the desk. The laptop screen blooms with soft white-gold light, and three glowing round shapes hang on it side by side. The light reaches the walls and the teenager's back, which has straightened.",
+      "motion": "The three glowing shapes on the screen brighten one after another and the room fills with soft light. The teenager, seen from behind, sits up straight and pulls the chair in closer. Slow push-in."
+    },
+    {
+      "id": "fasttyping",
+      "act": "allowance",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up of the teenager's hands typing fast on a laptop keyboard at night. Reflected in the dark window behind the laptop, many small bright screens seem to multiply into the distance. Only hands, sleeves and the keyboard are in sharp focus.",
+      "motion": "The hands type very fast without stopping. In the window reflection the small bright screens multiply and spread. Light flickers quickly across the keys. Static close-up."
+    },
+    {
+      "id": "crash",
+      "act": "allowance",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Over-the-shoulder view of the laptop at night: on the screen, a tall tower of stacked glowing cards has started to topple. The teenager's hands are lifted off the keys. The head is out of frame.",
+      "motion": "The tower of glowing cards on the screen topples and the cards fall and fade out one by one. The hands drop slowly to the desk. Static camera."
+    },
+    {
+      "id": "boxes",
+      "act": "allowance",
+      "palette": "dim",
+      "refs": [
+        "world"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A small bedroom floor seen from a low angle, crowded with the leftovers of many projects: an open box of plain folded t-shirts, a camera on a tripod with a ring light, a game controller, a stack of parcels, a microphone, notebooks. Evening light from the window.",
+      "motion": "The camera travels slowly sideways across the cluttered floor, passing the box of t-shirts, the camera and ring light, the game controller and the stack of parcels. Dust in the light. Smooth sideways move."
+    },
+    {
+      "id": "wall",
+      "act": "allowance",
+      "palette": "dim",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A bedroom wall covered edge to edge with dozens of sticky notes and small sketches, all with abstract marks. Seen from behind, the teenager reaches up to press one more note onto the last free space.",
+      "motion": "The teenager, seen from behind, presses the note onto the wall and steps back half a step. A few notes flutter in a draught, and one comes loose and falls. Slow pull-back revealing more of the wall."
+    },
+    {
+      "id": "buried",
+      "act": "allowance",
+      "palette": "dim",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Low angle from the bedroom floor: the teenager's hands push a taped cardboard box under the bed, where many other taped boxes already sit in the shadows. Only hands and forearms in hoodie sleeves are in frame.",
+      "motion": "The hands push the box under the bed until it joins the others in the dark, then withdraw. Dust rises. Static low shot."
+    },
+    {
+      "id": "dawndesk",
+      "act": "allowance",
+      "palette": "dim",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "The bedroom at grey dawn, seen from behind. The teenager is asleep at the desk, head on folded arms, the laptop dark, an empty mug beside it. The first pale light comes through the window onto the wall of sticky notes.",
+      "motion": "The pale dawn light grows slowly across the room. The teenager, seen from behind, stirs, lifts their head, and reaches forward to open the laptop again. Static camera."
+    },
+    {
+      "id": "freelance",
+      "act": "turn",
+      "palette": "hope",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A tidy desk in clear morning light, seen from over the teenager's shoulder: an open laptop with abstract lines of code, a wall calendar with several days marked, a notebook with a ticked list. The hands are typing. The head is out of frame.",
+      "motion": "The hands type steadily. One hand pauses to tick an item in the notebook, then goes back to the keys. Morning light moves on the desk. Slow push-in.",
+      "vertical": true
+    },
+    {
+      "id": "paid",
+      "act": "turn",
+      "palette": "hope",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up on the same desk: a phone lying face up lights with a soft green glow. Beside it, the teenager's hand has stopped on the laptop's trackpad. Only the hand and hoodie sleeve are in frame.",
+      "motion": "The phone screen lights up green. The hand lifts off the trackpad, hovers, then closes into a small quiet fist on the desk. Static close-up."
+    },
+    {
+      "id": "library",
+      "act": "turn",
+      "palette": "dream",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "hero": true,
+      "seconds": 8,
+      "focusX": 0.5,
+      "frame": "An enormous dark library seen from floor level, shelves rising out of sight on both sides of a long central aisle. Far down the aisle, among thousands of dark spines, one single book glows gold. The teenager, small and seen from behind, walks down the aisle towards it. Dust hangs in the gold light.",
+      "motion": "The teenager, seen from behind, walks slowly down the aisle towards the one glowing book, which pulses softly. Dust drifts through the light. Slow push-in following the figure."
+    },
+    {
+      "id": "restarts",
+      "act": "turn",
+      "palette": "night",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A desk seen from directly above at night: an open notebook, and around it a ring of crumpled, torn-out pages. The teenager's hands are tearing one more page out of the notebook. Only hands and sleeves are in frame.",
+      "motion": "Seen from directly above. The hands tear the page out, crumple it and drop it with the others, then flatten the fresh blank page and start to write again. Static top-down shot."
+    },
+    {
+      "id": "calendar",
+      "act": "turn",
+      "palette": "hope",
+      "refs": [
+        "world"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "The same desk by a window, empty of people: the laptop open, the wall calendar beside the window, a small plant on the sill. Clear daylight.",
+      "motion": "Time passes quickly: the light through the window sweeps across the desk from morning to evening again and again, the calendar pages flip over one after another, and the small plant grows taller. Static camera."
+    },
+    {
+      "id": "librarydark",
+      "act": "turn",
+      "palette": "dream",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "hero": true,
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "The enormous library again, seen from behind the teenager, who stands still in the central aisle. The shelves on both sides are lit by rows of small lamps running into the distance.",
+      "motion": "Row after row, the small lamps along the shelves go out, the darkness moving from the far end of the aisle towards the teenager, who stays still, seen from behind. The last lamps go out. Static camera."
+    },
+    {
+      "id": "onelight",
+      "act": "turn",
+      "palette": "dream",
+      "refs": [
+        "world",
+        "teen"
+      ],
+      "uses": [
+        "teen"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up in near darkness: the teenager's two hands hold one small open book that glows with warm gold light from inside its pages. The light shows the hands, the hoodie cuffs and a few dark shelves behind. No face.",
+      "motion": "The gold light from the open book grows slowly brighter and spreads across the hands. Specks of light rise from the pages. Static close-up."
+    },
+    {
+      "id": "readers",
+      "act": "turn",
+      "palette": "night",
+      "refs": [
+        "world"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A night city of apartment blocks. In a handful of scattered windows, a small warm gold light glows, the same colour as the book. In each of those windows a person is only a tiny distant silhouette seen from behind.",
+      "motion": "One more window lights up with the same warm gold glow, then another, and another, spreading slowly across the dark city. Slow pull-back."
+    },
+    {
+      "id": "agents",
+      "act": "army",
+      "palette": "night",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A dark room, seen from behind the nineteen-year-old seated at a desk. On the large monitor in front of them, many small points of light move by themselves across a dark field. The light plays on the figure's shoulders.",
+      "motion": "On the monitor the small points of light stop wandering and draw themselves together into neat groups that move in formation. The figure, seen from behind, leans slowly forward. Slow push-in.",
+      "vertical": true
+    },
+    {
+      "id": "gamekid",
+      "act": "army",
+      "palette": "night",
+      "refs": [
+        "world",
+        "kid"
+      ],
+      "uses": [
+        "kid"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A living room at night. Seen from behind, the child sits cross-legged on the floor very close to an old boxy monitor showing a top-down map with tiny groups of units on it, a keyboard on their knees. The screen is the only light.",
+      "motion": "On the old monitor the tiny groups of units move across the map. The child, seen from behind, taps keys quickly and leans closer to the screen. Slow push-in."
+    },
+    {
+      "id": "buildorder",
+      "act": "army",
+      "palette": "warm",
+      "refs": [
+        "world"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up of a worn notebook page under a desk lamp: neat hand-drawn rows of small unit symbols grouped in threes, in pencil, with no writing. A hand holds a pencil over the page. Only the hand is in frame.",
+      "motion": "The pencil moves down the page and ticks each row of small symbols in turn, then taps the last row twice. Static close-up."
+    },
+    {
+      "id": "wartable",
+      "act": "army",
+      "palette": "war",
+      "accent": "four small pennants, one on each squad of markers",
+      "refs": [
+        "world"
+      ],
+      "hero": true,
+      "seconds": 8,
+      "focusX": 0.5,
+      "frame": "A dark war room seen from directly above. A large table is covered by a hand-drawn map; on it, small wooden unit markers stand in four neat squads, each squad carrying one tiny ember-orange pennant. A warm lamp hangs over the table. At the bottom edge of the frame the main character's two hands rest on the table; nothing else of them is visible.",
+      "motion": "Seen from directly above. One squad of markers after another slides forward across the map in formation, four squads in turn, each to its own place. The lamp light sways very slightly. The hands stay resting on the table edge. Slow push-in.",
+      "vertical": true
+    },
+    {
+      "id": "unit",
+      "act": "army",
+      "palette": "war",
+      "accent": "one small pennant on a single unit marker",
+      "refs": [
+        "world"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "Close-up on the war table under the warm lamp: a single small wooden unit marker carrying a tiny ember-orange pennant stands on the hand-drawn map. A hand slides a small folded slip of paper across the map towards it. Other markers are out of focus behind.",
+      "motion": "The hand slides the folded slip of paper up to the single marker and withdraws. The marker then glides away along a route drawn on the map, steadily, to a point at the far side, and stops there. Static close-up.",
+      "vertical": true
+    },
+    {
+      "id": "foxlisten",
+      "act": "army",
+      "palette": "hope",
+      "accent": "",
+      "refs": [],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A wide snowy field at dawn under a pale sky. A red fox with bright ember-orange fur, a white chest and a white tail tip stands perfectly still in the snow, head tilted and ears pointed forward, listening to something under the snow. Soft blue shadows.",
+      "motion": "The fox stays still, only its ears turning and its head tilting a little further as it listens. Its breath shows in the cold air. Slow push-in."
+    },
+    {
+      "id": "foxdive",
+      "act": "army",
+      "palette": "hope",
+      "accent": "",
+      "refs": [],
+      "hero": true,
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "The same snowy field at dawn. The red fox is crouched low in the snow, weight back on its hind legs, eyes fixed on one spot just ahead. Powder snow glitters in the low light.",
+      "motion": "The fox springs high into the air in a clean arc and dives nose-first straight down into the snow, its tail flicking up as powder snow bursts outward. Static wide shot."
+    },
+    {
+      "id": "armyreal",
+      "act": "army",
+      "palette": "war",
+      "accent": "small pennants on every squad of markers",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "hero": true,
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "The war room from a low angle at the foot of the table. On the map, every squad of wooden markers stands in formation, each with a small ember-orange pennant, lit by the warm lamp. At the head of the table, seen from behind and in silhouette, the nineteen-year-old stands with both hands on the table edge.",
+      "motion": "The lamp light grows warmer and brighter over the table and the small pennants stir. All the squads of markers move forward together across the map in one formation. The figure, seen from behind, straightens up. Slow push-in."
+    },
+    {
+      "id": "skyline",
+      "act": "army",
+      "palette": "hope",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A rooftop at dusk. Seen from behind, the nineteen-year-old stands at the edge looking out over a vast city skyline of towers and cranes, the first lights coming on, the worn blue backpack at their feet.",
+      "motion": "Across the skyline, lights come on in the towers one district after another, spreading to the horizon. Wind moves the figure's jacket. The figure, seen from behind, stands still. Slow push-in past the shoulder."
+    },
+    {
+      "id": "workbench",
+      "act": "army",
+      "palette": "warm",
+      "refs": [
+        "world"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A workbench under a warm lamp crowded with things being built: a small four-rotor drone with one arm open, a small robot arm, circuit boards with tiny lights, a soldering iron on its stand, a coil of wire. Two hands adjust the drone. Only the hands are in frame.",
+      "motion": "The hands press a part into the drone and its four rotors twitch and spin up for a moment. Beside it the small robot arm turns its wrist, and tiny lights blink on the boards. Static camera."
+    },
+    {
+      "id": "horizon",
+      "act": "army",
+      "palette": "dream",
+      "refs": [
+        "world"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Inside a dark workshop, looking up at a large skylight in the roof that stands open to a brilliant night sky full of stars. Tools and half-built machines are silhouetted along the bottom of the frame.",
+      "motion": "The skylight shutters slide further open and more of the starry sky is revealed, starlight falling into the workshop. Slow tilt up towards the stars."
+    },
+    {
+      "id": "lab",
+      "act": "army",
+      "palette": "hope",
+      "refs": [
+        "world"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A clean lab bench in soft daylight: a microscope beside an open laptop. On the laptop screen, round glowing cell shapes drift, with no writing. A hand adjusts the microscope's focus wheel. Only the hand and a jacket sleeve are in frame.",
+      "motion": "The hand turns the microscope's focus wheel slowly, and on the laptop screen the glowing cell shapes sharpen, then divide into two. Slow push-in."
+    },
+    {
+      "id": "plan",
+      "act": "army",
+      "palette": "hope",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A long sheet of paper pinned across a wall, a hand-drawn timeline running along it in abstract marks. Only the first part can be seen: the rest is covered by a sheet of tracing paper taped over it. Seen from behind, the nineteen-year-old stands looking up at it, hands in pockets.",
+      "motion": "The tracing paper lifts slightly in a draught, as if about to show what is underneath, then settles back. The figure, seen from behind, tilts their head, then turns and walks out of the frame. Static camera."
+    },
+    {
+      "id": "signature",
+      "act": "close",
+      "palette": "warm",
+      "refs": [
+        "world"
+      ],
+      "seconds": 8,
+      "focusX": 0.5,
+      "frame": "Close-up on a sheet of cream paper on a wooden desk in warm lamplight. A hand with a fountain pen is writing one long name across the page in flowing ink strokes that are only abstract loops, not letters. Only the hand and a dark jacket cuff are in frame.",
+      "motion": "The pen writes the long flowing line of ink from left to right across the page, pauses, then goes back and marks five small dots under it, one after another. Slow push-in."
+    },
+    {
+      "id": "voices",
+      "act": "close",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A lively street market at golden hour, strings of lights overhead. Seen from behind, the nineteen-year-old walks through it with the blue backpack on one shoulder. Stallholders and passers-by are warm blurred shapes on both sides, several raising a hand in greeting.",
+      "motion": "The figure, seen from behind, walks on through the market as blurred people on both sides wave and call out. The figure lifts a hand to wave back, left and then right. The camera follows from behind."
+    },
+    {
+      "id": "sweetname",
+      "act": "close",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up: two hands fold a small square note in half and slip it into the inner pocket of the worn blue backpack. Warm light. Only the hands, the note and the backpack are in frame.",
+      "motion": "The hands fold the small note once more, tuck it deep into the backpack's inner pocket, and close the zip slowly. Static close-up."
+    },
+    {
+      "id": "stage",
+      "act": "close",
+      "palette": "dream",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A dark, empty space. Seen from behind and in silhouette, the nineteen-year-old stands in the centre of the frame, facing a single tall beam of warm light that falls from above just ahead of them. Dust drifts in the beam.",
+      "motion": "The figure, seen from behind, steps forward into the beam of warm light and stands in it, the light outlining their shoulders. Dust drifts. Static camera.",
+      "vertical": true
+    },
+    {
+      "id": "candle",
+      "act": "close",
+      "palette": "warm",
+      "refs": [
+        "world"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "A desk at night: one small plain cake with a single lit candle stands beside a closed laptop. The worn blue backpack hangs on the chair. Two hands rest on the desk on either side of the cake. Only the hands are in frame.",
+      "motion": "The candle flame flickers and leans in a draught, then steadies. The two hands stay still on the desk. Slow push-in on the flame."
+    },
+    {
+      "id": "departure",
+      "act": "close",
+      "palette": "hope",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A departure hall at dawn with a wall of glass. Seen from behind, the nineteen-year-old stands at the window with the worn blue backpack on, watching a ferry at the dock below and, far across the water, the skyline of a very large city.",
+      "motion": "Below, the ferry's lights come on and people begin to board, tiny and distant. The figure, seen from behind, shifts the backpack higher on their shoulder and walks away along the window towards the gate. Static camera."
+    },
+    {
+      "id": "mapunfold",
+      "act": "close",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "Close-up on a table in warm light: two grown hands unfold an old, creased, hand-drawn map, the same one from childhood, its pencil zig-zag route faded, joining four marked points. Only the hands and jacket cuffs are in frame.",
+      "motion": "The hands open the last fold of the old map and smooth it flat on the table with both palms. Static close-up."
+    },
+    {
+      "id": "mapglow",
+      "act": "close",
+      "palette": "warm",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "hero": true,
+      "seconds": 4,
+      "focusX": 0.5,
+      "frame": "The old hand-drawn map lies flat on the table, seen from above, one grown hand resting on its corner. The pencil zig-zag route joining the four marked points has begun to glow warm gold.",
+      "motion": "The gold glow runs along the zig-zag route from the first marked point to the last, like a fuse, until the whole route shines, and then a new line of light begins to draw onward past the last point, off the edge of the map. Static top-down shot."
+    },
+    {
+      "id": "stairs",
+      "act": "close",
+      "palette": "hope",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "A long stone stairway climbing a steep green hillside before sunrise, each flight made of a different worn stone. Seen from behind and from below, the nineteen-year-old is halfway up, backpack on, still climbing. A pale sky above the top of the stairs.",
+      "motion": "The figure, seen from behind, climbs steadily up the stairway, step after step, without looking back. The sky above the top of the stairs grows lighter. The camera rises slowly, following."
+    },
+    {
+      "id": "summit",
+      "act": "close",
+      "palette": "sunrise",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now",
+        "gold"
+      ],
+      "hero": true,
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "The top of the stairway at first light. Seen from behind, the nineteen-year-old reaches the last step. A few paces ahead on the hilltop, facing away towards the brightening horizon, stands the tall figure made of warm gold light from the dream.",
+      "motion": "The figure, seen from behind, walks forward the last few paces and steps into the place where the gold figure stands, and the gold light closes around them and becomes their outline. The horizon brightens. Slow push-in."
+    },
+    {
+      "id": "empirepage",
+      "act": "close",
+      "palette": "warm",
+      "refs": [
+        "world"
+      ],
+      "seconds": 6,
+      "focusX": 0.5,
+      "frame": "Close-up of an old school notebook open on a desk: a page filled with a teenager's hand-drawn plan, a large sketched castle on a hill at the top and numbered rows of abstract marks below it. A thumb rests on the corner of the page.",
+      "motion": "The thumb smooths the corner of the page flat. A draught lifts the facing page slightly and lets it fall. Morning light slides slowly across the drawing. Slow push-in."
+    },
+    {
+      "id": "sunrise",
+      "act": "close",
+      "palette": "sunrise",
+      "refs": [
+        "world",
+        "now"
+      ],
+      "uses": [
+        "now"
+      ],
+      "hero": true,
+      "seconds": 8,
+      "focusX": 0.5,
+      "frame": "Sunrise from a high grassy hill. Seen from behind, the nineteen-year-old stands at the edge looking out over a wide valley and a distant sea as the sun breaks the horizon; the worn blue backpack rests in the grass at their feet. Wide, quiet and hopeful.",
+      "motion": "The sun rises a little and gold light spreads across the valley and the sea. Wind moves the jacket and the grass. The figure, seen from behind, stands still, then lifts their head slightly towards the light. Very slow crane up.",
+      "vertical": true
+    }
+  ]
+}

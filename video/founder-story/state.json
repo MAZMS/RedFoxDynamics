@@ -1,0 +1,62 @@
+{
+  "frames": {
+    "world@16x9": {
+      "hash": "8506378f2ef6511c",
+      "file": "public/story/anime/frames/world-16x9.png"
+    },
+    "kid@16x9": {
+      "hash": "fd7ace705ca4c328",
+      "file": "public/story/anime/frames/kid-16x9.png"
+    },
+    "teen@16x9": {
+      "hash": "90ed59abc86aea8e",
+      "file": "public/story/anime/frames/teen-16x9.png"
+    },
+    "now@16x9": {
+      "hash": "1efe8b720aa981ec",
+      "file": "public/story/anime/frames/now-16x9.png"
+    },
+    "lake@16x9": {
+      "hash": "7c5a1152aa0819bb",
+      "file": "public/story/anime/frames/lake-16x9.png"
+    },
+    "corridor@16x9": {
+      "hash": "6b0dda20661a9a2a",
+      "file": "public/story/anime/frames/corridor-16x9.png"
+    },
+    "coin@16x9": {
+      "hash": "bb64c1a069747415",
+      "file": "public/story/anime/frames/coin-16x9.png"
+    },
+    "laptop@16x9": {
+      "hash": "e686e4a7c4818eed",
+      "file": "public/story/anime/frames/laptop-16x9.png"
+    },
+    "tray@16x9": {
+      "hash": "d66a6dd0525c876c",
+      "file": "public/story/anime/frames/tray-16x9.png"
+    },
+    "library@16x9": {
+      "hash": "345c0d20df0e40f7",
+      "file": "public/story/anime/frames/library-16x9.png"
+    },
+    "wartable@16x9": {
+      "hash": "473d7867d173eb49",
+      "file": "public/story/anime/frames/wartable-16x9.png"
+    },
+    "sunrise@16x9": {
+      "hash": "45689baf1cd59295",
+      "file": "public/story/anime/frames/sunrise-16x9.png"
+    }
+  },
+  "shots": {
+    "corridor@16x9@final": {
+      "hash": "f750e0dcd91062d3",
+      "files": [
+        "public/story/anime/shots/final/corridor-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/corridor-16x9/mxi3tchy/"
+    }
+  },
+  "pending": {}
+}

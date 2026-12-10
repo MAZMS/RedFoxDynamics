@@ -1,5 +1,6 @@
 import spec from "../../fog-of-war/shots.spec.json";
 import state from "../../fog-of-war/state.json";
+import { type Cut, type Play, type ShotsState, createEdit } from "../shots/edit";
 import { FPS, SCENES, TOTAL_FRAMES, g } from "./timeline";
 
 /*
@@ -22,7 +23,7 @@ const TAKE: Record<string, number> = {
  * Where in its 8-second clip a shot starts (seconds), and how fast it plays. These follow the chosen
  * takes: check them again after regenerating a shot.
  */
-export const PLAY: Record<string, { start?: number; rate?: number }> = {
+export const PLAY: Play = {
   // Stops before the flare flares up into a torch.
   flare: { rate: 0.85 },
   // The pins are all in place only in the last seconds, as the camera pulls back.
@@ -35,7 +36,7 @@ export const PLAY: Record<string, { start?: number; rate?: number }> = {
  * The vertical clips are separate takes with their own timing, so a shot can start and run differently
  * in a vertical film. Shots not listed here use the same values as the wide film.
  */
-export const PLAY_TALL: typeof PLAY = {
+export const PLAY_TALL: Play = {
   // The vertical flare climbs as one long streak; it plays as it is.
   flare: {},
   // Ends before the Captain fills the frame under a pennant grown large.
@@ -46,34 +47,8 @@ export const PLAY_TALL: typeof PLAY = {
   order: { start: 4.2 },
 };
 
-type Playback = { start: number; rate: number };
-/** `tall` is how the vertical clip plays when the film is vertical and such a clip exists. */
-export type Cut = Playback & { shot: string; scene: string; from: number; to: number; tall: Playback };
-
-const SHOTS = Object.fromEntries(spec.shots.map((s) => [s.id, s]));
-const CLIP_SECONDS = spec.video.durationSeconds;
-
-/**
- * Turns a list of [shot, first frame] into cuts, each running to the next one (the last to `end`).
- * A cut may not ask for more of a clip than exists, or the picture would freeze. With `stretch`, a cut
- * that is a little too long plays its clip slightly slower instead; without it, that is an error.
- */
-export function makeCuts(points: [string, number][], end: number, { stretch = false, play = PLAY, tall = PLAY_TALL }: { stretch?: boolean; play?: typeof PLAY; tall?: typeof PLAY } = {}): Cut[] {
-  return points.map(([shot, from], i) => {
-    const to = i + 1 < points.length ? points[i + 1][1] : end;
-    if (!SHOTS[shot]) throw new Error(`Cut "${shot}" is not a shot in fog-of-war/shots.spec.json`);
-    if (to <= from) throw new Error(`Cut "${shot}" ends before it starts (${from} to ${to})`);
-    const seconds = (to - from) / FPS;
-    const fit = ({ start = 0, rate = 1 }: { start?: number; rate?: number }, which: string): Playback => {
-      const have = CLIP_SECONDS - start - 0.05;
-      if (seconds * rate <= have) return { start, rate };
-      if (!stretch || have / seconds < 0.7) throw new Error(`Cut "${shot}" (${which}) needs ${(seconds * rate).toFixed(2)}s from ${start}s in, but the clip is ${CLIP_SECONDS}s long`);
-      return { start, rate: have / seconds };
-    };
-    const wide = fit(play[shot] ?? {}, "wide");
-    return { shot, scene: SHOTS[shot].act, from, to, ...wide, tall: fit(tall[shot] ?? play[shot] ?? {}, "vertical") };
-  });
-}
+export type { Cut };
+export const { makeCuts, clipFor } = createEdit({ spec, state: state as unknown as ShotsState, fps: FPS, tier: TIER, take: TAKE, play: PLAY, playTall: PLAY_TALL });
 
 /** The end card takes over just before "Redfox. Find, research and email...". */
 export const END_AT = g("w2") - 12;
@@ -104,25 +79,6 @@ export const cut = (shot: string): Cut => {
   if (!c) throw new Error(`No cut for shot "${shot}"`);
   return c;
 };
-
-const FILES = state.shots as Record<string, { files: string[] } | undefined>;
-
-/**
- * The clip file for a shot in this frame shape. A vertical film uses a vertical clip when one was made
- * and otherwise crops the wide one around the shot's focus point.
- */
-export function clipFor(shot: string, vertical: boolean): { src: string; native: boolean; focusX: number } | null {
-  const pick = (ratio: string) => {
-    const files = FILES[`${shot}@${ratio}@${TIER}`]?.files ?? [];
-    const file = files[(TAKE[`${shot}@${ratio}`] ?? 1) - 1] ?? files[0];
-    return file ? file.replace(/^public\//, "") : null;
-  };
-  const focusX = SHOTS[shot]?.focusX ?? 0.5;
-  const tall = vertical ? pick("9x16") : null;
-  if (tall) return { src: tall, native: true, focusX };
-  const wide = pick("16x9");
-  return wide ? { src: wide, native: !vertical, focusX } : null;
-}
 
 /** The four units of the company are the four steps of the product. */
 export type Unit = { scene: "recon" | "intel" | "dispatch" | "signals"; n: string; unit: string; step: string };

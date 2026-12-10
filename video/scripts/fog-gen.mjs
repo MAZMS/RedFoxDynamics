@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Pictures for "Fog of War". Still frames are made with a Gemini image model and animated with Veo,
-// both on Vertex AI in the project named in fog-of-war/shots.spec.json, signed in through gcloud.
+// Generated pictures for the films made of footage ("Fog of War", and the anime cut of "The Wrong
+// Map"). Still frames are made with a Gemini image model and animated with Veo, both on Vertex AI in
+// the project named in the film's shots.spec.json, signed in through gcloud.
 //
 //   node scripts/fog-gen.mjs frames                      reference images, then one keyframe per shot
 //   node scripts/fog-gen.mjs frames --ratio=9x16         vertical keyframes (recomposed from the 16:9 ones)
@@ -8,14 +9,17 @@
 //   node scripts/fog-gen.mjs shots --tier=final --takes=2
 //   node scripts/fog-gen.mjs ledger                      what has been spent
 //
+//   --film=founder-story  which film: the folder holding shots.spec.json (default fog-of-war).
+//                         Each film keeps its own state.json and ledger.json there, and its own cap.
 //   --only=tent,flare     just these ids          --redo=tent     replace a shot's takes
 //   --more                add takes to shots that already have some (a changed prompt does this too)
 //   --dry                 print the plan and cost, call nothing
-//   --cap=120             refuse to start work that would take total spend past this many dollars
+//   --cap=120             refuse to start work that would take the film's spend past this many dollars
+//                         (default: "cap" in the spec, else 120)
 //
 // Everything is cached by a hash of its inputs, so re-running only does what changed. A video request
 // that was started is remembered until its clips are collected, so an interrupted run is never paid
-// for twice: run the same command again. Every paid call is written to fog-of-war/ledger.json.
+// for twice: run the same command again. Every paid call is written to the film's ledger.json.
 // Zero npm dependencies: Node >= 20.12, gcloud and ffmpeg on PATH.
 
 import { spawnSync } from "node:child_process";
@@ -25,15 +29,14 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const SPEC_PATH = join(ROOT, "fog-of-war/shots.spec.json");
-const STATE_PATH = join(ROOT, "fog-of-war/state.json");
-const LEDGER_PATH = join(ROOT, "fog-of-war/ledger.json");
-const FRAMES = join(ROOT, "public/fog/frames");
-const SHOTS = join(ROOT, "public/fog/shots");
 
 const [mode, ...args] = process.argv.slice(2);
 const flag = (name, fallback) => (args.find((a) => a.startsWith(`--${name}=`)) ?? `--${name}=${fallback}`).slice(name.length + 3);
 const list = (name) => new Set(flag(name, "").split(",").filter(Boolean));
+const FILM = flag("film", "fog-of-war");
+const SPEC_PATH = join(ROOT, FILM, "shots.spec.json");
+const STATE_PATH = join(ROOT, FILM, "state.json");
+const LEDGER_PATH = join(ROOT, FILM, "ledger.json");
 const DRY = args.includes("--dry");
 const MORE = args.includes("--more");
 const ONLY = list("only");
@@ -41,11 +44,14 @@ const REDO = list("redo");
 const RATIO = flag("ratio", "16x9");
 const TIER = flag("tier", "draft");
 const TAKES = Number(flag("takes", "1"));
-const CAP = Number(flag("cap", "120"));
 const ASPECT = RATIO === "9x16" ? "9:16" : "16:9";
 const SIZE = RATIO === "9x16" ? [1080, 1920] : [1920, 1080];
 
 const spec = JSON.parse(readFileSync(SPEC_PATH, "utf8"));
+/** Where this film's stills and clips live under public/ (not in git), and in the storage bucket. */
+const MEDIA = spec.media ?? "fog";
+const FRAMES = join(ROOT, "public", MEDIA, "frames");
+const CAP = Number(flag("cap", String(spec.cap ?? 120)));
 const readJson = (p, fallback) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : fallback);
 const state = readJson(STATE_PATH, { frames: {}, shots: {} });
 const ledger = readJson(LEDGER_PATH, { entries: [] });
@@ -202,7 +208,9 @@ async function frames() {
     console.log("Reference images");
     for (const ref of spec.refs.filter((r) => wanted(r.id))) {
       const text = [spec.style, palette(ref), cast(ref), ref.prompt].filter(Boolean).join("\n\n");
-      await makeImage({ key: `${ref.id}@16x9`, file: framePath(ref.id), text, refs: ref.id === "world" ? [] : [{ id: "world", ratio: "16x9" }].filter((r) => existsSync(framePath(r.id))), aspect: "16:9" });
+      // A reference is drawn in the style of the film's first one ("world") unless it names its own.
+      const from = ref.refs ?? (ref.id === "world" ? [] : ["world"]);
+      await makeImage({ key: `${ref.id}@16x9`, file: framePath(ref.id), text, refs: from.map((id) => ({ id, ratio: "16x9" })).filter((r) => existsSync(framePath(r.id))), aspect: "16:9" });
     }
     console.log("Keyframes 16:9");
     for (const shot of spec.shots.filter((s) => wanted(s.id))) {
@@ -233,25 +241,35 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function animate(shot) {
   const tier = spec.video.tiers[TIER];
+  // A shot marked "hero" is made on the film's better model, and a shot may set its own length
+  // (Veo makes 4, 6 or 8 seconds), so a short cut does not pay for footage it will not use.
+  // (A film can keep its vertical takes on the everyday model with "heroTall": false.)
+  const hero = shot.hero && spec.video.hero && (RATIO === "16x9" || spec.video.heroTall !== false);
+  const { model, resolution } = hero ? spec.video.hero : tier;
+  const seconds = shot.seconds ?? spec.video.durationSeconds;
   const key = `${shot.id}@${RATIO}@${TIER}`;
   const still = framePath(shot.id, RATIO);
   if (!existsSync(still)) return console.warn(`  shot ${key}: no keyframe (run frames${RATIO === "9x16" ? " --ratio=9x16" : ""} first)`);
   // A vertical take is framed differently, so a shot may describe its motion separately for it.
   const motion = RATIO === "9x16" && shot.motionTall ? shot.motionTall : shot.motion;
   const prompt = `${motion}\n\n${spec.video.suffix}`;
-  const h = hash({ prompt, still: fileHash(still), model: tier.model, res: tier.resolution, d: spec.video.durationSeconds, takes: TAKES, neg: spec.video.negative });
+  const h = hash({ prompt, still: fileHash(still), model, res: resolution, d: seconds, takes: TAKES, neg: spec.video.negative });
   const prev = state.shots[key];
   // A request that was started but never collected (the run was interrupted) is picked up again
   // rather than paid for twice.
   state.pending ??= {};
   const waiting = state.pending[key]?.hash === h ? state.pending[key] : null;
   if (!waiting && !REDO.has(shot.id) && !MORE && prev?.hash === h && prev.files?.every((f) => existsSync(join(ROOT, f)))) return console.log(`  shot ${key.padEnd(30)} cached`);
-  const perTake = spec.video.durationSeconds * (RATES.video[tier.model]?.[tier.resolution] ?? 0.2);
+  const perTake = seconds * (RATES.video[model]?.[resolution] ?? 0.2);
   const cost = perTake * TAKES;
-  if (DRY) return console.log(`  shot ${key.padEnd(30)} ${waiting ? "would collect a request already started" : `would generate ${spec.video.durationSeconds * TAKES}s (${usd(cost)})`}`);
+  if (DRY) {
+    tally.seconds += waiting ? 0 : seconds * TAKES;
+    tally.usd += waiting ? 0 : cost;
+    return console.log(`  shot ${key.padEnd(30)} ${waiting ? "would collect a request already started" : `would generate ${seconds * TAKES}s on ${model.replace(/-generate-\d+$/, "")} (${usd(cost)})`}`);
+  }
 
   const loc = spec.video.location;
-  const base = `https://${loc}-aiplatform.googleapis.com/v1/projects/${spec.project}/locations/${loc}/publishers/google/models/${tier.model}`;
+  const base = `https://${loc}-aiplatform.googleapis.com/v1/projects/${spec.project}/locations/${loc}/publishers/google/models/${model}`;
   let opName = waiting?.op;
   let storageUri = waiting?.source;
   if (!waiting) {
@@ -260,17 +278,17 @@ async function animate(shot) {
     const input = join(FRAMES, ".veo", `${shot.id}-${RATIO}.jpg`);
     mkdirSync(dirname(input), { recursive: true });
     ffmpeg("-i", still, "-vf", `scale=${SIZE[0]}:${SIZE[1]}:force_original_aspect_ratio=increase,crop=${SIZE[0]}:${SIZE[1]}`, "-q:v", "2", input);
-    storageUri = `gs://${spec.bucket}/fog/${TIER}/${shot.id}-${RATIO}/${Date.now().toString(36)}/`;
+    storageUri = `gs://${spec.bucket}/${MEDIA}/${TIER}/${shot.id}-${RATIO}/${Date.now().toString(36)}/`;
     const op = await google(`${base}:predictLongRunning`, {
       instances: [{ prompt, image: { bytesBase64Encoded: readFileSync(input).toString("base64"), mimeType: "image/jpeg" } }],
       parameters: {
         aspectRatio: ASPECT,
-        durationSeconds: spec.video.durationSeconds,
+        durationSeconds: seconds,
         sampleCount: TAKES,
-        resolution: tier.resolution,
+        resolution,
         generateAudio: false,
         negativePrompt: spec.video.negative,
-        personGeneration: "allow_adult",
+        personGeneration: spec.video.personGeneration ?? "allow_adult",
         resizeMode: "crop",
         storageUri,
       },
@@ -293,12 +311,12 @@ async function animate(shot) {
   const videos = done.response?.videos ?? [];
   if (done.response?.raiMediaFilteredCount) console.warn(`  shot ${key}: ${done.response.raiMediaFilteredCount} take(s) filtered: ${JSON.stringify(done.response.raiMediaFilteredReasons ?? "")}`);
   if (!videos.length) return console.warn(`  shot ${key}: no video returned`);
-  charge({ kind: "video", id: key, model: tier.model, units: spec.video.durationSeconds * videos.length, usd: perTake * videos.length });
+  charge({ kind: "video", id: key, model, units: seconds * videos.length, usd: perTake * videos.length });
 
   const first = (prev?.files?.length ?? 0) + 1;
   const files = [...(REDO.has(shot.id) ? [] : (prev?.files ?? []))];
   for (const [i, v] of videos.entries()) {
-    const rel = `public/fog/shots/${TIER}/${shot.id}-${RATIO}-t${(REDO.has(shot.id) ? 1 : first) + i}.mp4`;
+    const rel = `public/${MEDIA}/shots/${TIER}/${shot.id}-${RATIO}-t${(REDO.has(shot.id) ? 1 : first) + i}.mp4`;
     mkdirSync(dirname(join(ROOT, rel)), { recursive: true });
     const cp = sh(`gcloud storage cp "${v.gcsUri}" "${join(ROOT, rel)}" --project=${spec.project} --quiet`);
     if (cp.status !== 0) {
@@ -312,8 +330,11 @@ async function animate(shot) {
   console.log(`  shot ${key.padEnd(30)} done (${videos.length} take${videos.length > 1 ? "s" : ""})`);
 }
 
+/** What a --dry run would cost in all. */
+const tally = { seconds: 0, usd: 0 };
+
 async function shots() {
-  if (!spec.video.tiers[TIER]) throw new Error(`Unknown tier "${TIER}"`);
+  if (!spec.video.tiers[TIER]) throw new Error(`Unknown tier "${TIER}" (this film has: ${Object.keys(spec.video.tiers).join(", ")})`);
   const todo = spec.shots.filter((s) => wanted(s.id) && (RATIO === "16x9" || s.vertical));
   console.log(`Shots ${ASPECT}, ${TIER} (${spec.video.tiers[TIER].model}, ${spec.video.tiers[TIER].resolution}), ${TAKES} take(s) each`);
   // A few at a time: each request holds a slot for a minute or two.
@@ -329,6 +350,7 @@ async function shots() {
       }
     }),
   );
+  if (DRY) console.log(`  this pass would generate ${tally.seconds}s of video for about ${usd(tally.usd)}`);
 }
 
 function report() {
