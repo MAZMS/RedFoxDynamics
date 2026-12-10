@@ -236,7 +236,9 @@ async function animate(shot) {
   const key = `${shot.id}@${RATIO}@${TIER}`;
   const still = framePath(shot.id, RATIO);
   if (!existsSync(still)) return console.warn(`  shot ${key}: no keyframe (run frames${RATIO === "9x16" ? " --ratio=9x16" : ""} first)`);
-  const prompt = `${shot.motion}\n\n${spec.video.suffix}`;
+  // A vertical take is framed differently, so a shot may describe its motion separately for it.
+  const motion = RATIO === "9x16" && shot.motionTall ? shot.motionTall : shot.motion;
+  const prompt = `${motion}\n\n${spec.video.suffix}`;
   const h = hash({ prompt, still: fileHash(still), model: tier.model, res: tier.resolution, d: spec.video.durationSeconds, takes: TAKES, neg: spec.video.negative });
   const prev = state.shots[key];
   // A request that was started but never collected (the run was interrupted) is picked up again

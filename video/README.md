@@ -194,3 +194,54 @@ npm run story:master                 # → out/final/
 
 Narration pace is set by `tempo` in the spec (1.12 = 12% faster than recorded, pitch kept); single lines
 can override it.
+
+---
+
+# "Fog of War"
+
+A third film: what Redfox does, told as an anime war story, plus four 15-second unit shorts. A commander
+fights blind in fog; the Redfox company arrives; four units do the four steps of the product. Script,
+rules and the site line behind each claim: [`fog-of-war/SCRIPT.md`](fog-of-war/SCRIPT.md). Upload sheet:
+[`fog-of-war/youtube.md`](fog-of-war/youtube.md).
+
+| Composition        | Size      | Use                                   |
+| ------------------ | --------- | ------------------------------------- |
+| `FogOfWar`         | 1920×1080 | The film, 1:11 (YouTube, the site)    |
+| `FogOfWarVertical` | 1080×1920 | The film for Reels and TikTok         |
+| `FogUnitRecon`, `FogUnitIntel`, `FogUnitDispatch`, `FogUnitSignals` | 1080×1920 | One Short per product step |
+| `FogThumb`         | 1280×720  | The YouTube thumbnail (a still)       |
+
+Unlike the other two films, the picture is generated footage, at 24fps:
+
+- **Keyframes and shots.** `scripts/fog-gen.mjs` draws a still for each shot with a Gemini image model,
+  then animates it with Veo, both on Vertex AI in the Google Cloud project named in
+  `fog-of-war/shots.spec.json` (sign in with `gcloud auth login` first). Prompts, the style rules and
+  the cast are in that spec. Stills and clips land in `public/fog/`, which is not in git; the clips are
+  also kept in the project's storage bucket.
+- **It costs money.** Every paid call is written to `fog-of-war/ledger.json`, and the script refuses to
+  start work that would pass `--cap` (default $120). `--dry` prints the plan and its cost. A request
+  that was started is remembered until collected, so an interrupted run is never paid for twice.
+- **Voice, effects, score.** `scripts/generate-story-audio.mjs --film=film` (and `--film=units` for the
+  shorts), exactly as for the origin story. An effect's `level` and a score section's `gain` in the spec
+  balance the mix without asking ElevenLabs again.
+- **The edit.** `src/fog/edit.ts` lists which shot is on screen when (cut points are narration words),
+  which take of each shot is used, and which stretch of its 8-second clip plays. Check those after
+  regenerating a shot.
+
+```bash
+npm run fog:frames                         # reference images and keyframes (add -- --ratio=9x16 for vertical)
+npm run fog:shots -- --tier=draft          # animate on the cheap model while cutting
+npm run fog:shots -- --tier=final          # full quality; add --ratio=9x16 for the vertical takes
+npm run fog:shots -- --tier=final --only=riders --more   # one more take of one shot
+npm run fog:ledger                         # what has been spent
+npm run fog:audio                          # narration and effects (add -- --music to compose the score)
+npm run fog:units                          # the shorts' narration
+npm run fog:release                        # render all six videos, master them, write the .srt files
+npm run fog:release -- --clean             # after any change
+npm run fog:thumb                          # the thumbnail
+```
+
+Rules worth keeping: the enemy is the fog, never the companies being contacted; ember orange appears
+only when Redfox does; nothing may read as a real army or as an agency doing the work for you; the
+image and video models never draw the logo or any writing (the real mark and all text are set in the
+edit).

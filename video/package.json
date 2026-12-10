@@ -34,9 +34,10 @@
     "fog:shots": "node scripts/fog-gen.mjs shots",
     "fog:ledger": "node scripts/fog-gen.mjs ledger",
     "fog:audio": "node scripts/generate-story-audio.mjs --film=film",
-    "fog:render": "remotion render FogOfWar out/fog-of-war-16x9.mp4 --concurrency=2 && remotion render FogOfWarVertical out/fog-of-war-9x16.mp4 --concurrency=2",
-    "fog:master": "node scripts/master.mjs fog-of-war-16x9.mp4 fog-of-war-9x16.mp4",
-    "fog:release": "npm run fog:render && npm run fog:master"
+    "fog:units": "node scripts/generate-story-audio.mjs --film=units",
+    "fog:release": "node scripts/fog-render.mjs",
+    "fog:srt": "node scripts/fog-srt.mjs",
+    "fog:thumb": "remotion still FogThumb out/final/fog-of-war-thumbnail.jpg --jpeg-quality=92"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",

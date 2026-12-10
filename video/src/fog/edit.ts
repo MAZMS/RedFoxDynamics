@@ -14,6 +14,8 @@ export const TIER: "draft" | "final" = "final";
 const TAKE: Record<string, number> = {
   // Take 1 lost the letter's writing when it was laid down.
   "order@16x9": 2,
+  // In take 1 the rider left the bottom of the frame in the first second.
+  "riders@9x16": 2,
 };
 
 /**
@@ -33,7 +35,16 @@ export const PLAY: Record<string, { start?: number; rate?: number }> = {
  * The vertical clips are separate takes with their own timing, so a shot can start and run differently
  * in a vertical film. Shots not listed here use the same values as the wide film.
  */
-export const PLAY_TALL: typeof PLAY = {};
+export const PLAY_TALL: typeof PLAY = {
+  // The vertical flare climbs as one long streak; it plays as it is.
+  flare: {},
+  // Ends before the Captain fills the frame under a pennant grown large.
+  company: { rate: 0.85 },
+  // The vertical map keeps its pins the whole way: the mist clears first, then the hand comes in.
+  "map-lift": {},
+  // The stamp is down by 4.5s and lifts off the seal at about 6.5s.
+  order: { start: 4.2 },
+};
 
 type Playback = { start: number; rate: number };
 /** `tall` is how the vertical clip plays when the film is vertical and such a clip exists. */

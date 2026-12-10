@@ -68,7 +68,7 @@
       "uses": [
         "commander"
       ],
-      "focusX": 0.5,
+      "focusX": 0.68,
       "frame": "Interior of the command tent at night, rain streaking past the open tent flap behind. The Commander stands completely alone in the tent (no other person and no silhouette anywhere in the frame), both hands braced on a large trestle table covered by a paper map that is almost entirely blank; only a small camp marker in one corner has been drawn in. A single oil lamp on the table lights her face from below with pale light. Medium-wide shot from across the table, slightly low angle.",
       "motion": "The camera barely moves: a very slow, gentle push-in of only a few percent. It never becomes a close-up; the Commander, the table, the lamp and the open tent flap all stay in frame for the whole shot. The lamp flame flickers. Rain falls only outside, seen through the open tent flap; it is dry inside the tent. The canvas walls shift gently in the wind. Her eyes move across the empty map, then close for a moment."
     },
@@ -214,7 +214,8 @@
       "focusX": 0.5,
       "vertical": true,
       "frame": "Morning at the camp's own timber gate, the air now clear of fog. A dispatch rider in a hooded charcoal scout cloak with an ember-orange scarf, riding a grey horse, has just passed out through the open gate onto a dry road that leads into an open valley. A second rider in the same cloak and scarf waits on horseback just inside the gate; a third stands beside a horse further back. A long, narrow, triangular ember-orange pennant with nothing drawn on it flies from a lance fixed to the gatepost. No one wears an armband, a helmet or a peaked cap, and there is no rectangular flag. Wide shot from outside the gate, slightly elevated.",
-      "motion": "The rider on the grey horse trots out through the open gate and away down the road at a steady pace, growing smaller in the distance. The two riders inside the gate hold still, waiting their turn. The long narrow pennant moves in the wind. Calm and measured, never a rush. Static wide shot."
+      "motion": "The rider on the grey horse trots out through the open gate and away down the road at a steady pace, growing smaller in the distance. The two riders inside the gate hold still, waiting their turn. The long narrow pennant moves in the wind. Calm and measured, never a rush. Static wide shot.",
+      "motionTall": "The rider turns the grey horse and trots away from the camera along the road towards the distant hills, staying in the centre of the frame the whole time and slowly growing smaller. The two riders inside the gate hold still, waiting their turn. The long narrow pennant moves in the wind. Calm and measured, never a rush. Static shot."
     },
     {
       "id": "signal-room",

@@ -9,7 +9,7 @@ import { useLayout } from "../components/layout";
 import { StoryCaptions } from "../story/components/StoryCaptions";
 import { EndCard, TAGLINE } from "./components/EndCard";
 import { Shot } from "./components/Shot";
-import { type Cut, UNITS, type Unit, makeCuts } from "./edit";
+import { type Cut, PLAY_TALL, UNITS, type Unit, makeCuts } from "./edit";
 import film from "./film.manifest.json";
 import { UnitPill, Vignette } from "./Fog";
 import manifest from "./units.manifest.json";
@@ -18,25 +18,24 @@ import manifest from "./units.manifest.json";
  * The four unit shorts: Recon, Intel, Dispatch, Signals. About 15 seconds each, made for vertical.
  * Each is one step of the product: a title card, that unit's shots from the film, the end card.
  *
- * All four share one narration file set, one score and one timeline (fog-of-war/units.spec.json, one
- * scene per short). A short plays its scene's stretch of that timeline, so everything below works in
- * the shared timeline's frames and each composition is simply shifted to start at its own scene.
+ * All four share one narration file set and one score (fog-of-war/units.spec.json, one scene per
+ * short), laid out on one timeline. Each short takes its own scene out of that timeline: every frame
+ * below is local to the short, and the score is started at the scene's place in the shared file.
  */
 
-type Line = { file: string; scene: string; caption: boolean; startFrame: number; speechStart: number; speechEnd: number; words: { text: string; start: number; end: number }[] };
-const VO = manifest.vo as unknown as Record<string, Line>;
+type Line = { file: string; scene: Unit["scene"]; caption: boolean; startFrame: number; speechStart: number; speechEnd: number; words: { text: string; start: number; end: number }[] };
 const SCENE = manifest.scenes as Record<Unit["scene"], { from: number; duration: number }>;
+/** Every narration line, with its start counted from the beginning of its own short. */
+const VO = Object.fromEntries(
+  Object.entries(manifest.vo as unknown as Record<string, Line>).map(([id, l]) => [id, { ...l, startFrame: l.startFrame - SCENE[l.scene].from }]),
+) as Record<string, Line>;
 const KEY: Record<Unit["scene"], string> = { recon: "r", intel: "i", dispatch: "d", signals: "g" };
 
-const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9-]/g, "");
-/** Frame where a line, or a word in it, starts or ends. */
-function at(line: string, word?: string, edge: "start" | "end" = "start"): number {
+/** Frame in its short where a line starts or ends being spoken. */
+function at(line: string, edge: "start" | "end" = "start"): number {
   const l = VO[line];
   if (!l) throw new Error(`Unknown line "${line}" in the unit shorts`);
-  if (!word) return l.startFrame + (edge === "start" ? l.speechStart : l.speechEnd);
-  const hit = l.words.find((w) => norm(w.text) === norm(word));
-  if (!hit) throw new Error(`Word "${word}" is not in line "${line}"`);
-  return l.startFrame + hit[edge];
+  return l.startFrame + (edge === "start" ? l.speechStart : l.speechEnd);
 }
 
 type SfxId = keyof typeof film.sfx;
@@ -45,7 +44,7 @@ type Hit = { at: number; id: SfxId; volume: number; duration?: number };
 function plan(unit: Unit) {
   const k = KEY[unit.scene];
   const scene = SCENE[unit.scene];
-  const end = scene.from + scene.duration;
+  const end = scene.duration;
   /** The title card holds while the unit is named; the end card arrives just before "Redfox." */
   const titleEnd = at(`${k}2`) - 8;
   const endAt = at(`${k}4`) - 10;
@@ -57,19 +56,23 @@ function plan(unit: Unit) {
         : unit.scene === "dispatch"
           ? [["order", titleEnd], ["riders", at("d3") - 6]]
           : [["signal-room", titleEnd]];
-  // A shot may run a little slow here to cover its lines.
-  const cuts = makeCuts(points, endAt, { stretch: true, play: { order: { start: 3.2 } } });
+  // A shot may run a little slow here to cover its lines. The shorts are made vertical, so they play
+  // the vertical takes: the seal shot starts as the stamp comes down, and the signal room skips its
+  // first moment. (The same values stand in for a wide render, which nothing asks for.)
+  const playback = { ...PLAY_TALL, order: { start: 4.6 }, "signal-room": { start: 0.6 } };
+  const cuts = makeCuts(points, endAt, { stretch: true, play: playback, tall: playback });
   const first = (shot: string) => cuts.find((c) => c.shot === shot)?.from ?? titleEnd;
   const own: Hit[] =
     unit.scene === "recon"
-      ? [{ at: first("map-lift") + 18, id: "ping", volume: 0.2 }, { at: first("map-lift") + 52, id: "ping", volume: 0.2 }]
+      ? [{ at: first("map-lift") + 60, id: "ping", volume: 0.2 }, { at: first("map-lift") + 96, id: "ping", volume: 0.2 }]
       : unit.scene === "intel"
         ? [{ at: titleEnd + 12, id: "paper", volume: 0.6 }]
         : unit.scene === "dispatch"
-          ? [{ at: at("d2", "order", "end") + 4, id: "seal", volume: 0.8 }, { at: first("riders") + 6, id: "hooves", volume: 0.6 }]
+          ? [{ at: titleEnd + 5, id: "seal", volume: 0.8 }, { at: first("riders") + 6, id: "hooves", volume: 0.6 }]
           : [{ at: titleEnd + 6, id: "morse", volume: 0.5, duration: endAt - titleEnd - 6 }];
-  const hits: Hit[] = [{ at: scene.from + 2, id: "boom", volume: 0.4 }, { at: titleEnd - 3, id: "whoosh", volume: 0.22 }, ...own, { at: endAt + 2, id: "shimmer", volume: 0.25 }];
-  return { scene, end, titleEnd, endAt, cuts, hits };
+  const hits: Hit[] = [{ at: 2, id: "boom", volume: 0.4 }, { at: titleEnd - 3, id: "whoosh", volume: 0.22 }, ...own, { at: endAt + 2, id: "shimmer", volume: 0.25 }];
+  const lines = Object.fromEntries(Object.entries(VO).filter(([, l]) => l.scene === unit.scene));
+  return { scene, end, titleEnd, endAt, cuts, hits, lines };
 }
 
 const PLANS = Object.fromEntries(UNITS.map((u) => [u.scene, plan(u)])) as Record<Unit["scene"], ReturnType<typeof plan>>;
@@ -104,20 +107,20 @@ const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const UnitAudio: React.FC<{ unit: Unit }> = ({ unit }) => {
   const frame = useCurrentFrame();
   const p = PLANS[unit.scene];
-  const lines = Object.entries(VO).filter(([, l]) => l.scene === unit.scene);
+  const lines = Object.entries(p.lines);
   let speaking = 0;
   for (const [, l] of lines) {
     const a = l.startFrame + l.speechStart;
     const b = l.startFrame + l.speechEnd;
     speaking = Math.max(speaking, interpolate(frame, [a - 6, a, b + 3, b + 16], [0, 1, 1, 0], clamp));
   }
-  // The score is one file for all four shorts; each short fades its own stretch in and out.
-  const fade = interpolate(frame, [p.scene.from, p.scene.from + 8, p.end - 16, p.end - 2], [0, 1, 1, 0], clamp);
+  const fade = interpolate(frame, [0, 8, p.end - 16, p.end - 2], [0, 1, 1, 0], clamp);
   const music = (manifest as { music: { file: string } | null }).music;
   const sfx = film.sfx as Record<string, { file: string; durationFrames: number }>;
   return (
     <>
-      {music && <Audio name="Score" src={staticFile(music.file)} volume={(0.5 - 0.3 * speaking) * fade} />}
+      {/* The score is one file for all four shorts; this short starts it at its own scene. */}
+      {music && <Audio name="Score" src={staticFile(music.file)} trimBefore={p.scene.from} volume={(0.5 - 0.3 * speaking) * fade} />}
       {lines.map(([id, l]) => (
         <Audio key={id} name={`VO ${id}`} from={l.startFrame} src={staticFile(l.file)} volume={1} />
       ))}
@@ -130,45 +133,37 @@ const UnitAudio: React.FC<{ unit: Unit }> = ({ unit }) => {
   );
 };
 
-/** A short, in the shared timeline's frames. */
-const UnitBody: React.FC<{ unit: Unit }> = ({ unit }) => {
-  const frame = useCurrentFrame();
-  const p = PLANS[unit.scene];
-  const k = KEY[unit.scene];
-  const black = Math.max(lerp(frame, [p.titleEnd, p.titleEnd + 7], [1, 0]), lerp(frame, [p.endAt - 8, p.endAt], [0, 1]));
-  const nameAt = at(`${k}4`) - p.endAt - 2;
-  return (
-    <>
-      {p.cuts.map((c: Cut) => (
-        <Sequence key={c.shot} name={c.shot} from={c.from} durationInFrames={c.to - c.from}>
-          <Shot cut={c} />
-        </Sequence>
-      ))}
-      <Vignette />
-      {frame >= p.titleEnd && black > 0 && <AbsoluteFill style={{ background: C.bg, opacity: black, pointerEvents: "none" }} />}
-      <Sequence name="Title" from={p.scene.from} durationInFrames={p.titleEnd - p.scene.from}>
-        <TitleCard unit={unit} />
-      </Sequence>
-      <UnitPill unit={unit} from={p.titleEnd + 6} duration={p.endAt - p.titleEnd - 6} />
-      <Sequence name="End card" from={p.endAt} durationInFrames={p.end - p.endAt}>
-        <EndCard nameAt={nameAt} words={TAGLINE.split(" ").map((text, i) => ({ text, at: nameAt + 16 + i * 3 }))} moreAt={nameAt + 16 + 8 * 3 + 10} />
-      </Sequence>
-      <StoryCaptions vo={VO} accent={C.fg} />
-      <UnitAudio unit={unit} />
-    </>
-  );
-};
-
 const short = (scene: Unit["scene"]): React.FC => {
   const unit = UNITS.find((u) => u.scene === scene)!;
-  const Short: React.FC = () => (
-    <AbsoluteFill style={{ background: C.bg, fontFamily: SANS, color: C.fg, overflow: "hidden" }}>
-      {/* Shifted so that the short starts at its own scene of the shared timeline. */}
-      <Sequence from={-SCENE[scene].from} layout="none">
-        <UnitBody unit={unit} />
-      </Sequence>
-    </AbsoluteFill>
-  );
+  const p = PLANS[scene];
+  const nameAt = at(`${KEY[scene]}4`) - p.endAt - 2;
+  const Short: React.FC = () => {
+    const frame = useCurrentFrame();
+    const black = Math.max(lerp(frame, [p.titleEnd, p.titleEnd + 7], [1, 0]), lerp(frame, [p.endAt - 8, p.endAt], [0, 1]));
+    return (
+      <AbsoluteFill style={{ background: C.bg, fontFamily: SANS, color: C.fg, overflow: "hidden" }}>
+        {p.cuts.map((c: Cut) => (
+          <Sequence key={c.shot} name={c.shot} from={c.from} durationInFrames={c.to - c.from}>
+            <Shot cut={c} />
+          </Sequence>
+        ))}
+        <Vignette />
+        {frame >= p.titleEnd && black > 0 && <AbsoluteFill style={{ background: C.bg, opacity: black, pointerEvents: "none" }} />}
+        <Sequence name="Title" durationInFrames={p.titleEnd}>
+          <TitleCard unit={unit} />
+        </Sequence>
+        <UnitPill unit={unit} from={p.titleEnd + 6} duration={p.endAt - p.titleEnd - 6} />
+        <Sequence name="End card" from={p.endAt} durationInFrames={p.end - p.endAt}>
+          <EndCard nameAt={nameAt} words={TAGLINE.split(" ").map((text, i) => ({ text, at: nameAt + 16 + i * 3 }))} moreAt={nameAt + 16 + 8 * 3 + 10} />
+        </Sequence>
+        {/* Captions stop with the picture, so a line's tail never sits on the end card. */}
+        <Sequence name="Captions" durationInFrames={p.endAt - 4} layout="none">
+          <StoryCaptions vo={p.lines} accent={C.fg} />
+        </Sequence>
+        <UnitAudio unit={unit} />
+      </AbsoluteFill>
+    );
+  };
   return Short;
 };
 
