@@ -29,7 +29,7 @@ export function PageHeader({ eyebrow, title, lede }: { eyebrow: string; title: R
           {typeof title === "string" ? <Words text={title} /> : title}
         </h1>
         {lede ? (
-          <p className="intro mt-6 max-w-2xl text-[16px] leading-7 text-muted sm:text-[18px] sm:leading-8" style={after(450)}>
+          <p className="intro mt-6 max-w-2xl text-[16px] leading-7 text-muted sm:text-[18px] sm:leading-8" style={after(300)}>
             {lede}
           </p>
         ) : null}

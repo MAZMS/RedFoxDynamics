@@ -75,12 +75,12 @@ export default function Home() {
               <h1 className="load-words mt-8 max-w-[11.5em] text-[clamp(2.75rem,9.4vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg">
                 <Words text={site.tagline} />
               </h1>
-              <p className="intro mt-7 max-w-xl text-[17px] leading-8 text-muted sm:text-[19px]" style={after(520)}>
+              <p className="intro mt-7 max-w-xl text-[17px] leading-8 text-muted sm:text-[19px]" style={after(320)}>
                 Redfox builds a list of companies in your market, reads each company&apos;s website, emails them from
                 your own inboxes at a safe pace, and tells you which replies need a person.
               </p>
 
-              <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(660)}>
+              <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(420)}>
                 <ButtonLink href={site.trialUrl} className="btn-sheen">
                   Try it free
                 </ButtonLink>
@@ -88,7 +88,7 @@ export default function Home() {
                   Email our AI agent
                 </ButtonLink>
               </div>
-              <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(760)}>
+              <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(500)}>
                 {site.trialDays} days free · No card · Sign in with Google
               </p>
             </div>

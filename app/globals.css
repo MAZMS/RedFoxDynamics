@@ -473,20 +473,21 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* ---- 1. Load entrances, once when the page opens. CSS only, so first paint never waits. ---- */
+  /* Kept short: the first screen should be settled in about a second. */
   .intro {
-    animation: rise 0.9s var(--ease-out) both;
+    animation: rise 0.7s var(--ease-out) both;
     animation-delay: var(--d, 0ms);
   }
   .load-words .w > span {
-    animation: word-up 0.95s var(--ease-out) both;
-    animation-delay: calc(60ms + var(--wi, 0) * 50ms);
+    animation: word-up 0.75s var(--ease-out) both;
+    animation-delay: calc(20ms + var(--wi, 0) * 38ms);
   }
   .radar-in {
-    animation: radar-in 1.6s var(--ease-out) 0.35s both;
+    animation: radar-in 1s var(--ease-out) 0.1s both;
   }
   .grid-fade,
   .grid-top {
-    animation: fade-in 1.8s ease both;
+    animation: fade-in 0.8s ease both;
   }
   .btn-sheen::after {
     animation: sheen 1.1s var(--ease-out) 1.5s backwards;
