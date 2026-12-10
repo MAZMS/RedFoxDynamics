@@ -91,8 +91,8 @@ export default function PrivacyPage() {
         under Google Cloud&apos;s data processing terms. Generated output is stored in the customer&apos;s workspace.
       </p>
       <p>
-        If Gemini is unavailable, the same requests are sent to a backup model so the Service keeps working: OpenAI
-        first, then Anthropic. The text sent is the same in each case: public web page text, the workspace&apos;s own
+        If Gemini is unavailable, the same requests are sent to a backup model so the Service keeps working: Anthropic
+        first, then OpenAI. The text sent is the same in each case: public web page text, the workspace&apos;s own
         description of what it sells, and the email conversation being answered. During the beta, requests sent to
         OpenAI may be used by OpenAI to improve its models, so email read through a Gmail connection is never sent to
         OpenAI (see section 6). Every request is logged in the workspace with the model that handled it.
