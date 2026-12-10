@@ -1,0 +1,205 @@
+{
+  "entries": [
+    {
+      "at": "2026-12-10T19:05:53.905Z",
+      "kind": "image",
+      "id": "world@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:06:37.228Z",
+      "kind": "image",
+      "id": "world@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:07:12.552Z",
+      "kind": "image",
+      "id": "commander@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:07:44.866Z",
+      "kind": "image",
+      "id": "captain@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:08:39.383Z",
+      "kind": "image",
+      "id": "commander@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:09:16.155Z",
+      "kind": "image",
+      "id": "tent@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:09:44.650Z",
+      "kind": "image",
+      "id": "runner@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:10:13.057Z",
+      "kind": "image",
+      "id": "wartable-fog@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:10:41.270Z",
+      "kind": "image",
+      "id": "lamp@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:11:20.556Z",
+      "kind": "image",
+      "id": "flare@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:12:16.416Z",
+      "kind": "image",
+      "id": "company@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:12:48.433Z",
+      "kind": "image",
+      "id": "scouts@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:13:18.275Z",
+      "kind": "image",
+      "id": "map-lift@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:13:58.940Z",
+      "kind": "image",
+      "id": "intel@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:14:26.478Z",
+      "kind": "image",
+      "id": "order@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:15:21.573Z",
+      "kind": "image",
+      "id": "riders@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:16:15.270Z",
+      "kind": "image",
+      "id": "signal-room@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:17:41.790Z",
+      "kind": "image",
+      "id": "dawn@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:19:23.677Z",
+      "kind": "image",
+      "id": "tent@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:20:02.313Z",
+      "kind": "image",
+      "id": "lamp@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:20:30.924Z",
+      "kind": "image",
+      "id": "map-lift@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:21:28.784Z",
+      "kind": "image",
+      "id": "order@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:22:26.453Z",
+      "kind": "image",
+      "id": "riders@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:23:49.264Z",
+      "kind": "image",
+      "id": "signal-room@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-10T19:24:27.734Z",
+      "kind": "image",
+      "id": "dawn@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    }
+  ],
+  "totalUsd": 3.5
+}

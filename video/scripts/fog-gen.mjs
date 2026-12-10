@@ -1,0 +1,319 @@
+#!/usr/bin/env node
+// Pictures for "Fog of War". Still frames are made with a Gemini image model and animated with Veo,
+// both on Vertex AI in the project named in fog-of-war/shots.spec.json, signed in through gcloud.
+//
+//   node scripts/fog-gen.mjs frames                      reference images, then one keyframe per shot
+//   node scripts/fog-gen.mjs frames --ratio=9x16         vertical keyframes (recomposed from the 16:9 ones)
+//   node scripts/fog-gen.mjs shots --tier=draft          animate every keyframe (draft = cheap model)
+//   node scripts/fog-gen.mjs shots --tier=final --takes=2
+//   node scripts/fog-gen.mjs ledger                      what has been spent
+//
+//   --only=tent,flare     just these ids          --redo=tent     regenerate even if unchanged
+//   --dry                 print the plan and cost, call nothing
+//   --cap=120             refuse to start work that would take total spend past this many dollars
+//
+// Everything is cached by a hash of its inputs, so re-running only does what changed. Every paid call
+// is written to fog-of-war/ledger.json. Zero npm dependencies: Node >= 20.12, gcloud and ffmpeg on PATH.
+
+import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SPEC_PATH = join(ROOT, "fog-of-war/shots.spec.json");
+const STATE_PATH = join(ROOT, "fog-of-war/state.json");
+const LEDGER_PATH = join(ROOT, "fog-of-war/ledger.json");
+const FRAMES = join(ROOT, "public/fog/frames");
+const SHOTS = join(ROOT, "public/fog/shots");
+
+const [mode, ...args] = process.argv.slice(2);
+const flag = (name, fallback) => (args.find((a) => a.startsWith(`--${name}=`)) ?? `--${name}=${fallback}`).slice(name.length + 3);
+const list = (name) => new Set(flag(name, "").split(",").filter(Boolean));
+const DRY = args.includes("--dry");
+const ONLY = list("only");
+const REDO = list("redo");
+const RATIO = flag("ratio", "16x9");
+const TIER = flag("tier", "draft");
+const TAKES = Number(flag("takes", "1"));
+const CAP = Number(flag("cap", "120"));
+const ASPECT = RATIO === "9x16" ? "9:16" : "16:9";
+const SIZE = RATIO === "9x16" ? [1080, 1920] : [1920, 1080];
+
+const spec = JSON.parse(readFileSync(SPEC_PATH, "utf8"));
+const readJson = (p, fallback) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : fallback);
+const state = readJson(STATE_PATH, { frames: {}, shots: {} });
+const ledger = readJson(LEDGER_PATH, { entries: [] });
+const save = (p, obj) => {
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, JSON.stringify(obj, null, 2) + "\n");
+};
+const hash = (obj) => createHash("sha256").update(JSON.stringify(obj)).digest("hex").slice(0, 16);
+const fileHash = (p) => createHash("sha256").update(readFileSync(p)).digest("hex").slice(0, 16);
+const wanted = (id) => ONLY.size === 0 || ONLY.has(id);
+
+// ── Money ────────────────────────────────────────────────────────────────────────────────────────
+// Dollars, from Google's Vertex AI price page (read 2026-12-11). Veo is billed per second of video
+// generated, without audio here; images per image at 1K/2K. Check Billing > Reports after a run.
+const RATES = {
+  image: { "gemini-3-pro-image": 0.14, "gemini-3.1-flash-image": 0.07 },
+  video: {
+    "veo-3.1-generate-001": { "720p": 0.2, "1080p": 0.2 },
+    "veo-3.1-fast-generate-001": { "720p": 0.08, "1080p": 0.1 },
+    "veo-3.1-lite-generate-001": { "720p": 0.03, "1080p": 0.05 },
+  },
+};
+const spent = () => ledger.entries.reduce((s, e) => s + e.usd, 0);
+const usd = (n) => `$${n.toFixed(2)}`;
+function charge(entry) {
+  ledger.entries.push({ at: new Date().toISOString(), ...entry, usd: Math.round(entry.usd * 1000) / 1000 });
+  ledger.totalUsd = Math.round(spent() * 100) / 100;
+  save(LEDGER_PATH, ledger);
+}
+function guard(cost, what) {
+  if (spent() + cost > CAP) {
+    console.error(`\nStopped: ${what} would cost about ${usd(cost)} and take the total to ${usd(spent() + cost)}, past the ${usd(CAP)} cap.`);
+    process.exit(2);
+  }
+}
+
+// ── Google ───────────────────────────────────────────────────────────────────────────────────────
+const sh = (cmd) => spawnSync(cmd, { shell: true, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+let token = { value: "", at: 0 };
+function accessToken() {
+  if (Date.now() - token.at < 20 * 60 * 1000) return token.value;
+  const res = sh("gcloud auth print-access-token");
+  if (res.status !== 0 || !res.stdout.trim()) {
+    console.error("gcloud could not issue a token. Run: gcloud auth login");
+    process.exit(1);
+  }
+  token = { value: res.stdout.trim(), at: Date.now() };
+  return token.value;
+}
+async function google(url, body) {
+  for (let attempt = 1; ; attempt++) {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${accessToken()}`, "Content-Type": "application/json", "x-goog-user-project": spec.project },
+      body: JSON.stringify(body),
+    });
+    if (res.ok) return res.json();
+    const text = await res.text();
+    if ((res.status === 429 || res.status >= 500) && attempt < 5) {
+      console.warn(`  ${res.status}, retrying (${attempt}/4)...`);
+      await new Promise((r) => setTimeout(r, 8000 * attempt));
+      continue;
+    }
+    const err = new Error(`${res.status}: ${text.slice(0, 600)}`);
+    err.status = res.status;
+    throw err;
+  }
+}
+const ffmpeg = (...a) => {
+  const res = spawnSync("ffmpeg", ["-v", "error", "-y", ...a], { encoding: "utf8" });
+  if (res.status !== 0) throw new Error(`ffmpeg failed: ${res.stderr}`);
+};
+
+// ── Frames ───────────────────────────────────────────────────────────────────────────────────────
+const palette = (item) => spec.palettes[item.palette].replace("{accent}", item.accent ?? "");
+const cast = (item) => (item.uses ?? []).map((c) => spec.characters[c]).join(" ");
+const framePath = (id, ratio = "16x9") => join(FRAMES, `${id}-${ratio}.png`);
+/** A small JPEG copy of a frame, for sending back to the model as a reference. */
+function refCopy(id, ratio = "16x9") {
+  const src = framePath(id, ratio);
+  const out = join(FRAMES, ".ref", `${id}-${ratio}.jpg`);
+  mkdirSync(dirname(out), { recursive: true });
+  ffmpeg("-i", src, "-vf", "scale='min(1344,iw)':-2", "-q:v", "3", out);
+  return { inlineData: { mimeType: "image/jpeg", data: readFileSync(out).toString("base64") } };
+}
+
+/**
+ * The image model sometimes paints a thin black letterbox bar along the top or bottom. If a bar spans
+ * the full width and is under 6% of the height, cut it off and scale the picture back to its size.
+ */
+function trimBars(file) {
+  const probe = spawnSync("ffmpeg", ["-hide_banner", "-loop", "1", "-t", "1", "-i", file, "-vf", "cropdetect=limit=20:round=2:reset=0", "-f", "null", "-"], { encoding: "utf8" });
+  const size = /, (\d{3,5})x(\d{3,5})[, ]/.exec(probe.stderr ?? "");
+  const crop = [...(probe.stderr ?? "").matchAll(/crop=(\d+):(\d+):(\d+):(\d+)/g)].pop();
+  if (!size || !crop) return false;
+  const [W, H] = [Number(size[1]), Number(size[2])];
+  const [w, h, , y] = crop.slice(1).map(Number);
+  if (w !== W || h >= H || H - h > H * 0.06) return false;
+  const cw = Math.floor((h * W) / H / 2) * 2;
+  const tmp = `${file}.trim.png`;
+  ffmpeg("-i", file, "-vf", `crop=${cw}:${h}:${Math.floor((W - cw) / 2)}:${y},scale=${W}:${H}:flags=lanczos`, "-frames:v", "1", "-update", "1", tmp);
+  rmSync(file, { force: true });
+  renameSync(tmp, file);
+  return true;
+}
+
+async function makeImage({ key, file, text, refs, aspect }) {
+  const { model, location, size } = spec.image;
+  const refHashes = refs.map((r) => fileHash(framePath(r.id, r.ratio)));
+  const h = hash({ text, refHashes, model, size, aspect });
+  const prev = state.frames[key];
+  if (!REDO.has(key.split("@")[0]) && prev?.hash === h && existsSync(file)) return console.log(`  frame ${key.padEnd(22)} cached`);
+  const cost = RATES.image[model] ?? 0.14;
+  if (DRY) return console.log(`  frame ${key.padEnd(22)} would generate (${usd(cost)})`);
+  guard(cost, `frame ${key}`);
+  const host = location === "global" ? "aiplatform.googleapis.com" : `${location}-aiplatform.googleapis.com`;
+  const url = `https://${host}/v1/projects/${spec.project}/locations/${location}/publishers/google/models/${model}:generateContent`;
+  const parts = [...refs.map((r) => refCopy(r.id, r.ratio)), { text }];
+  const res = await google(url, {
+    contents: [{ role: "user", parts }],
+    generationConfig: { responseModalities: ["TEXT", "IMAGE"], imageConfig: { aspectRatio: aspect, imageSize: size } },
+  });
+  const img = res.candidates?.[0]?.content?.parts?.find((p) => p.inlineData && !p.thought);
+  if (!img) {
+    console.warn(`  frame ${key}: no image returned (${JSON.stringify(res.candidates?.[0]?.finishReason ?? res.promptFeedback ?? "unknown")})`);
+    return;
+  }
+  charge({ kind: "image", id: key, model, units: 1, usd: cost });
+  mkdirSync(dirname(file), { recursive: true });
+  const raw = `${file}.raw`;
+  writeFileSync(raw, Buffer.from(img.inlineData.data, "base64"));
+  ffmpeg("-i", raw, "-frames:v", "1", "-update", "1", file); // always a PNG on disk, whatever came back
+  rmSync(raw, { force: true });
+  if (trimBars(file)) console.log(`  frame ${key.padEnd(22)} trimmed a letterbox bar`);
+  state.frames[key] = { hash: h, file: file.slice(ROOT.length + 1).replaceAll("\\", "/") };
+  save(STATE_PATH, state);
+  console.log(`  frame ${key.padEnd(22)} generated`);
+}
+
+async function frames() {
+  if (RATIO === "16x9") {
+    console.log("Reference images");
+    for (const ref of spec.refs.filter((r) => wanted(r.id))) {
+      const text = [spec.style, palette(ref), cast(ref), ref.prompt].filter(Boolean).join("\n\n");
+      await makeImage({ key: `${ref.id}@16x9`, file: framePath(ref.id), text, refs: ref.id === "world" ? [] : [{ id: "world", ratio: "16x9" }].filter((r) => existsSync(framePath(r.id))), aspect: "16:9" });
+    }
+    console.log("Keyframes 16:9");
+    for (const shot of spec.shots.filter((s) => wanted(s.id))) {
+      const refs = shot.refs.map((id) => ({ id, ratio: "16x9" })).filter((r) => existsSync(framePath(r.id)));
+      const lead = refs.length ? `The attached images are references. Match their art style, brushwork and colour exactly, and draw any character from them with the identical design. Compose a new image:` : "";
+      const text = [spec.style, palette(shot), cast(shot), lead, shot.frame].filter(Boolean).join("\n\n");
+      await makeImage({ key: `${shot.id}@16x9`, file: framePath(shot.id), text, refs, aspect: "16:9" });
+    }
+  } else {
+    console.log("Keyframes 9:16");
+    for (const shot of spec.shots.filter((s) => s.vertical && wanted(s.id))) {
+      if (!existsSync(framePath(shot.id))) {
+        console.warn(`  frame ${shot.id}@9x16: make the 16:9 keyframe first`);
+        continue;
+      }
+      const text = [
+        "Recompose the attached image as a vertical 9:16 frame of the same moment. Keep every character, object, colour, the lighting and the hand-painted anime style identical. Keep the main subject large and centred; extend the scene above and below rather than squeezing it. No text.",
+        palette(shot),
+        shot.frame,
+      ].join("\n\n");
+      await makeImage({ key: `${shot.id}@9x16`, file: framePath(shot.id, "9x16"), text, refs: [{ id: shot.id, ratio: "16x9" }], aspect: "9:16" });
+    }
+  }
+}
+
+// ── Shots ────────────────────────────────────────────────────────────────────────────────────────
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function animate(shot) {
+  const tier = spec.video.tiers[TIER];
+  const key = `${shot.id}@${RATIO}@${TIER}`;
+  const still = framePath(shot.id, RATIO);
+  if (!existsSync(still)) return console.warn(`  shot ${key}: no keyframe (run frames${RATIO === "9x16" ? " --ratio=9x16" : ""} first)`);
+  const prompt = `${shot.motion}\n\n${spec.video.suffix}`;
+  const h = hash({ prompt, still: fileHash(still), model: tier.model, res: tier.resolution, d: spec.video.durationSeconds, takes: TAKES, neg: spec.video.negative });
+  const prev = state.shots[key];
+  if (!REDO.has(shot.id) && prev?.hash === h && prev.files?.every((f) => existsSync(join(ROOT, f)))) return console.log(`  shot ${key.padEnd(30)} cached`);
+  const seconds = spec.video.durationSeconds * TAKES;
+  const cost = seconds * (RATES.video[tier.model]?.[tier.resolution] ?? 0.2);
+  if (DRY) return console.log(`  shot ${key.padEnd(30)} would generate ${seconds}s (${usd(cost)})`);
+  guard(cost, `shot ${key}`);
+
+  // Veo wants the first frame at the output shape.
+  const input = join(FRAMES, ".veo", `${shot.id}-${RATIO}.jpg`);
+  mkdirSync(dirname(input), { recursive: true });
+  ffmpeg("-i", still, "-vf", `scale=${SIZE[0]}:${SIZE[1]}:force_original_aspect_ratio=increase,crop=${SIZE[0]}:${SIZE[1]}`, "-q:v", "2", input);
+
+  const loc = spec.video.location;
+  const base = `https://${loc}-aiplatform.googleapis.com/v1/projects/${spec.project}/locations/${loc}/publishers/google/models/${tier.model}`;
+  const run = `${Date.now().toString(36)}`;
+  const storageUri = `gs://${spec.bucket}/fog/${TIER}/${shot.id}-${RATIO}/${run}/`;
+  const op = await google(`${base}:predictLongRunning`, {
+    instances: [{ prompt, image: { bytesBase64Encoded: readFileSync(input).toString("base64"), mimeType: "image/jpeg" } }],
+    parameters: {
+      aspectRatio: ASPECT,
+      durationSeconds: spec.video.durationSeconds,
+      sampleCount: TAKES,
+      resolution: tier.resolution,
+      generateAudio: false,
+      negativePrompt: spec.video.negative,
+      personGeneration: "allow_adult",
+      resizeMode: "crop",
+      storageUri,
+    },
+  });
+  console.log(`  shot ${key.padEnd(30)} started`);
+  let done;
+  for (let i = 0; i < 90; i++) {
+    await sleep(10000);
+    done = await google(`${base}:fetchPredictOperation`, { operationName: op.name });
+    if (done.done) break;
+  }
+  if (!done?.done) return console.warn(`  shot ${key}: still running after 15 minutes (${op.name})`);
+  if (done.error) return console.warn(`  shot ${key}: ${JSON.stringify(done.error).slice(0, 400)}`);
+  const videos = done.response?.videos ?? [];
+  if (done.response?.raiMediaFilteredCount) console.warn(`  shot ${key}: ${done.response.raiMediaFilteredCount} take(s) filtered: ${JSON.stringify(done.response.raiMediaFilteredReasons ?? "")}`);
+  if (!videos.length) return console.warn(`  shot ${key}: no video returned`);
+  charge({ kind: "video", id: key, model: tier.model, units: spec.video.durationSeconds * videos.length, usd: (cost / TAKES) * videos.length });
+
+  const first = (prev?.files?.length ?? 0) + 1;
+  const files = [...(REDO.has(shot.id) ? [] : (prev?.files ?? []))];
+  for (const [i, v] of videos.entries()) {
+    const rel = `public/fog/shots/${TIER}/${shot.id}-${RATIO}-t${(REDO.has(shot.id) ? 1 : first) + i}.mp4`;
+    mkdirSync(dirname(join(ROOT, rel)), { recursive: true });
+    const cp = sh(`gcloud storage cp "${v.gcsUri}" "${join(ROOT, rel)}" --project=${spec.project} --quiet`);
+    if (cp.status !== 0) {
+      console.warn(`  shot ${key}: could not download ${v.gcsUri}: ${cp.stderr.slice(0, 300)}`);
+      continue;
+    }
+    files.push(rel);
+  }
+  state.shots[key] = { hash: h, files, source: storageUri };
+  save(STATE_PATH, state);
+  console.log(`  shot ${key.padEnd(30)} done (${videos.length} take${videos.length > 1 ? "s" : ""})`);
+}
+
+async function shots() {
+  if (!spec.video.tiers[TIER]) throw new Error(`Unknown tier "${TIER}"`);
+  const todo = spec.shots.filter((s) => wanted(s.id) && (RATIO === "16x9" || s.vertical));
+  console.log(`Shots ${ASPECT}, ${TIER} (${spec.video.tiers[TIER].model}, ${spec.video.tiers[TIER].resolution}), ${TAKES} take(s) each`);
+  // A few at a time: each request holds a slot for a minute or two.
+  const queue = [...todo];
+  await Promise.all(
+    Array.from({ length: DRY ? 1 : 3 }, async () => {
+      for (let shot = queue.shift(); shot; shot = queue.shift()) {
+        try {
+          await animate(shot);
+        } catch (err) {
+          console.warn(`  shot ${shot.id}: ${err.message.slice(0, 400)}`);
+        }
+      }
+    }),
+  );
+}
+
+function report() {
+  const by = {};
+  for (const e of ledger.entries) by[`${e.kind} ${e.model}`] = (by[`${e.kind} ${e.model}`] ?? 0) + e.usd;
+  for (const [k, v] of Object.entries(by)) console.log(`  ${k.padEnd(40)} ${usd(v)}`);
+  console.log(`  ${"total".padEnd(40)} ${usd(spent())} of ${usd(CAP)}`);
+}
+
+if (mode === "frames") await frames();
+else if (mode === "shots") await shots();
+else if (mode !== "ledger") {
+  console.error("Usage: node scripts/fog-gen.mjs frames|shots|ledger [options]  (see the top of this file)");
+  process.exit(1);
+}
+console.log("\nSpend so far");
+report();

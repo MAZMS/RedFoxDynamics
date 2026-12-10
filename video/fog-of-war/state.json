@@ -1,0 +1,69 @@
+{
+  "frames": {
+    "world@16x9": {
+      "hash": "0c5d464db3f986af",
+      "file": "public/fog/frames/world-16x9.png"
+    },
+    "commander@16x9": {
+      "hash": "1fcf16839bab0217",
+      "file": "public/fog/frames/commander-16x9.png"
+    },
+    "captain@16x9": {
+      "hash": "447c06aedc6e6d85",
+      "file": "public/fog/frames/captain-16x9.png"
+    },
+    "tent@16x9": {
+      "hash": "4305b4e8b25f3cdc",
+      "file": "public/fog/frames/tent-16x9.png"
+    },
+    "runner@16x9": {
+      "hash": "7c27319ab21a331f",
+      "file": "public/fog/frames/runner-16x9.png"
+    },
+    "wartable-fog@16x9": {
+      "hash": "5e487ebbb5aadb24",
+      "file": "public/fog/frames/wartable-fog-16x9.png"
+    },
+    "lamp@16x9": {
+      "hash": "7c9e46fe03297db9",
+      "file": "public/fog/frames/lamp-16x9.png"
+    },
+    "flare@16x9": {
+      "hash": "567f0242552eb1ea",
+      "file": "public/fog/frames/flare-16x9.png"
+    },
+    "company@16x9": {
+      "hash": "7988c59dec34feb7",
+      "file": "public/fog/frames/company-16x9.png"
+    },
+    "scouts@16x9": {
+      "hash": "916d17564c954743",
+      "file": "public/fog/frames/scouts-16x9.png"
+    },
+    "map-lift@16x9": {
+      "hash": "2b905624f1eb82e7",
+      "file": "public/fog/frames/map-lift-16x9.png"
+    },
+    "intel@16x9": {
+      "hash": "ed7216702b5fed79",
+      "file": "public/fog/frames/intel-16x9.png"
+    },
+    "order@16x9": {
+      "hash": "238eff62cf3f94b7",
+      "file": "public/fog/frames/order-16x9.png"
+    },
+    "riders@16x9": {
+      "hash": "71eeb6bba505eced",
+      "file": "public/fog/frames/riders-16x9.png"
+    },
+    "signal-room@16x9": {
+      "hash": "f12b965693e12a25",
+      "file": "public/fog/frames/signal-room-16x9.png"
+    },
+    "dawn@16x9": {
+      "hash": "cd197f6bffd30c50",
+      "file": "public/fog/frames/dawn-16x9.png"
+    }
+  },
+  "shots": {}
+}

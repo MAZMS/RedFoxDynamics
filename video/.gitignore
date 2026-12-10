@@ -6,3 +6,7 @@ out/
 
 # Image sequences extracted from the background clips (scripts/extract-plates.mjs)
 public/story/plates/*/
+
+# "Fog of War" generated stills and clips (scripts/fog-gen.mjs). Large; the clips are archived in the
+# project's Cloud Storage bucket, and fog-of-war/*.json records how each one was made.
+public/fog/

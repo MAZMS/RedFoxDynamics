@@ -8,6 +8,8 @@
 //   npm run story:audio -- --redo=k1,p3     regenerate specific lines (or sfx:coin)
 //   npm run story:audio -- --dry            lay out the timeline from cached audio, no API calls
 //   npm run story:audio -- --cut=short      the 60-second cut (founder-story/short.spec.json)
+//   npm run fog:audio                       "Fog of War" (--film=film: fog-of-war/film.spec.json,
+//                                           a stock narrator, src/fog/film.manifest.json)
 //
 // Reads founder-story/story.spec.json, writes public/audio/story/** and src/story/manifest.json.
 // Zero npm dependencies: Node >= 20.12. Uses a system ffmpeg (if present) to level the narration.
@@ -26,10 +28,12 @@ const LAUNCH_MANIFEST = join(ROOT, "src/audio/manifest.json");
 const args = process.argv.slice(2);
 // --cut=short builds the 60-second cut: its own spec, manifest and audio folder.
 const CUT = (args.find((a) => a.startsWith("--cut=")) ?? "--cut=story").slice(6);
-const MAIN = CUT === "story";
-const SPEC_PATH = join(ROOT, MAIN ? "founder-story/story.spec.json" : `founder-story/${CUT}.spec.json`);
-const MANIFEST_PATH = MAIN ? STORY_MANIFEST : join(ROOT, `src/story/${CUT}.manifest.json`);
-const AUDIO = MAIN ? "audio/story" : `audio/story-${CUT}`;
+// --film=film builds "Fog of War" (fog-of-war/<name>.spec.json), a separate film with the same method.
+const FILM = (args.find((a) => a.startsWith("--film=")) ?? "--film=").slice(7);
+const MAIN = !FILM && CUT === "story";
+const SPEC_PATH = join(ROOT, FILM ? `fog-of-war/${FILM}.spec.json` : MAIN ? "founder-story/story.spec.json" : `founder-story/${CUT}.spec.json`);
+const MANIFEST_PATH = FILM ? join(ROOT, `src/fog/${FILM}.manifest.json`) : MAIN ? STORY_MANIFEST : join(ROOT, `src/story/${CUT}.manifest.json`);
+const AUDIO = FILM ? `audio/fog-${FILM}` : MAIN ? "audio/story" : `audio/story-${CUT}`;
 const DRY = args.includes("--dry");
 const MUSIC = args.includes("--music");
 const REDO = new Set((args.find((a) => a.startsWith("--redo=")) ?? "--redo=").slice(7).split(",").filter(Boolean));
@@ -224,9 +228,14 @@ function layout(vo) {
 
 async function generateSfx() {
   // The launch film's sound effects are reused as they are; the story adds a few of its own.
-  const out = existsSync(LAUNCH_MANIFEST) ? { ...JSON.parse(readFileSync(LAUNCH_MANIFEST, "utf8")).sfx } : {};
-  // Other cuts also reuse the main story's own effects (coin, bell).
-  if (!MAIN && existsSync(STORY_MANIFEST)) Object.assign(out, JSON.parse(readFileSync(STORY_MANIFEST, "utf8")).sfx);
+  // Their lengths are stored in the launch film's frames, so they are converted to this film's rate.
+  const inherit = (path) => {
+    const m = JSON.parse(readFileSync(path, "utf8"));
+    return Object.fromEntries(Object.entries(m.sfx ?? {}).map(([id, fx]) => [id, { ...fx, durationFrames: Math.ceil((fx.durationFrames * FPS) / (m.fps ?? 30)) }]));
+  };
+  const out = existsSync(LAUNCH_MANIFEST) ? inherit(LAUNCH_MANIFEST) : {};
+  // Other cuts of the story also reuse the main story's own effects (coin, bell).
+  if (!MAIN && !FILM && existsSync(STORY_MANIFEST)) Object.assign(out, inherit(STORY_MANIFEST));
   for (const fx of spec.sfx ?? []) {
     const file = `${AUDIO}/sfx/${fx.id}.mp3`;
     const h = hash(fx);

@@ -1,0 +1,254 @@
+{
+  "project": "redfox-dynamics",
+  "bucket": "redfox-dynamics-genmedia",
+  "image": {
+    "model": "gemini-3-pro-image",
+    "location": "global",
+    "size": "2K"
+  },
+  "video": {
+    "location": "us-central1",
+    "durationSeconds": 8,
+    "tiers": {
+      "draft": {
+        "model": "veo-3.1-lite-generate-001",
+        "resolution": "720p"
+      },
+      "final": {
+        "model": "veo-3.1-generate-001",
+        "resolution": "1080p"
+      }
+    },
+    "suffix": "Hand-painted 2D anime film animation, cel-shaded characters over painterly backgrounds, matching the first frame exactly in style, colour and character design. Smooth, deliberate motion. No text, no subtitles, no logos.",
+    "negative": "text, letters, subtitles, captions, watermark, logo, photorealistic, live action, 3D render, flicker, morphing faces, extra limbs, extra fingers, new characters appearing, colour shift"
+  },
+  "style": "A still from a Japanese theatrical 2D anime film. Characters are drawn in classic anime style: clean thin linework, flat cel shading with one soft shadow tone, expressive anime faces and eyes. Backgrounds are richly hand-painted anime background art in gouache, with soft atmospheric depth and volumetric light. Not a comic, not an ink sketch, not photorealistic, not 3D. The picture fills the whole frame edge to edge: no letterbox bars, no borders, no panels. Setting: a highland field camp of an invented army in an imagined early industrial age: canvas tents, oil lamps, paper maps, field telephones, shuttered signal lamps, dispatch riders on horses. Nothing from the real world: no real nations, flags, insignia or uniforms. No legible writing anywhere: maps, papers and labels carry only abstract marks. No logos and no symbols on flags or pennants.",
+  "palettes": {
+    "grey": "Colour: strictly monochrome. Ash grey, charcoal, cold blue-grey and pale lamp-white only. Absolutely no orange, red, yellow or any warm colour anywhere in the frame.",
+    "ember": "Colour: an ash grey, charcoal and cold blue-grey world with exactly one accent colour, a vivid ember orange (#E84C1E), which appears only on: {accent}. Nothing else in the frame is warm or coloured.",
+    "dawn": "Colour: the grey world is warming. A pale gold sunrise on the horizon, soft warm light on the ground, and vivid ember orange (#E84C1E) on: {accent}."
+  },
+  "characters": {
+    "commander": "The Commander: a woman in her early thirties who leads this camp. Dark hair pulled back into a low knot, with loose rain-damp strands around her face; a long charcoal weatherproof field coat with a high turned-up collar and a wide leather belt; no hat and no helmet; tired but determined grey eyes.",
+    "captain": "The Redfox Captain: a calm, sharp-eyed scout captain in a hooded charcoal field cloak with a long ember-orange scarf, a leather map case at the hip and binoculars on a strap. The Captain is always accompanied by a red fox with ember-orange fur, a white chest and a white tail tip, alert and intelligent."
+  },
+  "refs": [
+    {
+      "id": "world",
+      "palette": "grey",
+      "prompt": "Establishing shot: the field camp on a highland moor at night in steady rain. A large command tent glows faintly from within among smaller tents. A muddy track leads out of the camp towards a towering wall of fog that hides the whole valley beyond. Wide shot, high three-quarter angle."
+    },
+    {
+      "id": "commander",
+      "palette": "grey",
+      "uses": [
+        "commander"
+      ],
+      "prompt": "Character reference sheet on a plain pale-grey studio background, no scenery. The same single character drawn three times side by side with identical design: a full-body front view, a full-body three-quarter back view, and a close-up portrait of the face. Even neutral lighting."
+    },
+    {
+      "id": "captain",
+      "palette": "ember",
+      "accent": "the Captain's scarf and the fox's fur",
+      "uses": [
+        "captain"
+      ],
+      "prompt": "Character reference sheet on a plain pale-grey studio background, no scenery. The same single character drawn three times side by side with identical design: a full-body front view with the hood down, a full-body three-quarter view with the hood up, and a close-up portrait of the face. Next to the character, the red fox drawn twice: standing in profile, and sitting facing the viewer. Even neutral lighting."
+    }
+  ],
+  "shots": [
+    {
+      "id": "tent",
+      "act": "blind",
+      "palette": "grey",
+      "refs": [
+        "world",
+        "commander"
+      ],
+      "uses": [
+        "commander"
+      ],
+      "focusX": 0.5,
+      "frame": "Interior of the command tent at night, rain streaking past the open tent flap behind. The Commander stands completely alone in the tent (no other person and no silhouette anywhere in the frame), both hands braced on a large trestle table covered by a paper map that is almost entirely blank; only a small camp marker in one corner has been drawn in. A single oil lamp on the table lights her face from below with pale light. Medium-wide shot from across the table, slightly low angle.",
+      "motion": "Slow push-in towards the Commander. The lamp flame flickers, rain falls outside the tent flap, the canvas walls shift gently in the wind. Her eyes move across the empty map, then close for a moment."
+    },
+    {
+      "id": "runner",
+      "act": "blind",
+      "palette": "grey",
+      "refs": [
+        "world"
+      ],
+      "focusX": 0.5,
+      "frame": "Grey dawn outside the camp. Seen from behind, a lone dispatch runner in a short cloak with a leather satchel sprints down a muddy track away from the camera, towards a towering, slowly churning wall of fog that fills the frame from edge to edge. The runner is small against it. Wide shot at ground level.",
+      "motion": "The runner runs away from the camera into the fog wall. The fog curls forward like a living thing and closes over the runner until the figure is completely gone. The muddy track is left empty. Static camera with a very slight drift."
+    },
+    {
+      "id": "wartable-fog",
+      "act": "blind",
+      "palette": "grey",
+      "refs": [
+        "world"
+      ],
+      "focusX": 0.4,
+      "frame": "Top-down overhead view, like a strategy game seen from directly above, of a hand-drawn paper war map lying on a wooden table. In the lower-left corner a small cluster of wooden blocks marks the camp. Thin pencil routes lead outward from the camp, each ending in a small wooden courier token. Thick, real, three-dimensional mist lies over all the rest of the map, hiding everything beyond the camp. The camera looks straight down.",
+      "motion": "Seen from directly above. The mist creeps slowly across the map towards the camp. One after another the small wooden courier tokens are swallowed by the mist and vanish. The camera drifts very slowly downward."
+    },
+    {
+      "id": "lamp",
+      "act": "blind",
+      "palette": "grey",
+      "refs": [
+        "world",
+        "commander"
+      ],
+      "uses": [
+        "commander"
+      ],
+      "focusX": 0.55,
+      "frame": "Night on a bare hilltop at the edge of the camp, the rain easing. A signaller in a soft cloth field cap and a rain cape, with no helmet, crouches at a shuttered signal lamp on a tripod; its pale beam cuts a short distance into dense fog and dies. The Commander stands beside the signaller in the long field coat, three-quarters turned away from the camera, staring into the fog and waiting for an answer that does not come. Medium-wide shot.",
+      "motion": "The signal lamp's shutter opens and closes in a slow pattern, the pale beam blinking into the fog. No light answers from the fog. The Commander slowly lowers her head. Thin rain drifts across the frame. Static camera."
+    },
+    {
+      "id": "flare",
+      "act": "signal",
+      "palette": "ember",
+      "accent": "one signal flare in the sky and the thin rim of light it casts",
+      "refs": [
+        "world",
+        "commander"
+      ],
+      "uses": [
+        "commander"
+      ],
+      "focusX": 0.55,
+      "vertical": true,
+      "frame": "Just before dawn. Over-the-shoulder shot from behind the Commander, who stands in dark silhouette in the foreground at the edge of the camp, looking up. Far away, above a fog-covered ridge, a single ember-orange signal flare hangs in the grey sky. It casts a thin orange rim of light on the tops of the fog and on the edge of the Commander's coat and cheek. Everything else is grey.",
+      "motion": "The ember-orange flare rises slowly above the ridge trailing a thin line of light, then hangs and drifts, its glow pulsing softly on the fog. The Commander lifts her head to watch it. The camera tilts up slowly, following the flare."
+    },
+    {
+      "id": "company",
+      "act": "signal",
+      "palette": "ember",
+      "accent": "the flare's glow, the Captain's scarf, one plain pennant and the fox's fur",
+      "refs": [
+        "world",
+        "captain"
+      ],
+      "uses": [
+        "captain"
+      ],
+      "focusX": 0.5,
+      "vertical": true,
+      "frame": "On the crest of the ridge beneath the hanging ember-orange flare. A small, disciplined company of six scouts in hooded field cloaks stands in a line, in silhouette against the glowing fog. At the centre the Redfox Captain steps forward, ember-orange scarf moving in the wind, beside a plain ember-orange pennant on a lance with nothing drawn on it. In front of them all sits the red fox, its eyes catching the light. Low-angle heroic wide shot.",
+      "motion": "Wind moves the cloaks, the scarf and the pennant. The Captain takes one step forward and lowers the hood. The fox rises to its feet and looks straight down into the valley. Slow push-in."
+    },
+    {
+      "id": "scouts",
+      "act": "recon",
+      "palette": "ember",
+      "accent": "the Captain's scarf, the fox's fur and the small window lights of distant towns",
+      "refs": [
+        "world",
+        "captain"
+      ],
+      "uses": [
+        "captain"
+      ],
+      "focusX": 0.45,
+      "vertical": true,
+      "frame": "Early morning on high ground. The Redfox Captain kneels at a rocky edge looking through binoculars; a second scout in a hooded cloak marks a folded map; the red fox stands at the very edge, nose forward. Below them the valley fog is thinning and breaking apart, and through the gaps small clusters of roofs with ember-orange window lights are appearing, town after town. Wide shot from behind and to one side of the group.",
+      "motion": "The fog in the valley below rolls back and thins, revealing more towns with small ember-orange lights, one after another. The Captain lowers the binoculars and points; the fox's ears turn towards the valley. Slow lateral camera move to the right."
+    },
+    {
+      "id": "map-lift",
+      "act": "recon",
+      "palette": "ember",
+      "accent": "round-headed map pins",
+      "refs": [
+        "world"
+      ],
+      "focusX": 0.5,
+      "vertical": true,
+      "frame": "Top-down overhead view, like a strategy game seen from directly above, of a hand-drawn paper war map lying on a wooden table. Real three-dimensional mist is rolling off the map towards its edges, and beneath it inked roads, rivers and small drawn towns are now visible. A gloved hand reaches in from the right, placing an ember-orange round-headed map pin on a town; six other ember-orange pins already mark other towns. The map carries no words, letters, names or labels of any kind: each town is only a tiny drawn cluster of houses. The camera looks straight down.",
+      "motion": "Seen from directly above. The mist slides away off the edges of the map, uncovering roads and towns. The gloved hand places an ember-orange pin on a town, withdraws, then places another on a different town. The camera pulls slowly upward, revealing more of the map."
+    },
+    {
+      "id": "intel",
+      "act": "intel",
+      "palette": "ember",
+      "accent": "the thread connecting cards on the board and small ribbon tags on the dossiers",
+      "refs": [
+        "world"
+      ],
+      "focusX": 0.45,
+      "vertical": true,
+      "frame": "Inside an intelligence tent in soft daylight, orderly and calm. An intelligence officer with rolled sleeves and round glasses sits at a desk under a lamp, reading a report closely, pen in hand. Behind the officer a large board is covered with neatly pinned cards connected by ember-orange thread, and on the desk a tidy row of paper dossiers each carries a small ember-orange ribbon tag. Medium shot, slightly from the side.",
+      "motion": "The officer reads down the page, writes a short note, then stands, pins the card to the board and draws an ember-orange thread from it to another card. Loose papers lift slightly in a draught. Slow push-in."
+    },
+    {
+      "id": "order",
+      "act": "dispatch",
+      "palette": "ember",
+      "accent": "a stick of sealing wax",
+      "refs": [
+        "commander"
+      ],
+      "uses": [
+        "commander"
+      ],
+      "focusX": 0.5,
+      "vertical": true,
+      "frame": "Over-the-shoulder close-up from behind the Commander's right shoulder, looking down at a field desk inside the command tent, lit by one oil lamp. Her two hands hold a single drafted letter covered in rows of abstract wavy pen strokes that are not letters. Beside it on the desk lie a brass seal stamp with a wooden handle and a stick of ember-orange sealing wax. Only her two hands, her coat sleeves, part of her shoulder and a few loose strands of dark hair are visible. Exactly two hands in the frame and no other person.",
+      "motion": "She lowers the letter flat onto the desk. Her right hand picks up the brass stamp and presses it firmly down at the foot of the page, holds, and lifts away, leaving a round ember-orange wax seal. Static close-up with shallow depth of field."
+    },
+    {
+      "id": "riders",
+      "act": "dispatch",
+      "palette": "ember",
+      "accent": "the riders' scarves and one long narrow pennant",
+      "refs": [
+        "world",
+        "captain"
+      ],
+      "focusX": 0.5,
+      "vertical": true,
+      "frame": "Morning at the camp's own timber gate, the air now clear of fog. A dispatch rider in a hooded charcoal scout cloak with an ember-orange scarf, riding a grey horse, has just passed out through the open gate onto a dry road that leads into an open valley. A second rider in the same cloak and scarf waits on horseback just inside the gate; a third stands beside a horse further back. A long, narrow, triangular ember-orange pennant with nothing drawn on it flies from a lance fixed to the gatepost. No one wears an armband, a helmet or a peaked cap, and there is no rectangular flag. Wide shot from outside the gate, slightly elevated.",
+      "motion": "The first rider trots away down the road at a steady pace. After a pause a cloaked marshal at the gate lowers a raised hand and the second rider sets off at the same unhurried pace; the third leads a horse up to the gate to wait. Calm and measured, never a rush. The pennant moves in the wind. Static wide shot."
+    },
+    {
+      "id": "signal-room",
+      "act": "signals",
+      "palette": "ember",
+      "accent": "a small tag on one paper slip and one indicator lamp on the switchboard",
+      "refs": [
+        "commander"
+      ],
+      "uses": [
+        "commander"
+      ],
+      "focusX": 0.55,
+      "vertical": true,
+      "frame": "Inside the signal tent. Two operators wearing headsets sit side by side at a field telegraph and a small switchboard, seen partly from behind. On the table in front of them a wooden rack of trays holds sorted paper slips; the trays carry no labels. The nearer operator has turned in the chair and is holding out a single paper slip with a small ember-orange tag. The Commander stands facing them, bare-headed and wearing no headset, reaching out to take the slip. One small ember-orange indicator lamp glows on the switchboard. Exactly three people in the frame. Medium shot.",
+      "motion": "The far operator drops paper slips into different trays, one by one. The nearer operator hands the single ember-tagged slip to the Commander, who takes it and reads; her expression eases into the beginning of a smile. The indicator lamp pulses softly. Slow push-in."
+    },
+    {
+      "id": "dawn",
+      "act": "dawn",
+      "palette": "dawn",
+      "accent": "the fox's fur and dozens of small lights of towns across the valley",
+      "refs": [
+        "world",
+        "commander",
+        "captain"
+      ],
+      "uses": [
+        "commander"
+      ],
+      "focusX": 0.5,
+      "vertical": true,
+      "frame": "Sunrise, seen from just inside the command tent looking out through the open tent flaps, which frame the view on both sides. Exactly one person is in the frame: the Commander, standing alone in the open just outside the tent, seen from behind, field coat open and loose strands of hair moving in the wind, looking out over the valley. The fog is gone. Dozens of small ember-orange lights mark towns across the whole valley to the horizon, and a pale gold sun is breaking over the far ridge. The red fox sits on the grass at her side, also looking out. No second person anywhere. Wide, quiet and hopeful.",
+      "motion": "The sun rises a little and warm light spreads across the valley; the small lights glimmer. Wind moves the Commander's coat, her hair and the tent flaps. The fox glances up at her, then back out at the valley. Very slow push forward through the tent opening."
+    }
+  ]
+}
