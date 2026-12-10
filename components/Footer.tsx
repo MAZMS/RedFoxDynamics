@@ -56,7 +56,7 @@ export function Footer() {
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{col.title}</p>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((l) => (
-                  <li key={l.href}>
+                  <li key={l.label}>
                     <Link href={l.href} className="text-sm text-muted transition-colors hover:text-fg">
                       {l.label}
                     </Link>
