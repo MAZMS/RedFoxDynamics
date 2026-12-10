@@ -59,6 +59,19 @@ const save = (p, obj) => {
   mkdirSync(dirname(p), { recursive: true });
   writeFileSync(p, JSON.stringify(obj, null, 2) + "\n");
 };
+// Two runs can work on one film at the same time (keyframes in one, clips in another). So a record is
+// never written from this run's memory alone: the file is read again and only that one record changes.
+const fresh = () => Object.assign(state, { frames: {}, shots: {}, pending: {}, ...readJson(STATE_PATH, {}) });
+function put(section, key, value) {
+  fresh();
+  state[section][key] = value;
+  save(STATE_PATH, state);
+}
+function drop(section, key) {
+  fresh();
+  delete state[section][key];
+  save(STATE_PATH, state);
+}
 const hash = (obj) => createHash("sha256").update(JSON.stringify(obj)).digest("hex").slice(0, 16);
 const fileHash = (p) => createHash("sha256").update(readFileSync(p)).digest("hex").slice(0, 16);
 const wanted = (id) => ONLY.size === 0 || ONLY.has(id);
@@ -76,12 +89,15 @@ const RATES = {
 };
 const spent = () => ledger.entries.reduce((s, e) => s + e.usd, 0);
 const usd = (n) => `$${n.toFixed(2)}`;
+const freshLedger = () => Object.assign(ledger, { entries: [], ...readJson(LEDGER_PATH, {}) });
 function charge(entry) {
+  freshLedger();
   ledger.entries.push({ at: new Date().toISOString(), ...entry, usd: Math.round(entry.usd * 1000) / 1000 });
   ledger.totalUsd = Math.round(spent() * 100) / 100;
   save(LEDGER_PATH, ledger);
 }
 function guard(cost, what) {
+  freshLedger();
   if (spent() + cost > CAP) {
     console.error(`\nStopped: ${what} would cost about ${usd(cost)} and take the total to ${usd(spent() + cost)}, past the ${usd(CAP)} cap.`);
     process.exit(2);
@@ -122,9 +138,11 @@ async function google(url, body, { safeToRepeat = false } = {}) {
     }
     if (res.ok) return res.json();
     const text = await res.text();
-    if ((res.status === 429 || res.status >= 500) && attempt < 5) {
-      console.warn(`  ${res.status}, retrying (${attempt}/4)...`);
-      await new Promise((r) => setTimeout(r, 8000 * attempt));
+    // A rate-limited or failed request was not carried out and costs nothing, so it is safe to
+    // repeat. The image models allow about one picture a minute: wait it out rather than give up.
+    if ((res.status === 429 || res.status >= 500) && attempt < 12) {
+      if (attempt % 3 === 0) console.warn(`  ${res.status}, still waiting for a free slot (try ${attempt})...`);
+      await new Promise((r) => setTimeout(r, Math.min(60000, 10000 * attempt)));
       continue;
     }
     const err = new Error(`${res.status}: ${text.slice(0, 600)}`);
@@ -170,10 +188,13 @@ function trimBars(file) {
   return true;
 }
 
-async function makeImage({ key, file, text, refs, aspect }) {
-  const { model, location, size } = spec.image;
+async function makeImage({ key, file, text, refs, aspect, model = spec.image.model }) {
+  // A shot can name its own image model ("imageModel"): a second model has its own rate limit, so
+  // simple shots can be drawn alongside the rest.
+  const { location, size } = spec.image;
   const refHashes = refs.map((r) => fileHash(framePath(r.id, r.ratio)));
   const h = hash({ text, refHashes, model, size, aspect });
+  fresh();
   const prev = state.frames[key];
   if (!REDO.has(key.split("@")[0]) && prev?.hash === h && existsSync(file)) return console.log(`  frame ${key.padEnd(22)} cached`);
   const cost = RATES.image[model] ?? 0.14;
@@ -198,8 +219,7 @@ async function makeImage({ key, file, text, refs, aspect }) {
   ffmpeg("-i", raw, "-frames:v", "1", "-update", "1", file); // always a PNG on disk, whatever came back
   rmSync(raw, { force: true });
   if (trimBars(file)) console.log(`  frame ${key.padEnd(22)} trimmed a letterbox bar`);
-  state.frames[key] = { hash: h, file: file.slice(ROOT.length + 1).replaceAll("\\", "/") };
-  save(STATE_PATH, state);
+  put("frames", key, { hash: h, file: file.slice(ROOT.length + 1).replaceAll("\\", "/") });
   console.log(`  frame ${key.padEnd(22)} generated`);
 }
 
@@ -217,7 +237,11 @@ async function frames() {
       const refs = shot.refs.map((id) => ({ id, ratio: "16x9" })).filter((r) => existsSync(framePath(r.id)));
       const lead = refs.length ? `The attached images are references. Match their art style, brushwork and colour exactly, and draw any character from them with the identical design. Compose a new image:` : "";
       const text = [spec.style, palette(shot), cast(shot), lead, shot.frame].filter(Boolean).join("\n\n");
-      await makeImage({ key: `${shot.id}@16x9`, file: framePath(shot.id), text, refs, aspect: "16:9" });
+      try {
+        await makeImage({ key: `${shot.id}@16x9`, file: framePath(shot.id), text, refs, aspect: "16:9", model: shot.imageModel });
+      } catch (err) {
+        console.warn(`  frame ${shot.id}@16x9: ${err.message.slice(0, 200)}`);
+      }
     }
   } else {
     console.log("Keyframes 9:16");
@@ -231,7 +255,11 @@ async function frames() {
         palette(shot),
         shot.frame,
       ].join("\n\n");
-      await makeImage({ key: `${shot.id}@9x16`, file: framePath(shot.id, "9x16"), text, refs: [{ id: shot.id, ratio: "16x9" }], aspect: "9:16" });
+      try {
+        await makeImage({ key: `${shot.id}@9x16`, file: framePath(shot.id, "9x16"), text, refs: [{ id: shot.id, ratio: "16x9" }], aspect: "9:16", model: shot.imageModel });
+      } catch (err) {
+        console.warn(`  frame ${shot.id}@9x16: ${err.message.slice(0, 200)}`);
+      }
     }
   }
 }
@@ -254,10 +282,10 @@ async function animate(shot) {
   const motion = RATIO === "9x16" && shot.motionTall ? shot.motionTall : shot.motion;
   const prompt = `${motion}\n\n${spec.video.suffix}`;
   const h = hash({ prompt, still: fileHash(still), model, res: resolution, d: seconds, takes: TAKES, neg: spec.video.negative });
+  fresh();
   const prev = state.shots[key];
   // A request that was started but never collected (the run was interrupted) is picked up again
   // rather than paid for twice.
-  state.pending ??= {};
   const waiting = state.pending[key]?.hash === h ? state.pending[key] : null;
   if (!waiting && !REDO.has(shot.id) && !MORE && prev?.hash === h && prev.files?.every((f) => existsSync(join(ROOT, f)))) return console.log(`  shot ${key.padEnd(30)} cached`);
   const perTake = seconds * (RATES.video[model]?.[resolution] ?? 0.2);
@@ -294,8 +322,7 @@ async function animate(shot) {
       },
     });
     opName = op.name;
-    state.pending[key] = { op: opName, hash: h, source: storageUri };
-    save(STATE_PATH, state);
+    put("pending", key, { op: opName, hash: h, source: storageUri });
   }
   console.log(`  shot ${key.padEnd(30)} ${waiting ? "collecting a request already started" : "started"}`);
   let done;
@@ -305,8 +332,7 @@ async function animate(shot) {
     if (done.done) break;
   }
   if (!done?.done) return console.warn(`  shot ${key}: still running after 15 minutes; run the same command again to collect it`);
-  delete state.pending[key];
-  save(STATE_PATH, state);
+  drop("pending", key);
   if (done.error) return console.warn(`  shot ${key}: ${JSON.stringify(done.error).slice(0, 400)}`);
   const videos = done.response?.videos ?? [];
   if (done.response?.raiMediaFilteredCount) console.warn(`  shot ${key}: ${done.response.raiMediaFilteredCount} take(s) filtered: ${JSON.stringify(done.response.raiMediaFilteredReasons ?? "")}`);
@@ -325,8 +351,7 @@ async function animate(shot) {
     }
     files.push(rel);
   }
-  state.shots[key] = { hash: h, files, source: storageUri };
-  save(STATE_PATH, state);
+  put("shots", key, { hash: h, files, source: storageUri });
   console.log(`  shot ${key.padEnd(30)} done (${videos.length} take${videos.length > 1 ? "s" : ""})`);
 }
 

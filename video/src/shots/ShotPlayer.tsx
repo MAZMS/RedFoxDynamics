@@ -31,7 +31,7 @@ export const ShotPlayer: React.FC<{ cut: Cut; clipFor: (shot: string, vertical: 
   const fill = { width: "100%", height: "100%" } as const;
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
-      <div style={{ position: "absolute", top: 0, left, width: w, height }}>
+      <div style={{ position: "absolute", top: 0, left, width: w, height, transform: clip.zoom ? `scale(${clip.zoom})` : undefined }}>
         {clip.still ? (
           <Img src={staticFile(clip.src)} style={{ ...fill, objectFit: "cover", transform: `scale(${1 + (0.07 * frame) / Math.max(1, cut.to - cut.from)})`, transformOrigin: `${clip.focusX * 100}% 45%` }} />
         ) : (

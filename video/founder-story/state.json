@@ -47,16 +47,582 @@
     "sunrise@16x9": {
       "hash": "45689baf1cd59295",
       "file": "public/story/anime/frames/sunrise-16x9.png"
+    },
+    "goldfigure@16x9": {
+      "hash": "07fd1bc5f6657328",
+      "file": "public/story/anime/frames/goldfigure-16x9.png"
+    },
+    "starmark@16x9": {
+      "hash": "2468142b30103420",
+      "file": "public/story/anime/frames/starmark-16x9.png"
+    },
+    "wake@16x9": {
+      "hash": "2810a599f5069293",
+      "file": "public/story/anime/frames/wake-16x9.png"
+    },
+    "desert@16x9": {
+      "hash": "4a725390d51205fc",
+      "file": "public/story/anime/frames/desert-16x9.png"
+    },
+    "capital@16x9": {
+      "hash": "266f2fbeff2bc0e9",
+      "file": "public/story/anime/frames/capital-16x9.png"
+    },
+    "island@16x9": {
+      "hash": "20659ea25dd0511e",
+      "file": "public/story/anime/frames/island-16x9.png"
+    },
+    "port@16x9": {
+      "hash": "289d9fe5cb7891f9",
+      "file": "public/story/anime/frames/port-16x9.png"
+    },
+    "schoolgate@16x9": {
+      "hash": "9141d884c398f1c9",
+      "file": "public/story/anime/frames/schoolgate-16x9.png"
+    },
+    "classroom@16x9": {
+      "hash": "56e2a1e9c8946426",
+      "file": "public/story/anime/frames/classroom-16x9.png"
+    },
+    "oddmap@16x9": {
+      "hash": "43882ef6edbee47a",
+      "file": "public/story/anime/frames/oddmap-16x9.png"
+    },
+    "notebook@16x9": {
+      "hash": "9762f992b3206404",
+      "file": "public/story/anime/frames/notebook-16x9.png"
+    },
+    "shop@16x9": {
+      "hash": "e7b4ea3c7dbdb001",
+      "file": "public/story/anime/frames/shop-16x9.png"
+    },
+    "alone@16x9": {
+      "hash": "757d891c075c2b28",
+      "file": "public/story/anime/frames/alone-16x9.png"
+    },
+    "selling@16x9": {
+      "hash": "e728360c252c7905",
+      "file": "public/story/anime/frames/selling-16x9.png"
+    },
+    "windows@16x9": {
+      "hash": "506b71aef7c5783c",
+      "file": "public/story/anime/frames/windows-16x9.png"
+    },
+    "errors@16x9": {
+      "hash": "23cfe593c6687d7b",
+      "file": "public/story/anime/frames/errors-16x9.png"
+    },
+    "parents@16x9": {
+      "hash": "a4abd3344f479c77",
+      "file": "public/story/anime/frames/parents-16x9.png"
+    },
+    "stall@16x9": {
+      "hash": "dc6026ccadd50f39",
+      "file": "public/story/anime/frames/stall-16x9.png"
+    },
+    "making@16x9": {
+      "hash": "9b7434dd2a8a5b93",
+      "file": "public/story/anime/frames/making-16x9.png"
+    },
+    "running@16x9": {
+      "hash": "3b7600a9ba8130d7",
+      "file": "public/story/anime/frames/running-16x9.png"
+    },
+    "scam@16x9": {
+      "hash": "6d607be9c8b719b4",
+      "file": "public/story/anime/frames/scam-16x9.png"
+    },
+    "envelope@16x9": {
+      "hash": "b1b599470be9ae1f",
+      "file": "public/story/anime/frames/envelope-16x9.png"
+    },
+    "chart@16x9": {
+      "hash": "4b5eb46499df3522",
+      "file": "public/story/anime/frames/chart-16x9.png"
+    },
+    "honors@16x9": {
+      "hash": "43e1c31cca3f1e8d",
+      "file": "public/story/anime/frames/honors-16x9.png"
+    },
+    "receipts@16x9": {
+      "hash": "e86bd284047fac54",
+      "file": "public/story/anime/frames/receipts-16x9.png"
+    },
+    "nightfail@16x9": {
+      "hash": "1cd95498c9a8ce22",
+      "file": "public/story/anime/frames/nightfail-16x9.png"
+    },
+    "shelf@16x9": {
+      "hash": "fa0066a86d322e20",
+      "file": "public/story/anime/frames/shelf-16x9.png"
+    },
+    "dreamdesk@16x9": {
+      "hash": "fefe0035fec0156a",
+      "file": "public/story/anime/frames/dreamdesk-16x9.png"
+    },
+    "fasttyping@16x9": {
+      "hash": "e0e311744c53f31d",
+      "file": "public/story/anime/frames/fasttyping-16x9.png"
+    },
+    "aiscreen@16x9": {
+      "hash": "4d8b33e73707fad3",
+      "file": "public/story/anime/frames/aiscreen-16x9.png"
+    },
+    "wall@16x9": {
+      "hash": "2bfcabc8f98bb9c5",
+      "file": "public/story/anime/frames/wall-16x9.png"
+    },
+    "dawndesk@16x9": {
+      "hash": "5623bc8ebea5ea92",
+      "file": "public/story/anime/frames/dawndesk-16x9.png"
+    },
+    "freelance@16x9": {
+      "hash": "21478af5098055d0",
+      "file": "public/story/anime/frames/freelance-16x9.png"
+    },
+    "crash@16x9": {
+      "hash": "41fa8c51f4eb63fc",
+      "file": "public/story/anime/frames/crash-16x9.png"
+    },
+    "librarydark@16x9": {
+      "hash": "61dc634f356e3e57",
+      "file": "public/story/anime/frames/librarydark-16x9.png"
+    },
+    "agents@16x9": {
+      "hash": "971767440d9b4806",
+      "file": "public/story/anime/frames/agents-16x9.png"
+    },
+    "boxes@16x9": {
+      "hash": "9b860aef6af3c73f",
+      "file": "public/story/anime/frames/boxes-16x9.png"
+    },
+    "gamekid@16x9": {
+      "hash": "0f2733e3c8b81204",
+      "file": "public/story/anime/frames/gamekid-16x9.png"
+    },
+    "buried@16x9": {
+      "hash": "277a5cae6602ab02",
+      "file": "public/story/anime/frames/buried-16x9.png"
+    },
+    "armyreal@16x9": {
+      "hash": "d6ce10dec0cdba36",
+      "file": "public/story/anime/frames/armyreal-16x9.png"
+    },
+    "paid@16x9": {
+      "hash": "cdf7b9eb4349ebbd",
+      "file": "public/story/anime/frames/paid-16x9.png"
+    },
+    "skyline@16x9": {
+      "hash": "228e3027e37a17ff",
+      "file": "public/story/anime/frames/skyline-16x9.png"
+    },
+    "restarts@16x9": {
+      "hash": "6efdc1bb5c8e200a",
+      "file": "public/story/anime/frames/restarts-16x9.png"
+    },
+    "plan@16x9": {
+      "hash": "44cea2e4a27e88ed",
+      "file": "public/story/anime/frames/plan-16x9.png"
+    },
+    "calendar@16x9": {
+      "hash": "b7c40217048ea6c9",
+      "file": "public/story/anime/frames/calendar-16x9.png"
+    },
+    "voices@16x9": {
+      "hash": "ff0250dc7bdc5d76",
+      "file": "public/story/anime/frames/voices-16x9.png"
+    },
+    "onelight@16x9": {
+      "hash": "90c85fdf47cdd7b5",
+      "file": "public/story/anime/frames/onelight-16x9.png"
+    },
+    "readers@16x9": {
+      "hash": "c40fc9effed5ed4b",
+      "file": "public/story/anime/frames/readers-16x9.png"
+    },
+    "stage@16x9": {
+      "hash": "90d488b55dd60643",
+      "file": "public/story/anime/frames/stage-16x9.png"
+    },
+    "departure@16x9": {
+      "hash": "a68d35a5e379e100",
+      "file": "public/story/anime/frames/departure-16x9.png"
+    },
+    "buildorder@16x9": {
+      "hash": "8599742910a42bcd",
+      "file": "public/story/anime/frames/buildorder-16x9.png"
+    },
+    "stairs@16x9": {
+      "hash": "1f1a7e2aef731e29",
+      "file": "public/story/anime/frames/stairs-16x9.png"
+    },
+    "unit@16x9": {
+      "hash": "57081b3c2fb49991",
+      "file": "public/story/anime/frames/unit-16x9.png"
+    },
+    "summit@16x9": {
+      "hash": "0eb58de6da3fc0b1",
+      "file": "public/story/anime/frames/summit-16x9.png"
+    },
+    "foxlisten@16x9": {
+      "hash": "0bc2274996e53413",
+      "file": "public/story/anime/frames/foxlisten-16x9.png"
     }
   },
   "shots": {
     "corridor@16x9@final": {
-      "hash": "f750e0dcd91062d3",
+      "hash": "322c6cf58d0a1b0f",
       "files": [
         "public/story/anime/shots/final/corridor-16x9-t1.mp4"
       ],
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/corridor-16x9/mxi3tchy/"
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/corridor-16x9/mxi6333o/"
+    },
+    "coin@16x9@final": {
+      "hash": "9c1baacf07d8fcde",
+      "files": [
+        "public/story/anime/shots/final/coin-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/coin-16x9/mxi6339u/"
+    },
+    "tray@16x9@final": {
+      "hash": "13003513063f299c",
+      "files": [
+        "public/story/anime/shots/final/tray-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/tray-16x9/mxi652wu/"
+    },
+    "laptop@16x9@final": {
+      "hash": "f782c309631b23a6",
+      "files": [
+        "public/story/anime/shots/final/laptop-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/laptop-16x9/mxi651nf/"
+    },
+    "library@16x9@final": {
+      "hash": "796605ee21542d6a",
+      "files": [
+        "public/story/anime/shots/final/library-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/library-16x9/mxi65hfg/"
+    },
+    "wartable@16x9@final": {
+      "hash": "933de841762ded8f",
+      "files": [
+        "public/story/anime/shots/final/wartable-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/wartable-16x9/mxi6767j/"
+    },
+    "sunrise@16x9@final": {
+      "hash": "b2d8e1593cef68e6",
+      "files": [
+        "public/story/anime/shots/final/sunrise-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/sunrise-16x9/mxi67mqh/"
+    },
+    "lake@16x9@final": {
+      "hash": "e2b6ff66819529f8",
+      "files": [
+        "public/story/anime/shots/final/lake-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/lake-16x9/mxi691xi/"
+    },
+    "goldfigure@16x9@final": {
+      "hash": "16b7e11e43b0bbf7",
+      "files": [
+        "public/story/anime/shots/final/goldfigure-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/goldfigure-16x9/mxi6dw2j/"
+    },
+    "wake@16x9@final": {
+      "hash": "3222960586b7644d",
+      "files": [
+        "public/story/anime/shots/final/wake-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/wake-16x9/mxi6dxn7/"
+    },
+    "starmark@16x9@final": {
+      "hash": "b5a093823c3913cc",
+      "files": [
+        "public/story/anime/shots/final/starmark-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/starmark-16x9/mxi6dxg0/"
+    },
+    "desert@16x9@final": {
+      "hash": "054f19b7b1f31997",
+      "files": [
+        "public/story/anime/shots/final/desert-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/desert-16x9/mxi6fwoe/"
+    },
+    "capital@16x9@final": {
+      "hash": "80f8a848df6265cc",
+      "files": [
+        "public/story/anime/shots/final/capital-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/capital-16x9/mxi6gdpj/"
+    },
+    "island@16x9@final": {
+      "hash": "02fa8d5fd5b71af1",
+      "files": [
+        "public/story/anime/shots/final/island-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/island-16x9/mxi6gro8/"
+    },
+    "port@16x9@final": {
+      "hash": "0796882cdd0d63f4",
+      "files": [
+        "public/story/anime/shots/final/port-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/port-16x9/mxi6iw5i/"
+    },
+    "schoolgate@16x9@final": {
+      "hash": "c4c282bf0c947ecf",
+      "files": [
+        "public/story/anime/shots/final/schoolgate-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/schoolgate-16x9/mxi6j4n4/"
+    },
+    "oddmap@16x9@final": {
+      "hash": "c5821251ea2a6558",
+      "files": [
+        "public/story/anime/shots/final/oddmap-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/oddmap-16x9/mxi6jmi9/"
+    },
+    "notebook@16x9@final": {
+      "hash": "57ae446fb9032846",
+      "files": [
+        "public/story/anime/shots/final/notebook-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/notebook-16x9/mxi6mpe8/"
+    },
+    "parents@16x9@final": {
+      "hash": "d1f7a30e8530346f",
+      "files": [
+        "public/story/anime/shots/final/parents-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/parents-16x9/mxi6mqx1/"
+    },
+    "alone@16x9@final": {
+      "hash": "dfa6187cc6caf5b3",
+      "files": [
+        "public/story/anime/shots/final/alone-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/alone-16x9/mxi6mqq7/"
+    },
+    "stall@16x9@final": {
+      "hash": "b374924dcfec82b1",
+      "files": [
+        "public/story/anime/shots/final/stall-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/stall-16x9/mxi6op0f/"
+    },
+    "selling@16x9@final": {
+      "hash": "84d2a8d5134273b9",
+      "files": [
+        "public/story/anime/shots/final/selling-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/selling-16x9/mxi6ozf5/"
+    },
+    "running@16x9@final": {
+      "hash": "695f0b8965f8fd2b",
+      "files": [
+        "public/story/anime/shots/final/running-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/running-16x9/mxi6p7uc/"
+    },
+    "windows@16x9@final": {
+      "hash": "08442b472e4cb714",
+      "files": [
+        "public/story/anime/shots/final/windows-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/windows-16x9/mxi6qo42/"
+    },
+    "errors@16x9@final": {
+      "hash": "43561f0c2a83933b",
+      "files": [
+        "public/story/anime/shots/final/errors-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/errors-16x9/mxi6r5cb/"
+    },
+    "making@16x9@final": {
+      "hash": "12aec8b9f4d74ae2",
+      "files": [
+        "public/story/anime/shots/final/making-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/making-16x9/mxi6re43/"
+    },
+    "honors@16x9@final": {
+      "hash": "71600623a51f22ef",
+      "files": [
+        "public/story/anime/shots/final/honors-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/honors-16x9/mxi6rtrm/"
+    },
+    "shop@16x9@final": {
+      "hash": "da651a1a8f7feb97",
+      "files": [
+        "public/story/anime/shots/final/shop-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/shop-16x9/mxi6rtkv/"
+    },
+    "classroom@16x9@final": {
+      "hash": "9c3956a97a7cfaea",
+      "files": [
+        "public/story/anime/shots/final/classroom-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/classroom-16x9/mxi6rsde/"
+    },
+    "envelope@16x9@final": {
+      "hash": "5a4ae223af4ce47c",
+      "files": [
+        "public/story/anime/shots/final/envelope-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/envelope-16x9/mxi6seo3/"
+    },
+    "chart@16x9@final": {
+      "hash": "abfbb266293045ff",
+      "files": [
+        "public/story/anime/shots/final/chart-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/chart-16x9/mxi6swv1/"
+    },
+    "scam@16x9@final": {
+      "hash": "5578a52ec9905966",
+      "files": [
+        "public/story/anime/shots/final/scam-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/scam-16x9/mxi6tm55/"
+    },
+    "dreamdesk@16x9@final": {
+      "hash": "658531e6e8acadf0",
+      "files": [
+        "public/story/anime/shots/final/dreamdesk-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/dreamdesk-16x9/mxi6trwl/"
+    },
+    "aiscreen@16x9@final": {
+      "hash": "ce2c02d88d1af497",
+      "files": [
+        "public/story/anime/shots/final/aiscreen-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/aiscreen-16x9/mxi6tyz7/"
+    },
+    "fasttyping@16x9@final": {
+      "hash": "cae63c4a13d7a80f",
+      "files": [
+        "public/story/anime/shots/final/fasttyping-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/fasttyping-16x9/mxi6u7mx/"
+    },
+    "nightfail@16x9@final": {
+      "hash": "bef7a043ce1faa08",
+      "files": [
+        "public/story/anime/shots/final/nightfail-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/nightfail-16x9/mxi6ubi1/"
+    },
+    "receipts@16x9@final": {
+      "hash": "fd7375142f6848b2",
+      "files": [
+        "public/story/anime/shots/final/receipts-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/receipts-16x9/mxi6v0br/"
+    },
+    "shelf@16x9@final": {
+      "hash": "5983345bf4a7e3ed",
+      "files": [
+        "public/story/anime/shots/final/shelf-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/shelf-16x9/mxi6vgh8/"
+    },
+    "dawndesk@16x9@final": {
+      "hash": "dbe3a5f652299027",
+      "files": [
+        "public/story/anime/shots/final/dawndesk-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/dawndesk-16x9/mxi6vvxb/"
+    },
+    "wall@16x9@final": {
+      "hash": "bd560e65b9f0fb53",
+      "files": [
+        "public/story/anime/shots/final/wall-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/wall-16x9/mxi6vn50/"
+    },
+    "boxes@16x9@final": {
+      "hash": "c7d61571a33ce71a",
+      "files": [
+        "public/story/anime/shots/final/boxes-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/boxes-16x9/mxi6zsbk/"
+    },
+    "buried@16x9@final": {
+      "hash": "b41b74e139e01755",
+      "files": [
+        "public/story/anime/shots/final/buried-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/buried-16x9/mxi6zsie/"
+    },
+    "crash@16x9@final": {
+      "hash": "4bc3eda7120e253c",
+      "files": [
+        "public/story/anime/shots/final/crash-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/crash-16x9/mxi6zpo8/"
+    },
+    "paid@16x9@final": {
+      "hash": "e0495902a7cfc0ae",
+      "files": [
+        "public/story/anime/shots/final/paid-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/paid-16x9/mxi7212a/"
+    },
+    "freelance@16x9@final": {
+      "hash": "b5b54da4e4e15557",
+      "files": [
+        "public/story/anime/shots/final/freelance-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/freelance-16x9/mxi71rv9/"
+    },
+    "restarts@16x9@final": {
+      "hash": "bed808daf5fbd942",
+      "files": [
+        "public/story/anime/shots/final/restarts-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/restarts-16x9/mxi72cil/"
     }
   },
-  "pending": {}
+  "pending": {
+    "calendar@16x9@final": {
+      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/62bb6e14-c58c-4db8-85d1-cbfe95487406",
+      "hash": "8185975beb71a7be",
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/calendar-16x9/mxi73toq/"
+    },
+    "librarydark@16x9@final": {
+      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-generate-001/operations/0f18eda6-babb-46a0-ba14-77123b79f725",
+      "hash": "dfccb17cae4e5c01",
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/librarydark-16x9/mxi743l8/"
+    },
+    "agents@16x9@final": {
+      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/aeefc427-77e4-4720-871a-4c19ebb4466a",
+      "hash": "42662d5a145150bb",
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/agents-16x9/mxi74l9t/"
+    },
+    "onelight@16x9@final": {
+      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/a087b63d-99a5-465f-a866-242db363abb1",
+      "hash": "6187b0353dda6e85",
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/onelight-16x9/mxi7594o/"
+    },
+    "buildorder@16x9@final": {
+      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/fe5dead3-a539-43d0-91aa-23e3efe394c2",
+      "hash": "4c649a2c99bd851e",
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/buildorder-16x9/mxi75akd/"
+    },
+    "readers@16x9@final": {
+      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/0a232696-fd24-42d6-9359-a434936fb402",
+      "hash": "b99eb6bdfcece4ed",
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/readers-16x9/mxi75adr/"
+    }
+  }
 }

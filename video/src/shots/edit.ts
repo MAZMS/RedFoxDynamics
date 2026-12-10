@@ -7,13 +7,20 @@
 
 /** Where in its clip a shot starts (seconds) and how fast it plays. */
 export type Playback = { start: number; rate: number };
-export type Play = Record<string, { start?: number; rate?: number }>;
+type Playing = { start?: number; rate?: number };
+export type Play = Record<string, Playing>;
 
 /** `tall` is how the vertical clip plays when the film is vertical and such a clip exists. */
 export type Cut = Playback & { shot: string; scene: string; from: number; to: number; tall: Playback };
 
 /** A clip to play, or a still to hold with a slow camera move when no usable clip exists. */
-export type Clip = { src: string; native: boolean; focusX: number; still?: boolean };
+export type Clip = { src: string; native: boolean; focusX: number; still?: boolean; zoom?: number };
+
+/** [shot, first frame] and, when the same shot is used a second time, how it plays there. */
+export type Point = [shot: string, from: number, play?: Playing];
+
+/** A clip that belongs to another film, used here under a name of its own. Paths are under public/. */
+export type Borrowed = Record<string, { act: string; wide: string; tall?: string; seconds: number; focusX?: number }>;
 
 type ShotSpec = { id: string; act: string; focusX?: number; seconds?: number };
 export type ShotsSpec = { media?: string; video: { durationSeconds: number }; shots: ShotSpec[] };
@@ -28,6 +35,8 @@ export function createEdit({
   play = {},
   playTall = {},
   stills = [],
+  borrowed = {},
+  zoom = {},
 }: {
   spec: ShotsSpec;
   state: ShotsState;
@@ -41,25 +50,29 @@ export function createEdit({
   playTall?: Play;
   /** Shots shown as their keyframe with a slow camera move instead of a clip. */
   stills?: string[];
+  borrowed?: Borrowed;
+  /** Enlarges a shot slightly (1.04 = 4%), to push a black bar or a stray edge out of frame. */
+  zoom?: Record<string, number>;
 }) {
   const SHOTS = Object.fromEntries(spec.shots.map((s) => [s.id, s]));
-  const clipSeconds = (shot: string) => SHOTS[shot].seconds ?? spec.video.durationSeconds;
+  const known = (shot: string) => SHOTS[shot] ?? borrowed[shot];
+  const clipSeconds = (shot: string) => borrowed[shot]?.seconds ?? SHOTS[shot].seconds ?? spec.video.durationSeconds;
   const media = spec.media ?? "fog";
 
   /**
-   * Turns a list of [shot, first frame] into cuts, each running to the next one (the last to `end`).
+   * Turns a list of cut points into cuts, each running to the next one (the last to `end`).
    * A cut may not ask for more of a clip than exists, or the picture would freeze. With `stretch`, a
    * cut that is a little too long plays its clip slightly slower instead; without it, that is an error.
    */
-  function makeCuts(points: [string, number][], end: number, opts: { stretch?: boolean; play?: Play; tall?: Play } = {}): Cut[] {
+  function makeCuts(points: Point[], end: number, opts: { stretch?: boolean; play?: Play; tall?: Play } = {}): Cut[] {
     const wideBy = opts.play ?? play;
     const tallBy = opts.tall ?? playTall;
-    return points.map(([shot, from], i) => {
+    return points.map(([shot, from, own], i) => {
       const to = i + 1 < points.length ? points[i + 1][1] : end;
-      if (!SHOTS[shot]) throw new Error(`Cut "${shot}" is not a shot in the film's shots.spec.json`);
+      if (!known(shot)) throw new Error(`Cut "${shot}" is not a shot in the film's shots.spec.json`);
       if (to <= from) throw new Error(`Cut "${shot}" ends before it starts (${from} to ${to})`);
       const seconds = (to - from) / fps;
-      const fit = ({ start = 0, rate = 1 }: { start?: number; rate?: number }, which: string): Playback => {
+      const fit = ({ start = 0, rate = 1 }: Playing, which: string): Playback => {
         // A still has no length to run out of.
         if (stills.includes(shot)) return { start: 0, rate: 1 };
         const have = clipSeconds(shot) - start - 0.05;
@@ -67,8 +80,8 @@ export function createEdit({
         if (!opts.stretch || have / seconds < 0.7) throw new Error(`Cut "${shot}" (${which}) needs ${(seconds * rate).toFixed(2)}s from ${start}s in, but the clip is ${clipSeconds(shot)}s long`);
         return { start, rate: have / seconds };
       };
-      const wide = fit(wideBy[shot] ?? {}, "wide");
-      return { shot, scene: SHOTS[shot].act, from, to, ...wide, tall: fit(tallBy[shot] ?? wideBy[shot] ?? {}, "vertical") };
+      const wide = fit(own ?? wideBy[shot] ?? {}, "wide");
+      return { shot, scene: known(shot).act, from, to, ...wide, tall: fit(own ?? tallBy[shot] ?? wideBy[shot] ?? {}, "vertical") };
     });
   }
 
@@ -77,6 +90,8 @@ export function createEdit({
    * made and otherwise crops the wide one around the shot's focus point.
    */
   function clipFor(shot: string, vertical: boolean): Clip | null {
+    const lent = borrowed[shot];
+    if (lent) return vertical && lent.tall ? { src: lent.tall, native: true, focusX: lent.focusX ?? 0.5 } : { src: lent.wide, native: !vertical, focusX: lent.focusX ?? 0.5 };
     const focusX = SHOTS[shot]?.focusX ?? 0.5;
     if (stills.includes(shot)) return { src: `${media}/frames/${shot}-16x9.png`, native: !vertical, focusX, still: true };
     const pick = (ratio: string) => {
@@ -85,9 +100,9 @@ export function createEdit({
       return file ? file.replace(/^public\//, "") : null;
     };
     const tall = vertical ? pick("9x16") : null;
-    if (tall) return { src: tall, native: true, focusX };
+    if (tall) return { src: tall, native: true, focusX, zoom: zoom[`${shot}@9x16`] };
     const wide = pick("16x9");
-    return wide ? { src: wide, native: !vertical, focusX } : null;
+    return wide ? { src: wide, native: !vertical, focusX, zoom: zoom[shot] } : null;
   }
 
   return { makeCuts, clipFor };

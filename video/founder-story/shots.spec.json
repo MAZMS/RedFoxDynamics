@@ -11,7 +11,7 @@
   "video": {
     "location": "us-central1",
     "durationSeconds": 6,
-    "personGeneration": "allow_adult",
+    "personGeneration": "allow_all",
     "tiers": {
       "final": {
         "model": "veo-3.1-lite-generate-001",
@@ -144,7 +144,7 @@
       "uses": [
         "kid"
       ],
-      "seconds": 6,
+      "seconds": 8,
       "focusX": 0.5,
       "frame": "A bare bedroom at grey dawn. The child sits up on a thin mattress on the floor, seen from behind, the blanket fallen to the waist. Cardboard moving boxes are stacked against the wall, some still taped shut, the blue backpack on top of one. Through the window, the rooftops of an unfamiliar city.",
       "motion": "The child, seen from behind, sits up slowly and looks towards the window. Thin curtains move in a draught. Grey light grows a little. Static camera with a very slow push-in.",
@@ -261,8 +261,9 @@
       ],
       "seconds": 4,
       "focusX": 0.5,
-      "frame": "A classroom seen from the very back row. Rows of pupils sit at desks, all seen from behind, every one of them holding up the same identical printed map. In the nearest desk, seen from behind, the child holds a different one: a creased, hand-drawn map.",
-      "motion": "All the pupils lower their identical maps to their desks at the same moment. The child, seen from behind, keeps holding the different, hand-drawn map. Static camera."
+      "frame": "A classroom seen from the very back row. Rows of pupils sit at desks, all seen from behind, every one of them holding up the same identical printed map: a simple map of one round invented island that is not a real country. The blackboard at the front is blank and no teacher is in the room. In the nearest desk, seen from behind, the child holds a different one: a creased, hand-drawn map with a zig-zag route.",
+      "motion": "All the pupils lower their identical maps to their desks at the same moment. The child, seen from behind, keeps holding the different, hand-drawn map. Static camera.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "oddmap",
@@ -294,7 +295,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Close-up at a small desk by a window at dusk: the child's hand writes with a pencil in a lined notebook, filling the page with neat rows of abstract marks. A desk lamp, an eraser, the blue backpack leaning against the desk leg. Only the hand and forearm are in frame.",
-      "motion": "The hand writes steadily across the page, line after line, then stops and underlines the last line twice. Static close-up."
+      "motion": "The hand writes steadily across the page, line after line, then stops and underlines the last line twice. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "alone",
@@ -337,8 +339,9 @@
       ],
       "seconds": 4,
       "focusX": 0.5,
-      "frame": "A small family shop on a quiet street in a tropical seaside town at golden hour: a wooden front, shelves of goods, a striped awning, a hand-painted sign with only abstract marks. Two adults, small and seen from behind, are rolling up the metal shutter.",
-      "motion": "The two adults, seen from behind, roll the metal shutter up and warm light spills out of the shop onto the street. The awning moves in the breeze. Slow push-in."
+      "frame": "A small family shop on a quiet street in a tropical seaside town at golden hour: a wooden front, shelves of goods, a striped awning, a plain wooden signboard that is completely blank, with no marks on it. Two adults, small and seen from behind, are rolling up the metal shutter.",
+      "motion": "The two adults, seen from behind, roll the metal shutter up and warm light spills out of the shop onto the street. The awning moves in the breeze. Slow push-in.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "stall",
@@ -370,7 +373,8 @@
       "seconds": 6,
       "focusX": 0.5,
       "frame": "Close-up across a school desk covered in wrapped sweets and small toys: one small hand holds out a wrapped sweet, another child's hand holds out a coin in exchange. Only hands and white shirt cuffs are in frame.",
-      "motion": "The two hands exchange the sweet and the coin. The first hand drops the coin into a small tin already half full, then holds out another sweet as a third hand reaches in. Static close-up."
+      "motion": "The two hands exchange the sweet and the coin. The first hand drops the coin into a small tin already half full, then holds out another sweet as a third hand reaches in. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "coin",
@@ -412,7 +416,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Night. A wall of apartment blocks seen from across an empty street, dozens of lit windows, shuttered shops below, no people and no cars. One window near the centre glows a little differently: cold blue-white.",
-      "motion": "One after another the lit windows go dark across the whole block until only the single blue-white window is left lit. The street stays empty. Slow push-in towards that window."
+      "motion": "One after another the lit windows go dark across the whole block until only the single blue-white window is left lit. The street stays empty. Slow push-in towards that window.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "laptop",
@@ -446,7 +451,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Over-the-shoulder close-up in a dark bedroom: a laptop screen filled with rows of abstract glowing red lines and symbols, like error after error. In the foreground, out of focus, the teenager's shoulder in a dark hoodie and one hand hovering over the keyboard. The head is out of frame.",
-      "motion": "More red lines appear on the screen, row after row. The hand hovers, types a few keys, and the red lines keep coming. The red glow flickers on the sleeve. Static close-up."
+      "motion": "More red lines appear on the screen, row after row. The hand hovers, types a few keys, and the red lines keep coming. The red glow flickers on the sleeve. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "making",
@@ -462,7 +468,8 @@
       "seconds": 6,
       "focusX": 0.5,
       "frame": "A cluttered desk seen from directly above, lit by a laptop screen and a small lamp: a laptop, a drawing tablet with a stylus, a small music keyboard, headphones, a webcam on a tiny tripod, scattered notes. The teenager's two hands are on the laptop keys. Only hands and hoodie sleeves are in frame.",
-      "motion": "Seen from directly above. The hands move from the laptop keys to the drawing tablet, sketch a few strokes, then press keys on the small music keyboard, then go back to the laptop. Static top-down shot."
+      "motion": "Seen from directly above. The hands move from the laptop keys to the drawing tablet, sketch a few strokes, then press keys on the small music keyboard, then go back to the laptop. Static top-down shot.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "envelope",
@@ -478,7 +485,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Close-up on the desk at night: the teenager's hands tip a small paper envelope so that a few folded notes and coins slide out onto the desk beside a phone lying face up. Only the hands and hoodie sleeves are in frame.",
-      "motion": "The hands shake the last coins out of the envelope, gather the notes and coins into one small pile and push the pile towards the phone. Static close-up."
+      "motion": "The hands shake the last coins out of the envelope, gather the notes and coins into one small pile and push the pile towards the phone. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "chart",
@@ -494,7 +502,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Close-up of a phone held in both of the teenager's hands in a dark room. On the screen, one bright green line climbs steeply up a dark chart with no writing. The green glow lights the fingers and the hoodie cuffs.",
-      "motion": "The bright green line on the phone screen climbs higher and higher, faster, until it reaches the top of the screen. The thumbs grip the phone tighter. Static close-up."
+      "motion": "The bright green line on the phone screen climbs higher and higher, faster, until it reaches the top of the screen. The thumbs grip the phone tighter. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "scam",
@@ -527,9 +536,10 @@
       ],
       "seconds": 4,
       "focusX": 0.5,
-      "frame": "A school hall in bright daylight, seen from behind the audience: rows of blurred heads from behind. On the stage, small and seen from behind, the teenager in school uniform is handed a rolled certificate by an adult who is only a blurred shape.",
+      "frame": "A school hall in bright daylight, seen from behind the audience: rows of blurred heads from behind. On the stage, small and seen from behind, the teenager in school uniform is handed a rolled certificate by an adult who is only a blurred shape. Behind them hangs a plain dark curtain. There are no flags, no banners, no emblems and no writing anywhere in the hall.",
       "motion": "The teenager, seen from behind on the stage, takes the certificate and gives a small bow. The blurred audience claps. Static wide shot.",
-      "vertical": true
+      "vertical": true,
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "nightfail",
@@ -542,7 +552,7 @@
       "uses": [
         "teen"
       ],
-      "seconds": 4,
+      "seconds": 6,
       "focusX": 0.5,
       "frame": "The same dark bedroom late at night, seen from behind. The teenager is slumped forward over the desk with their head resting on folded arms beside the open laptop, whose screen shows only abstract lines. Crumpled paper on the floor, the rolled certificate forgotten on a shelf.",
       "motion": "The laptop screen dims and goes dark, leaving only faint moonlight. The teenager, seen from behind, does not move except for slow breathing. Very slow pull-back."
@@ -590,7 +600,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Close-up on a bedroom desk at night: a growing pile of small paper receipts with only abstract marks, a phone face up beside it. The teenager's hand adds another receipt to the pile. Only the hand and hoodie sleeve are in frame.",
-      "motion": "The hand lays down one receipt after another onto the pile, three in a row, as the phone screen lights up briefly each time. Static close-up."
+      "motion": "The hand lays down one receipt after another onto the pile, three in a row, as the phone screen lights up briefly each time. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "shelf",
@@ -603,7 +614,8 @@
       "focusX": 0.5,
       "frame": "A shelf in a dim bedroom crowded with unfinished things: small boxes, a half-built gadget with loose wires, a stack of blank notebooks, a model with parts missing, all under a thin layer of dust. A desk lamp below lights them.",
       "motion": "The desk lamp below flickers and switches off, and the shelf of unfinished things falls into shadow. Dust drifts in the last light. Static camera.",
-      "vertical": true
+      "vertical": true,
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "aiscreen",
@@ -616,7 +628,7 @@
       "uses": [
         "teen"
       ],
-      "seconds": 4,
+      "seconds": 6,
       "focusX": 0.5,
       "frame": "The dark bedroom, seen from behind the teenager at the desk. The laptop screen blooms with soft white-gold light, and three glowing round shapes hang on it side by side. The light reaches the walls and the teenager's back, which has straightened.",
       "motion": "The three glowing shapes on the screen brighten one after another and the room fills with soft light. The teenager, seen from behind, sits up straight and pulls the chair in closer. Slow push-in."
@@ -635,7 +647,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Close-up of the teenager's hands typing fast on a laptop keyboard at night. Reflected in the dark window behind the laptop, many small bright screens seem to multiply into the distance. Only hands, sleeves and the keyboard are in sharp focus.",
-      "motion": "The hands type very fast without stopping. In the window reflection the small bright screens multiply and spread. Light flickers quickly across the keys. Static close-up."
+      "motion": "The hands type very fast without stopping. In the window reflection the small bright screens multiply and spread. Light flickers quickly across the keys. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "crash",
@@ -651,7 +664,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Over-the-shoulder view of the laptop at night: on the screen, a tall tower of stacked glowing cards has started to topple. The teenager's hands are lifted off the keys. The head is out of frame.",
-      "motion": "The tower of glowing cards on the screen topples and the cards fall and fade out one by one. The hands drop slowly to the desk. Static camera."
+      "motion": "The tower of glowing cards on the screen topples and the cards fall and fade out one by one. The hands drop slowly to the desk. Static camera.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "boxes",
@@ -663,7 +677,8 @@
       "seconds": 6,
       "focusX": 0.5,
       "frame": "A small bedroom floor seen from a low angle, crowded with the leftovers of many projects: an open box of plain folded t-shirts, a camera on a tripod with a ring light, a game controller, a stack of parcels, a microphone, notebooks. Evening light from the window.",
-      "motion": "The camera travels slowly sideways across the cluttered floor, passing the box of t-shirts, the camera and ring light, the game controller and the stack of parcels. Dust in the light. Smooth sideways move."
+      "motion": "The camera travels slowly sideways across the cluttered floor, passing the box of t-shirts, the camera and ring light, the game controller and the stack of parcels. Dust in the light. Smooth sideways move.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "wall",
@@ -695,7 +710,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Low angle from the bedroom floor: the teenager's hands push a taped cardboard box under the bed, where many other taped boxes already sit in the shadows. Only hands and forearms in hoodie sleeves are in frame.",
-      "motion": "The hands push the box under the bed until it joins the others in the dark, then withdraw. Dust rises. Static low shot."
+      "motion": "The hands push the box under the bed until it joins the others in the dark, then withdraw. Dust rises. Static low shot.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "dawndesk",
@@ -724,7 +740,7 @@
       "uses": [
         "teen"
       ],
-      "seconds": 4,
+      "seconds": 6,
       "focusX": 0.5,
       "frame": "A tidy desk in clear morning light, seen from over the teenager's shoulder: an open laptop with abstract lines of code, a wall calendar with several days marked, a notebook with a ticked list. The hands are typing. The head is out of frame.",
       "motion": "The hands type steadily. One hand pauses to tick an item in the notebook, then goes back to the keys. Morning light moves on the desk. Slow push-in.",
@@ -744,7 +760,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Close-up on the same desk: a phone lying face up lights with a soft green glow. Beside it, the teenager's hand has stopped on the laptop's trackpad. Only the hand and hoodie sleeve are in frame.",
-      "motion": "The phone screen lights up green. The hand lifts off the trackpad, hovers, then closes into a small quiet fist on the desk. Static close-up."
+      "motion": "The phone screen lights up green. The hand lifts off the trackpad, hovers, then closes into a small quiet fist on the desk. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "library",
@@ -777,7 +794,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "A desk seen from directly above at night: an open notebook, and around it a ring of crumpled, torn-out pages. The teenager's hands are tearing one more page out of the notebook. Only hands and sleeves are in frame.",
-      "motion": "Seen from directly above. The hands tear the page out, crumple it and drop it with the others, then flatten the fresh blank page and start to write again. Static top-down shot."
+      "motion": "Seen from directly above. The hands tear the page out, crumple it and drop it with the others, then flatten the fresh blank page and start to write again. Static top-down shot.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "calendar",
@@ -789,7 +807,8 @@
       "seconds": 6,
       "focusX": 0.5,
       "frame": "The same desk by a window, empty of people: the laptop open, the wall calendar beside the window, a small plant on the sill. Clear daylight.",
-      "motion": "Time passes quickly: the light through the window sweeps across the desk from morning to evening again and again, the calendar pages flip over one after another, and the small plant grows taller. Static camera."
+      "motion": "Time passes quickly: the light through the window sweeps across the desk from morning to evening again and again, the calendar pages flip over one after another, and the small plant grows taller. Static camera.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "librarydark",
@@ -819,10 +838,11 @@
       "uses": [
         "teen"
       ],
-      "seconds": 4,
+      "seconds": 6,
       "focusX": 0.5,
       "frame": "Close-up in near darkness: the teenager's two hands hold one small open book that glows with warm gold light from inside its pages. The light shows the hands, the hoodie cuffs and a few dark shelves behind. No face.",
-      "motion": "The gold light from the open book grows slowly brighter and spreads across the hands. Specks of light rise from the pages. Static close-up."
+      "motion": "The gold light from the open book grows slowly brighter and spreads across the hands. Specks of light rise from the pages. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "readers",
@@ -834,7 +854,8 @@
       "seconds": 6,
       "focusX": 0.5,
       "frame": "A night city of apartment blocks. In a handful of scattered windows, a small warm gold light glows, the same colour as the book. In each of those windows a person is only a tiny distant silhouette seen from behind.",
-      "motion": "One more window lights up with the same warm gold glow, then another, and another, spreading slowly across the dark city. Slow pull-back."
+      "motion": "One more window lights up with the same warm gold glow, then another, and another, spreading slowly across the dark city. Slow pull-back.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "agents",
@@ -864,7 +885,7 @@
       "uses": [
         "kid"
       ],
-      "seconds": 4,
+      "seconds": 6,
       "focusX": 0.5,
       "frame": "A living room at night. Seen from behind, the child sits cross-legged on the floor very close to an old boxy monitor showing a top-down map with tiny groups of units on it, a keyboard on their knees. The screen is the only light.",
       "motion": "On the old monitor the tiny groups of units move across the map. The child, seen from behind, taps keys quickly and leans closer to the screen. Slow push-in."
@@ -879,7 +900,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Close-up of a worn notebook page under a desk lamp: neat hand-drawn rows of small unit symbols grouped in threes, in pencil, with no writing. A hand holds a pencil over the page. Only the hand is in frame.",
-      "motion": "The pencil moves down the page and ticks each row of small symbols in turn, then taps the last row twice. Static close-up."
+      "motion": "The pencil moves down the page and ticks each row of small symbols in turn, then taps the last row twice. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "wartable",
@@ -908,7 +930,8 @@
       "focusX": 0.5,
       "frame": "Close-up on the war table under the warm lamp: a single small wooden unit marker carrying a tiny ember-orange pennant stands on the hand-drawn map. A hand slides a small folded slip of paper across the map towards it. Other markers are out of focus behind.",
       "motion": "The hand slides the folded slip of paper up to the single marker and withdraws. The marker then glides away along a route drawn on the map, steadily, to a point at the far side, and stops there. Static close-up.",
-      "vertical": true
+      "vertical": true,
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "foxlisten",
@@ -919,7 +942,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "A wide snowy field at dawn under a pale sky. A red fox with bright ember-orange fur, a white chest and a white tail tip stands perfectly still in the snow, head tilted and ears pointed forward, listening to something under the snow. Soft blue shadows.",
-      "motion": "The fox stays still, only its ears turning and its head tilting a little further as it listens. Its breath shows in the cold air. Slow push-in."
+      "motion": "The fox stays still, only its ears turning and its head tilting a little further as it listens. Its breath shows in the cold air. Slow push-in.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "foxdive",
@@ -928,10 +952,11 @@
       "accent": "",
       "refs": [],
       "hero": true,
-      "seconds": 6,
+      "seconds": 4,
       "focusX": 0.5,
       "frame": "The same snowy field at dawn. The red fox is crouched low in the snow, weight back on its hind legs, eyes fixed on one spot just ahead. Powder snow glitters in the low light.",
-      "motion": "The fox springs high into the air in a clean arc and dives nose-first straight down into the snow, its tail flicking up as powder snow bursts outward. Static wide shot."
+      "motion": "The fox springs high into the air in a clean arc and dives nose-first straight down into the snow, its tail flicking up as powder snow bursts outward. Static wide shot.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "armyreal",
@@ -964,8 +989,9 @@
       ],
       "seconds": 6,
       "focusX": 0.5,
-      "frame": "A rooftop at dusk. Seen from behind, the nineteen-year-old stands at the edge looking out over a vast city skyline of towers and cranes, the first lights coming on, the worn blue backpack at their feet.",
-      "motion": "Across the skyline, lights come on in the towers one district after another, spreading to the horizon. Wind moves the figure's jacket. The figure, seen from behind, stands still. Slow push-in past the shoulder."
+      "frame": "A rooftop at dusk. Seen from behind, the nineteen-year-old stands at the edge looking out over a vast invented city: a skyline of plain glass towers and construction cranes, the first lights coming on, the worn blue backpack at their feet. The city is imaginary: it has no famous towers, no landmarks and nothing from any real city.",
+      "motion": "Across the skyline, lights come on in the towers one district after another, spreading to the horizon. Wind moves the figure's jacket. The figure, seen from behind, stands still. Slow push-in past the shoulder.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "workbench",
@@ -974,10 +1000,11 @@
       "refs": [
         "world"
       ],
-      "seconds": 4,
+      "seconds": 6,
       "focusX": 0.5,
       "frame": "A workbench under a warm lamp crowded with things being built: a small four-rotor drone with one arm open, a small robot arm, circuit boards with tiny lights, a soldering iron on its stand, a coil of wire. Two hands adjust the drone. Only the hands are in frame.",
-      "motion": "The hands press a part into the drone and its four rotors twitch and spin up for a moment. Beside it the small robot arm turns its wrist, and tiny lights blink on the boards. Static camera."
+      "motion": "The hands press a part into the drone and its four rotors twitch and spin up for a moment. Beside it the small robot arm turns its wrist, and tiny lights blink on the boards. Static camera.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "horizon",
@@ -989,7 +1016,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Inside a dark workshop, looking up at a large skylight in the roof that stands open to a brilliant night sky full of stars. Tools and half-built machines are silhouetted along the bottom of the frame.",
-      "motion": "The skylight shutters slide further open and more of the starry sky is revealed, starlight falling into the workshop. Slow tilt up towards the stars."
+      "motion": "The skylight shutters slide further open and more of the starry sky is revealed, starlight falling into the workshop. Slow tilt up towards the stars.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "lab",
@@ -1001,7 +1029,8 @@
       "seconds": 6,
       "focusX": 0.5,
       "frame": "A clean lab bench in soft daylight: a microscope beside an open laptop. On the laptop screen, round glowing cell shapes drift, with no writing. A hand adjusts the microscope's focus wheel. Only the hand and a jacket sleeve are in frame.",
-      "motion": "The hand turns the microscope's focus wheel slowly, and on the laptop screen the glowing cell shapes sharpen, then divide into two. Slow push-in."
+      "motion": "The hand turns the microscope's focus wheel slowly, and on the laptop screen the glowing cell shapes sharpen, then divide into two. Slow push-in.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "plan",
@@ -1029,7 +1058,8 @@
       "seconds": 8,
       "focusX": 0.5,
       "frame": "Close-up on a sheet of cream paper on a wooden desk in warm lamplight. A hand with a fountain pen is writing one long name across the page in flowing ink strokes that are only abstract loops, not letters. Only the hand and a dark jacket cuff are in frame.",
-      "motion": "The pen writes the long flowing line of ink from left to right across the page, pauses, then goes back and marks five small dots under it, one after another. Slow push-in."
+      "motion": "The pen writes the long flowing line of ink from left to right across the page, pauses, then goes back and marks five small dots under it, one after another. Slow push-in.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "voices",
@@ -1042,10 +1072,11 @@
       "uses": [
         "now"
       ],
-      "seconds": 6,
+      "seconds": 8,
       "focusX": 0.5,
-      "frame": "A lively street market at golden hour, strings of lights overhead. Seen from behind, the nineteen-year-old walks through it with the blue backpack on one shoulder. Stallholders and passers-by are warm blurred shapes on both sides, several raising a hand in greeting.",
-      "motion": "The figure, seen from behind, walks on through the market as blurred people on both sides wave and call out. The figure lifts a hand to wave back, left and then right. The camera follows from behind."
+      "frame": "A lively street market at golden hour, strings of warm lights overhead. Seen from behind, the nineteen-year-old walks through it with the blue backpack on one shoulder. Everyone else is far off or out of focus: the stallholders and passers-by on both sides are only soft blurred shapes in warm colours, with no facial features drawn at all, a few with an arm raised in greeting.",
+      "motion": "The figure, seen from behind, walks on through the market. The blurred shapes of people on both sides stay soft and out of focus, a few raising an arm in greeting; nobody comes into focus and no face is ever shown. The figure lifts a hand to wave back, left and then right. The camera follows from behind.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "sweetname",
@@ -1061,7 +1092,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "Close-up: two hands fold a small square note in half and slip it into the inner pocket of the worn blue backpack. Warm light. Only the hands, the note and the backpack are in frame.",
-      "motion": "The hands fold the small note once more, tuck it deep into the backpack's inner pocket, and close the zip slowly. Static close-up."
+      "motion": "The hands fold the small note once more, tuck it deep into the backpack's inner pocket, and close the zip slowly. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "stage",
@@ -1090,7 +1122,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "A desk at night: one small plain cake with a single lit candle stands beside a closed laptop. The worn blue backpack hangs on the chair. Two hands rest on the desk on either side of the cake. Only the hands are in frame.",
-      "motion": "The candle flame flickers and leans in a draught, then steadies. The two hands stay still on the desk. Slow push-in on the flame."
+      "motion": "The candle flame flickers and leans in a draught, then steadies. The two hands stay still on the desk. Slow push-in on the flame.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "departure",
@@ -1103,7 +1136,7 @@
       "uses": [
         "now"
       ],
-      "seconds": 6,
+      "seconds": 8,
       "focusX": 0.5,
       "frame": "A departure hall at dawn with a wall of glass. Seen from behind, the nineteen-year-old stands at the window with the worn blue backpack on, watching a ferry at the dock below and, far across the water, the skyline of a very large city.",
       "motion": "Below, the ferry's lights come on and people begin to board, tiny and distant. The figure, seen from behind, shifts the backpack higher on their shoulder and walks away along the window towards the gate. Static camera."
@@ -1119,10 +1152,11 @@
       "uses": [
         "now"
       ],
-      "seconds": 4,
+      "seconds": 6,
       "focusX": 0.5,
       "frame": "Close-up on a table in warm light: two grown hands unfold an old, creased, hand-drawn map, the same one from childhood, its pencil zig-zag route faded, joining four marked points. Only the hands and jacket cuffs are in frame.",
-      "motion": "The hands open the last fold of the old map and smooth it flat on the table with both palms. Static close-up."
+      "motion": "The hands open the last fold of the old map and smooth it flat on the table with both palms. Static close-up.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "mapglow",
@@ -1139,7 +1173,8 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "The old hand-drawn map lies flat on the table, seen from above, one grown hand resting on its corner. The pencil zig-zag route joining the four marked points has begun to glow warm gold.",
-      "motion": "The gold glow runs along the zig-zag route from the first marked point to the last, like a fuse, until the whole route shines, and then a new line of light begins to draw onward past the last point, off the edge of the map. Static top-down shot."
+      "motion": "The gold glow runs along the zig-zag route from the first marked point to the last, like a fuse, until the whole route shines, and then a new line of light begins to draw onward past the last point, off the edge of the map. Static top-down shot.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "stairs",
@@ -1185,7 +1220,8 @@
       "seconds": 6,
       "focusX": 0.5,
       "frame": "Close-up of an old school notebook open on a desk: a page filled with a teenager's hand-drawn plan, a large sketched castle on a hill at the top and numbered rows of abstract marks below it. A thumb rests on the corner of the page.",
-      "motion": "The thumb smooths the corner of the page flat. A draught lifts the facing page slightly and lets it fall. Morning light slides slowly across the drawing. Slow push-in."
+      "motion": "The thumb smooths the corner of the page flat. A draught lifts the facing page slightly and lets it fall. Morning light slides slowly across the drawing. Slow push-in.",
+      "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "sunrise",

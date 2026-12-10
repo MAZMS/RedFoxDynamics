@@ -37,7 +37,11 @@
     "fog:units": "node scripts/generate-story-audio.mjs --film=units",
     "fog:release": "node scripts/fog-render.mjs",
     "fog:srt": "node scripts/fog-srt.mjs",
-    "fog:thumb": "remotion still FogThumb out/final/fog-of-war-thumbnail.jpg --jpeg-quality=92"
+    "fog:thumb": "remotion still FogThumb out/final/fog-of-war-thumbnail.jpg --jpeg-quality=92",
+    "anime:frames": "node scripts/fog-gen.mjs frames --film=founder-story",
+    "anime:shots": "node scripts/fog-gen.mjs shots --film=founder-story --tier=final",
+    "anime:ledger": "node scripts/fog-gen.mjs ledger --film=founder-story",
+    "anime:release": "node scripts/fog-render.mjs --set=story"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",

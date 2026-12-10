@@ -1,13 +1,14 @@
 #!/usr/bin/env node
-// Renders "Fog of War": the film in both shapes and the four unit shorts, then masters them.
+// Renders the films made of generated footage and masters them.
 //
-//   node scripts/fog-render.mjs                 everything that is missing
-//   node scripts/fog-render.mjs --only=film     film (16:9), tall (9:16 film), recon, intel, dispatch, signals
-//   node scripts/fog-render.mjs --clean         forget earlier renders first (do this after any change)
+//   node scripts/fog-render.mjs                 "Fog of War": the film in both shapes and the four shorts
+//   node scripts/fog-render.mjs --set=story     the anime cut of "The Wrong Map": film, vertical film, public-safe short
+//   node scripts/fog-render.mjs --only=film     just some of a set's targets (see SETS below for the names)
+//   node scripts/fog-render.mjs --clean         forget earlier renders of the set first (do this after any change)
 //
 // One bundle is built and reused for every render, and renders run one at a time with two threads,
 // because this machine runs short on memory. It is resumable: run it again and it carries on.
-// Output: out/final/*.mp4, loudness-normalized (scripts/master.mjs), plus the subtitle files.
+// Output: out/final/*.mp4, loudness-normalized (scripts/master.mjs), plus subtitle files for Fog of War.
 
 import { spawnSync } from "node:child_process";
 import { existsSync, rmSync, statSync } from "node:fs";
@@ -17,17 +18,35 @@ import { fileURLToPath } from "node:url";
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 process.chdir(ROOT);
 const args = process.argv.slice(2);
-const only = new Set((args.find((a) => a.startsWith("--only=")) ?? "--only=").slice(7).split(",").filter(Boolean));
+const flag = (name, fallback) => (args.find((a) => a.startsWith(`--${name}=`)) ?? `--${name}=${fallback}`).slice(name.length + 3);
+const only = new Set(flag("only", "").split(",").filter(Boolean));
+const SET = flag("set", "fog");
 const BUNDLE = "out/fog/bundle";
 
-const TARGETS = [
-  ["film", "FogOfWar", "fog-of-war-16x9.mp4"],
-  ["tall", "FogOfWarVertical", "fog-of-war-9x16.mp4"],
-  ["recon", "FogUnitRecon", "fog-unit-recon-9x16.mp4"],
-  ["intel", "FogUnitIntel", "fog-unit-intel-9x16.mp4"],
-  ["dispatch", "FogUnitDispatch", "fog-unit-dispatch-9x16.mp4"],
-  ["signals", "FogUnitSignals", "fog-unit-signals-9x16.mp4"],
-].filter(([key]) => only.size === 0 || only.has(key));
+/** [name for --only, composition, file] */
+const SETS = {
+  fog: [
+    ["film", "FogOfWar", "fog-of-war-16x9.mp4"],
+    ["tall", "FogOfWarVertical", "fog-of-war-9x16.mp4"],
+    ["recon", "FogUnitRecon", "fog-unit-recon-9x16.mp4"],
+    ["intel", "FogUnitIntel", "fog-unit-intel-9x16.mp4"],
+    ["dispatch", "FogUnitDispatch", "fog-unit-dispatch-9x16.mp4"],
+    ["signals", "FogUnitSignals", "fog-unit-signals-9x16.mp4"],
+  ],
+  // The 4:53 film names Z's full name, birthday, family and cities: it is private. Only the
+  // public-safe short (z-public-anime-*) is made for posting.
+  story: [
+    ["film", "ZStoryAnime", "z-story-anime-16x9.mp4"],
+    ["tall", "ZStoryAnimeVertical", "z-story-anime-9x16.mp4"],
+    ["short", "ZShortSafeAnime", "z-public-anime-9x16.mp4"],
+    ["shortwide", "ZShortSafeAnimeWide", "z-public-anime-16x9.mp4"],
+  ],
+};
+if (!SETS[SET]) {
+  console.error(`Unknown set "${SET}". Sets: ${Object.keys(SETS).join(", ")}`);
+  process.exit(1);
+}
+const TARGETS = SETS[SET].filter(([key]) => only.size === 0 || only.has(key));
 
 const have = (f) => existsSync(f) && statSync(f).size > 1000;
 const run = (cmd, a) => {
@@ -62,4 +81,4 @@ for (const [key, comp, file] of TARGETS) {
 }
 const toMaster = TARGETS.map(([, , file]) => file).filter((file) => !have(`out/final/${file}`));
 if (toMaster.length) run(process.execPath, ["scripts/master.mjs", ...toMaster]);
-run(process.execPath, ["scripts/fog-srt.mjs"]);
+if (SET === "fog") run(process.execPath, ["scripts/fog-srt.mjs"]);
