@@ -8,13 +8,15 @@ import { site } from "./site";
 
 export const SAM_EMAIL = "sam@redfoxdynamics.tech";
 const SUBJECT = "Hi Sam";
+/** A starter body, so a visitor who just presses Send still says something Sam can answer. */
+const BODY = "Hi Sam,\n\n";
 
 /** The app's public demo endpoints. Override with NEXT_PUBLIC_DEMO_API for local testing. */
 const DEMO_API = (process.env.NEXT_PUBLIC_DEMO_API || site.appUrl).replace(/\/$/, "");
 
 export const samLinks = {
-  mailto: `mailto:${SAM_EMAIL}?subject=${encodeURIComponent(SUBJECT)}`,
-  gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SAM_EMAIL)}&su=${encodeURIComponent(SUBJECT)}`,
+  mailto: `mailto:${SAM_EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(BODY)}`,
+  gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(SAM_EMAIL)}&su=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(BODY)}`,
 };
 
 export type DemoStats = {
