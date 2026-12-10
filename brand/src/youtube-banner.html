@@ -1,0 +1,52 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&family=Geist+Mono:wght@400;500&display=block" rel="stylesheet">
+<style>
+  /* YouTube channel banner: 16:9. Render at 1280x720 with device scale 2 for 2560x1440.
+     YouTube crops it by device: a TV shows all of it, a desktop shows a 2560x423 strip across
+     the middle, and a phone shows only the centre 1546x423. In this file's CSS pixels that
+     centre box is 773x211, so the text and the mark all sit inside .safe. */
+  html, body { margin: 0; }
+  .b {
+    width: 1280px; height: 720px; position: relative; overflow: hidden; background: #050505;
+    font-family: "Geist", "Segoe UI", sans-serif; color: #F5F5F5;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(#131313 1px, transparent 1px), linear-gradient(90deg, #131313 1px, transparent 1px);
+    background-size: 40px 40px; background-position: center;
+  }
+  .safe {
+    position: absolute; left: 50%; top: 50%; width: 773px; height: 211px; transform: translate(-50%, -50%);
+    box-sizing: border-box; padding: 0 26px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .eyebrow { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: 2.6px; color: #8A8A8A; }
+  h1 { margin: 12px 0 0; width: 560px; font-size: 35px; font-weight: 700; letter-spacing: -1.2px; line-height: 1.06; }
+  .steps { margin-top: 18px; font-family: "Geist Mono", monospace; font-size: 12px; color: #5c5c5c; letter-spacing: 2px; }
+  .steps b { color: #E84C1E; font-weight: 500; }
+  .right { display: flex; flex-direction: column; align-items: flex-end; }
+  .mark { width: 74px; height: 83px; }
+  .url { margin-top: 26px; font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: 1.2px; color: #8A8A8A; }
+</style>
+</head>
+<body>
+  <div class="b">
+    <div class="grid"></div>
+    <div class="safe">
+      <div>
+        <div class="eyebrow">REDFOX DYNAMICS · B2B OUTBOUND SOFTWARE</div>
+        <h1>Find, research and email your next B2B customers.</h1>
+        <div class="steps"><b>FIND</b> → RESEARCH → SEND → SORT</div>
+      </div>
+      <div class="right">
+        <svg class="mark" viewBox="0 0 68 76" fill="none" overflow="visible">
+          <path d="M4 4L34 26.5L64 4L34 70Z" stroke="#E84C1E" stroke-width="3.6" stroke-linejoin="miter" stroke-miterlimit="10"/>
+        </svg>
+        <div class="url">redfoxdynamics.tech</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
