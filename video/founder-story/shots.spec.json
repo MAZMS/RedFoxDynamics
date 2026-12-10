@@ -871,7 +871,7 @@
       "seconds": 6,
       "focusX": 0.5,
       "frame": "A dark room, seen from behind the nineteen-year-old seated at a desk. On the large monitor in front of them, many small points of light move by themselves across a dark field. The light plays on the figure's shoulders.",
-      "motion": "On the monitor the small points of light stop wandering and draw themselves together into neat groups that move in formation. The figure, seen from behind, leans slowly forward. Slow push-in.",
+      "motion": "On the monitor the small points of light stop wandering and draw themselves together into neat groups that move in formation. The figure, seen from behind, sits upright and still, then leans forward only slightly towards the screen with their head up, watching. They do not slump and do not put their head down. Slow push-in.",
       "vertical": true
     },
     {
@@ -1046,7 +1046,7 @@
       "seconds": 6,
       "focusX": 0.5,
       "frame": "A long sheet of paper pinned across a wall, a hand-drawn timeline running along it in abstract marks. Only the first part can be seen: the rest is covered by a sheet of tracing paper taped over it. Seen from behind, the nineteen-year-old stands looking up at it, hands in pockets.",
-      "motion": "The tracing paper lifts slightly in a draught, as if about to show what is underneath, then settles back. The figure, seen from behind, tilts their head, then turns and walks out of the frame. Static camera."
+      "motion": "The figure keeps their back to the camera the whole time, facing the wall, hands in pockets, and never turns round. They only tilt their head back a little to look up at the paper. The tracing paper lifts slightly in a draught, as if about to show what is underneath, then settles back. Dust drifts in the light. Very slow push-in."
     },
     {
       "id": "signature",

@@ -14,7 +14,8 @@ export type Play = Record<string, Playing>;
 export type Cut = Playback & { shot: string; scene: string; from: number; to: number; tall: Playback };
 
 /** A clip to play, or a still to hold with a slow camera move when no usable clip exists. */
-export type Clip = { src: string; native: boolean; focusX: number; still?: boolean; zoom?: number };
+export type Zoom = number | { scale: number; origin: string };
+export type Clip = { src: string; native: boolean; focusX: number; still?: boolean; zoom?: Zoom };
 
 /** [shot, first frame] and, when the same shot is used a second time, how it plays there. */
 export type Point = [shot: string, from: number, play?: Playing];
@@ -51,8 +52,12 @@ export function createEdit({
   /** Shots shown as their keyframe with a slow camera move instead of a clip. */
   stills?: string[];
   borrowed?: Borrowed;
-  /** Enlarges a shot slightly (1.04 = 4%), to push a black bar or a stray edge out of frame. */
-  zoom?: Record<string, number>;
+  /**
+   * Enlarges a shot slightly (1.04 = 4%) to push a black bar or a stray edge out of frame. Given an
+   * origin ("100% 100%" = bottom right), the enlargement grows away from that corner, which cuts
+   * the opposite edges off.
+   */
+  zoom?: Record<string, Zoom>;
 }) {
   const SHOTS = Object.fromEntries(spec.shots.map((s) => [s.id, s]));
   const known = (shot: string) => SHOTS[shot] ?? borrowed[shot];

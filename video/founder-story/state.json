@@ -213,7 +213,7 @@
       "file": "public/story/anime/frames/paid-16x9.png"
     },
     "skyline@16x9": {
-      "hash": "228e3027e37a17ff",
+      "hash": "44574d53da9cb562",
       "file": "public/story/anime/frames/skyline-16x9.png"
     },
     "restarts@16x9": {
@@ -267,6 +267,26 @@
     "foxlisten@16x9": {
       "hash": "0bc2274996e53413",
       "file": "public/story/anime/frames/foxlisten-16x9.png"
+    },
+    "foxdive@16x9": {
+      "hash": "af8b676a4f6493f2",
+      "file": "public/story/anime/frames/foxdive-16x9.png"
+    },
+    "workbench@16x9": {
+      "hash": "9b541c6ca961d774",
+      "file": "public/story/anime/frames/workbench-16x9.png"
+    },
+    "horizon@16x9": {
+      "hash": "3488c1ba5862ba40",
+      "file": "public/story/anime/frames/horizon-16x9.png"
+    },
+    "lab@16x9": {
+      "hash": "4291bf50936048c2",
+      "file": "public/story/anime/frames/lab-16x9.png"
+    },
+    "signature@16x9": {
+      "hash": "f5916970369e59c6",
+      "file": "public/story/anime/frames/signature-16x9.png"
     }
   },
   "shots": {
@@ -591,38 +611,112 @@
         "public/story/anime/shots/final/restarts-16x9-t1.mp4"
       ],
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/restarts-16x9/mxi72cil/"
-    }
-  },
-  "pending": {
+    },
     "calendar@16x9@final": {
-      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/62bb6e14-c58c-4db8-85d1-cbfe95487406",
       "hash": "8185975beb71a7be",
+      "files": [
+        "public/story/anime/shots/final/calendar-16x9-t1.mp4"
+      ],
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/calendar-16x9/mxi73toq/"
     },
     "librarydark@16x9@final": {
-      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-generate-001/operations/0f18eda6-babb-46a0-ba14-77123b79f725",
       "hash": "dfccb17cae4e5c01",
+      "files": [
+        "public/story/anime/shots/final/librarydark-16x9-t1.mp4"
+      ],
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/librarydark-16x9/mxi743l8/"
     },
     "agents@16x9@final": {
-      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/aeefc427-77e4-4720-871a-4c19ebb4466a",
-      "hash": "42662d5a145150bb",
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/agents-16x9/mxi74l9t/"
-    },
-    "onelight@16x9@final": {
-      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/a087b63d-99a5-465f-a866-242db363abb1",
-      "hash": "6187b0353dda6e85",
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/onelight-16x9/mxi7594o/"
+      "hash": "3830a43a3c0f1d49",
+      "files": [
+        "public/story/anime/shots/final/agents-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/agents-16x9/mxi7aqz6/"
     },
     "buildorder@16x9@final": {
-      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/fe5dead3-a539-43d0-91aa-23e3efe394c2",
       "hash": "4c649a2c99bd851e",
+      "files": [
+        "public/story/anime/shots/final/buildorder-16x9-t1.mp4"
+      ],
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/buildorder-16x9/mxi75akd/"
     },
     "readers@16x9@final": {
-      "op": "projects/redfox-dynamics/locations/us-central1/publishers/google/models/veo-3.1-lite-generate-001/operations/0a232696-fd24-42d6-9359-a434936fb402",
       "hash": "b99eb6bdfcece4ed",
+      "files": [
+        "public/story/anime/shots/final/readers-16x9-t1.mp4"
+      ],
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/readers-16x9/mxi75adr/"
+    },
+    "onelight@16x9@final": {
+      "hash": "6187b0353dda6e85",
+      "files": [
+        "public/story/anime/shots/final/onelight-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/onelight-16x9/mxi7594o/"
+    },
+    "gamekid@16x9@final": {
+      "hash": "ac1fe623599c5df7",
+      "files": [
+        "public/story/anime/shots/final/gamekid-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/gamekid-16x9/mxi762b9/"
+    },
+    "plan@16x9@final": {
+      "hash": "1102c7706c601c29",
+      "files": [
+        "public/story/anime/shots/final/plan-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/plan-16x9/mxi7as68/"
+    },
+    "foxlisten@16x9@final": {
+      "hash": "1ddf42e18e2f35cb",
+      "files": [
+        "public/story/anime/shots/final/foxlisten-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/foxlisten-16x9/mxi77gq5/"
+    },
+    "armyreal@16x9@final": {
+      "hash": "ecf8985ba366213e",
+      "files": [
+        "public/story/anime/shots/final/armyreal-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/armyreal-16x9/mxi76a8o/"
+    },
+    "unit@16x9@final": {
+      "hash": "9f722ca7f6aef384",
+      "files": [
+        "public/story/anime/shots/final/unit-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/unit-16x9/mxi777v8/"
+    },
+    "stage@16x9@final": {
+      "hash": "0d004f010e3e2bd0",
+      "files": [
+        "public/story/anime/shots/final/stage-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/stage-16x9/mxi77q49/"
+    },
+    "stairs@16x9@final": {
+      "hash": "c2c8ea208117a4a9",
+      "files": [
+        "public/story/anime/shots/final/stairs-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/stairs-16x9/mxi79eff/"
+    },
+    "departure@16x9@final": {
+      "hash": "585c410e4fdf492f",
+      "files": [
+        "public/story/anime/shots/final/departure-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/departure-16x9/mxi795w2/"
+    },
+    "summit@16x9@final": {
+      "hash": "ea73e29ba4ffa544",
+      "files": [
+        "public/story/anime/shots/final/summit-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/summit-16x9/mxi79u97/"
     }
-  }
+  },
+  "pending": {}
 }

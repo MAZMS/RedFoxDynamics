@@ -1,6 +1,6 @@
 import spec from "../../../founder-story/shots.spec.json";
 import state from "../../../founder-story/state.json";
-import { type Borrowed, type Cut, type Play, type Point, type ShotsState, createEdit } from "../../shots/edit";
+import { type Borrowed, type Cut, type Play, type Point, type ShotsState, type Zoom, createEdit } from "../../shots/edit";
 import { FPS, STORY } from "./timeline";
 
 /*
@@ -22,9 +22,12 @@ const PLAY_TALL: Play = {};
 const STILLS: string[] = [];
 
 /** Shots enlarged a little to push a black bar at the frame's edge out of view. */
-const ZOOM: Record<string, number> = {
+const ZOOM: Record<string, Zoom> = {
   // The clip came back with a thin letterbox bar along the top and bottom.
   envelope: 1.045,
+  // Two seconds in, the figure leans into the top-left corner in profile. Enlarging away from the
+  // bottom-right corner cuts that corner off, so the face is never in frame.
+  freelance: { scale: 1.16, origin: "100% 100%" },
 };
 
 /**

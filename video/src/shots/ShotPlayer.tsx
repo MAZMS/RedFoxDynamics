@@ -4,7 +4,9 @@ import { AbsoluteFill, Img, staticFile, useCurrentFrame } from "remotion";
 import { MONO } from "../fonts";
 import { C } from "../theme";
 import { useLayout } from "../components/layout";
-import type { Clip, Cut } from "./edit";
+import type { Clip, Cut, Zoom } from "./edit";
+
+const zoomStyle = (zoom: Zoom | undefined): React.CSSProperties => (!zoom ? {} : typeof zoom === "number" ? { transform: `scale(${zoom})` } : { transform: `scale(${zoom.scale})`, transformOrigin: zoom.origin });
 
 /**
  * One generated shot, full frame. The clips are animated illustrations, not footage of real events.
@@ -31,7 +33,7 @@ export const ShotPlayer: React.FC<{ cut: Cut; clipFor: (shot: string, vertical: 
   const fill = { width: "100%", height: "100%" } as const;
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
-      <div style={{ position: "absolute", top: 0, left, width: w, height, transform: clip.zoom ? `scale(${clip.zoom})` : undefined }}>
+      <div style={{ position: "absolute", top: 0, left, width: w, height, ...zoomStyle(clip.zoom) }}>
         {clip.still ? (
           <Img src={staticFile(clip.src)} style={{ ...fill, objectFit: "cover", transform: `scale(${1 + (0.07 * frame) / Math.max(1, cut.to - cut.from)})`, transformOrigin: `${clip.focusX * 100}% 45%` }} />
         ) : (
