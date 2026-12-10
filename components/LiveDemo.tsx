@@ -75,7 +75,7 @@ export function LiveDemo() {
         />
         <div className="min-w-0">
           <p className="text-[17px] font-medium text-fg">Sam</p>
-          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">AI agent, Redfox Dynamics</p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Agent, Redfox Dynamics</p>
         </div>
       </div>
       <p className="mt-5 text-[15px] leading-7 text-fg">
