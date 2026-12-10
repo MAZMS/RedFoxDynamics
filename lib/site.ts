@@ -28,7 +28,7 @@ export const site = {
   stage: "Bootstrapped. Raising a pre-seed round in 2027.",
 
   // Self-serve trial: "Try it free" buttons go to the app's sign-in page (Sign in with Google).
-  trialDays: 7,
+  trialDays: 14,
   trialUrl: "https://app.redfoxdynamics.tech/login",
 
   // Base URL of the live web app. /login forwards to `${appUrl}/login?email=...`.
