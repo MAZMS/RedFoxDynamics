@@ -33,7 +33,10 @@
     "fog:frames": "node scripts/fog-gen.mjs frames",
     "fog:shots": "node scripts/fog-gen.mjs shots",
     "fog:ledger": "node scripts/fog-gen.mjs ledger",
-    "fog:audio": "node scripts/generate-story-audio.mjs --film=film"
+    "fog:audio": "node scripts/generate-story-audio.mjs --film=film",
+    "fog:render": "remotion render FogOfWar out/fog-of-war-16x9.mp4 --concurrency=2 && remotion render FogOfWarVertical out/fog-of-war-9x16.mp4 --concurrency=2",
+    "fog:master": "node scripts/master.mjs fog-of-war-16x9.mp4 fog-of-war-9x16.mp4",
+    "fog:release": "npm run fog:render && npm run fog:master"
   },
   "dependencies": {
     "@remotion/cli": "4.0.548",

@@ -2,6 +2,8 @@ import "./index.css";
 import React from "react";
 import { Composition } from "remotion";
 import { RedfoxLaunch } from "./Composition";
+import { FogOfWar } from "./fog/Fog";
+import { FPS as FOG_FPS, TOTAL_FRAMES as FOG_FRAMES } from "./fog/timeline";
 import { FPS, TOTAL_FRAMES } from "./timeline";
 import { SHORT_FRAMES, SHORT_SAFE_FRAMES, ZShort, ZShortSafe } from "./story/Short";
 import { ZStory } from "./story/Story";
@@ -22,5 +24,8 @@ export const RemotionRoot: React.FC = () => (
     {/* The public-safe 60-second cut: no places, age, private notes, handles or client details */}
     <Composition id="ZShortSafe" component={ZShortSafe} durationInFrames={SHORT_SAFE_FRAMES} fps={FPS} width={1080} height={1920} />
     <Composition id="ZShortSafeWide" component={ZShortSafe} durationInFrames={SHORT_SAFE_FRAMES} fps={FPS} width={1920} height={1080} />
+    {/* "Fog of War": what Redfox does as a war story. 24fps to match its generated clips. */}
+    <Composition id="FogOfWar" component={FogOfWar} durationInFrames={FOG_FRAMES} fps={FOG_FPS} width={1920} height={1080} />
+    <Composition id="FogOfWarVertical" component={FogOfWar} durationInFrames={FOG_FRAMES} fps={FOG_FPS} width={1080} height={1920} />
   </>
 );

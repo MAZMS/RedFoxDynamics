@@ -1,0 +1,93 @@
+{
+  "fps": 24,
+  "voice": {
+    "name": "George (stock ElevenLabs voice)",
+    "voiceId": "JBFqnCBsd6RMkjVDRZzb",
+    "modelId": "eleven_v4",
+    "outputFormat": "mp3_44100_128",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.8
+    }
+  },
+  "tempo": 1.0,
+  "defaultPre": 10,
+  "scenes": [
+    {
+      "id": "recon",
+      "lead": 14,
+      "tail": 60,
+      "lines": [
+        { "id": "r1", "pre": 0, "text": "[firmly] Unit one. Recon." },
+        { "id": "r2", "pre": 12, "text": "Before you write a word, it finds the real companies in your market." },
+        { "id": "r3", "pre": 12, "text": "Each one has its own website. No guesses. No bought lists." },
+        { "id": "r4", "pre": 22, "caption": false, "text": "[confident] Redfox." }
+      ]
+    },
+    {
+      "id": "intel",
+      "lead": 14,
+      "tail": 60,
+      "lines": [
+        { "id": "i1", "pre": 0, "text": "[firmly] Unit two. Intel." },
+        { "id": "i2", "pre": 12, "text": "It reads every company's website. What they sell, and how well they fit you." },
+        { "id": "i3", "pre": 12, "text": "Then it drafts the first email." },
+        { "id": "i4", "pre": 22, "caption": false, "text": "[confident] Redfox." }
+      ]
+    },
+    {
+      "id": "dispatch",
+      "lead": 14,
+      "tail": 60,
+      "lines": [
+        { "id": "d1", "pre": 0, "text": "[firmly] Unit three. Dispatch." },
+        { "id": "d2", "pre": 12, "text": "Nothing leaves without your order." },
+        { "id": "d3", "pre": 12, "text": "Then it goes out from your own inboxes. Ten a day at first. Never more than fifty." },
+        { "id": "d4", "pre": 22, "caption": false, "text": "[confident] Redfox." }
+      ]
+    },
+    {
+      "id": "signals",
+      "lead": 14,
+      "tail": 60,
+      "lines": [
+        { "id": "g1", "pre": 0, "text": "[firmly] Unit four. Signals." },
+        { "id": "g2", "pre": 12, "text": "Every reply is read and labelled." },
+        { "id": "g3", "pre": 12, "text": "The ones that need a person come to you. The talking stays yours." },
+        { "id": "g4", "pre": 22, "caption": false, "text": "[confident] Redfox." }
+      ]
+    }
+  ],
+  "sfx": [],
+  "music": {
+    "modelId": "music_v2",
+    "outputFormat": "mp3_44100_128",
+    "fallbackPrompt": "Four fifteen-second cues in the same style: a disciplined driving march with taiko, snare and staccato strings and a restrained heroic horn, each ending on a held chord. Instrumental only.",
+    "chunks": [
+      {
+        "name": "Recon",
+        "until": "scene:recon",
+        "positive_styles": ["disciplined driving march", "steady taiko and snare pulse", "staccato string ostinato", "restrained heroic horn theme", "ends on a sustained chord that rings out", "anime war drama", "instrumental"],
+        "negative_styles": ["vocals", "cheesy", "electronic dance"]
+      },
+      {
+        "name": "Intel",
+        "until": "scene:intel",
+        "positive_styles": ["the same march, quieter and more precise", "pizzicato strings and soft snare", "thoughtful", "ends on a sustained chord that rings out", "instrumental"],
+        "negative_styles": ["vocals", "cheesy", "electronic dance"]
+      },
+      {
+        "name": "Dispatch",
+        "until": "scene:dispatch",
+        "positive_styles": ["the same march at full strength", "taiko, snare and low brass", "purposeful momentum", "ends on a sustained chord that rings out", "instrumental"],
+        "negative_styles": ["vocals", "cheesy", "electronic dance"]
+      },
+      {
+        "name": "Signals",
+        "until": "scene:signals",
+        "positive_styles": ["the same march resolving", "warm strings and piano join the pulse", "hopeful", "ends on a sustained major chord that rings out", "instrumental"],
+        "negative_styles": ["vocals", "cheesy", "electronic dance"]
+      }
+    ]
+  }
+}

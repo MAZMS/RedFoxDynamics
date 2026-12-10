@@ -8,9 +8,11 @@ import { S } from "../theme";
 import { VO, type Clip, type Word } from "../timeline";
 
 type Phrase = { words: Word[]; from: number; to: number };
+/** What a caption needs from a narration line; any film's manifest has these. */
+type Line = Pick<Clip, "caption" | "words" | "startFrame">;
 
 /** Splits every narration line into sentence-sized phrases with global frame ranges. */
-const phrasesOf = (vo: Record<string, Clip>): Phrase[] =>
+const phrasesOf = (vo: Record<string, Line>): Phrase[] =>
   Object.values(vo)
     .filter((c) => c.caption)
     .flatMap((c) => {
@@ -30,9 +32,9 @@ const phrasesOf = (vo: Record<string, Clip>): Phrase[] =>
 
 /**
  * Word-by-word captions, one phrase at a time, for sound-off viewing. Lines marked "caption": false
- * in the spec are carried by the big on-screen type instead.
+ * in the spec are carried by the big on-screen type instead. `accent` colours the word being spoken.
  */
-export const StoryCaptions: React.FC<{ vo?: Record<string, Clip> }> = ({ vo = VO }) => {
+export const StoryCaptions: React.FC<{ vo?: Record<string, Line>; accent?: string }> = ({ vo = VO, accent = S.gold }) => {
   const frame = useCurrentFrame();
   const { vertical } = useLayout();
   const phrases = React.useMemo(() => phrasesOf(vo), [vo]);
@@ -59,7 +61,7 @@ export const StoryCaptions: React.FC<{ vo?: Record<string, Clip> }> = ({ vo = VO
         {p.words.map((w, i) => {
           const age = frame - w.start;
           return (
-            <span key={i} style={{ opacity: lerp(age, [-1, 2], [0.28, 1]), color: age >= -1 && age < 9 ? S.gold : S.fg }}>
+            <span key={i} style={{ opacity: lerp(age, [-1, 2], [0.28, 1]), color: age >= -1 && age < 9 ? accent : S.fg }}>
               {w.text + " "}
             </span>
           );

@@ -148,7 +148,31 @@ function finalize(raw, file, tempo) {
   return tempo;
 }
 
-const allLines = spec.scenes.flatMap((s) => s.lines.map((l) => ({ ...l, scene: s.id })));
+/** Integrated loudness of a file in LUFS, or null if it cannot be measured. */
+function loudness(file) {
+  const probe = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", file, "-af", "loudnorm=print_format=json", "-f", "null", "-"], { encoding: "utf8" });
+  const log = probe.stderr ?? "";
+  try {
+    const inI = Number(JSON.parse(log.slice(log.lastIndexOf("{"), log.lastIndexOf("}") + 1)).input_i);
+    return Number.isFinite(inI) ? inI : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Generated sound effects come back at very different levels (a flare at -40 LUFS, hooves at -21).
+ * An effect with a "level" in the spec is brought to that loudness, so mix volumes mean something.
+ */
+function levelTo(raw, file, target) {
+  const inI = HAS_FFMPEG ? loudness(raw) : null;
+  if (inI === null) return copyFileSync(raw, file);
+  const gain = Math.max(-20, Math.min(30, target - inI));
+  const res = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-af", `volume=${gain.toFixed(2)}dB,alimiter=limit=0.89`, "-c:a", "libmp3lame", "-b:a", "160k", file]);
+  if (res.status !== 0) copyFileSync(raw, file);
+}
+
+const allLines =spec.scenes.flatMap((s) => s.lines.map((l) => ({ ...l, scene: s.id })));
 const display = (text) => {
   let t = text.replace(/\[[^\]]*\]\s*/g, "");
   for (const [from, to] of Object.entries(spec.swap ?? {})) t = t.replaceAll(from, to);
@@ -238,17 +262,28 @@ async function generateSfx() {
   if (!MAIN && !FILM && existsSync(STORY_MANIFEST)) Object.assign(out, inherit(STORY_MANIFEST));
   for (const fx of spec.sfx ?? []) {
     const file = `${AUDIO}/sfx/${fx.id}.mp3`;
-    const h = hash(fx);
+    const raw = `${AUDIO}/sfx/raw/${fx.id}.mp3`;
+    // "level" is applied here, not by the API, so changing it never costs a new clip.
+    const { level, ...asked } = fx;
+    const h = hash(asked);
     const prev = previous.sfx?.[fx.id];
-    if ((DRY || (!REDO.has(`sfx:${fx.id}`) && prev?.hash === h)) && existsSync(pub(file))) {
-      out[fx.id] = prev ?? { file, hash: h, durationFrames: Math.ceil(fx.durationSeconds * FPS) };
-      continue;
+    const have = (DRY || (!REDO.has(`sfx:${fx.id}`) && prev?.hash === h)) && existsSync(pub(file));
+    if (!have) {
+      if (DRY) continue;
+      const buf = await api(`/v1/sound-generation?output_format=mp3_44100_128`, { text: fx.prompt, duration_seconds: fx.durationSeconds, prompt_influence: 0.6 });
+      writeFileSync(outPath(file), buf);
+      if (level !== undefined) writeFileSync(outPath(raw), buf);
+      console.log(`  sfx ${fx.id.padEnd(9)} generated`);
     }
-    if (DRY) continue;
-    const buf = await api(`/v1/sound-generation?output_format=mp3_44100_128`, { text: fx.prompt, duration_seconds: fx.durationSeconds, prompt_influence: 0.6 });
-    writeFileSync(outPath(file), buf);
-    out[fx.id] = { file, hash: h, durationFrames: Math.ceil(fx.durationSeconds * FPS) };
-    console.log(`  sfx ${fx.id.padEnd(9)} generated`);
+    const entry = have && prev ? { ...prev } : { file, hash: h, durationFrames: Math.ceil(fx.durationSeconds * FPS) };
+    if (level !== undefined && (!have || prev?.level !== level)) {
+      // A clip made before it was given a level is still as generated: keep that as the raw copy.
+      if (!existsSync(pub(raw))) copyFileSync(pub(file), outPath(raw));
+      levelTo(pub(raw), pub(file), level);
+      entry.level = level;
+      console.log(`  sfx ${fx.id.padEnd(9)} levelled to ${level} LUFS`);
+    }
+    out[fx.id] = entry;
   }
   return out;
 }
@@ -307,6 +342,37 @@ async function generateMusic(sections) {
   }
 }
 
+/**
+ * A score can come back with one section far quieter than the next. A chunk's "gain" in the spec
+ * (1 = as composed) lifts or lowers that section, with a one-second ramp at each boundary. The score
+ * as composed is kept beside it in music/raw/, so gains can change without composing again.
+ */
+function balanceMusic(music, sections) {
+  const gains = spec.music.chunks.map((c) => c.gain ?? 1);
+  if (!music || !HAS_FFMPEG || (music.gains === undefined && gains.every((x) => x === 1))) return music;
+  const file = pub(music.file);
+  if (!existsSync(file)) return music;
+  const raw = outPath(music.file.replace(/([^/]+)$/, "raw/$1"));
+  if (music.gains === undefined) copyFileSync(file, raw); // not balanced yet: what is on disk is the score as composed
+  const key = JSON.stringify({ gains, at: sections.map((s) => s.to) });
+  if (music.gains === key) return music;
+  const r = 0.5;
+  let expr = String(gains.at(-1));
+  for (let i = gains.length - 2; i >= 0; i--) {
+    const b = sections[i].to / FPS;
+    const ramp = `${gains[i]}+(${gains[i + 1] - gains[i]})*(t-${(b - r).toFixed(3)})/${2 * r}`;
+    expr = `if(lt(t,${(b - r).toFixed(3)}),${gains[i]},if(lt(t,${(b + r).toFixed(3)}),${ramp},${expr}))`;
+  }
+  const res = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", raw, "-af", `volume='${expr}':eval=frame,alimiter=limit=0.89`, "-c:a", "libmp3lame", "-b:a", "192k", file]);
+  if (res.status !== 0) {
+    console.warn(`  music: could not balance the sections (${(res.stderr ?? "").toString().slice(0, 200)})`);
+    copyFileSync(raw, file);
+    return music;
+  }
+  console.log(`  music balanced (section gains ${gains.join(", ")})`);
+  return { ...music, gains: key };
+}
+
 const before = await credits();
 if (before) console.log(`ElevenLabs credits used: ${before.used} / ${before.limit}`);
 
@@ -321,6 +387,7 @@ try {
   console.warn(`  music skipped: ${err.message.slice(0, 400)}`);
   music = previous.music ?? null;
 }
+music = balanceMusic(music, sections);
 
 mkdirSync(dirname(MANIFEST_PATH), { recursive: true });
 writeFileSync(MANIFEST_PATH, JSON.stringify({ fps: FPS, totalFrames, scenes, sections, vo, sfx, music }, null, 2) + "\n");

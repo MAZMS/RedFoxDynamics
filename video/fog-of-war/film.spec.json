@@ -10,7 +10,7 @@
       "similarity_boost": 0.8
     }
   },
-  "tempo": 1.0,
+  "tempo": 1,
   "defaultPre": 10,
   "scenes": [
     {
@@ -18,10 +18,26 @@
       "lead": 36,
       "tail": 22,
       "lines": [
-        { "id": "b1", "pre": 0, "text": "[quietly] Every market is a battlefield. And most of us fight it blind." },
-        { "id": "b2", "pre": 16, "text": "You send message after message into the fog." },
-        { "id": "b3", "pre": 14, "text": "Nothing comes back. You never learn if anyone was even there." },
-        { "id": "b4", "pre": 18, "text": "[softly] The enemy was never the other side. It was the fog." }
+        {
+          "id": "b1",
+          "pre": 0,
+          "text": "[quietly] Every market is a battlefield. And most of us fight it blind."
+        },
+        {
+          "id": "b2",
+          "pre": 16,
+          "text": "You send message after message into the fog."
+        },
+        {
+          "id": "b3",
+          "pre": 14,
+          "text": "Nothing comes back. You never learn if anyone was even there."
+        },
+        {
+          "id": "b4",
+          "pre": 18,
+          "text": "[softly] The enemy was never the other side. It was the fog."
+        }
       ]
     },
     {
@@ -29,57 +45,145 @@
       "lead": 40,
       "tail": 18,
       "lines": [
-        { "id": "s1", "pre": 0, "text": "Then, a flare on the ridge." },
-        { "id": "s2", "pre": 20, "text": "[determined] Redfox. A company you put under your command." }
+        {
+          "id": "s1",
+          "pre": 0,
+          "text": "Then, a flare on the ridge."
+        },
+        {
+          "id": "s2",
+          "pre": 20,
+          "text": "[determined] Redfox. A company you put under your command."
+        }
       ]
     },
     {
       "id": "recon",
       "lead": 12,
       "tail": 14,
-      "lines": [{ "id": "r1", "pre": 0, "text": "Recon goes first. It finds the real companies in your market, and the fog lifts." }]
+      "lines": [
+        {
+          "id": "r1",
+          "pre": 0,
+          "text": "Recon goes first. It finds the real companies in your market, and the fog lifts."
+        }
+      ]
     },
     {
       "id": "intel",
       "lead": 10,
       "tail": 14,
-      "lines": [{ "id": "i1", "pre": 0, "text": "Intelligence reads every one of them. What they sell. Whether they fit. What to say first." }]
+      "lines": [
+        {
+          "id": "i1",
+          "pre": 0,
+          "text": "Intelligence reads every one of them. What they sell. Whether they fit. What to say first."
+        }
+      ]
     },
     {
       "id": "dispatch",
       "lead": 10,
       "tail": 14,
       "lines": [
-        { "id": "d1", "pre": 0, "text": "[firmly] Nothing moves without your order." },
-        { "id": "d2", "pre": 18, "text": "Then riders leave from your own gates. Ten a day at first. Never a flood." }
+        {
+          "id": "d1",
+          "pre": 0,
+          "text": "[firmly] Nothing moves without your order."
+        },
+        {
+          "id": "d2",
+          "pre": 18,
+          "text": "Then riders leave from your own gates. Ten a day at first. Never a flood."
+        }
       ]
     },
     {
       "id": "signals",
       "lead": 10,
       "tail": 18,
-      "lines": [{ "id": "g1", "pre": 0, "text": "And when answers come back, the signal room sorts them, and hands you the ones that need you." }]
+      "lines": [
+        {
+          "id": "g1",
+          "pre": 0,
+          "text": "And when answers come back, the signal room sorts them, and hands you the ones that need you."
+        }
+      ]
     },
     {
       "id": "dawn",
       "lead": 20,
       "tail": 84,
       "lines": [
-        { "id": "w1", "pre": 0, "text": "[warmly] The talking is still yours. It always was." },
-        { "id": "w2", "pre": 40, "text": "[confident] Redfox. Find, research and email your next B2B customers." }
+        {
+          "id": "w1",
+          "pre": 0,
+          "text": "[warmly] The talking is still yours. It always was."
+        },
+        {
+          "id": "w2",
+          "pre": 40,
+          "text": "[confident] Redfox. Find, research and email your next B2B customers.",
+          "caption": false
+        }
       ]
     }
   ],
   "sfx": [
-    { "id": "rain", "durationSeconds": 20, "prompt": "Steady cold rain falling on a canvas tent at night, soft and continuous, distant low thunder once, no music, no voices" },
-    { "id": "wind", "durationSeconds": 15, "prompt": "Bleak hollow wind over an open moor in thick fog, low and empty, no music, no voices" },
-    { "id": "lamp", "durationSeconds": 4, "prompt": "Metal shutter of an old signal lamp clacking open and shut in a slow pattern, close and dry" },
-    { "id": "flare", "durationSeconds": 5, "prompt": "A single signal flare fired from far away: a soft thump, a long rising hiss, then a faint pop and sizzle high in the air" },
-    { "id": "paper", "durationSeconds": 4, "prompt": "Paper sheets and index cards being sorted and pinned to a cork board, calm and precise, close" },
-    { "id": "seal", "durationSeconds": 2, "prompt": "A heavy brass stamp pressed firmly onto paper on a wooden desk, one solid thud" },
-    { "id": "hooves", "durationSeconds": 8, "prompt": "One horse trotting away on a dry dirt road at a steady pace, then a second horse setting off, leather tack creaking, no voices" },
-    { "id": "morse", "durationSeconds": 8, "prompt": "A field telegraph key tapping short signals with quiet radio static inside a tent, paper slips handled, no voices" },
-    { "id": "birds", "durationSeconds": 10, "prompt": "Quiet dawn birdsong over a wide valley with a light breeze in grass, peaceful, no music" }
+    {
+      "id": "rain",
+      "durationSeconds": 20,
+      "prompt": "Steady cold rain falling on a canvas tent at night, soft and continuous, distant low thunder once, no music, no voices",
+      "level": -25
+    },
+    {
+      "id": "wind",
+      "durationSeconds": 15,
+      "prompt": "Bleak hollow wind over an open moor in thick fog, low and empty, no music, no voices",
+      "level": -27
+    },
+    {
+      "id": "lamp",
+      "durationSeconds": 4,
+      "prompt": "Metal shutter of an old signal lamp clacking open and shut in a slow pattern, close and dry",
+      "level": -22
+    },
+    {
+      "id": "flare",
+      "durationSeconds": 5,
+      "prompt": "A single signal flare fired from far away: a soft thump, a long rising hiss, then a faint pop and sizzle high in the air",
+      "level": -17
+    },
+    {
+      "id": "paper",
+      "durationSeconds": 4,
+      "prompt": "Paper sheets and index cards being sorted and pinned to a cork board, calm and precise, close",
+      "level": -23
+    },
+    {
+      "id": "seal",
+      "durationSeconds": 2,
+      "prompt": "A heavy brass stamp pressed firmly onto paper on a wooden desk, one solid thud",
+      "level": -17
+    },
+    {
+      "id": "hooves",
+      "durationSeconds": 8,
+      "prompt": "One horse trotting away on a dry dirt road at a steady pace, then a second horse setting off, leather tack creaking, no voices",
+      "level": -21
+    },
+    {
+      "id": "morse",
+      "durationSeconds": 8,
+      "prompt": "A field telegraph key tapping short signals with quiet radio static inside a tent, paper slips handled, no voices",
+      "level": -25
+    },
+    {
+      "id": "birds",
+      "durationSeconds": 10,
+      "prompt": "Quiet dawn birdsong over a wide valley with a light breeze in grass, peaceful, no music",
+      "level": -25
+    }
   ],
   "music": {
     "modelId": "music_v2",
@@ -89,32 +193,93 @@
       {
         "name": "Blind",
         "until": "line:b4",
-        "positive_styles": ["bleak cinematic anime drama underscore", "sparse felt piano in a minor key", "low sustained cello drone", "cold and lonely", "slow", "instrumental", "great production quality"],
-        "negative_styles": ["drums", "vocals", "upbeat", "brass"]
+        "positive_styles": [
+          "bleak cinematic anime drama underscore",
+          "sparse felt piano in a minor key",
+          "low sustained cello drone",
+          "cold and lonely",
+          "slow",
+          "instrumental",
+          "great production quality"
+        ],
+        "negative_styles": [
+          "drums",
+          "vocals",
+          "upbeat",
+          "brass"
+        ],
+        "gain": 5
       },
       {
         "name": "Lost",
         "until": "line:s1",
-        "positive_styles": ["the piano thins to single notes", "hollow low strings fading", "almost silence", "held breath", "instrumental"],
-        "negative_styles": ["drums", "vocals", "melody", "brass"]
+        "positive_styles": [
+          "the piano thins to single notes",
+          "hollow low strings fading",
+          "almost silence",
+          "held breath",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "drums",
+          "vocals",
+          "melody",
+          "brass"
+        ],
+        "gain": 5
       },
       {
         "name": "Flare",
         "until": "line:r1",
-        "positive_styles": ["a single noble horn call rising out of silence", "swelling strings", "one deep taiko hit on the downbeat", "hope arriving", "instrumental"],
-        "negative_styles": ["vocals", "cheesy", "electronic"]
+        "positive_styles": [
+          "a single noble horn call rising out of silence",
+          "swelling strings",
+          "one deep taiko hit on the downbeat",
+          "hope arriving",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "cheesy",
+          "electronic"
+        ],
+        "gain": 4.5
       },
       {
         "name": "Company",
         "until": "line:w1",
-        "positive_styles": ["disciplined driving march", "steady taiko and snare pulse", "staccato string ostinato", "heroic but restrained horn theme", "purposeful momentum that keeps building", "anime war drama", "instrumental"],
-        "negative_styles": ["vocals", "chaotic", "cheesy", "electronic dance"]
+        "positive_styles": [
+          "disciplined driving march",
+          "steady taiko and snare pulse",
+          "staccato string ostinato",
+          "heroic but restrained horn theme",
+          "purposeful momentum that keeps building",
+          "anime war drama",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "chaotic",
+          "cheesy",
+          "electronic dance"
+        ]
       },
       {
         "name": "Dawn",
         "until": "scene:dawn",
-        "positive_styles": ["the march resolves into warm strings and piano", "hopeful sunrise theme", "tender and proud", "a final swell, then a sustained major chord that rings out", "clean ending", "instrumental"],
-        "negative_styles": ["vocals", "new melody", "drums"]
+        "positive_styles": [
+          "the march resolves into warm strings and piano",
+          "hopeful sunrise theme",
+          "tender and proud",
+          "a final swell, then a sustained major chord that rings out",
+          "clean ending",
+          "instrumental"
+        ],
+        "negative_styles": [
+          "vocals",
+          "new melody",
+          "drums"
+        ]
       }
     ]
   }

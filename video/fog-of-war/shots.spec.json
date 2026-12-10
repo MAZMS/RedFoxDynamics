@@ -70,7 +70,7 @@
       ],
       "focusX": 0.5,
       "frame": "Interior of the command tent at night, rain streaking past the open tent flap behind. The Commander stands completely alone in the tent (no other person and no silhouette anywhere in the frame), both hands braced on a large trestle table covered by a paper map that is almost entirely blank; only a small camp marker in one corner has been drawn in. A single oil lamp on the table lights her face from below with pale light. Medium-wide shot from across the table, slightly low angle.",
-      "motion": "Slow push-in towards the Commander. The lamp flame flickers, rain falls outside the tent flap, the canvas walls shift gently in the wind. Her eyes move across the empty map, then close for a moment."
+      "motion": "The camera barely moves: a very slow, gentle push-in of only a few percent. It never becomes a close-up; the Commander, the table, the lamp and the open tent flap all stay in frame for the whole shot. The lamp flame flickers. Rain falls only outside, seen through the open tent flap; it is dry inside the tent. The canvas walls shift gently in the wind. Her eyes move across the empty map, then close for a moment."
     },
     {
       "id": "runner",
@@ -92,7 +92,7 @@
       ],
       "focusX": 0.4,
       "frame": "Top-down overhead view, like a strategy game seen from directly above, of a hand-drawn paper war map lying on a wooden table. In the lower-left corner a small cluster of wooden blocks marks the camp. Thin pencil routes lead outward from the camp, each ending in a small wooden courier token. Thick, real, three-dimensional mist lies over all the rest of the map, hiding everything beyond the camp. The camera looks straight down.",
-      "motion": "Seen from directly above. The mist creeps slowly across the map towards the camp. One after another the small wooden courier tokens are swallowed by the mist and vanish. The camera drifts very slowly downward."
+      "motion": "Seen from directly above. Only the mist moves: it creeps slowly across the map towards the camp, and one after another the small wooden courier tokens are swallowed by it and vanish. The map itself does not change; its drawn lines stay exactly as they are. The camera drifts very slowly downward."
     },
     {
       "id": "lamp",
@@ -107,7 +107,7 @@
       ],
       "focusX": 0.55,
       "frame": "Night on a bare hilltop at the edge of the camp, the rain easing. A signaller in a soft cloth field cap and a rain cape, with no helmet, crouches at a shuttered signal lamp on a tripod; its pale beam cuts a short distance into dense fog and dies. The Commander stands beside the signaller in the long field coat, three-quarters turned away from the camera, staring into the fog and waiting for an answer that does not come. Medium-wide shot.",
-      "motion": "The signal lamp's shutter opens and closes in a slow pattern, the pale beam blinking into the fog. No light answers from the fog. The Commander slowly lowers her head. Thin rain drifts across the frame. Static camera."
+      "motion": "The signal lamp's shutter opens and closes in a slow pattern, the pale beam blinking into the fog. The lamp keeps the same shape throughout. No light answers from the fog. The Commander slowly lowers her head. Thin rain drifts across the frame. Static camera."
     },
     {
       "id": "flare",
@@ -124,7 +124,7 @@
       "focusX": 0.55,
       "vertical": true,
       "frame": "Just before dawn. Over-the-shoulder shot from behind the Commander, who stands in dark silhouette in the foreground at the edge of the camp, looking up. Far away, above a fog-covered ridge, a single ember-orange signal flare hangs in the grey sky. It casts a thin orange rim of light on the tops of the fog and on the edge of the Commander's coat and cheek. Everything else is grey.",
-      "motion": "The ember-orange flare rises slowly above the ridge trailing a thin line of light, then hangs and drifts, its glow pulsing softly on the fog. The Commander lifts her head to watch it. The camera tilts up slowly, following the flare."
+      "motion": "A small ember-orange signal flare climbs straight up from behind the ridge trailing a thin line of light, slows at the top and hangs there, glowing and drifting slightly. It does not streak sideways and it does not burn out. Its glow pulses softly on the fog. The Commander lifts her head to watch it. The camera tilts up slowly, following the flare."
     },
     {
       "id": "company",
@@ -141,7 +141,7 @@
       "focusX": 0.5,
       "vertical": true,
       "frame": "On the crest of the ridge beneath the hanging ember-orange flare. A small, disciplined company of six scouts in hooded field cloaks stands in a line, in silhouette against the glowing fog. At the centre the Redfox Captain steps forward, ember-orange scarf moving in the wind, beside a plain ember-orange pennant on a lance with nothing drawn on it. In front of them all sits the red fox, its eyes catching the light. Low-angle heroic wide shot.",
-      "motion": "Wind moves the cloaks, the scarf and the pennant. The Captain takes one step forward and lowers the hood. The fox rises to its feet and looks straight down into the valley. Slow push-in."
+      "motion": "Wind moves the cloaks, the scarf and the long narrow pennant. The Captain walks two steps forward towards the camera and stops, face uncovered and clearly visible the whole time, scarf around the neck. The fox rises to its feet and looks straight down into the valley. Slow push-in."
     },
     {
       "id": "scouts",
@@ -171,7 +171,7 @@
       "focusX": 0.5,
       "vertical": true,
       "frame": "Top-down overhead view, like a strategy game seen from directly above, of a hand-drawn paper war map lying on a wooden table. Real three-dimensional mist is rolling off the map towards its edges, and beneath it inked roads, rivers and small drawn towns are now visible. A gloved hand reaches in from the right, placing an ember-orange round-headed map pin on a town; six other ember-orange pins already mark other towns. The map carries no words, letters, names or labels of any kind: each town is only a tiny drawn cluster of houses. The camera looks straight down.",
-      "motion": "Seen from directly above. The mist slides away off the edges of the map, uncovering roads and towns. The gloved hand places an ember-orange pin on a town, withdraws, then places another on a different town. The camera pulls slowly upward, revealing more of the map."
+      "motion": "Seen from directly above. The mist slides away off the edges of the map. The map itself does not change; its drawn roads and towns stay exactly as they are. The gloved hand places an ember-orange pin on a town, withdraws, then places another on a different town. The camera pulls slowly upward, revealing more of the map."
     },
     {
       "id": "intel",
@@ -214,7 +214,7 @@
       "focusX": 0.5,
       "vertical": true,
       "frame": "Morning at the camp's own timber gate, the air now clear of fog. A dispatch rider in a hooded charcoal scout cloak with an ember-orange scarf, riding a grey horse, has just passed out through the open gate onto a dry road that leads into an open valley. A second rider in the same cloak and scarf waits on horseback just inside the gate; a third stands beside a horse further back. A long, narrow, triangular ember-orange pennant with nothing drawn on it flies from a lance fixed to the gatepost. No one wears an armband, a helmet or a peaked cap, and there is no rectangular flag. Wide shot from outside the gate, slightly elevated.",
-      "motion": "The first rider trots away down the road at a steady pace. After a pause a cloaked marshal at the gate lowers a raised hand and the second rider sets off at the same unhurried pace; the third leads a horse up to the gate to wait. Calm and measured, never a rush. The pennant moves in the wind. Static wide shot."
+      "motion": "The rider on the grey horse trots out through the open gate and away down the road at a steady pace, growing smaller in the distance. The two riders inside the gate hold still, waiting their turn. The long narrow pennant moves in the wind. Calm and measured, never a rush. Static wide shot."
     },
     {
       "id": "signal-room",
@@ -230,7 +230,7 @@
       "focusX": 0.55,
       "vertical": true,
       "frame": "Inside the signal tent. Two operators wearing headsets sit side by side at a field telegraph and a small switchboard, seen partly from behind. On the table in front of them a wooden rack of trays holds sorted paper slips; the trays carry no labels. The nearer operator has turned in the chair and is holding out a single paper slip with a small ember-orange tag. The Commander stands facing them, bare-headed and wearing no headset, reaching out to take the slip. One small ember-orange indicator lamp glows on the switchboard. Exactly three people in the frame. Medium shot.",
-      "motion": "The far operator drops paper slips into different trays, one by one. The nearer operator hands the single ember-tagged slip to the Commander, who takes it and reads; her expression eases into the beginning of a smile. The indicator lamp pulses softly. Slow push-in."
+      "motion": "The far operator drops paper slips into different trays, one by one. The nearer operator hands the single ember-tagged slip to the Commander, who takes it and reads; her expression eases into the beginning of a smile. The indicator lamp pulses softly. No one wears a peaked cap. The camera pushes in slowly and ends on a medium close-up of the Commander."
     },
     {
       "id": "dawn",

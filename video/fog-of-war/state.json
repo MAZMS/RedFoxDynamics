@@ -65,5 +65,97 @@
       "file": "public/fog/frames/dawn-16x9.png"
     }
   },
-  "shots": {}
+  "shots": {
+    "tent@16x9@draft": {
+      "hash": "3a7257993bdde490",
+      "files": [
+        "public/fog/shots/draft/tent-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/tent-16x9/mxi0f6xe/"
+    },
+    "wartable-fog@16x9@draft": {
+      "hash": "61c861c8554d060f",
+      "files": [
+        "public/fog/shots/draft/wartable-fog-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/wartable-fog-16x9/mxi07wys/"
+    },
+    "lamp@16x9@draft": {
+      "hash": "cdd9f70052f19af5",
+      "files": [
+        "public/fog/shots/draft/lamp-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/lamp-16x9/mxi07x5j/"
+    },
+    "runner@16x9@draft": {
+      "hash": "7f5fcbc9d3d73e0b",
+      "files": [
+        "public/fog/shots/draft/runner-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/runner-16x9/mxi07vqa/"
+    },
+    "flare@16x9@draft": {
+      "hash": "95f778884ac9fea3",
+      "files": [
+        "public/fog/shots/draft/flare-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/flare-16x9/mxi094f2/"
+    },
+    "company@16x9@draft": {
+      "hash": "d6157fe3999d4ef3",
+      "files": [
+        "public/fog/shots/draft/company-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/company-16x9/mxi09e2q/"
+    },
+    "scouts@16x9@draft": {
+      "hash": "5fc65d15b2e583b7",
+      "files": [
+        "public/fog/shots/draft/scouts-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/scouts-16x9/mxi09lvd/"
+    },
+    "map-lift@16x9@draft": {
+      "hash": "4007a3bfa3d067a2",
+      "files": [
+        "public/fog/shots/draft/map-lift-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/map-lift-16x9/mxi0aass/"
+    },
+    "intel@16x9@draft": {
+      "hash": "869cb0d449fd0e6a",
+      "files": [
+        "public/fog/shots/draft/intel-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/intel-16x9/mxi0areb/"
+    },
+    "order@16x9@draft": {
+      "hash": "8438baa1639b599b",
+      "files": [
+        "public/fog/shots/draft/order-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/order-16x9/mxi0azew/"
+    },
+    "riders@16x9@draft": {
+      "hash": "4d22f74f1588ae28",
+      "files": [
+        "public/fog/shots/draft/riders-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/riders-16x9/mxi0br1z/"
+    },
+    "dawn@16x9@draft": {
+      "hash": "b467d4b063a7b536",
+      "files": [
+        "public/fog/shots/draft/dawn-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/dawn-16x9/mxi0cjx3/"
+    },
+    "signal-room@16x9@draft": {
+      "hash": "640d82ec5d1b5761",
+      "files": [
+        "public/fog/shots/draft/signal-room-16x9-t1.mp4"
+      ],
+      "source": "gs://redfox-dynamics-genmedia/fog/draft/signal-room-16x9/mxi0c99v/"
+    }
+  }
 }
