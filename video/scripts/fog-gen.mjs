@@ -8,12 +8,15 @@
 //   node scripts/fog-gen.mjs shots --tier=final --takes=2
 //   node scripts/fog-gen.mjs ledger                      what has been spent
 //
-//   --only=tent,flare     just these ids          --redo=tent     regenerate even if unchanged
+//   --only=tent,flare     just these ids          --redo=tent     replace a shot's takes
+//   --more                add takes to shots that already have some (a changed prompt does this too)
 //   --dry                 print the plan and cost, call nothing
 //   --cap=120             refuse to start work that would take total spend past this many dollars
 //
-// Everything is cached by a hash of its inputs, so re-running only does what changed. Every paid call
-// is written to fog-of-war/ledger.json. Zero npm dependencies: Node >= 20.12, gcloud and ffmpeg on PATH.
+// Everything is cached by a hash of its inputs, so re-running only does what changed. A video request
+// that was started is remembered until its clips are collected, so an interrupted run is never paid
+// for twice: run the same command again. Every paid call is written to fog-of-war/ledger.json.
+// Zero npm dependencies: Node >= 20.12, gcloud and ffmpeg on PATH.
 
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -32,6 +35,7 @@ const [mode, ...args] = process.argv.slice(2);
 const flag = (name, fallback) => (args.find((a) => a.startsWith(`--${name}=`)) ?? `--${name}=${fallback}`).slice(name.length + 3);
 const list = (name) => new Set(flag(name, "").split(",").filter(Boolean));
 const DRY = args.includes("--dry");
+const MORE = args.includes("--more");
 const ONLY = list("only");
 const REDO = list("redo");
 const RATIO = flag("ratio", "16x9");
@@ -91,13 +95,25 @@ function accessToken() {
   token = { value: res.stdout.trim(), at: Date.now() };
   return token.value;
 }
-async function google(url, body) {
+/**
+ * A POST to Vertex AI. `safeToRepeat` is for calls that only read (checking on a request): those are
+ * tried again when the connection drops. A call that starts paid work is never repeated on a dropped
+ * connection, because the first attempt may have gone through.
+ */
+async function google(url, body, { safeToRepeat = false } = {}) {
   for (let attempt = 1; ; attempt++) {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${accessToken()}`, "Content-Type": "application/json", "x-goog-user-project": spec.project },
-      body: JSON.stringify(body),
-    });
+    let res;
+    try {
+      res = await fetch(url, {
+        method: "POST",
+        headers: { Authorization: `Bearer ${accessToken()}`, "Content-Type": "application/json", "x-goog-user-project": spec.project },
+        body: JSON.stringify(body),
+      });
+    } catch (err) {
+      if (!safeToRepeat || attempt >= 6) throw err;
+      await new Promise((r) => setTimeout(r, 5000 * attempt));
+      continue;
+    }
     if (res.ok) return res.json();
     const text = await res.text();
     if ((res.status === 429 || res.status >= 500) && attempt < 5) {
@@ -223,48 +239,59 @@ async function animate(shot) {
   const prompt = `${shot.motion}\n\n${spec.video.suffix}`;
   const h = hash({ prompt, still: fileHash(still), model: tier.model, res: tier.resolution, d: spec.video.durationSeconds, takes: TAKES, neg: spec.video.negative });
   const prev = state.shots[key];
-  if (!REDO.has(shot.id) && prev?.hash === h && prev.files?.every((f) => existsSync(join(ROOT, f)))) return console.log(`  shot ${key.padEnd(30)} cached`);
-  const seconds = spec.video.durationSeconds * TAKES;
-  const cost = seconds * (RATES.video[tier.model]?.[tier.resolution] ?? 0.2);
-  if (DRY) return console.log(`  shot ${key.padEnd(30)} would generate ${seconds}s (${usd(cost)})`);
-  guard(cost, `shot ${key}`);
-
-  // Veo wants the first frame at the output shape.
-  const input = join(FRAMES, ".veo", `${shot.id}-${RATIO}.jpg`);
-  mkdirSync(dirname(input), { recursive: true });
-  ffmpeg("-i", still, "-vf", `scale=${SIZE[0]}:${SIZE[1]}:force_original_aspect_ratio=increase,crop=${SIZE[0]}:${SIZE[1]}`, "-q:v", "2", input);
+  // A request that was started but never collected (the run was interrupted) is picked up again
+  // rather than paid for twice.
+  state.pending ??= {};
+  const waiting = state.pending[key]?.hash === h ? state.pending[key] : null;
+  if (!waiting && !REDO.has(shot.id) && !MORE && prev?.hash === h && prev.files?.every((f) => existsSync(join(ROOT, f)))) return console.log(`  shot ${key.padEnd(30)} cached`);
+  const perTake = spec.video.durationSeconds * (RATES.video[tier.model]?.[tier.resolution] ?? 0.2);
+  const cost = perTake * TAKES;
+  if (DRY) return console.log(`  shot ${key.padEnd(30)} ${waiting ? "would collect a request already started" : `would generate ${spec.video.durationSeconds * TAKES}s (${usd(cost)})`}`);
 
   const loc = spec.video.location;
   const base = `https://${loc}-aiplatform.googleapis.com/v1/projects/${spec.project}/locations/${loc}/publishers/google/models/${tier.model}`;
-  const run = `${Date.now().toString(36)}`;
-  const storageUri = `gs://${spec.bucket}/fog/${TIER}/${shot.id}-${RATIO}/${run}/`;
-  const op = await google(`${base}:predictLongRunning`, {
-    instances: [{ prompt, image: { bytesBase64Encoded: readFileSync(input).toString("base64"), mimeType: "image/jpeg" } }],
-    parameters: {
-      aspectRatio: ASPECT,
-      durationSeconds: spec.video.durationSeconds,
-      sampleCount: TAKES,
-      resolution: tier.resolution,
-      generateAudio: false,
-      negativePrompt: spec.video.negative,
-      personGeneration: "allow_adult",
-      resizeMode: "crop",
-      storageUri,
-    },
-  });
-  console.log(`  shot ${key.padEnd(30)} started`);
+  let opName = waiting?.op;
+  let storageUri = waiting?.source;
+  if (!waiting) {
+    guard(cost, `shot ${key}`);
+    // Veo wants the first frame at the output shape.
+    const input = join(FRAMES, ".veo", `${shot.id}-${RATIO}.jpg`);
+    mkdirSync(dirname(input), { recursive: true });
+    ffmpeg("-i", still, "-vf", `scale=${SIZE[0]}:${SIZE[1]}:force_original_aspect_ratio=increase,crop=${SIZE[0]}:${SIZE[1]}`, "-q:v", "2", input);
+    storageUri = `gs://${spec.bucket}/fog/${TIER}/${shot.id}-${RATIO}/${Date.now().toString(36)}/`;
+    const op = await google(`${base}:predictLongRunning`, {
+      instances: [{ prompt, image: { bytesBase64Encoded: readFileSync(input).toString("base64"), mimeType: "image/jpeg" } }],
+      parameters: {
+        aspectRatio: ASPECT,
+        durationSeconds: spec.video.durationSeconds,
+        sampleCount: TAKES,
+        resolution: tier.resolution,
+        generateAudio: false,
+        negativePrompt: spec.video.negative,
+        personGeneration: "allow_adult",
+        resizeMode: "crop",
+        storageUri,
+      },
+    });
+    opName = op.name;
+    state.pending[key] = { op: opName, hash: h, source: storageUri };
+    save(STATE_PATH, state);
+  }
+  console.log(`  shot ${key.padEnd(30)} ${waiting ? "collecting a request already started" : "started"}`);
   let done;
   for (let i = 0; i < 90; i++) {
     await sleep(10000);
-    done = await google(`${base}:fetchPredictOperation`, { operationName: op.name });
+    done = await google(`${base}:fetchPredictOperation`, { operationName: opName }, { safeToRepeat: true });
     if (done.done) break;
   }
-  if (!done?.done) return console.warn(`  shot ${key}: still running after 15 minutes (${op.name})`);
+  if (!done?.done) return console.warn(`  shot ${key}: still running after 15 minutes; run the same command again to collect it`);
+  delete state.pending[key];
+  save(STATE_PATH, state);
   if (done.error) return console.warn(`  shot ${key}: ${JSON.stringify(done.error).slice(0, 400)}`);
   const videos = done.response?.videos ?? [];
   if (done.response?.raiMediaFilteredCount) console.warn(`  shot ${key}: ${done.response.raiMediaFilteredCount} take(s) filtered: ${JSON.stringify(done.response.raiMediaFilteredReasons ?? "")}`);
   if (!videos.length) return console.warn(`  shot ${key}: no video returned`);
-  charge({ kind: "video", id: key, model: tier.model, units: spec.video.durationSeconds * videos.length, usd: (cost / TAKES) * videos.length });
+  charge({ kind: "video", id: key, model: tier.model, units: spec.video.durationSeconds * videos.length, usd: perTake * videos.length });
 
   const first = (prev?.files?.length ?? 0) + 1;
   const files = [...(REDO.has(shot.id) ? [] : (prev?.files ?? []))];

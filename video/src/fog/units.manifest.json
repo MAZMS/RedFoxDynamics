@@ -1,0 +1,914 @@
+{
+  "fps": 24,
+  "totalFrames": 1481,
+  "scenes": {
+    "recon": {
+      "from": 0,
+      "duration": 402
+    },
+    "intel": {
+      "from": 402,
+      "duration": 356
+    },
+    "dispatch": {
+      "from": 758,
+      "duration": 369
+    },
+    "signals": {
+      "from": 1127,
+      "duration": 354
+    }
+  },
+  "sections": [
+    {
+      "name": "Recon",
+      "from": 0,
+      "to": 402
+    },
+    {
+      "name": "Intel",
+      "from": 402,
+      "to": 758
+    },
+    {
+      "name": "Dispatch",
+      "from": 758,
+      "to": 1127
+    },
+    {
+      "name": "Signals",
+      "from": 1127,
+      "to": 1481
+    }
+  ],
+  "vo": {
+    "r1": {
+      "file": "audio/fog-units/vo/r1.mp3",
+      "hash": "b068d2b4bc97605a",
+      "tempo": 1,
+      "scene": "recon",
+      "caption": false,
+      "text": "Unit one. Recon.",
+      "startFrame": 10,
+      "speechStart": 4,
+      "speechEnd": 46,
+      "words": [
+        {
+          "text": "Unit",
+          "start": 4,
+          "end": 10
+        },
+        {
+          "text": "one.",
+          "start": 13,
+          "end": 19
+        },
+        {
+          "text": "Recon.",
+          "start": 33,
+          "end": 46
+        }
+      ]
+    },
+    "r2": {
+      "file": "audio/fog-units/vo/r2.mp3",
+      "hash": "c80fd3e06d4f3c76",
+      "tempo": 1,
+      "scene": "recon",
+      "caption": true,
+      "text": "Before you write a word, it finds the real companies in your market.",
+      "startFrame": 68,
+      "speechStart": 0,
+      "speechEnd": 104,
+      "words": [
+        {
+          "text": "Before",
+          "start": 0,
+          "end": 8
+        },
+        {
+          "text": "you",
+          "start": 10,
+          "end": 13
+        },
+        {
+          "text": "write",
+          "start": 16,
+          "end": 19
+        },
+        {
+          "text": "a",
+          "start": 20,
+          "end": 21
+        },
+        {
+          "text": "word,",
+          "start": 23,
+          "end": 36
+        },
+        {
+          "text": "it",
+          "start": 38,
+          "end": 42
+        },
+        {
+          "text": "finds",
+          "start": 44,
+          "end": 52
+        },
+        {
+          "text": "the",
+          "start": 54,
+          "end": 56
+        },
+        {
+          "text": "real",
+          "start": 58,
+          "end": 63
+        },
+        {
+          "text": "companies",
+          "start": 65,
+          "end": 75
+        },
+        {
+          "text": "in",
+          "start": 77,
+          "end": 79
+        },
+        {
+          "text": "your",
+          "start": 81,
+          "end": 83
+        },
+        {
+          "text": "market.",
+          "start": 84,
+          "end": 104
+        }
+      ]
+    },
+    "r3": {
+      "file": "audio/fog-units/vo/r3.mp3",
+      "hash": "caca94f76862530b",
+      "tempo": 1,
+      "scene": "recon",
+      "caption": true,
+      "text": "Each one has its own website. No guesses. No bought lists.",
+      "startFrame": 184,
+      "speechStart": 0,
+      "speechEnd": 117,
+      "words": [
+        {
+          "text": "Each",
+          "start": 0,
+          "end": 8
+        },
+        {
+          "text": "one",
+          "start": 10,
+          "end": 13
+        },
+        {
+          "text": "has",
+          "start": 15,
+          "end": 17
+        },
+        {
+          "text": "its",
+          "start": 19,
+          "end": 23
+        },
+        {
+          "text": "own",
+          "start": 25,
+          "end": 31
+        },
+        {
+          "text": "website.",
+          "start": 43,
+          "end": 56
+        },
+        {
+          "text": "No",
+          "start": 58,
+          "end": 61
+        },
+        {
+          "text": "guesses.",
+          "start": 64,
+          "end": 81
+        },
+        {
+          "text": "No",
+          "start": 85,
+          "end": 88
+        },
+        {
+          "text": "bought",
+          "start": 89,
+          "end": 94
+        },
+        {
+          "text": "lists.",
+          "start": 96,
+          "end": 117
+        }
+      ]
+    },
+    "r4": {
+      "file": "audio/fog-units/vo/r4.mp3",
+      "hash": "57f4252758c93d36",
+      "tempo": 1,
+      "scene": "recon",
+      "caption": false,
+      "text": "Redfox.",
+      "startFrame": 319,
+      "speechStart": 4,
+      "speechEnd": 23,
+      "words": [
+        {
+          "text": "Redfox.",
+          "start": 4,
+          "end": 23
+        }
+      ]
+    },
+    "i1": {
+      "file": "audio/fog-units/vo/i1.mp3",
+      "hash": "589cc7a710713ec0",
+      "tempo": 1,
+      "scene": "intel",
+      "caption": false,
+      "text": "Unit two. Intel.",
+      "startFrame": 412,
+      "speechStart": 4,
+      "speechEnd": 46,
+      "words": [
+        {
+          "text": "Unit",
+          "start": 4,
+          "end": 10
+        },
+        {
+          "text": "two.",
+          "start": 13,
+          "end": 21
+        },
+        {
+          "text": "Intel.",
+          "start": 35,
+          "end": 46
+        }
+      ]
+    },
+    "i2": {
+      "file": "audio/fog-units/vo/i2.mp3",
+      "hash": "d739c98b258d802f",
+      "tempo": 1,
+      "scene": "intel",
+      "caption": true,
+      "text": "It reads every company's website. What they sell, and how well they fit you.",
+      "startFrame": 470,
+      "speechStart": 0,
+      "speechEnd": 127,
+      "words": [
+        {
+          "text": "It",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "reads",
+          "start": 6,
+          "end": 13
+        },
+        {
+          "text": "every",
+          "start": 15,
+          "end": 23
+        },
+        {
+          "text": "company's",
+          "start": 25,
+          "end": 35
+        },
+        {
+          "text": "website.",
+          "start": 36,
+          "end": 60
+        },
+        {
+          "text": "What",
+          "start": 61,
+          "end": 65
+        },
+        {
+          "text": "they",
+          "start": 68,
+          "end": 71
+        },
+        {
+          "text": "sell,",
+          "start": 73,
+          "end": 83
+        },
+        {
+          "text": "and",
+          "start": 84,
+          "end": 88
+        },
+        {
+          "text": "how",
+          "start": 91,
+          "end": 94
+        },
+        {
+          "text": "well",
+          "start": 96,
+          "end": 100
+        },
+        {
+          "text": "they",
+          "start": 102,
+          "end": 106
+        },
+        {
+          "text": "fit",
+          "start": 108,
+          "end": 111
+        },
+        {
+          "text": "you.",
+          "start": 113,
+          "end": 127
+        }
+      ]
+    },
+    "i3": {
+      "file": "audio/fog-units/vo/i3.mp3",
+      "hash": "7981744fadcfc420",
+      "tempo": 1,
+      "scene": "intel",
+      "caption": true,
+      "text": "Then it drafts the first email.",
+      "startFrame": 609,
+      "speechStart": 0,
+      "speechEnd": 50,
+      "words": [
+        {
+          "text": "Then",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "text": "it",
+          "start": 10,
+          "end": 13
+        },
+        {
+          "text": "drafts",
+          "start": 18,
+          "end": 25
+        },
+        {
+          "text": "the",
+          "start": 27,
+          "end": 29
+        },
+        {
+          "text": "first",
+          "start": 31,
+          "end": 38
+        },
+        {
+          "text": "email.",
+          "start": 40,
+          "end": 50
+        }
+      ]
+    },
+    "i4": {
+      "file": "audio/fog-units/vo/i4.mp3",
+      "hash": "57f4252758c93d36",
+      "tempo": 1,
+      "scene": "intel",
+      "caption": false,
+      "text": "Redfox.",
+      "startFrame": 677,
+      "speechStart": 4,
+      "speechEnd": 21,
+      "words": [
+        {
+          "text": "Redfox.",
+          "start": 4,
+          "end": 21
+        }
+      ]
+    },
+    "d1": {
+      "file": "audio/fog-units/vo/d1.mp3",
+      "hash": "88efcba73e69776c",
+      "tempo": 1,
+      "scene": "dispatch",
+      "caption": false,
+      "text": "Unit three. Dispatch.",
+      "startFrame": 768,
+      "speechStart": 4,
+      "speechEnd": 50,
+      "words": [
+        {
+          "text": "Unit",
+          "start": 4,
+          "end": 10
+        },
+        {
+          "text": "three.",
+          "start": 13,
+          "end": 23
+        },
+        {
+          "text": "Dispatch.",
+          "start": 35,
+          "end": 50
+        }
+      ]
+    },
+    "d2": {
+      "file": "audio/fog-units/vo/d2.mp3",
+      "hash": "9337600596c7cfe3",
+      "tempo": 1,
+      "scene": "dispatch",
+      "caption": true,
+      "text": "Nothing leaves without your order.",
+      "startFrame": 830,
+      "speechStart": 0,
+      "speechEnd": 46,
+      "words": [
+        {
+          "text": "Nothing",
+          "start": 0,
+          "end": 10
+        },
+        {
+          "text": "leaves",
+          "start": 12,
+          "end": 21
+        },
+        {
+          "text": "without",
+          "start": 26,
+          "end": 31
+        },
+        {
+          "text": "your",
+          "start": 34,
+          "end": 36
+        },
+        {
+          "text": "order.",
+          "start": 38,
+          "end": 46
+        }
+      ]
+    },
+    "d3": {
+      "file": "audio/fog-units/vo/d3.mp3",
+      "hash": "c441ad2a37c433a3",
+      "tempo": 1,
+      "scene": "dispatch",
+      "caption": true,
+      "text": "Then it goes out from your own inboxes. Ten a day at first. Never more than fifty.",
+      "startFrame": 888,
+      "speechStart": 0,
+      "speechEnd": 140,
+      "words": [
+        {
+          "text": "Then",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "it",
+          "start": 6,
+          "end": 8
+        },
+        {
+          "text": "goes",
+          "start": 10,
+          "end": 13
+        },
+        {
+          "text": "out",
+          "start": 15,
+          "end": 19
+        },
+        {
+          "text": "from",
+          "start": 21,
+          "end": 23
+        },
+        {
+          "text": "your",
+          "start": 25,
+          "end": 29
+        },
+        {
+          "text": "own",
+          "start": 31,
+          "end": 35
+        },
+        {
+          "text": "inboxes.",
+          "start": 36,
+          "end": 63
+        },
+        {
+          "text": "Ten",
+          "start": 65,
+          "end": 69
+        },
+        {
+          "text": "a",
+          "start": 70,
+          "end": 71
+        },
+        {
+          "text": "day",
+          "start": 74,
+          "end": 77
+        },
+        {
+          "text": "at",
+          "start": 79,
+          "end": 81
+        },
+        {
+          "text": "first.",
+          "start": 83,
+          "end": 100
+        },
+        {
+          "text": "Never",
+          "start": 106,
+          "end": 111
+        },
+        {
+          "text": "more",
+          "start": 113,
+          "end": 115
+        },
+        {
+          "text": "than",
+          "start": 118,
+          "end": 121
+        },
+        {
+          "text": "fifty.",
+          "start": 122,
+          "end": 140
+        }
+      ]
+    },
+    "d4": {
+      "file": "audio/fog-units/vo/d4.mp3",
+      "hash": "57f4252758c93d36",
+      "tempo": 1,
+      "scene": "dispatch",
+      "caption": false,
+      "text": "Redfox.",
+      "startFrame": 1046,
+      "speechStart": 4,
+      "speechEnd": 21,
+      "words": [
+        {
+          "text": "Redfox.",
+          "start": 4,
+          "end": 21
+        }
+      ]
+    },
+    "g1": {
+      "file": "audio/fog-units/vo/g1.mp3",
+      "hash": "1b1b3433293da43b",
+      "tempo": 1,
+      "scene": "signals",
+      "caption": false,
+      "text": "Unit four. Signals.",
+      "startFrame": 1137,
+      "speechStart": 4,
+      "speechEnd": 52,
+      "words": [
+        {
+          "text": "Unit",
+          "start": 4,
+          "end": 10
+        },
+        {
+          "text": "four.",
+          "start": 13,
+          "end": 21
+        },
+        {
+          "text": "Signals.",
+          "start": 36,
+          "end": 52
+        }
+      ]
+    },
+    "g2": {
+      "file": "audio/fog-units/vo/g2.mp3",
+      "hash": "eaff52b374fd32ad",
+      "tempo": 1,
+      "scene": "signals",
+      "caption": true,
+      "text": "Every reply is read and labelled.",
+      "startFrame": 1201,
+      "speechStart": 0,
+      "speechEnd": 54,
+      "words": [
+        {
+          "text": "Every",
+          "start": 0,
+          "end": 8
+        },
+        {
+          "text": "reply",
+          "start": 14,
+          "end": 21
+        },
+        {
+          "text": "is",
+          "start": 23,
+          "end": 27
+        },
+        {
+          "text": "read",
+          "start": 29,
+          "end": 36
+        },
+        {
+          "text": "and",
+          "start": 38,
+          "end": 40
+        },
+        {
+          "text": "labelled.",
+          "start": 42,
+          "end": 54
+        }
+      ]
+    },
+    "g3": {
+      "file": "audio/fog-units/vo/g3.mp3",
+      "hash": "94b26c58e34268db",
+      "tempo": 1,
+      "scene": "signals",
+      "caption": true,
+      "text": "The ones that need a person come to you. The talking stays yours.",
+      "startFrame": 1267,
+      "speechStart": 0,
+      "speechEnd": 113,
+      "words": [
+        {
+          "text": "The",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "text": "ones",
+          "start": 7,
+          "end": 10
+        },
+        {
+          "text": "that",
+          "start": 12,
+          "end": 13
+        },
+        {
+          "text": "need",
+          "start": 15,
+          "end": 17
+        },
+        {
+          "text": "a",
+          "start": 18,
+          "end": 19
+        },
+        {
+          "text": "person",
+          "start": 21,
+          "end": 33
+        },
+        {
+          "text": "come",
+          "start": 35,
+          "end": 38
+        },
+        {
+          "text": "to",
+          "start": 40,
+          "end": 42
+        },
+        {
+          "text": "you.",
+          "start": 44,
+          "end": 60
+        },
+        {
+          "text": "The",
+          "start": 61,
+          "end": 63
+        },
+        {
+          "text": "talking",
+          "start": 65,
+          "end": 79
+        },
+        {
+          "text": "stays",
+          "start": 81,
+          "end": 86
+        },
+        {
+          "text": "yours.",
+          "start": 88,
+          "end": 113
+        }
+      ]
+    },
+    "g4": {
+      "file": "audio/fog-units/vo/g4.mp3",
+      "hash": "57f4252758c93d36",
+      "tempo": 1,
+      "scene": "signals",
+      "caption": false,
+      "text": "Redfox.",
+      "startFrame": 1398,
+      "speechStart": 4,
+      "speechEnd": 23,
+      "words": [
+        {
+          "text": "Redfox.",
+          "start": 4,
+          "end": 23
+        }
+      ]
+    }
+  },
+  "sfx": {
+    "tick": {
+      "file": "audio/sfx/tick.mp3",
+      "hash": "4f9ce93366578e1b",
+      "durationFrames": 12
+    },
+    "glitch": {
+      "file": "audio/sfx/glitch.mp3",
+      "hash": "dd2b87de0ba14900",
+      "durationFrames": 29
+    },
+    "impact": {
+      "file": "audio/sfx/impact.mp3",
+      "hash": "1ab1587c9f0fc733",
+      "durationFrames": 48
+    },
+    "shimmer": {
+      "file": "audio/sfx/shimmer.mp3",
+      "hash": "8fa76740eb5a632c",
+      "durationFrames": 72
+    },
+    "click": {
+      "file": "audio/sfx/click.mp3",
+      "hash": "2680b321c42ceb2d",
+      "durationFrames": 12
+    },
+    "lock": {
+      "file": "audio/sfx/lock.mp3",
+      "hash": "ab76205234177101",
+      "durationFrames": 20
+    },
+    "typing": {
+      "file": "audio/sfx/typing.mp3",
+      "hash": "10ded6fd9800e3dd",
+      "durationFrames": 144
+    },
+    "blip": {
+      "file": "audio/sfx/blip.mp3",
+      "hash": "f5ced2ade1ac0212",
+      "durationFrames": 12
+    },
+    "confirm": {
+      "file": "audio/sfx/confirm.mp3",
+      "hash": "ff65d0b04518992a",
+      "durationFrames": 29
+    },
+    "whoosh": {
+      "file": "audio/sfx/whoosh.mp3",
+      "hash": "2019ddc9d2de6ab3",
+      "durationFrames": 24
+    },
+    "boom": {
+      "file": "audio/sfx/boom.mp3",
+      "hash": "b4e96847081cac9e",
+      "durationFrames": 96
+    },
+    "alarm": {
+      "file": "audio/sfx/alarm.mp3",
+      "hash": "905e7bb5d4f61599",
+      "durationFrames": 39
+    },
+    "incoming": {
+      "file": "audio/sfx/incoming.mp3",
+      "hash": "f7c1f880e93d77aa",
+      "durationFrames": 17
+    },
+    "stamp": {
+      "file": "audio/sfx/stamp.mp3",
+      "hash": "6438b08217f9966a",
+      "durationFrames": 15
+    },
+    "powerdown": {
+      "file": "audio/sfx/powerdown.mp3",
+      "hash": "2917c131d6dd412c",
+      "durationFrames": 39
+    },
+    "riser": {
+      "file": "audio/sfx/riser.mp3",
+      "hash": "f77065645b6b765d",
+      "durationFrames": 60
+    },
+    "hit": {
+      "file": "audio/sfx/hit.mp3",
+      "hash": "d62176c8ef9e9e67",
+      "durationFrames": 60
+    },
+    "shockwave": {
+      "file": "audio/sfx/shockwave.mp3",
+      "hash": "067f82942bc4c38d",
+      "durationFrames": 36
+    },
+    "radio": {
+      "file": "audio/sfx/radio.mp3",
+      "hash": "8eeb72aff0a2e478",
+      "durationFrames": 12
+    },
+    "ping": {
+      "file": "audio/sfx/ping.mp3",
+      "hash": "f553c3ada73a9a25",
+      "durationFrames": 36
+    },
+    "load": {
+      "file": "audio/sfx/load.mp3",
+      "hash": "5dfa6c5586f0f7f7",
+      "durationFrames": 15
+    },
+    "gate": {
+      "file": "audio/sfx/gate.mp3",
+      "hash": "ff171ebe25bb8b73",
+      "durationFrames": 15
+    },
+    "launch": {
+      "file": "audio/sfx/launch.mp3",
+      "hash": "6eccef9e7f329d2f",
+      "durationFrames": 36
+    },
+    "ticking": {
+      "file": "audio/sfx/ticking.mp3",
+      "hash": "764e7c5c1ac4c7f8",
+      "durationFrames": 84
+    },
+    "heartbeat": {
+      "file": "audio/sfx/heartbeat.mp3",
+      "hash": "ad76cfac207b3dce",
+      "durationFrames": 60
+    }
+  },
+  "music": {
+    "file": "audio/fog-units/music/bed.mp3",
+    "hash": "915614cba5dfd929",
+    "mode": "composition_plan",
+    "sections": [
+      {
+        "name": "Recon",
+        "from": 0,
+        "to": 402
+      },
+      {
+        "name": "Intel",
+        "from": 402,
+        "to": 758
+      },
+      {
+        "name": "Dispatch",
+        "from": 758,
+        "to": 1127
+      },
+      {
+        "name": "Signals",
+        "from": 1127,
+        "to": 1481
+      }
+    ],
+    "stale": false
+  }
+}

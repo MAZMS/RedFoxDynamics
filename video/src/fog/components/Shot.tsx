@@ -25,14 +25,16 @@ export const Shot: React.FC<{ cut: Cut }> = ({ cut }) => {
   const crop = vertical && !clip.native;
   const w = crop ? Math.ceil((height * 16) / 9) : width;
   const left = crop ? -(w - width) * clip.focusX : 0;
+  // A vertical clip is its own take, with its own timing.
+  const play = vertical && clip.native ? cut.tall : cut;
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
       <div style={{ position: "absolute", top: 0, left, width: w, height }}>
         <Video
           src={staticFile(clip.src)}
           muted
-          trimBefore={Math.round(cut.start * FPS)}
-          playbackRate={cut.rate}
+          trimBefore={Math.round(play.start * FPS)}
+          playbackRate={play.rate}
           objectFit="cover"
           style={{ width: "100%", height: "100%" }}
         />

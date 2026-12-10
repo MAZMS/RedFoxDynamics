@@ -37,7 +37,7 @@ const HITS: Hit[] = [
   { at: cut("map-lift").from + 18, id: "ping", volume: 0.2 },
   { at: cut("map-lift").from + 52, id: "ping", volume: 0.2 },
   { at: cut("intel").from + 10, id: "paper", volume: 0.6 },
-  { at: g("d1", "order", 0, "end") + 4, id: "seal", volume: 0.8 },
+  { at: cut("order").from + 7, id: "seal", volume: 0.8 },
   { at: cut("riders").from + 6, id: "hooves", volume: 0.65, fade: 16 },
   { at: cut("signal-room").from + 4, id: "morse", volume: 0.55, duration: cut("signal-room").to - cut("signal-room").from, fade: 14 },
   // ── IV. Dawn ──────────────────────────────────────────────────────

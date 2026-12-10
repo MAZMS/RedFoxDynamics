@@ -3,7 +3,9 @@ import React from "react";
 import { Composition } from "remotion";
 import { RedfoxLaunch } from "./Composition";
 import { FogOfWar } from "./fog/Fog";
+import { FogThumb } from "./fog/Thumb";
 import { FPS as FOG_FPS, TOTAL_FRAMES as FOG_FRAMES } from "./fog/timeline";
+import { FogUnitDispatch, FogUnitIntel, FogUnitRecon, FogUnitSignals, UNIT_FRAMES } from "./fog/Units";
 import { FPS, TOTAL_FRAMES } from "./timeline";
 import { SHORT_FRAMES, SHORT_SAFE_FRAMES, ZShort, ZShortSafe } from "./story/Short";
 import { ZStory } from "./story/Story";
@@ -27,5 +29,12 @@ export const RemotionRoot: React.FC = () => (
     {/* "Fog of War": what Redfox does as a war story. 24fps to match its generated clips. */}
     <Composition id="FogOfWar" component={FogOfWar} durationInFrames={FOG_FRAMES} fps={FOG_FPS} width={1920} height={1080} />
     <Composition id="FogOfWarVertical" component={FogOfWar} durationInFrames={FOG_FRAMES} fps={FOG_FPS} width={1080} height={1920} />
+    {/* The four unit shorts: one step of the product each, about 15 seconds, vertical */}
+    <Composition id="FogUnitRecon" component={FogUnitRecon} durationInFrames={UNIT_FRAMES.recon} fps={FOG_FPS} width={1080} height={1920} />
+    <Composition id="FogUnitIntel" component={FogUnitIntel} durationInFrames={UNIT_FRAMES.intel} fps={FOG_FPS} width={1080} height={1920} />
+    <Composition id="FogUnitDispatch" component={FogUnitDispatch} durationInFrames={UNIT_FRAMES.dispatch} fps={FOG_FPS} width={1080} height={1920} />
+    <Composition id="FogUnitSignals" component={FogUnitSignals} durationInFrames={UNIT_FRAMES.signals} fps={FOG_FPS} width={1080} height={1920} />
+    {/* The YouTube thumbnail (a still) */}
+    <Composition id="FogThumb" component={FogThumb} durationInFrames={1} fps={FOG_FPS} width={1280} height={720} />
   </>
 );
