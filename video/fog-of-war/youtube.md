@@ -1,5 +1,11 @@
 # Fog of War: YouTube upload sheet
 
+Upload to the **Redfox Dynamics** channel (https://www.youtube.com/@redfox-dynamics), not the MAZMS
+one: in YouTube, click your picture, then Switch account, then Redfox Dynamics. The channel already
+fills in the category, language, tags and "not made for kids", and new uploads start as Private.
+The custom thumbnail needs the channel's phone verification first (Studio, Settings, Channel,
+Feature eligibility).
+
 Five uploads. Files are in `video/out/final/`. Upload the film as a normal video and the four unit
 files as Shorts (they are vertical and under a minute, so YouTube treats them as Shorts by itself).
 
