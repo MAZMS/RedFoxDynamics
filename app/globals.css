@@ -386,8 +386,9 @@
     flex: 1;
     background: var(--color-line-strong);
   }
+  /* Tall enough that one step is read at a time, capped so very tall screens don't stretch it. */
   .story-step {
-    min-height: 62svh;
+    min-height: min(62svh, 34rem);
   }
   @media (min-width: 640px) {
     .story-stage {
@@ -408,7 +409,7 @@
       align-self: start;
     }
     .story-step {
-      min-height: 74svh;
+      min-height: min(74svh, 46rem);
     }
   }
   /* Short landscape phones: no room to pin anything. */

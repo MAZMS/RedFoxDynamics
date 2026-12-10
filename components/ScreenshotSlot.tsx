@@ -16,12 +16,15 @@ export function ScreenshotSlot({
   path,
   className,
   tilt = false,
+  priority = false,
 }: {
   src?: string;
   alt: string;
   path: string;
   className?: string;
   tilt?: boolean;
+  /** True when the screenshot is in the first screen: it then loads first instead of lazily. */
+  priority?: boolean;
 }) {
   if (!src) return null;
   return (
@@ -44,6 +47,7 @@ export function ScreenshotSlot({
           height={1800}
           alt={alt}
           sizes="(min-width: 1152px) 1072px, calc(100vw - 2rem)"
+          priority={priority}
           className="block h-auto w-full"
         />
       </figure>

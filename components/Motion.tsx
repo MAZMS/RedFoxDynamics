@@ -29,9 +29,14 @@ export function Motion() {
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const reveal = new IntersectionObserver(
         (entries) => {
+          // The first report covers everything on the page. Anything with a pixel on screen
+          // (or already scrolled past) is settled as shown before the hidden state is switched
+          // on, so nothing that has been painted ever disappears. Later reports use the
+          // observer's own line, a little above the bottom edge.
+          const arming = !root.hasAttribute("data-motion");
           for (const e of entries) {
-            // Also settle anything already scrolled past, so scrolling back up never animates.
-            if (e.isIntersecting || e.boundingClientRect.bottom < 0) {
+            const onScreen = arming ? e.boundingClientRect.top < window.innerHeight : e.isIntersecting;
+            if (onScreen || e.boundingClientRect.bottom < 0) {
               e.target.setAttribute("data-in", "");
               reveal.unobserve(e.target);
             }
@@ -42,6 +47,18 @@ export function Motion() {
       );
       document.querySelectorAll("[data-reveal]:not([data-in])").forEach((el) => reveal.observe(el));
       cleanups.push(() => reveal.disconnect());
+
+      // Something right at the end of a page may never cross the reveal line. Once the end of
+      // the page is on screen, show whatever is still waiting.
+      const end = document.querySelector("[data-page-end]");
+      if (end) {
+        const atEnd = new IntersectionObserver((entries) => {
+          if (!entries.some((e) => e.isIntersecting) || !root.hasAttribute("data-motion")) return;
+          document.querySelectorAll("[data-reveal]:not([data-in])").forEach((el) => el.setAttribute("data-in", ""));
+        });
+        atEnd.observe(end);
+        cleanups.push(() => atEnd.disconnect());
+      }
     }
 
     // ---- Product story: the step crossing a line in the viewport is the active one ----

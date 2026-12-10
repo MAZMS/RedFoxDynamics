@@ -77,10 +77,10 @@ export function Footer() {
 
       {/* The name, very large and outlined, cut off by the bottom of the page. */}
       <div aria-hidden="true" className="overflow-hidden">
-        <p data-reveal="up" className="outline-type mega -mb-[0.16em] text-center">
-          REDFOX
-        </p>
+        <p className="outline-type mega -mb-[0.16em] text-center">REDFOX</p>
       </div>
+      {/* Marks the end of the page: when it is on screen, Motion.tsx shows anything still waiting. */}
+      <span aria-hidden="true" data-page-end className="block h-px" />
     </footer>
   );
 }

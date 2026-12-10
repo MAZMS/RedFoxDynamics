@@ -96,8 +96,10 @@ export default function Home() {
 
           {/* The real dashboard, leaning back and straightening as you scroll into it. Shows only
               once site.screenshots.dashboard (lib/site.ts) points at a real screenshot. */}
+          {/* priority: on phones it is the largest thing in the first screen, so it must not load late. */}
           <ScreenshotSlot
             tilt
+            priority
             className="mt-16 sm:mt-24"
             path="app.redfoxdynamics.tech"
             src={site.screenshots.dashboard || undefined}
