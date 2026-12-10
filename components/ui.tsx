@@ -1,5 +1,6 @@
 import Link from "next/link";
-import type { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
+import { Words } from "./Reveal";
 
 export function cx(...parts: (string | false | null | undefined)[]) {
   return parts.filter(Boolean).join(" ");
@@ -10,16 +11,28 @@ export function Container({ className, children }: { className?: string; childre
   return <div className={cx("mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10", className)}>{children}</div>;
 }
 
-/** Title block at the top of an inner page. */
+/** Entrance delay for an `.intro` element, in ms (plays once when the page opens). */
+export const after = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+/**
+ * Title block at the top of an inner page: a large title whose words slide up as the page
+ * opens, over the hairline grid. A plain-text title is split into words; anything else is
+ * rendered as given.
+ */
 export function PageHeader({ eyebrow, title, lede }: { eyebrow: string; title: ReactNode; lede?: ReactNode }) {
   return (
-    <div className="pb-14 pt-16 sm:pb-16 sm:pt-20">
-      <Container>
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="mt-5 max-w-3xl text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-fg sm:text-[48px]">
-          {title}
+    <div className="relative overflow-hidden">
+      <div aria-hidden="true" className="grid-bg grid-top" />
+      <Container className="relative pb-14 pt-16 sm:pb-20 sm:pt-24">
+        <Eyebrow className="intro">{eyebrow}</Eyebrow>
+        <h1 className="load-words mt-5 max-w-4xl text-[clamp(2.5rem,7vw,4.75rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-fg">
+          {typeof title === "string" ? <Words text={title} /> : title}
         </h1>
-        {lede ? <p className="mt-5 max-w-2xl text-[16px] leading-7 text-muted sm:text-[17px] sm:leading-8">{lede}</p> : null}
+        {lede ? (
+          <p className="intro mt-6 max-w-2xl text-[16px] leading-7 text-muted sm:text-[18px] sm:leading-8" style={after(450)}>
+            {lede}
+          </p>
+        ) : null}
       </Container>
     </div>
   );
@@ -36,7 +49,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section id={id} className={cx("border-t border-line py-20 sm:py-28", className)}>
+    <section id={id} className={cx("border-t border-line py-20 sm:py-32", className)}>
       <Container>{children}</Container>
     </section>
   );
@@ -59,16 +72,25 @@ export function SectionHeading({
   lede?: ReactNode;
   aside?: ReactNode;
 }) {
+  // Reveals itself when scrolled to: the label fades in, the title's words slide up, then the rest.
   return (
-    <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-      <div className="max-w-2xl">
-        <Eyebrow>{label}</Eyebrow>
-        <h2 className="mt-4 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-fg sm:text-[36px]">
-          {title}
+    <div data-reveal="words" className="mb-12 flex flex-col gap-6 sm:mb-14 lg:flex-row lg:items-end lg:justify-between">
+      <div className="max-w-3xl">
+        <Eyebrow className="rv">{label}</Eyebrow>
+        <h2 className="mt-4 text-[clamp(1.875rem,4.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.03em] text-fg">
+          {typeof title === "string" ? <Words text={title} /> : title}
         </h2>
-        {lede ? <p className="mt-4 max-w-xl text-[16px] leading-7 text-muted">{lede}</p> : null}
+        {lede ? (
+          <p className="rv mt-5 max-w-xl text-[16px] leading-7 text-muted sm:text-[17px]" style={{ "--ri": 3 } as CSSProperties}>
+            {lede}
+          </p>
+        ) : null}
       </div>
-      {aside ? <div className="shrink-0">{aside}</div> : null}
+      {aside ? (
+        <div className="rv shrink-0" style={{ "--ri": 4 } as CSSProperties}>
+          {aside}
+        </div>
+      ) : null}
     </div>
   );
 }

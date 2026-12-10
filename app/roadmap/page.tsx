@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { RoadmapTimeline } from "@/components/RoadmapTimeline";
 import { site } from "@/lib/site";
+import { PageTransition } from "@/components/Reveal";
 import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/components/ui";
 import { roadmap } from "@/lib/content";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function RoadmapPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader
         eyebrow="Roadmap"
         title="Three releases over the next three quarters."
@@ -26,7 +27,7 @@ export default function RoadmapPage() {
 
       <Section>
         <SectionHeading label="Milestones" title="Dates at a glance." />
-        <div className="overflow-x-auto rounded-xl border border-line">
+        <div data-reveal="up" className="overflow-x-auto rounded-xl border border-line">
           <table className="w-full min-w-[560px] border-collapse text-left">
             <thead>
               <tr className="border-b border-line bg-surface text-[13px] text-muted">
@@ -48,17 +49,17 @@ export default function RoadmapPage() {
             </tbody>
           </table>
         </div>
-        <p className="mt-6 max-w-2xl text-[15px] leading-7 text-muted">
+        <p data-reveal="up" className="mt-6 max-w-2xl text-[15px] leading-7 text-muted">
           Quarters are targets. If a date moves, this page is updated.
         </p>
       </Section>
 
       <Section className="pb-24 sm:pb-32">
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[22px] font-semibold tracking-[-0.01em] text-fg">v1.0 is live today.</p>
+        <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">v1.0 is live today.</p>
           <ButtonLink href={site.trialUrl}>Try it free</ButtonLink>
         </div>
       </Section>
-    </>
+    </PageTransition>
   );
 }

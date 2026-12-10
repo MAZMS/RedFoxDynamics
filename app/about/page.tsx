@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { FounderCard } from "@/components/FounderCard";
+import { PageTransition } from "@/components/Reveal";
 import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/components/ui";
 import { legalName, site } from "@/lib/site";
 
@@ -28,7 +29,7 @@ export default function AboutPage() {
   ].filter((f) => f.v);
 
   return (
-    <>
+    <PageTransition>
       <PageHeader
         eyebrow="About"
         title="We build the software that runs outbound sales."
@@ -37,8 +38,9 @@ export default function AboutPage() {
 
       <Container className="pb-20 sm:pb-28">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-          <div className="max-w-xl space-y-5 text-[16px] leading-8 text-muted">
-            <h2 className="text-[22px] font-semibold tracking-[-0.01em] text-fg">Why I built it</h2>
+          {/* The founder's story, a paragraph at a time. */}
+          <div data-reveal="stagger" className="max-w-xl space-y-6 text-[17px] leading-8 text-muted sm:text-[18px] sm:leading-9">
+            <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[32px]">Why I built it</h2>
             <p>
               I&apos;ve been selling things since grade school. Candy and toys first. I still remember holding money
               nobody gave me. I earned it.
@@ -62,7 +64,8 @@ export default function AboutPage() {
             </p>
             <p>We sell it as a subscription. Customers connect their own inboxes and own their data.</p>
           </div>
-          <div className="space-y-4">
+          {/* Stays alongside the story on wide screens. */}
+          <div data-reveal="up" className="space-y-4 lg:sticky lg:top-24 lg:self-start">
             <FounderCard />
             <dl className="rounded-xl border border-line bg-surface">
               {facts.map((f, i) => (
@@ -81,7 +84,7 @@ export default function AboutPage() {
 
       <Section className="pb-24 sm:pb-32">
         <SectionHeading label="Principles" title="How we build it." />
-        <ul className="grid gap-10 md:grid-cols-3 md:gap-8">
+        <ul data-reveal="stagger" className="grid gap-10 md:grid-cols-3 md:gap-8">
           {principles.map((p) => (
             <li key={p.title} className="border-t border-line pt-6">
               <p className="text-[17px] font-medium text-fg">{p.title}</p>
@@ -89,13 +92,13 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-14 flex flex-col gap-3 sm:flex-row">
+        <div data-reveal="up" className="mt-14 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={site.trialUrl}>Try it free</ButtonLink>
           <ButtonLink href={`mailto:${site.email}`} variant="secondary">
             Email the founder
           </ButtonLink>
         </div>
       </Section>
-    </>
+    </PageTransition>
   );
 }

@@ -20,6 +20,7 @@ export function ArchitectureDiagram() {
   const { stages, dataPlane } = architecture;
   return (
     <figure
+      data-loop
       aria-label={`Redfox architecture: ${stages.map((s) => s.key).join(", then ")}, all backed by ${dataPlane}.`}
       className="rounded-xl border border-line bg-surface p-4 sm:p-6"
     >

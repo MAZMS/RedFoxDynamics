@@ -78,12 +78,32 @@ export const architecture = {
   ],
 } as const;
 
-/** Sending rules shown on the home page. Each one is enforced in the app; the full list is /sending-policy/. */
+/**
+ * Sending rules shown on the home page. Each one is enforced in the app; the full list is /sending-policy/.
+ * `figure` is the number already stated in `body`, shown large above the rule (it counts from
+ * `from` to `to`). Change it only together with the sentence it comes from.
+ */
 export const sendingRules = [
-  { title: "Human approval", body: "Nothing is queued until a person approves the first email. Every plan, no exceptions." },
-  { title: "Published contacts only", body: "Addresses come from the company's own website. None are guessed or bought." },
-  { title: "Ramped, capped sending", body: "A new inbox starts at 10 emails a day and steps up over three weeks. No inbox goes above 50." },
-  { title: "Opt-outs are final", body: "A stop reply or a bounce blocks the address across the workspace. An inbox pauses if bounces pass 3%." },
+  {
+    title: "Human approval",
+    body: "Nothing is queued until a person approves the first email. Every plan, no exceptions.",
+    figure: { from: 0, to: 100, before: "", after: "%", unit: "of first emails approved by a person" },
+  },
+  {
+    title: "Published contacts only",
+    body: "Addresses come from the company's own website. None are guessed or bought.",
+    figure: { from: 0, to: 0, before: "", after: "", unit: "addresses guessed or bought" },
+  },
+  {
+    title: "Ramped, capped sending",
+    body: "A new inbox starts at 10 emails a day and steps up over three weeks. No inbox goes above 50.",
+    figure: { from: 10, to: 50, before: "10 → ", after: "", unit: "emails a day, per inbox" },
+  },
+  {
+    title: "Opt-outs are final",
+    body: "A stop reply or a bounce blocks the address across the workspace. An inbox pauses if bounces pass 3%.",
+    figure: { from: 0, to: 3, before: "", after: "%", unit: "bounces pause an inbox" },
+  },
 ] as const;
 
 export const roadmap = [

@@ -1,3 +1,4 @@
+import { Picture, shotSources } from "./Picture";
 import { cx } from "./ui";
 
 /**
@@ -5,35 +6,47 @@ import { cx } from "./ui";
  *
  * Renders nothing until `src` is set (see `site.screenshots` in lib/site.ts). There is
  * deliberately no "coming soon" state: the site only shows the real product.
+ *
+ * `tilt` leans the frame back in 3D and straightens it as it scrolls into view (browsers with
+ * scroll timelines; elsewhere it is simply flat).
  */
 export function ScreenshotSlot({
   src,
   alt,
   path,
   className,
+  tilt = false,
 }: {
   src?: string;
   alt: string;
   path: string;
   className?: string;
+  tilt?: boolean;
 }) {
   if (!src) return null;
   return (
-    <figure className={cx("overflow-hidden rounded-xl border border-line bg-surface", className)}>
-      <div className="flex h-9 items-center gap-3 border-b border-line px-3">
-        <div className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-          <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
-          <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+    <div className={cx(tilt && "tilt-wrap", className)}>
+      <figure className={cx("overflow-hidden rounded-xl border border-line bg-surface", tilt && "tilt")}>
+        <div className="flex h-9 items-center gap-3 border-b border-line px-3">
+          <div className="flex gap-1.5" aria-hidden="true">
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+            <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
+          </div>
+          <div className="mx-auto flex h-6 min-w-0 max-w-sm flex-1 items-center justify-center rounded border border-line bg-bg px-3">
+            <span className="truncate font-mono text-[11px] text-muted">{path}</span>
+          </div>
+          <span className="w-[42px]" aria-hidden="true" />
         </div>
-        <div className="mx-auto flex h-6 min-w-0 max-w-sm flex-1 items-center justify-center rounded border border-line bg-bg px-3">
-          <span className="truncate font-mono text-[11px] text-muted">{path}</span>
-        </div>
-        <span className="w-[42px]" aria-hidden="true" />
-      </div>
-      {/* A static export has no image optimizer, so a plain <img> is used. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} className="block h-auto w-full" />
-    </figure>
+        <Picture
+          sources={shotSources(src)}
+          width={2880}
+          height={1800}
+          alt={alt}
+          sizes="(min-width: 1152px) 1072px, calc(100vw - 2rem)"
+          className="block h-auto w-full"
+        />
+      </figure>
+    </div>
   );
 }

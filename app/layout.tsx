@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { PointerGlow } from "@/components/PointerGlow";
+import { Motion } from "@/components/Motion";
 import { tiers } from "@/lib/content";
 import { legalName, site } from "@/lib/site";
 import "./globals.css";
@@ -86,7 +86,9 @@ const structuredData = { "@context": "https://schema.org", "@graph": [organizati
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    // data-scroll-behavior: lets Next jump to the top on navigation even though in-page links
+    // scroll smoothly (globals.css), so a new page never fades in mid-scroll.
+    <html lang="en" data-scroll-behavior="smooth" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -99,7 +101,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
-        <PointerGlow />
+        <Motion />
         <script
           type="application/ld+json"
           // Static, build-time JSON built from lib/site.ts.

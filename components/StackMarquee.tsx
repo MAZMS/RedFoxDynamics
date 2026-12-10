@@ -11,7 +11,7 @@ export function StackMarquee() {
     <div className="border-t border-line">
       <Container className="flex items-center gap-6 py-5">
         <p className="shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">Runs on</p>
-        <div className="marquee relative min-w-0 flex-1 overflow-hidden">
+        <div data-loop className="marquee relative min-w-0 flex-1 overflow-hidden">
           <ul className="marquee-track flex w-max" aria-label={items.join(", ")}>
             {loop.map((item, i) => (
               <li

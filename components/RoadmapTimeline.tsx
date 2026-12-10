@@ -22,9 +22,11 @@ function StatusDot({ status }: { status: string }) {
 export function RoadmapTimeline({ headingLevel = 3 }: { headingLevel?: 2 | 3 }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   return (
-    <ol className="grid gap-10 lg:grid-cols-3 lg:gap-8">
+    // Columns arrive one after another, each under a line that draws itself.
+    <ol data-reveal="stagger" className="grid gap-10 lg:grid-cols-3 lg:gap-8">
       {roadmap.map((r) => (
-        <li key={r.phase} className="border-t border-line pt-6">
+        <li key={r.phase} className="relative pt-6">
+          <span aria-hidden="true" className="rule-draw absolute inset-x-0 top-0 h-px bg-line-strong" />
           <div className="flex items-center justify-between font-mono text-[12px] text-muted">
             <span className="flex items-center gap-2">
               <StatusDot status={r.status} />

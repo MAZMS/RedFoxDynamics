@@ -5,7 +5,7 @@ import { ButtonLink, Check, Tag, cx } from "./ui";
 /** Full plan cards for /pricing. */
 export function PricingTiers() {
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
+    <div data-reveal="stagger" className="grid gap-4 lg:grid-cols-3">
       {tiers.map((t) => (
         <article
           key={t.name}
@@ -59,24 +59,26 @@ export function PricingTiers() {
 /** One-line-per-plan summary for the home page. */
 export function PricingSummary() {
   return (
-    <div className="grid gap-4 sm:grid-cols-3">
+    // Each card sits in a plain wrapper: the wrapper carries the reveal, the card keeps its hover.
+    <div data-reveal="stagger" className="grid gap-4 sm:grid-cols-3">
       {tiers.map((t) => (
-        <Link
-          key={t.name}
-          href="/pricing/"
-          data-glow
-          className={cx(
-            "glow-card group rounded-xl border bg-surface p-6 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong",
-            t.featured ? "border-accent/50" : "border-line",
-          )}
-        >
-          <p className="text-[15px] font-medium text-fg">{t.name}</p>
-          <p className="mt-3 flex items-baseline gap-1.5">
-            <span className="text-[30px] font-semibold tracking-[-0.02em] text-fg">{t.price}</span>
-            {t.cadence ? <span className="text-sm text-muted">{t.cadence}</span> : null}
-          </p>
-          <p className="mt-2 font-mono text-[12px] text-muted">{t.headline}</p>
-        </Link>
+        <div key={t.name}>
+          <Link
+            href="/pricing/"
+            data-glow
+            className={cx(
+              "glow-card group block h-full rounded-xl border bg-surface p-6 transition-[transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-line-strong sm:p-8",
+              t.featured ? "border-accent/50" : "border-line",
+            )}
+          >
+            <p className="text-[15px] font-medium text-fg">{t.name}</p>
+            <p className="mt-4 flex items-baseline gap-1.5">
+              <span className="text-[36px] font-semibold tracking-[-0.03em] text-fg sm:text-[44px]">{t.price}</span>
+              {t.cadence ? <span className="text-sm text-muted">{t.cadence}</span> : null}
+            </p>
+            <p className="mt-2 font-mono text-[12px] text-muted">{t.headline}</p>
+          </Link>
+        </div>
       ))}
     </div>
   );

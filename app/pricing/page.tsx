@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PricingTiers } from "@/components/PricingTiers";
+import { PageTransition } from "@/components/Reveal";
 import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/components/ui";
 import { pricingNotes } from "@/lib/content";
 import { site } from "@/lib/site";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function PricingPage() {
   return (
-    <>
+    <PageTransition>
       <PageHeader
         eyebrow="Pricing"
         title="Monthly plans, priced by volume."
@@ -23,7 +24,7 @@ export default function PricingPage() {
       />
       <Container className="pb-20 sm:pb-28">
         <PricingTiers />
-        <p className="mt-6 text-[13px] leading-6 text-muted">
+        <p data-reveal="up" className="mt-6 text-[13px] leading-6 text-muted">
           Try it free for {site.trialDays} days: sign in with Google, no card needed. Prices in USD,
           billed monthly through PayPal, plus applicable taxes. Items marked with a version ship in that release (see
           the{" "}
@@ -37,7 +38,7 @@ export default function PricingPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_2fr] lg:gap-16">
           <SectionHeading label="Questions" title="How usage works." />
-          <dl className="border-b border-line">
+          <dl data-reveal="stagger" className="border-b border-line">
             {pricingNotes.map((n) => (
               <div key={n.q} className="border-t border-line py-6">
                 <dt className="text-[16px] font-medium text-fg">{n.q}</dt>
@@ -49,9 +50,9 @@ export default function PricingPage() {
       </Section>
 
       <Section className="pb-24 sm:pb-32">
-        <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+        <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[22px] font-semibold tracking-[-0.01em] text-fg">Need a different plan?</p>
+            <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Need a different plan?</p>
             <p className="mt-1 text-[15px] text-muted">Email {site.email} with your volume.</p>
           </div>
           <ButtonLink href="/access/" variant="secondary">
@@ -59,6 +60,6 @@ export default function PricingPage() {
           </ButtonLink>
         </div>
       </Section>
-    </>
+    </PageTransition>
   );
 }

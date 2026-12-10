@@ -74,6 +74,13 @@ export function Footer() {
           <p>Runs on Google Cloud · Gemini on Vertex AI</p>
         </div>
       </div>
+
+      {/* The name, very large and outlined, cut off by the bottom of the page. */}
+      <div aria-hidden="true" className="overflow-hidden">
+        <p data-reveal="up" className="outline-type mega -mb-[0.16em] text-center">
+          REDFOX
+        </p>
+      </div>
     </footer>
   );
 }

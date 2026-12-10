@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EarlyAccessForm } from "@/components/EarlyAccessForm";
-import { ButtonLink, Container, Eyebrow } from "@/components/ui";
+import { PageTransition, Words } from "@/components/Reveal";
+import { after, ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,22 +19,25 @@ const steps = [
 
 export default function AccessPage() {
   return (
-    <Container className="py-16 sm:py-24">
+    <PageTransition>
+      <Container className="py-16 sm:py-24">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <div>
-          <Eyebrow>Contact sales</Eyebrow>
-          <h1 className="mt-5 text-[36px] font-semibold leading-[1.08] tracking-[-0.03em] text-fg sm:text-[44px]">
-            Talk to us.
+          <Eyebrow className="intro">Contact sales</Eyebrow>
+          <h1 className="load-words mt-5 text-[clamp(2.5rem,7vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-fg">
+            <Words text="Talk to us." />
           </h1>
-          <p className="mt-5 text-[16px] leading-7 text-muted">
+          <p className="intro mt-5 text-[16px] leading-7 text-muted" style={after(350)}>
             You don&apos;t need to ask to try Redfox. Sign in with Google and see researched companies and drafted emails in
             about a minute.
           </p>
-          <div className="mt-6">
+          <div className="intro mt-6" style={after(450)}>
             <ButtonLink href={site.trialUrl}>Try it free</ButtonLink>
           </div>
-          <p className="mt-10 text-[14px] text-fg">Write to us about:</p>
-          <ol className="mt-4 space-y-5">
+          <p className="intro mt-10 text-[14px] text-fg" style={after(550)}>
+            Write to us about:
+          </p>
+          <ol className="intro mt-4 space-y-5" style={after(600)}>
             {steps.map((step, i) => (
               <li key={step} className="flex gap-4 text-[16px] leading-7 text-muted">
                 <span className="font-mono text-[13px] leading-7 text-fg">{i + 1}</span>
@@ -42,8 +46,11 @@ export default function AccessPage() {
             ))}
           </ol>
         </div>
-        <EarlyAccessForm />
+        <div className="intro" style={after(300)}>
+          <EarlyAccessForm />
+        </div>
       </div>
-    </Container>
+      </Container>
+    </PageTransition>
   );
 }

@@ -49,9 +49,9 @@
     outline-offset: 2px;
   }
 
-  /* Sticky header is 64px; keep anchored section headings visible. */
+  /* Sticky header is 65px; keep anchored section headings visible. */
   [id] {
-    scroll-margin-top: 80px;
+    scroll-margin-top: 88px;
   }
 }
 
@@ -97,20 +97,33 @@
 }
 
 /* ------------------------------------------------------------------------------------------
-   Motion (home page). All of it is decoration: under prefers-reduced-motion, or in a browser
-   without scroll timelines, the page is complete and static. Accent stays on the mark and on
-   live/active signals only.
+   Motion. All of it is decoration: with prefers-reduced-motion, or if scripts never run, every
+   page is complete and static. Accent stays on the mark, live/active signals and CTAs.
+
+   Three mechanisms (see components/Motion.tsx):
+   1. Load entrances (.intro, .load-words): plain CSS, play once when a page opens.
+   2. Reveals ([data-reveal]): hidden only while <html data-motion> is set, which the Motion
+      component does after it has marked what is already on screen with data-in.
+   3. Scroll-linked extras (tilt, progress line, drifting words): CSS scroll timelines inside
+      @supports; elsewhere they simply show their finished state.
    ------------------------------------------------------------------------------------------ */
 
 :root {
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --radar-t: 6s; /* keep in step with PERIOD in components/Radar.tsx */
-  --pipe-t: 6s;
   --arch-t: 7.5s;
+  --header-h: 65px; /* 64px bar + 1px rule; the pinned story stage sticks just below it */
+}
+
+/* An integer that can be animated, for numbers that count up (.count). */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
 }
 
 @layer components {
-  /* Hairline grid behind the hero and the closing CTA. */
+  /* Hairline grid behind heroes, page headers and the closing CTA. */
   .grid-bg {
     position: absolute;
     inset: 0;
@@ -127,7 +140,10 @@
   .grid-center {
     mask-image: radial-gradient(ellipse 45% 65% at 50% 35%, #000 10%, transparent 70%);
   }
-  /* Brighter copy of the grid, shown only around the pointer (PointerGlow sets --mx/--my). */
+  .grid-top {
+    mask-image: linear-gradient(to bottom, #000, transparent 85%);
+  }
+  /* Brighter copy of the grid, shown only around the pointer (Motion sets --mx/--my). */
   .grid-lit {
     --grid-line: #3a3a3a;
     opacity: 0;
@@ -213,59 +229,19 @@
     opacity: 0;
   }
 
-  /* Pipeline line under the four steps (components/ModuleGrid.tsx) */
-  .pipe-track {
+  /* Architecture: the ring that lights each stage in turn. Only its opacity animates. */
+  .arch-stage {
+    position: relative;
+  }
+  .arch-stage::after {
+    content: "";
     position: absolute;
-    left: 0;
-    right: 0;
-    top: -6px;
-    height: 13px;
-    overflow: hidden;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid rgb(232 76 30 / 0.6);
+    box-shadow: 0 0 32px -6px rgb(232 76 30 / 0.55);
+    opacity: 0;
     pointer-events: none;
-  }
-  .pipe-track::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 6px;
-    height: 1px;
-    background: var(--color-line);
-  }
-  .pipe-beam {
-    position: absolute;
-    inset: 0;
-    transform: translateX(-100%);
-  }
-  .pipe-beam::before {
-    content: "";
-    position: absolute;
-    right: 0;
-    top: 6px;
-    height: 1px;
-    width: 12rem;
-    background: linear-gradient(90deg, transparent, var(--color-accent));
-  }
-  .pipe-beam::after {
-    content: "";
-    position: absolute;
-    right: -2px;
-    top: 4px;
-    width: 5px;
-    height: 5px;
-    border-radius: 9999px;
-    background: var(--color-accent);
-    box-shadow: 0 0 10px 2px rgb(232 76 30 / 0.55);
-  }
-  .pipe-node {
-    position: absolute;
-    left: 0;
-    top: -4px;
-    width: 7px;
-    height: 7px;
-    transform: rotate(45deg);
-    border: 1px solid var(--color-line-strong);
-    background: var(--color-bg);
   }
 
   /* Stack ticker (components/StackMarquee.tsx) */
@@ -284,30 +260,239 @@
   .draw {
     stroke-dasharray: 1;
   }
+
+  /* A heading word that can slide up from behind its own baseline (components/Reveal.tsx).
+     clip-path, not overflow, so the word keeps its normal baseline; the negative insets leave
+     room for descenders and italics. */
+  .w {
+    display: inline-block;
+    clip-path: inset(-0.12em -0.08em -0.24em -0.08em);
+  }
+  .w > span {
+    display: inline-block;
+  }
+
+  /* Very large outlined type: the footer wordmark and the words behind the closing CTA. */
+  .outline-type {
+    color: transparent;
+    -webkit-text-stroke: 1px #3a3a3a;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 0.86;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .mega {
+    font-size: clamp(84px, 21.5vw, 300px);
+  }
+  .drift {
+    font-size: clamp(64px, 15vw, 210px);
+  }
+
+  /* Thin line under the header that fills as the page scrolls. Hidden without scroll timelines. */
+  .scroll-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 1px;
+    background: var(--color-fg);
+    opacity: 0.55;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    pointer-events: none;
+  }
+
+  /* A screenshot that leans back and straightens as it scrolls in. */
+  .tilt-wrap {
+    perspective: 1400px;
+  }
+  .tilt {
+    transform-origin: 50% 0;
+  }
+
+  /* Lines that draw: horizontal rules above columns, the vertical rail of a timeline. */
+  .rule-draw {
+    transform-origin: 0 50%;
+  }
+  .vline {
+    transform-origin: 50% 0;
+  }
+
+  /* A number that counts up to --to when its section is revealed (see .count rules below). */
+  .count {
+    --n: var(--to, 0);
+    counter-reset: n var(--n);
+  }
+  .count::after {
+    content: counter(n);
+  }
+
+  /* ---- Pinned product story (components/ProductStory.tsx) ----
+     The stage sticks under the header while the four steps scroll past. Motion.tsx writes
+     data-step on the section; the rules below show the matching picture. */
+  .story-stage {
+    position: sticky;
+    top: var(--header-h);
+    z-index: 10;
+    margin-inline: -1rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .story-frame {
+    position: relative;
+    aspect-ratio: 5 / 4;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+  }
+  .story-shot {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(5%) scale(1.02);
+  }
+  .story-shot > picture {
+    display: contents;
+  }
+  .story-shot > picture > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+  }
+  .story-pip {
+    position: absolute;
+    right: 4%;
+    width: 60%;
+    overflow: hidden;
+    border: 1px solid var(--color-line-strong);
+    border-radius: 0.5rem;
+    background: var(--color-bg);
+    box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.85);
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .story-pip img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .story-tick {
+    height: 2px;
+    flex: 1;
+    background: var(--color-line-strong);
+  }
+  .story-step {
+    min-height: 62svh;
+  }
+  @media (min-width: 640px) {
+    .story-stage {
+      margin-inline: -1.5rem;
+      padding-inline: 1.5rem;
+    }
+    .story-frame {
+      aspect-ratio: 16 / 10;
+    }
+  }
+  @media (min-width: 1024px) {
+    .story-stage {
+      top: calc(var(--header-h) + 2.5rem);
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      align-self: start;
+    }
+    .story-step {
+      min-height: 74svh;
+    }
+  }
+  /* Short landscape phones: no room to pin anything. */
+  @media (max-height: 520px) and (max-width: 1023px) {
+    .story-stage {
+      position: static;
+    }
+    .story-step {
+      min-height: 0;
+    }
+  }
+
+  /* Which picture shows for which step. Earlier pictures leave upwards. */
+  [data-step="1"] [data-shot="1"],
+  [data-step="2"] [data-shot="2"],
+  [data-step="3"] [data-shot="3"],
+  [data-step="4"] [data-shot="4"] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-step="2"] [data-shot="1"],
+  [data-step="3"] :is([data-shot="1"], [data-shot="2"]),
+  [data-step="4"] :is([data-shot="1"], [data-shot="2"], [data-shot="3"]) {
+    transform: translateY(-4%) scale(0.98);
+  }
+  [data-step="2"] [data-shot="2"] .story-pip,
+  [data-step="3"] [data-shot="3"] .story-pip,
+  [data-step="4"] [data-shot="4"] .story-label {
+    opacity: 1;
+    transform: none;
+  }
+  [data-step="1"] [data-tick="1"],
+  [data-step="2"] [data-tick="2"],
+  [data-step="3"] [data-tick="3"],
+  [data-step="4"] [data-tick="4"] {
+    background: var(--color-accent);
+  }
+  /* Once the script is watching, the step being read is bright and the others step back. */
+  [data-story-live] .story-step {
+    opacity: 0.32;
+  }
+  [data-story-live][data-step="1"] [data-story-step="1"],
+  [data-story-live][data-step="2"] [data-story-step="2"],
+  [data-story-live][data-step="3"] [data-story-step="3"],
+  [data-story-live][data-step="4"] [data-story-step="4"] {
+    opacity: 1;
+  }
+  .story-label {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Loops stop while their section is off screen (Motion.tsx sets data-paused). */
+[data-loop][data-paused],
+[data-loop][data-paused] *,
+[data-loop][data-paused] *::before,
+[data-loop][data-paused] *::after {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero entrance, once on load */
+  /* ---- 1. Load entrances, once when the page opens. CSS only, so first paint never waits. ---- */
   .intro {
     animation: rise 0.9s var(--ease-out) both;
     animation-delay: var(--d, 0ms);
   }
-  .word {
-    display: inline-block;
-    animation: word-in 1s var(--ease-out) both;
-    animation-delay: calc(120ms + var(--w, 0) * 55ms);
+  .load-words .w > span {
+    animation: word-up 0.95s var(--ease-out) both;
+    animation-delay: calc(60ms + var(--wi, 0) * 50ms);
   }
   .radar-in {
     animation: radar-in 1.6s var(--ease-out) 0.35s both;
   }
-  .grid-fade {
+  .grid-fade,
+  .grid-top {
     animation: fade-in 1.8s ease both;
   }
   .btn-sheen::after {
     animation: sheen 1.1s var(--ease-out) 1.5s backwards;
   }
 
-  /* Radar loop. Blips use negative delays (--d) so each flashes as the sweep crosses it. */
+  /* ---- Loops ---- */
+  /* Radar. Blips use negative delays (--d) so each flashes as the sweep crosses it. */
   .radar-sweep {
     animation: spin var(--radar-t) linear infinite;
   }
@@ -323,61 +508,139 @@
   .radar-echo {
     animation: radar-echo var(--radar-t) linear var(--d, 0s) infinite;
   }
-
-  /* Pipeline: the beam crosses 70% of the cycle; step i sits at i/4 of the line. */
-  .pipe-beam {
-    animation: pipe-run var(--pipe-t) linear infinite;
-  }
-  .pipe-step {
-    --pd: calc(var(--pipe-t) * (0.175 * var(--i, 0) - 1));
-  }
-  .pipe-node {
-    animation: pipe-node var(--pipe-t) linear var(--pd, 0s) infinite;
-  }
-  .pipe-num {
-    animation: pipe-num var(--pipe-t) linear var(--pd, 0s) infinite;
-  }
-
   /* Architecture: dashes flow along the arrows, stages light up in order. */
   .arch-flow {
     animation: dash-flow 0.9s linear infinite;
   }
-  .arch-stage {
-    animation: arch-pulse var(--arch-t) ease-out calc(var(--arch-t) * (0.2 * var(--i, 0) - 1)) infinite;
+  .arch-stage::after {
+    animation: arch-ring var(--arch-t) ease-out calc(var(--arch-t) * (0.2 * var(--i, 0) - 1)) infinite;
   }
-
   .marquee-track {
     animation: marquee 40s linear infinite;
   }
   .marquee:hover .marquee-track {
     animation-play-state: paused;
   }
-
   .echo-ring {
     animation: echo-ring 3.6s var(--ease-out) infinite;
   }
+
+  /* ---- 2. Reveals. Nothing here applies until Motion.tsx sets <html data-motion>. ----
+     up      the element itself fades and rises
+     fade    the element itself fades
+     stagger its direct children fade and rise one after another
+     any     .rv descendants fade and rise (stagger with --ri); .w words slide up from their
+             baseline (--wi); .rule-draw lines grow from the left; .count numbers count up
+     Put data-reveal on plain layout wrappers, not on elements with their own transitions. */
+  html[data-motion] [data-reveal="up"],
+  html[data-motion] [data-reveal="fade"],
+  html[data-motion] [data-reveal="stagger"] > *,
+  html[data-motion] [data-reveal] .rv {
+    transition:
+      opacity 0.8s var(--ease-out),
+      transform 0.9s var(--ease-out);
+    transition-delay: calc(var(--ri, 0) * 80ms);
+  }
+  html[data-motion] [data-reveal="up"]:not([data-in]),
+  html[data-motion] [data-reveal="stagger"]:not([data-in]) > *,
+  html[data-motion] [data-reveal]:not([data-in]) .rv {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  html[data-motion] [data-reveal="fade"]:not([data-in]) {
+    opacity: 0;
+  }
+  html[data-motion] [data-reveal] .w > span {
+    transition: transform 0.95s var(--ease-out);
+    transition-delay: calc(var(--wi, 0) * 45ms);
+  }
+  html[data-motion] [data-reveal]:not([data-in]) .w > span {
+    transform: translateY(118%);
+  }
+  html[data-motion] [data-reveal] .rule-draw {
+    transition: transform 1.2s var(--ease-out);
+    transition-delay: calc(var(--ri, 0) * 80ms);
+  }
+  html[data-motion] [data-reveal]:not([data-in]) .rule-draw {
+    transform: scaleX(0);
+  }
+  html[data-motion] [data-reveal] .count {
+    transition: --n 1.5s var(--ease-out) 0.25s;
+  }
+  html[data-motion] [data-reveal]:not([data-in]) .count {
+    --n: var(--from, 0);
+  }
+  [data-reveal="stagger"] > :nth-child(2) {
+    --ri: 1;
+  }
+  [data-reveal="stagger"] > :nth-child(3) {
+    --ri: 2;
+  }
+  [data-reveal="stagger"] > :nth-child(4) {
+    --ri: 3;
+  }
+  [data-reveal="stagger"] > :nth-child(5) {
+    --ri: 4;
+  }
+  [data-reveal="stagger"] > :nth-child(6) {
+    --ri: 5;
+  }
+  [data-reveal="stagger"] > :nth-child(n + 7) {
+    --ri: 6;
+  }
+
+  /* ---- Product story: pictures and labels change with a glide instead of a cut. ---- */
+  .story-shot {
+    transition:
+      opacity 0.55s var(--ease-out),
+      transform 0.9s var(--ease-out);
+  }
+  .story-pip {
+    transition:
+      opacity 0.6s var(--ease-out) 0.3s,
+      transform 0.8s var(--ease-out) 0.3s;
+  }
+  .story-label {
+    transition:
+      opacity 0.5s var(--ease-out),
+      transform 0.7s var(--ease-out);
+    transition-delay: calc(120ms + var(--ri, 0) * 60ms);
+  }
+  .story-tick,
+  .story-step {
+    transition:
+      opacity 0.5s ease,
+      background-color 0.4s ease;
+  }
 }
 
-/* Scroll reveals. Browsers without scroll timelines simply show everything. */
+/* ---- 3. Scroll-linked extras. Without scroll timelines these show their finished state. ---- */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .reveal,
-    .reveal-stagger > * {
-      animation: reveal auto linear both;
+    .scroll-progress {
+      animation: progress linear both;
+      animation-timeline: scroll(root block);
+    }
+    .tilt {
+      animation: tilt-in linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 26%;
+      animation-range: entry 0% cover 42%;
     }
-    .reveal-stagger > :nth-child(2) {
-      animation-range: entry 4% cover 30%;
+    .drift-l {
+      animation: drift-l linear both;
+      animation-timeline: view();
     }
-    .reveal-stagger > :nth-child(3) {
-      animation-range: entry 8% cover 34%;
+    .drift-r {
+      animation: drift-r linear both;
+      animation-timeline: view();
     }
-    .reveal-stagger > :nth-child(4) {
-      animation-range: entry 12% cover 38%;
+    .vline {
+      animation: grow-y linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 62%;
     }
     .draw {
-      animation: draw auto linear both;
+      animation: draw linear both;
       animation-timeline: view();
       animation-range: entry 15% cover 50%;
     }
@@ -390,11 +653,9 @@
     transform: translateY(16px);
   }
 }
-@keyframes word-in {
+@keyframes word-up {
   from {
-    opacity: 0;
-    transform: translateY(0.35em);
-    filter: blur(12px);
+    transform: translateY(118%);
   }
 }
 @keyframes fade-in {
@@ -479,59 +740,18 @@
     transform: scale(5);
   }
 }
-@keyframes pipe-run {
-  0% {
-    transform: translateX(-100%);
-    opacity: 1;
-  }
-  70% {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  85%,
-  100% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-}
-@keyframes pipe-node {
-  0% {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    box-shadow: 0 0 14px 2px rgb(232 76 30 / 0.6);
-  }
-  35%,
-  100% {
-    background: var(--color-bg);
-    border-color: var(--color-line-strong);
-    box-shadow: 0 0 0 0 rgb(232 76 30 / 0);
-  }
-}
-@keyframes pipe-num {
-  0% {
-    color: var(--color-accent);
-  }
-  35%,
-  100% {
-    color: var(--color-muted);
-  }
-}
 @keyframes dash-flow {
   to {
     stroke-dashoffset: -4.5;
   }
 }
-@keyframes arch-pulse {
+@keyframes arch-ring {
   0% {
-    box-shadow:
-      0 0 0 1px rgb(232 76 30 / 0.6),
-      0 0 32px -6px rgb(232 76 30 / 0.55);
+    opacity: 1;
   }
   22%,
   100% {
-    box-shadow:
-      0 0 0 1px rgb(232 76 30 / 0),
-      0 0 32px -6px rgb(232 76 30 / 0);
+    opacity: 0;
   }
 }
 @keyframes marquee {
@@ -549,17 +769,92 @@
     opacity: 0;
   }
 }
-@keyframes reveal {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-}
 @keyframes draw {
   from {
     stroke-dashoffset: 1;
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+@keyframes progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes tilt-in {
+  from {
+    opacity: 0.45;
+    transform: rotateX(24deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drift-l {
+  from {
+    transform: translateX(4%);
+  }
+  to {
+    transform: translateX(-16%);
+  }
+}
+@keyframes drift-r {
+  from {
+    transform: translateX(-16%);
+  }
+  to {
+    transform: translateX(4%);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---- Page-to-page transitions (components/Reveal.tsx, PageTransition). A short cross-fade of
+   the page content; the header stays where it is. Browsers without view transitions swap pages
+   instantly. ---- */
+::view-transition-old(.page-out) {
+  animation: 130ms ease-in both vt-out;
+}
+::view-transition-new(.page-in) {
+  animation: 200ms ease-out 80ms both vt-in;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+/* Clicks during a transition go to the page, not the overlay. */
+::view-transition {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
   }
 }
