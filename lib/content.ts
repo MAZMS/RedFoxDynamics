@@ -34,7 +34,9 @@ export const modules = [
     step: "03",
     name: "Send",
     title: "Multi-inbox email",
-    short: "Sends approved first emails from your own inboxes, or from ready-to-send Google Workspace inboxes you add in a few clicks, with the domain and DNS setup done for you. Daily caps ramp up, and an inbox pauses if bounces rise.",
+    short: site.managedSending.live
+      ? "Sends approved first emails from your own inboxes, or from ready-to-send Google Workspace inboxes you add in a few clicks, with the domain and DNS setup done for you. Daily caps ramp up, and an inbox pauses if bounces rise."
+      : "Sends approved first emails from your own inboxes, with daily caps that ramp up, and pauses an inbox if bounces rise.",
     points: [
       "You approve every first email before it is queued.",
       "Emails go out inside your send window, at uneven gaps, and never twice to the same account.",
@@ -241,14 +243,23 @@ export const pricingNotes = [
     q: "What counts as a researched account?",
     a: "A company that has been found, checked and scored. Researching the same company again within 30 days doesn't count twice.",
   },
-  {
-    q: "Whose inboxes send the email?",
-    a: `Your choice. Connect mailboxes on your own domains at no extra cost, or add Managed Sending Infrastructure and Redfox buys a sending domain with ${site.managedSending.inboxesPerPack} Google Workspace inboxes for you, sets them up and connects them. There is no per-email charge either way.`,
-  },
-  {
-    q: "Can I get a refund on a sending pack?",
-    a: "No. Redfox buys the domain and inboxes as soon as your payment goes through, so pack payments are final, including part months. Cancelling stops the next payment; the inboxes keep working to the end of the month you paid for, then they are closed.",
-  },
+  ...(site.managedSending.live
+    ? [
+      {
+        q: "Whose inboxes send the email?",
+        a: `Your choice. Connect mailboxes on your own domains at no extra cost, or add Managed Sending Infrastructure and Redfox buys a sending domain with ${site.managedSending.inboxesPerPack} Google Workspace inboxes for you, sets them up and connects them. There is no per-email charge either way.`,
+      },
+      {
+        q: "Can I get a refund on a sending pack?",
+        a: "No. Redfox buys the domain and inboxes as soon as your payment goes through, so pack payments are final, including part months. Cancelling stops the next payment; the inboxes keep working to the end of the month you paid for, then they are closed.",
+      },
+      ]
+    : [
+        {
+          q: "Whose inboxes send the email?",
+          a: "Yours. You connect mailboxes on your own domains. There is no per-email charge.",
+        },
+      ]),
   {
     q: "What happens at the monthly limit?",
     a: "Research pauses until next month or until you change plan. Emails already scheduled still go out.",

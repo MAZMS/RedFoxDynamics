@@ -63,8 +63,9 @@ export default function AboutPage() {
               guess. It listens, calculates, and dives. The logo is a mark I kept seeing in a dream when I was a kid.
             </p>
             <p>
-              We sell it as a subscription. Customers connect their own inboxes, or add managed sending domains and
-              inboxes that we set up for them, and they own their data.
+              {site.managedSending.live
+                ? "We sell it as a subscription. Customers connect their own inboxes, or add managed sending domains and inboxes that we set up for them, and they own their data."
+                : "We sell it as a subscription. Customers connect their own inboxes and own their data."}
             </p>
           </div>
           {/* Stays alongside the story on wide screens. */}

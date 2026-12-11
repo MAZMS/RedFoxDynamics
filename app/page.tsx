@@ -71,16 +71,16 @@ export default function Home() {
                 </span>
                 <span className="text-fg">Private alpha</span>
                 <span aria-hidden="true">·</span>
-                Something big is coming
+                Built on Gemini and Google Cloud
               </p>
 
               <h1 className="load-words mt-8 max-w-[11.5em] text-[clamp(2.75rem,9.4vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg">
                 <Words text={site.tagline} />
               </h1>
               <p className="intro mt-7 max-w-xl text-[17px] leading-8 text-muted sm:text-[19px]" style={after(320)}>
-                Redfox builds a list of companies in your market, reads each company&apos;s website, emails them at a
-                safe pace from your own inboxes or ready-to-send ones it sets up for you, and tells you which replies
-                need a person.
+                {site.managedSending.live
+                  ? "Redfox builds a list of companies in your market, reads each company's website, emails them at a safe pace from your own inboxes or ready-to-send ones it sets up for you, and tells you which replies need a person."
+                  : "Redfox builds a list of companies in your market, reads each company's website, emails them from your own inboxes at a safe pace, and tells you which replies need a person."}
               </p>
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(420)}>
@@ -118,7 +118,7 @@ export default function Home() {
         <SectionHeading
           label="Waitlist"
           title="Something big is coming."
-          lede="Redfox is in private alpha while we build the next version. Leave your email and you'll hear first when it opens. One email when it does, nothing else."
+          lede="Redfox works today: it finds companies, researches them with Gemini, and emails them from your inboxes with a person approving every first email. We're running it in private alpha while we build the next version. Leave your email and you'll hear first when it opens. One email when it does, nothing else."
         />
         <div data-reveal="up">
           <WaitlistForm source="home" />
@@ -252,8 +252,8 @@ export default function Home() {
             <div data-reveal="up" className="-mt-4 max-w-xl space-y-4 text-[16px] leading-7 text-muted">
               <p>
                 {site.name} is a software company founded in {site.founded}. We build Redfox and sell it as a monthly
-                subscription. Customers run it themselves, on their own inboxes or on sending inboxes we set up
-                for them.
+                subscription. Customers run it themselves, on their own inboxes
+                {site.managedSending.live ? " or on sending inboxes we set up for them" : ""}.
               </p>
               <div className="pt-2">
                 <MoreLink href="/about/">About the company</MoreLink>
@@ -300,6 +300,12 @@ export default function Home() {
             </h2>
             <p className="rv mx-auto mt-5 max-w-lg text-[16px] leading-7 text-muted sm:text-[18px] sm:leading-8" style={ri(3)}>
               Redfox is in private alpha. Join the waitlist and you&apos;ll hear first when the next version opens.
+            </p>
+            <p className="rv mx-auto mt-3 max-w-lg text-[14px] leading-6 text-muted" style={ri(4)}>
+              Investors, accelerators and cloud programs:{" "}
+              <a href={`mailto:${site.email}?subject=Redfox%20Dynamics`} className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
+                {site.email}
+              </a>
             </p>
             <div className="rv mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row" style={ri(5)}>
               <ButtonLink href={site.waitlistUrl} className="btn-sheen">

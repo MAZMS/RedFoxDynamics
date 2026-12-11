@@ -54,10 +54,10 @@ const enforced = [
     title: "Sam, the live demo, only answers.",
     body: "Sam, the AI agent at sam@redfoxdynamics.tech, writes only to people who emailed it first, and only to that address; mail whose sender fails SPF, DKIM or DMARC checks is skipped. It says it is an AI agent, never contacts the companies it finds for you, ends every email with a stop line, sends at most 12 emails a day to one person and 80 in total, and stops for good when you reply “stop”.",
   },
-  {
+  ...(site.managedSending.live ? [{
     title: "Managed inboxes warm up first.",
     body: "Inboxes from a managed sending pack send no cold email for their first 14 days, then follow the same ramp and caps as every other inbox. Packs use only trusted domain endings (.com today), and each domain's SPF, DKIM and DMARC records are set up before its inboxes are created.",
-  },
+  }] : []),
   {
     title: "Domain checks before sending.",
     body: "Each connected inbox shows whether its domain publishes SPF and DMARC records and, for Google Workspace, a DKIM key, so problems are visible before the first send.",
@@ -86,8 +86,14 @@ export default function SendingPolicyPage() {
 
       <h2>2. Where the mail comes from</h2>
       <p>
-        Customers send from mailboxes they connect on their own domains, or from a managed sending pack: a separate
-        domain with Google Workspace inboxes that {site.productName} buys and sets up for that one customer.{" "}
+        Customers send from mailboxes they connect on their own domains
+        {site.managedSending.live ? (
+          <>
+            , or from a managed sending pack: a separate domain with Google Workspace inboxes that {site.productName} buys and sets up for that one
+            customer
+          </>
+        ) : null}
+        .{" "}
         {site.productName} does not send customer outreach from {site.domain} and does not run shared sending servers.
         No inbox or sending domain is shared between customers, so one customer&apos;s mistakes never land on another
         customer&apos;s reputation. The one address that sends from {site.domain} is Sam, the live demo, and

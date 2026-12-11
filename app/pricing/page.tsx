@@ -10,7 +10,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Redfox pricing: Starter, Growth and Enterprise monthly software plans, priced by researched accounts, connected inboxes and seats, plus optional managed sending domains and Google Workspace inboxes.",
+    "Redfox pricing: Starter, Growth and Enterprise monthly software plans, priced by researched accounts, connected inboxes and seats.",
   alternates: { canonical: "/pricing/" },
   openGraph: { url: "/pricing/" },
 };
@@ -21,7 +21,11 @@ export default function PricingPage() {
       <PageHeader
         eyebrow="Pricing"
         title="Monthly plans, priced by volume."
-        lede="You pay for researched accounts, connected inboxes and seats. There is no per-email charge. Send from your own inboxes, or add ready-to-send ones below."
+        lede={
+          site.managedSending.live
+            ? "You pay for researched accounts, connected inboxes and seats. There is no per-email charge. Send from your own inboxes, or add ready-to-send ones below."
+            : "You pay for researched accounts, connected inboxes and seats. Email goes out from your own inboxes, so there is no per-email charge."
+        }
       />
       <Container className="pb-20 sm:pb-28">
         <PricingTiers />
@@ -35,9 +39,11 @@ export default function PricingPage() {
           ).
         </p>
 
-        <div data-reveal="up" className="mt-12 sm:mt-16">
-          <ManagedSending />
-        </div>
+        {site.managedSending.live ? (
+          <div data-reveal="up" className="mt-12 sm:mt-16">
+            <ManagedSending />
+          </div>
+        ) : null}
       </Container>
 
       <Section>

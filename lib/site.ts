@@ -31,7 +31,7 @@ export const site = {
 
   tagline: "Find, research and email your next B2B customers.",
   description:
-    "Redfox is B2B outbound software. It builds a list of companies in your market, reads each company's website with Gemini, emails them at a safe pace from your own inboxes or from ready-to-send inboxes Redfox sets up, and flags the replies that need a person.",
+    "Redfox is B2B outbound software. It builds a list of companies in your market, reads each company's website with Gemini, emails them from your own inboxes at a safe pace, and flags the replies that need a person.",
 
   // TODO: registered business name, if different from "Redfox Dynamics". Shown on /about and legal pages.
   legalName: "",
@@ -46,7 +46,8 @@ export const site = {
   // Managed Sending Infrastructure, the optional add-on on /pricing: one pack is a new sending domain plus
   // Google Workspace inboxes that Redfox buys, sets up and connects. To change the price, change it here AND
   // PACK.price in redfox-app lib/plan.ts, and create the matching PayPal plan (redfox-app scripts/paypal-setup.mjs).
-  managedSending: { price: 29, inboxesPerPack: 3, warmupDays: 14, endings: ".com" },
+  // live: false keeps every mention of it off the site until a real pack purchase has worked end to end.
+  managedSending: { price: 29, inboxesPerPack: 3, warmupDays: 14, endings: ".com", live: false },
 
   // Self-serve trial (closed during the private alpha): the trial buttons point at the waitlist.
   trialDays: 14,
