@@ -21,7 +21,7 @@ export default function TermsPage() {
   );
 
   return (
-    <LegalPage eyebrow="Legal" title="Terms of Service" updated="10 December 2026">
+    <LegalPage eyebrow="Legal" title="Terms of Service" updated="11 December 2026">
       {h("Agreement")}
       <p>
         These terms are an agreement between you and {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;,
@@ -54,7 +54,10 @@ export default function TermsPage() {
         </li>
         <li>honour every opt-out and suppression promptly;</li>
         <li>only contact businesses and people in their professional capacity;</li>
-        <li>keep connected mailboxes on domains you own or are authorised to use.</li>
+        <li>
+          keep connected mailboxes on domains you own or are authorised to use (a domain we register for you as part of
+          a managed sending pack counts as authorised while the pack is active).
+        </li>
       </ul>
       <p>You agree that you will not:</p>
       <ul>
@@ -104,6 +107,24 @@ export default function TermsPage() {
         enrichment pauses until the next cycle or until you change plan. You can cancel at any time from the Billing page in
         the app or in your PayPal account; cancellation takes effect at the end of the current billing period, and fees already paid are not refunded except where the law
         requires it. We will give at least 30 days&apos; notice before changing the price of an active subscription.
+      </p>
+
+      {h("Managed sending infrastructure")}
+      <p>
+        Besides connecting your own mailboxes, you can add managed sending packs. For each pack we register a sending
+        domain and create Google Workspace inboxes on it for you, through our domain and inbox providers, and connect
+        them to your workspace. We hold the domain registration; you may use the domain and its inboxes for as long as
+        the pack is active. Packs are billed monthly through PayPal, separately from your plan, at the price shown on
+        our <Link href="/pricing/">pricing page</Link> when you buy.
+      </p>
+      <p>
+        We buy the domain only after your first payment for the pack goes through. Once bought, a domain purchase is
+        final and is not refunded. If you cancel a pack, or its payment fails and is not made good within a few days,
+        its inboxes keep working to the end of the period paid for; then we close them, stop paying for them, and do
+        not renew the domain. If you would like the domain transferred to you, ask us before it lapses; any transfer
+        fee is yours. Pack inboxes count toward your plan&apos;s inbox limit and follow our{" "}
+        <Link href="/sending-policy/">Sending policy</Link>, these terms and Google Workspace&apos;s own rules. We may
+        pause or close a pack that puts recipients, deliverability or our providers&apos; accounts at risk.
       </p>
 
       {h("Intellectual property")}

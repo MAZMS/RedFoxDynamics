@@ -62,7 +62,10 @@ export default function AboutPage() {
               writes to them, and flags the replies that need a person. I named it after the red fox. It doesn&apos;t
               guess. It listens, calculates, and dives. The logo is a mark I kept seeing in a dream when I was a kid.
             </p>
-            <p>We sell it as a subscription. Customers connect their own inboxes and own their data.</p>
+            <p>
+              We sell it as a subscription. Customers connect their own inboxes, or add managed sending domains and
+              inboxes that we set up for them, and they own their data.
+            </p>
           </div>
           {/* Stays alongside the story on wide screens. */}
           <div data-reveal="up" className="space-y-4 lg:sticky lg:top-24 lg:self-start">

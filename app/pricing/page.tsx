@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ManagedSending } from "@/components/ManagedSending";
 import { PricingTiers } from "@/components/PricingTiers";
 import { PageTransition } from "@/components/Reveal";
 import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/components/ui";
@@ -9,7 +10,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Redfox pricing: Starter, Growth and Enterprise monthly software plans, priced by researched accounts, connected inboxes and seats.",
+    "Redfox pricing: Starter, Growth and Enterprise monthly software plans, priced by researched accounts, connected inboxes and seats, plus optional managed sending domains and Google Workspace inboxes.",
   alternates: { canonical: "/pricing/" },
   openGraph: { url: "/pricing/" },
 };
@@ -20,7 +21,7 @@ export default function PricingPage() {
       <PageHeader
         eyebrow="Pricing"
         title="Monthly plans, priced by volume."
-        lede="You pay for researched accounts, connected inboxes and seats. Email goes out from your own inboxes, so there is no per-email charge."
+        lede="You pay for researched accounts, connected inboxes and seats. There is no per-email charge. Send from your own inboxes, or add ready-to-send ones below."
       />
       <Container className="pb-20 sm:pb-28">
         <PricingTiers />
@@ -33,6 +34,10 @@ export default function PricingPage() {
           </Link>
           ).
         </p>
+
+        <div data-reveal="up" className="mt-12 sm:mt-16">
+          <ManagedSending />
+        </div>
       </Container>
 
       <Section>

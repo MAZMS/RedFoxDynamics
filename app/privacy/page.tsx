@@ -176,6 +176,11 @@ export default function PrivacyPage() {
           <strong>PayPal</strong>: subscription billing and payments.
         </li>
         <li>
+          <strong>Our domain and inbox provider</strong> (a Google Workspace reseller that also registers domains), for
+          customers who add a managed sending pack: the domain name, the inbox addresses and their sender names. The
+          inboxes are Google Workspace mailboxes, so Google processes the mail in them.
+        </li>
+        <li>
           <strong>Titan</strong>: the mailbox the live demo&apos;s agent, Sam, sends from and reads
           (sam@redfoxdynamics.tech).
         </li>
@@ -190,7 +195,10 @@ export default function PrivacyPage() {
           Live demo conversations with Sam, and the research for them: deleted from the Service 30 days after the last
           message. Opt-out records are kept so we never write again.
         </li>
-        <li>Mailbox passwords and Google access tokens: deleted as soon as the inbox is disconnected or the account closes.</li>
+        <li>
+          Mailbox passwords and Google access tokens: deleted as soon as the inbox is disconnected, its managed sending
+          pack ends, or the account closes.
+        </li>
         <li>Billing records: kept as long as tax and accounting law requires.</li>
       </ul>
 

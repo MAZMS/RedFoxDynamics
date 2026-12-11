@@ -34,7 +34,7 @@ export const modules = [
     step: "03",
     name: "Send",
     title: "Multi-inbox email",
-    short: "Sends approved first emails from your own inboxes, with daily caps that ramp up, and pauses an inbox if bounces rise.",
+    short: "Sends approved first emails from your own inboxes, or from ready-to-send Google Workspace inboxes you add in a few clicks, with the domain and DNS setup done for you. Daily caps ramp up, and an inbox pauses if bounces rise.",
     points: [
       "You approve every first email before it is queued.",
       "Emails go out inside your send window, at uneven gaps, and never twice to the same account.",
@@ -207,6 +207,27 @@ export const tiers: Tier[] = [
   },
 ];
 
+/** The optional add-on under the plans on /pricing. Price and pack size live in lib/site.ts. */
+export const managedSending = {
+  name: "Managed Sending Infrastructure",
+  price: `$${site.managedSending.price}`,
+  cadence: "/ month per pack",
+  summary:
+    "Ready-to-send inboxes without buying domains or touching DNS. Pick a domain, name the senders, pay, and Redfox does the rest.",
+  includes: [
+    `1 new ${site.managedSending.endings} sending domain, kept apart from your main one`,
+    `${site.managedSending.inboxesPerPack} Google Workspace inboxes on it`,
+    "SPF, DKIM and DMARC set up automatically",
+    "Connected to Redfox's sending queue with the same warm-up, daily caps and bounce pause",
+  ],
+  notes: [
+    "Bringing your own inboxes stays included on every plan, at $0 extra.",
+    `New inboxes warm up for ${site.managedSending.warmupDays} days, then start at 10 emails a day and step up weekly.`,
+    "Pack inboxes count toward your plan's inbox limit: 3 on Starter, 15 on Growth.",
+    "Redfox buys the domain only after your payment goes through. Domain purchases are final and non-refundable once bought.",
+  ],
+} as const;
+
 export const pricingNotes = [
   {
     q: "Can I try it for free?",
@@ -222,7 +243,11 @@ export const pricingNotes = [
   },
   {
     q: "Whose inboxes send the email?",
-    a: "Yours. You connect mailboxes on your own domains. There is no per-email charge.",
+    a: `Your choice. Connect mailboxes on your own domains at no extra cost, or add Managed Sending Infrastructure and Redfox buys a sending domain with ${site.managedSending.inboxesPerPack} Google Workspace inboxes for you, sets them up and connects them. There is no per-email charge either way.`,
+  },
+  {
+    q: "Can I get a refund on a sending domain?",
+    a: "No. Redfox buys a domain only after your payment for the pack goes through, and once it is bought the purchase is final. You can cancel a pack any time; its inboxes keep working to the end of the month you paid for, then they are closed.",
   },
   {
     q: "What happens at the monthly limit?",

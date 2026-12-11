@@ -77,8 +77,9 @@ export default function Home() {
                 <Words text={site.tagline} />
               </h1>
               <p className="intro mt-7 max-w-xl text-[17px] leading-8 text-muted sm:text-[19px]" style={after(320)}>
-                Redfox builds a list of companies in your market, reads each company&apos;s website, emails them from
-                your own inboxes at a safe pace, and tells you which replies need a person.
+                Redfox builds a list of companies in your market, reads each company&apos;s website, emails them at a
+                safe pace from your own inboxes or ready-to-send ones it sets up for you, and tells you which replies
+                need a person.
               </p>
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(420)}>
@@ -235,7 +236,8 @@ export default function Home() {
             <div data-reveal="up" className="-mt-4 max-w-xl space-y-4 text-[16px] leading-7 text-muted">
               <p>
                 {site.name} is a software company founded in {site.founded}. We build Redfox and sell it as a monthly
-                subscription. Customers run it themselves, on their own inboxes.
+                subscription. Customers run it themselves, on their own inboxes or on sending inboxes we set up
+                for them.
               </p>
               <div className="pt-2">
                 <MoreLink href="/about/">About the company</MoreLink>
