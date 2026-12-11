@@ -21,7 +21,7 @@ export default function TermsPage() {
   );
 
   return (
-    <LegalPage eyebrow="Legal" title="Terms of Service" updated="11 December 2026">
+    <LegalPage eyebrow="Legal" title="Terms of Service" updated="12 December 2026">
       {h("Agreement")}
       <p>
         These terms are an agreement between you and {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;,
