@@ -10,7 +10,8 @@ its picture is generated anime footage instead of graphics drawn in code. Nothin
 
 Shots and prompts: [`shots.spec.json`](shots.spec.json) (73 shots). Clips are made with
 `scripts/fog-gen.mjs --film=founder-story`; what each cost is in `ledger.json`. The edit is in
-`src/story/anime/`.
+`src/story/anime/`: `edit.ts` holds the film's cut list and, per shot, which take plays, where in its
+clip it starts, and any crop; `shortEdit.ts` is the short's cut list over the same shots.
 
 ## Rules
 

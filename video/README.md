@@ -195,6 +195,33 @@ npm run story:master                 # → out/final/
 Narration pace is set by `tempo` in the spec (1.12 = 12% faster than recorded, pitch kept); single lines
 can override it.
 
+## The anime cut
+
+The same film and the same public-safe short with a new picture: 73 generated anime shots cut to the
+narration, in place of the graphics drawn in code. Narration, score and timing are the original's and
+nothing was re-recorded. The main character's face is never shown. Rules, cast and how each shot is
+made: [`founder-story/ANIME.md`](founder-story/ANIME.md).
+
+- `ZStoryAnime` (1920×1080) and `ZStoryAnimeVertical` (1080×1920): the 4:53 film. Private, like the
+  original: its narration gives Z's name, birthday, family and cities.
+- `ZShortSafeAnime` (1080×1920) and `ZShortSafeAnimeWide` (1920×1080): the 55-second public-safe short,
+  the one made for posting.
+
+The shots come from the same generator as "Fog of War" (below), pointed at this film's spec with
+`--film=founder-story`. The edit is in `src/story/anime/`: `edit.ts` is the film's cut list (each cut
+point is a narration word), `shortEdit.ts` the short's. The original audio runs at 30 frames a second
+and the generated clips at 24, so `timeline.ts` converts the timeline rather than the footage.
+
+```bash
+npm run anime:frames                 # keyframes (cached; add -- --ratio=9x16 for the vertical ones)
+npm run anime:shots                  # animate them (add -- --ratio=9x16 for the vertical takes)
+npm run anime:ledger                 # what has been spent, against the spec's cap
+npm run anime:release                # render and master all four → out/final/z-story-anime-*.mp4, z-public-anime-*.mp4
+```
+
+After regenerating a shot, look at it once a second before using it (a face turning into view, writing,
+a real place), then set its take, start point or crop in `src/story/anime/edit.ts`.
+
 ---
 
 # "Fog of War"

@@ -6,7 +6,8 @@
   "image": {
     "model": "gemini-3-pro-image",
     "location": "global",
-    "size": "2K"
+    "size": "2K",
+    "tallModel": "gemini-3.1-flash-image"
   },
   "video": {
     "location": "us-central1",
@@ -676,8 +677,8 @@
       ],
       "seconds": 6,
       "focusX": 0.5,
-      "frame": "A small bedroom floor seen from a low angle, crowded with the leftovers of many projects: an open box of plain folded t-shirts, a camera on a tripod with a ring light, a game controller, a stack of parcels, a microphone, notebooks. Evening light from the window.",
-      "motion": "The camera travels slowly sideways across the cluttered floor, passing the box of t-shirts, the camera and ring light, the game controller and the stack of parcels. Dust in the light. Smooth sideways move.",
+      "frame": "A small bedroom floor seen from a low angle, crowded with the leftovers of many projects: an open box of plain folded t-shirts, a camera on a tripod with a ring light, a game controller, a stack of parcels, a microphone, notebooks. Evening light from the window. Nobody is in the room: no person, no legs, no hands, only the things on the floor.",
+      "motion": "The camera travels slowly sideways across the cluttered floor, passing the box of t-shirts, the camera and ring light, the game controller and the stack of parcels. Dust in the light. Smooth sideways move. Nobody enters the frame at any time.",
       "imageModel": "gemini-3.1-flash-image"
     },
     {
@@ -1058,13 +1059,13 @@
       "seconds": 8,
       "focusX": 0.5,
       "frame": "Close-up on a sheet of cream paper on a wooden desk in warm lamplight. A hand with a fountain pen is writing one long name across the page in flowing ink strokes that are only abstract loops, not letters. Only the hand and a dark jacket cuff are in frame.",
-      "motion": "The pen writes the long flowing line of ink from left to right across the page, pauses, then goes back and marks five small dots under it, one after another. Slow push-in.",
+      "motion": "Only the hand, the pen, the dark cuff and the sheet of paper are ever in the picture: no head, no face, no hair and no shoulder enters the frame at any time. The pen writes the long flowing line of ink from left to right across the page, pauses, then goes back and marks five small dots under it, one after another. Very slow push-in towards the pen nib.",
       "imageModel": "gemini-3.1-flash-image"
     },
     {
       "id": "voices",
       "act": "close",
-      "palette": "warm",
+      "palette": "sunrise",
       "refs": [
         "world",
         "now"
@@ -1074,8 +1075,8 @@
       ],
       "seconds": 8,
       "focusX": 0.5,
-      "frame": "A lively street market at golden hour, strings of warm lights overhead. Seen from behind, the nineteen-year-old walks through it with the blue backpack on one shoulder. Everyone else is far off or out of focus: the stallholders and passers-by on both sides are only soft blurred shapes in warm colours, with no facial features drawn at all, a few with an arm raised in greeting.",
-      "motion": "The figure, seen from behind, walks on through the market. The blurred shapes of people on both sides stay soft and out of focus, a few raising an arm in greeting; nobody comes into focus and no face is ever shown. The figure lifts a hand to wave back, left and then right. The camera follows from behind.",
+      "frame": "A street market at sunset, shot straight into the low golden sun, strings of small lights overhead. Plain wooden stalls with plain cloth awnings line both sides: there are no signs, no signboards, no banners, no price labels and no writing or characters of any kind anywhere. Seen from behind, the nineteen-year-old walks down the middle with the blue backpack on one shoulder. Because the sun is directly ahead, every other person is only a dark backlit silhouette against the glare: black outlines of stallholders and passers-by on both sides, a few with an arm raised in greeting. No face and no facial feature is visible on anyone.",
+      "motion": "The figure, seen from behind, walks on down the market towards the low sun. The other people remain dark backlit silhouettes the whole time, a few raising an arm in greeting; no face is ever shown and nobody turns into the light. The figure lifts a hand to wave back, left and then right. The camera follows from behind.",
       "imageModel": "gemini-3.1-flash-image"
     },
     {
@@ -1138,8 +1139,8 @@
       ],
       "seconds": 8,
       "focusX": 0.5,
-      "frame": "A departure hall at dawn with a wall of glass. Seen from behind, the nineteen-year-old stands at the window with the worn blue backpack on, watching a ferry at the dock below and, far across the water, the skyline of a very large city.",
-      "motion": "Below, the ferry's lights come on and people begin to board, tiny and distant. The figure, seen from behind, shifts the backpack higher on their shoulder and walks away along the window towards the gate. Static camera."
+      "frame": "A departure hall at dawn with a wall of glass. Seen from behind, the nineteen-year-old stands at the window with the worn blue backpack on, watching a ferry at the dock below. Far across the wide water lies a hazy invented city on a flat shoreline: a long low band of ordinary mid-rise blocks under a pale sky, with no hills or mountains behind it and no landmark tower or recognisable building. A few other travellers stand far down the hall, small, with their backs turned.",
+      "motion": "The figure stays standing at the window with their back to the camera the whole time and does not walk away. The worn blue backpack stays on their back for the whole shot; they only hitch one strap a little higher and go on looking out. The light stays the same pale dawn throughout; it does not get darker. Below, the ferry's lamps come on and tiny distant people board. The other travellers stay far down the hall with their backs turned. Very slow push-in towards the window."
     },
     {
       "id": "mapunfold",

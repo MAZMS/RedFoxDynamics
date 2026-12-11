@@ -17,8 +17,11 @@ export type Cut = Playback & { shot: string; scene: string; from: number; to: nu
 export type Zoom = number | { scale: number; origin: string };
 export type Clip = { src: string; native: boolean; focusX: number; still?: boolean; zoom?: Zoom };
 
-/** [shot, first frame] and, when the same shot is used a second time, how it plays there. */
-export type Point = [shot: string, from: number, play?: Playing];
+/**
+ * [shot, first frame] and, when the same shot is used a second time, how it plays there. `tall` is
+ * for the vertical take when it needs a different part of its clip than the wide one.
+ */
+export type Point = [shot: string, from: number, play?: Playing & { tall?: Playing }];
 
 /** A clip that belongs to another film, used here under a name of its own. Paths are under public/. */
 export type Borrowed = Record<string, { act: string; wide: string; tall?: string; seconds: number; focusX?: number }>;
@@ -86,7 +89,7 @@ export function createEdit({
         return { start, rate: have / seconds };
       };
       const wide = fit(own ?? wideBy[shot] ?? {}, "wide");
-      return { shot, scene: known(shot).act, from, to, ...wide, tall: fit(own ?? tallBy[shot] ?? wideBy[shot] ?? {}, "vertical") };
+      return { shot, scene: known(shot).act, from, to, ...wide, tall: fit(own?.tall ?? own ?? tallBy[shot] ?? wideBy[shot] ?? {}, "vertical") };
     });
   }
 

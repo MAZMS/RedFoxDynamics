@@ -12,11 +12,21 @@ import { FPS, STORY } from "./timeline";
 const { g, scenes: S } = STORY;
 
 /** The take used for a shot (1 = the first one made), keyed "shot@16x9" or "shot@9x16". */
-const TAKE: Record<string, number> = {};
+const TAKE: Record<string, number> = {
+  // In the first take the backpack vanishes and the dawn turns to night halfway through.
+  "departure@16x9": 2,
+};
 
 /** Where in its clip a shot starts (seconds) and how fast it plays. Check after regenerating a shot. */
-const PLAY: Play = {};
-const PLAY_TALL: Play = {};
+const PLAY: Play = {
+  // In its first second and a half a stack of parcels fades into the foreground out of nothing.
+  boxes: { start: 1.8 },
+};
+const PLAY_TALL: Play = {
+  // The vertical take's lamp goes out after a second and the rest is dark: play it slower so the
+  // shelf is lit for most of the cut.
+  shelf: { rate: 0.7 },
+};
 
 /** Shots shown as their keyframe with a slow push-in, because no clip of them was usable. */
 const STILLS: string[] = [];
@@ -28,7 +38,15 @@ const ZOOM: Record<string, Zoom> = {
   // Two seconds in, the figure leans into the top-left corner in profile. Enlarging away from the
   // bottom-right corner cuts that corner off, so the face is never in frame.
   freelance: { scale: 1.16, origin: "100% 100%" },
+  // The vertical take has the same lean, at the left edge: enlarging away from the right edge cuts it.
+  "freelance@9x16": { scale: 1.12, origin: "100% 50%" },
 };
+
+/**
+ * The second time the dream's sky is shown, with the logo drawn over it. The vertical take has a band
+ * of light sweeping through from two seconds in, so it plays its clean opening, slowed.
+ */
+export const SKY_AGAIN = { start: 2, tall: { start: 0, rate: 0.7 } };
 
 /**
  * "So I'm building Redfox Dynamics. It finds..., studies..., writes..., and flags the replies": these
@@ -121,7 +139,7 @@ const POINTS: Point[] = [
   ["foxlisten", g("rf") - 4],
   ["foxdive", g("rf", "It", 2) - 2],
   // "The mark from my dreams? It's the logo.": the dream's sky again, with the real mark drawn over it.
-  ["starmark", g("r5") - 4, { start: 2 }],
+  ["starmark", g("r5") - 4, SKY_AGAIN],
   ["armyreal", g("r6") - 4],
   ["skyline", g("r7") - 4],
   ["workbench", g("r7", "I've") - 3],

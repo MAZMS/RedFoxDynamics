@@ -256,7 +256,7 @@ async function frames() {
         shot.frame,
       ].join("\n\n");
       try {
-        await makeImage({ key: `${shot.id}@9x16`, file: framePath(shot.id, "9x16"), text, refs: [{ id: shot.id, ratio: "16x9" }], aspect: "9:16", model: shot.imageModel });
+        await makeImage({ key: `${shot.id}@9x16`, file: framePath(shot.id, "9x16"), text, refs: [{ id: shot.id, ratio: "16x9" }], aspect: "9:16", model: shot.imageModel ?? spec.image.tallModel });
       } catch (err) {
         console.warn(`  frame ${shot.id}@9x16: ${err.message.slice(0, 200)}`);
       }
