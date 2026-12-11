@@ -63,7 +63,7 @@ export function Header() {
             Sign in
           </ButtonLink>
           <ButtonLink href={site.trialUrl} size="sm">
-            Try it free
+            Join the waitlist
           </ButtonLink>
           <button
             type="button"

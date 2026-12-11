@@ -96,7 +96,7 @@ export default function AboutPage() {
           ))}
         </ul>
         <div data-reveal="up" className="mt-14 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={site.trialUrl}>Try it free</ButtonLink>
+          <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>
           <ButtonLink href={`mailto:${site.email}`} variant="secondary">
             Email the founder
           </ButtonLink>

@@ -32,7 +32,7 @@ export default function AccessPage() {
             about a minute.
           </p>
           <div className="intro mt-6" style={after(450)}>
-            <ButtonLink href={site.trialUrl}>Try it free</ButtonLink>
+            <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>
           </div>
           <p className="intro mt-10 text-[14px] text-fg" style={after(550)}>
             Write to us about:

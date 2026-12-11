@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { FilmEmbed } from "@/components/FilmEmbed";
 import { FounderCard } from "@/components/FounderCard";
+import { WaitlistForm } from "@/components/WaitlistForm";
 import { LiveDemo } from "@/components/LiveDemo";
 import { PricingSummary } from "@/components/PricingTiers";
 import { ProductStory } from "@/components/ProductStory";
@@ -68,9 +69,9 @@ export default function Home() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
-                <span className="text-fg">MVP live</span>
+                <span className="text-fg">Private alpha</span>
                 <span aria-hidden="true">·</span>
-                Built on Gemini and Google Cloud
+                Something big is coming
               </p>
 
               <h1 className="load-words mt-8 max-w-[11.5em] text-[clamp(2.75rem,9.4vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg">
@@ -83,15 +84,15 @@ export default function Home() {
               </p>
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(420)}>
-                <ButtonLink href={site.trialUrl} className="btn-sheen">
-                  Try it free
+                <ButtonLink href={site.waitlistUrl} className="btn-sheen">
+                  Join the waitlist
                 </ButtonLink>
-                <ButtonLink href="#demo" variant="secondary">
-                  Email our agent
+                <ButtonLink href="/product/" variant="secondary">
+                  See the product
                 </ButtonLink>
               </div>
               <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(500)}>
-                {site.trialDays} days free · No card · Sign in with Google
+                Private alpha · Invite only for now
               </p>
             </div>
           </div>
@@ -112,9 +113,21 @@ export default function Home() {
 
       <StackMarquee />
 
+      {/* Private alpha: the waitlist sits right under the hero, where "Try it free" used to lead. */}
+      <Section id="waitlist">
+        <SectionHeading
+          label="Waitlist"
+          title="Something big is coming."
+          lede="Redfox is in private alpha while we build the next version. Leave your email and you'll hear first when it opens. One email when it does, nothing else."
+        />
+        <div data-reveal="up">
+          <WaitlistForm source="home" />
+        </div>
+      </Section>
+
       {/* The film sits in its own band just above the live demo, so "Email our agent" (#demo)
           still lands on Sam. Shows only while site.film.youtubeId (lib/site.ts) is set. */}
-      {site.film.youtubeId ? (
+      {site.film.youtubeId && site.film.live ? (
         <Section id="film">
           <SectionHeading
             label="Film"
@@ -127,6 +140,8 @@ export default function Home() {
         </Section>
       ) : null}
 
+      {/* Sam, the live demo, is paused during the private alpha (site.demoLive). */}
+      {site.demoLive ? (
       <Section id="demo">
         <SectionHeading
           label="Live demo"
@@ -164,6 +179,7 @@ export default function Home() {
           </Link>
         </p>
       </Section>
+      ) : null}
 
       <Section id="how-it-works" className="pb-10 sm:pb-16 lg:pb-32">
         <SectionHeading
@@ -280,15 +296,14 @@ export default function Home() {
           </div>
           <div data-reveal="words">
             <h2 className="mt-10 text-[clamp(2.5rem,8vw,5rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-fg">
-              <Words text="Try it on your market." />
+              <Words text="Something big is coming." />
             </h2>
             <p className="rv mx-auto mt-5 max-w-lg text-[16px] leading-7 text-muted sm:text-[18px] sm:leading-8" style={ri(3)}>
-              Sign in with Google and get {site.trialDays} days free, no card. Review the researched accounts and
-              drafts before anything is sent.
+              Redfox is in private alpha. Join the waitlist and you&apos;ll hear first when the next version opens.
             </p>
             <div className="rv mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row" style={ri(5)}>
-              <ButtonLink href={site.trialUrl} className="btn-sheen">
-                Try it free
+              <ButtonLink href={site.waitlistUrl} className="btn-sheen">
+                Join the waitlist
               </ButtonLink>
               <ButtonLink href={`mailto:${site.email}`} variant="secondary">
                 Email the founder

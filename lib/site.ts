@@ -17,7 +17,17 @@ export const site = {
   // "Fog of War", the film about what Redfox does. It plays on the home page, just above the
   // live demo (components/FilmEmbed.tsx). The video must be Public or Unlisted on YouTube to play
   // there. Leave youtubeId empty to take the film off the page.
-  film: { title: "Fog of War", youtubeId: "ft3VGQXEwj0", length: "72 seconds" },
+  // live: false keeps the film section off the page until the film is public on YouTube (Sun 13 Dec,
+  // 23:00 PHT) and Z says to show it.
+  film: { title: "Fog of War", youtubeId: "ft3VGQXEwj0", length: "72 seconds", live: false },
+
+  // Private alpha (from 12 Dec 2026): sign-ups are closed and the buttons that said "Try it free" join
+  // the waitlist instead. The waitlist is stored by the app (redfox-app app/api/waitlist).
+  alpha: true,
+  waitlistUrl: "/#waitlist",
+  waitlistApi: "https://app.redfoxdynamics.tech/api/waitlist",
+  // Sam, the live demo, is paused during the private alpha (DEMO_OPEN=0 on the app).
+  demoLive: false,
 
   tagline: "Find, research and email your next B2B customers.",
   description:
@@ -38,9 +48,9 @@ export const site = {
   // PACK.price in redfox-app lib/plan.ts, and create the matching PayPal plan (redfox-app scripts/paypal-setup.mjs).
   managedSending: { price: 29, inboxesPerPack: 3, warmupDays: 14, endings: ".com" },
 
-  // Self-serve trial: "Try it free" buttons go to the app's sign-in page (Sign in with Google).
+  // Self-serve trial (closed during the private alpha): the trial buttons point at the waitlist.
   trialDays: 14,
-  trialUrl: "https://app.redfoxdynamics.tech/login",
+  trialUrl: "/#waitlist",
 
   // Base URL of the live web app. /login forwards to `${appUrl}/login?email=...`.
   // Leave empty to make /login explain beta access instead.

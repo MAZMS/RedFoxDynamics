@@ -78,7 +78,7 @@ export default function ProductPage() {
       <Section className="pb-24 sm:pb-32">
         <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Want to try it on your market?</p>
-          <ButtonLink href={site.trialUrl}>Try it free</ButtonLink>
+          <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>
         </div>
       </Section>
     </PageTransition>

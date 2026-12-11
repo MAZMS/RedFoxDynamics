@@ -26,7 +26,7 @@ export default function PricingPage() {
       <Container className="pb-20 sm:pb-28">
         <PricingTiers />
         <p data-reveal="up" className="mt-6 text-[13px] leading-6 text-muted">
-          Try it free for {site.trialDays} days: sign in with Google, no card needed. Prices in USD,
+          Redfox is in private alpha: new accounts are closed for now, so join the waitlist to hear when it opens. Prices in USD,
           billed monthly through PayPal, plus applicable taxes. Items marked with a version ship in that release (see
           the{" "}
           <Link href="/roadmap/" className="text-fg underline decoration-line-strong underline-offset-4">

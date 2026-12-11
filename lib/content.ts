@@ -154,7 +154,7 @@ export const tiers: Tier[] = [
     cadence: "/ month",
     audience: "One person working one market.",
     headline: "2,000 accounts / month",
-    cta: { label: "Try it free", href: site.trialUrl },
+    cta: { label: "Join the waitlist", href: site.trialUrl },
     limits: [
       { label: "Researched accounts / month", value: "2,000" },
       { label: "Connected inboxes", value: "3" },
@@ -173,7 +173,7 @@ export const tiers: Tier[] = [
     cadence: "/ month",
     audience: "A small team working several markets.",
     headline: "10,000 accounts / month",
-    cta: { label: "Try it free", href: site.trialUrl },
+    cta: { label: "Join the waitlist", href: site.trialUrl },
     featured: true,
     limits: [
       { label: "Researched accounts / month", value: "10,000" },
@@ -231,7 +231,7 @@ export const managedSending = {
 export const pricingNotes = [
   {
     q: "Can I try it for free?",
-    a: `Yes. Sign in with Google and you get your own workspace for ${site.trialDays} days with everything switched on, no card. Quick start finds 5 real companies in your market and drafts a first email for each in about a minute. When the ${site.trialDays} days end, pick a plan to keep working; your accounts and replies stay readable either way.`,
+    a: "Not yet. Redfox is in private alpha while the next version is built, so new accounts are closed for now. Join the waitlist and you'll hear first when it opens.",
   },
   {
     q: "How do I pay?",

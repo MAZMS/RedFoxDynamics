@@ -50,6 +50,11 @@ export default function PrivacyPage() {
         include, such as your name, work email, company and what you sell.
       </p>
       <p>
+        <strong>Waitlist.</strong> If you join the waitlist, we keep your email address only to tell you when {site.productName}{" "}
+        opens, and send nothing else. To stop abuse we also keep a one-way hash of your network address for an hour&apos;s
+        rate limit; the address itself is not stored. Ask us at any time and we delete your email from the list.
+      </p>
+      <p>
         <strong>Live demo (Sam).</strong> When you email sam@redfoxdynamics.tech, we receive your message, your email
         address and the name your mail program sends, and anything else you write in the thread. Sam, an AI agent
         running on {site.productName}, reads your company&apos;s public website (from your email&apos;s domain, or a site
