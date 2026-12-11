@@ -118,10 +118,11 @@ export default function TermsPage() {
         our <Link href="/pricing/">pricing page</Link> when you buy.
       </p>
       <p>
-        We buy the domain only after your first payment for the pack goes through. Once bought, a domain purchase is
-        final and is not refunded. If you cancel a pack, or its payment fails and is not made good within a few days,
-        its inboxes keep working to the end of the period paid for; then we close them, stop paying for them, and do
-        not renew the domain. If you would like the domain transferred to you, ask us before it lapses; any transfer
+        We buy the domain only after your first payment for the pack goes through, and we spend each payment on the
+        domain and inboxes straight away, so pack payments are final and are not refunded, in whole or in part, except
+        where the law requires it. Cancelling a pack stops its next payment. If you cancel, or a payment fails and is
+        not made good within a few days, its inboxes keep working to the end of the period paid for; then we close
+        them, stop paying for them, and do not renew the domain. If you would like the domain transferred to you, ask us before it lapses; any transfer
         fee is yours. Pack inboxes count toward your plan&apos;s inbox limit and follow our{" "}
         <Link href="/sending-policy/">Sending policy</Link>, these terms and Google Workspace&apos;s own rules. We may
         pause or close a pack that puts recipients, deliverability or our providers&apos; accounts at risk.
