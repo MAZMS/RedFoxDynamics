@@ -295,7 +295,7 @@
         "kid"
       ],
       "seconds": 4,
-      "focusX": 0.5,
+      "focusX": 0.28,
       "frame": "Close-up at a small desk by a window at dusk: the child's hand writes with a pencil in a lined notebook, filling the page with neat rows of abstract marks. A desk lamp, an eraser, the blue backpack leaning against the desk leg. Only the hand and forearm are in frame.",
       "motion": "The hand writes steadily across the page, line after line, then stops and underlines the last line twice. Static close-up.",
       "imageModel": "gemini-3.1-flash-image"
@@ -312,7 +312,7 @@
         "kid"
       ],
       "seconds": 4,
-      "focusX": 0.5,
+      "focusX": 0.75,
       "frame": "A school playground at golden hour. Far across it, a group of children play together, small and blurred. In the foreground, seen from behind, the child sits alone on a low concrete step, bent over something they are building in their lap, the backpack beside them.",
       "motion": "The distant children run and play, blurred. The child, seen from behind, keeps working on the thing in their lap without looking up. Long shadows. Static wide shot."
     },
@@ -942,7 +942,7 @@
       "accent": "",
       "refs": [],
       "seconds": 4,
-      "focusX": 0.5,
+      "focusX": 0.78,
       "frame": "A wide snowy field at dawn under a pale sky. A red fox with bright ember-orange fur, a white chest and a white tail tip stands perfectly still in the snow, head tilted and ears pointed forward, listening to something under the snow. Soft blue shadows.",
       "motion": "The fox stays still, only its ears turning and its head tilting a little further as it listens. Its breath shows in the cold air. Slow push-in.",
       "imageModel": "gemini-3.1-flash-image"
@@ -1046,7 +1046,7 @@
         "now"
       ],
       "seconds": 6,
-      "focusX": 0.5,
+      "focusX": 0.25,
       "frame": "A long sheet of paper pinned across a wall, a hand-drawn timeline running along it in abstract marks. Only the first part can be seen: the rest is covered by a sheet of tracing paper taped over it. Seen from behind, the nineteen-year-old stands looking up at it, hands in pockets.",
       "motion": "The figure keeps their back to the camera the whole time, facing the wall, hands in pockets, and never turns round. They only tilt their head back a little to look up at the paper. The tracing paper lifts slightly in a draught, as if about to show what is underneath, then settles back. Dust drifts in the light. Very slow push-in."
     },
@@ -1122,7 +1122,7 @@
         "world"
       ],
       "seconds": 4,
-      "focusX": 0.5,
+      "focusX": 0.8,
       "frame": "A desk at night: one small plain cake with a single lit candle stands beside a closed laptop. The worn blue backpack hangs on the chair. Two hands rest on the desk on either side of the cake. Only the hands are in frame.",
       "motion": "The candle flame burns small and steady with only a slight waver. It never flares up, never grows and never leans far over. The two hands stay still on the desk. Slow push-in on the flame.",
       "imageModel": "gemini-3.1-flash-image"
@@ -1190,7 +1190,7 @@
         "now"
       ],
       "seconds": 6,
-      "focusX": 0.5,
+      "focusX": 0.75,
       "frame": "A long stone stairway climbing a steep green hillside before sunrise, each flight made of a different worn stone. Seen from behind and from below, the nineteen-year-old is halfway up, backpack on, still climbing. A pale sky above the top of the stairs.",
       "motion": "The figure, seen from behind, climbs steadily up the stairway, step after step, without looking back. The sky above the top of the stairs grows lighter. The camera rises slowly, following."
     },

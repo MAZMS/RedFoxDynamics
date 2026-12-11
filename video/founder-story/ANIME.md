@@ -24,7 +24,13 @@ clip it starts, and any crop; `shortEdit.ts` is the short's cut list over the sa
 3. **Nothing personal goes to the image and video models.** Prompts describe scenes in general words:
    "a desert city", "an island town on stilts", "a port city". No name, handle or place name.
 4. **The models draw no writing and no logo.** Screens, notes, maps and money carry abstract marks. The
-   Redfox mark and every word on screen are set in the edit, so the mark is the real one.
+   Redfox mark and every word on screen are set in the edit, so the mark is the real one. Telling the
+   image model "no text" is not enough: in this style it draws yen-style banknotes, printed sweet
+   wrappers, a soup-and-chopsticks lunch and shop signs with written characters. Prompts for money,
+   packaging, food and streets therefore say what to draw instead (blank coins and no banknotes, plain
+   twisted wrappers, rice with a spoon and fork, plain shutters). This kind of thing cannot be seen on
+   a contact sheet: look at one full-size frame of every shot that has paper, money, packaging or a
+   street in it.
 5. **The public-safe short** uses only shots that show no place that can be told apart, no family, no
    school by name, no notes and no handles, and its type is limited to "Z", the Redfox mark and name,
    and `redfoxdynamics.tech`. Check any shot added to it against the list in `SCRIPT.md`.
