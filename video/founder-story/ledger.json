@@ -1615,7 +1615,119 @@
       "model": "veo-3.1-lite-generate-001",
       "units": 6,
       "usd": 0.3
+    },
+    {
+      "at": "2026-12-11T08:50:22.146Z",
+      "kind": "image",
+      "id": "calendar@16x9",
+      "model": "gemini-3.1-flash-image",
+      "units": 1,
+      "usd": 0.07
+    },
+    {
+      "at": "2026-12-11T08:51:35.815Z",
+      "kind": "video",
+      "id": "candle@16x9@final",
+      "model": "veo-3.1-lite-generate-001",
+      "units": 4,
+      "usd": 0.2
+    },
+    {
+      "at": "2026-12-11T08:52:00.825Z",
+      "kind": "video",
+      "id": "calendar@16x9@final",
+      "model": "veo-3.1-lite-generate-001",
+      "units": 6,
+      "usd": 0.3
+    },
+    {
+      "at": "2026-12-11T08:53:58.853Z",
+      "kind": "video",
+      "id": "starmark@9x16@final",
+      "model": "veo-3.1-lite-generate-001",
+      "units": 6,
+      "usd": 0.3
+    },
+    {
+      "at": "2026-12-11T09:04:10.991Z",
+      "kind": "image",
+      "id": "capital@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-11T09:04:30.296Z",
+      "kind": "image",
+      "id": "selling@16x9",
+      "model": "gemini-3.1-flash-image",
+      "units": 1,
+      "usd": 0.07
+    },
+    {
+      "at": "2026-12-11T09:04:51.583Z",
+      "kind": "image",
+      "id": "envelope@16x9",
+      "model": "gemini-3.1-flash-image",
+      "units": 1,
+      "usd": 0.07
+    },
+    {
+      "at": "2026-12-11T09:05:20.466Z",
+      "kind": "image",
+      "id": "tray@16x9",
+      "model": "gemini-3-pro-image",
+      "units": 1,
+      "usd": 0.14
+    },
+    {
+      "at": "2026-12-11T09:05:45.987Z",
+      "kind": "image",
+      "id": "capital@9x16",
+      "model": "gemini-3.1-flash-image",
+      "units": 1,
+      "usd": 0.07
+    },
+    {
+      "at": "2026-12-11T09:07:22.480Z",
+      "kind": "video",
+      "id": "capital@16x9@final",
+      "model": "veo-3.1-lite-generate-001",
+      "units": 4,
+      "usd": 0.2
+    },
+    {
+      "at": "2026-12-11T09:07:44.783Z",
+      "kind": "video",
+      "id": "selling@16x9@final",
+      "model": "veo-3.1-lite-generate-001",
+      "units": 6,
+      "usd": 0.3
+    },
+    {
+      "at": "2026-12-11T09:07:55.654Z",
+      "kind": "video",
+      "id": "envelope@16x9@final",
+      "model": "veo-3.1-lite-generate-001",
+      "units": 4,
+      "usd": 0.2
+    },
+    {
+      "at": "2026-12-11T09:09:03.287Z",
+      "kind": "video",
+      "id": "tray@16x9@final",
+      "model": "veo-3.1-lite-generate-001",
+      "units": 6,
+      "usd": 0.3
+    },
+    {
+      "at": "2026-12-11T09:10:36.788Z",
+      "kind": "video",
+      "id": "capital@9x16@final",
+      "model": "veo-3.1-lite-generate-001",
+      "units": 4,
+      "usd": 0.2
     }
   ],
-  "totalUsd": 48.56
+  "totalUsd": 51.12
 }

@@ -33,7 +33,7 @@
       "file": "public/story/anime/frames/laptop-16x9.png"
     },
     "tray@16x9": {
-      "hash": "d66a6dd0525c876c",
+      "hash": "732c4da27a97e85b",
       "file": "public/story/anime/frames/tray-16x9.png"
     },
     "library@16x9": {
@@ -65,7 +65,7 @@
       "file": "public/story/anime/frames/desert-16x9.png"
     },
     "capital@16x9": {
-      "hash": "266f2fbeff2bc0e9",
+      "hash": "95da8ac84499c6d8",
       "file": "public/story/anime/frames/capital-16x9.png"
     },
     "island@16x9": {
@@ -101,7 +101,7 @@
       "file": "public/story/anime/frames/alone-16x9.png"
     },
     "selling@16x9": {
-      "hash": "e728360c252c7905",
+      "hash": "0a033bd752cdfbc8",
       "file": "public/story/anime/frames/selling-16x9.png"
     },
     "windows@16x9": {
@@ -133,7 +133,7 @@
       "file": "public/story/anime/frames/scam-16x9.png"
     },
     "envelope@16x9": {
-      "hash": "b1b599470be9ae1f",
+      "hash": "a519baa2257e8d26",
       "file": "public/story/anime/frames/envelope-16x9.png"
     },
     "chart@16x9": {
@@ -225,7 +225,7 @@
       "file": "public/story/anime/frames/plan-16x9.png"
     },
     "calendar@16x9": {
-      "hash": "b7c40217048ea6c9",
+      "hash": "5ba92acfd5bf13aa",
       "file": "public/story/anime/frames/calendar-16x9.png"
     },
     "voices@16x9": {
@@ -321,7 +321,7 @@
       "file": "public/story/anime/frames/wake-9x16.png"
     },
     "capital@9x16": {
-      "hash": "dbbcc017b4d0fcdf",
+      "hash": "56f82dcc2e7d3db8",
       "file": "public/story/anime/frames/capital-9x16.png"
     },
     "corridor@9x16": {
@@ -385,11 +385,11 @@
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/coin-16x9/mxi6339u/"
     },
     "tray@16x9@final": {
-      "hash": "13003513063f299c",
+      "hash": "1cd9cbaa20aff420",
       "files": [
         "public/story/anime/shots/final/tray-16x9-t1.mp4"
       ],
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/tray-16x9/mxi652wu/"
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/tray-16x9/mxiriz8u/"
     },
     "laptop@16x9@final": {
       "hash": "f782c309631b23a6",
@@ -455,11 +455,11 @@
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/desert-16x9/mxi6fwoe/"
     },
     "capital@16x9@final": {
-      "hash": "80f8a848df6265cc",
+      "hash": "b93e354e144d1c01",
       "files": [
         "public/story/anime/shots/final/capital-16x9-t1.mp4"
       ],
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/capital-16x9/mxi6gdpj/"
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/capital-16x9/mxirgydk/"
     },
     "island@16x9@final": {
       "hash": "02fa8d5fd5b71af1",
@@ -518,11 +518,11 @@
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/stall-16x9/mxi6op0f/"
     },
     "selling@16x9@final": {
-      "hash": "84d2a8d5134273b9",
+      "hash": "9e17a192db4bd984",
       "files": [
         "public/story/anime/shots/final/selling-16x9-t1.mp4"
       ],
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/selling-16x9/mxi6ozf5/"
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/selling-16x9/mxirgzu5/"
     },
     "running@16x9@final": {
       "hash": "695f0b8965f8fd2b",
@@ -574,11 +574,11 @@
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/classroom-16x9/mxi6rsde/"
     },
     "envelope@16x9@final": {
-      "hash": "5a4ae223af4ce47c",
+      "hash": "16d8b7c606e53a92",
       "files": [
         "public/story/anime/shots/final/envelope-16x9-t1.mp4"
       ],
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/envelope-16x9/mxi6seo3/"
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/envelope-16x9/mxirh00y/"
     },
     "chart@16x9@final": {
       "hash": "abfbb266293045ff",
@@ -693,11 +693,11 @@
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/restarts-16x9/mxi72cil/"
     },
     "calendar@16x9@final": {
-      "hash": "8185975beb71a7be",
+      "hash": "222b10b977e3aa46",
       "files": [
         "public/story/anime/shots/final/calendar-16x9-t1.mp4"
       ],
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/calendar-16x9/mxi73toq/"
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/calendar-16x9/mxiqwwql/"
     },
     "librarydark@16x9@final": {
       "hash": "dfccb17cae4e5c01",
@@ -855,11 +855,11 @@
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/sweetname-16x9/mxib0mx1/"
     },
     "candle@16x9@final": {
-      "hash": "24aa5392d51cf5f4",
+      "hash": "7f46838edc6e2360",
       "files": [
         "public/story/anime/shots/final/candle-16x9-t1.mp4"
       ],
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/candle-16x9/mxib14py/"
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/candle-16x9/mxiqwy8p/"
     },
     "mapunfold@16x9@final": {
       "hash": "f33b2fb439a98998",
@@ -883,11 +883,11 @@
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/empirepage-16x9/mxib37bo/"
     },
     "starmark@9x16@final": {
-      "hash": "331417fa7d2bc5d3",
+      "hash": "c9bad759373a42ae",
       "files": [
         "public/story/anime/shots/final/starmark-9x16-t1.mp4"
       ],
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/starmark-9x16/mxibeodu/"
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/starmark-9x16/mxiqz97v/"
     },
     "wake@9x16@final": {
       "hash": "95ff752f7dcef8e3",
@@ -911,11 +911,11 @@
       "source": "gs://redfox-dynamics-genmedia/story/anime/final/corridor-9x16/mxibh3h0/"
     },
     "capital@9x16@final": {
-      "hash": "e301fee2138ba5c3",
+      "hash": "972322772fdbd2d9",
       "files": [
         "public/story/anime/shots/final/capital-9x16-t1.mp4"
       ],
-      "source": "gs://redfox-dynamics-genmedia/story/anime/final/capital-9x16/mxibgnb6/"
+      "source": "gs://redfox-dynamics-genmedia/story/anime/final/capital-9x16/mxirl4om/"
     },
     "laptop@9x16@final": {
       "hash": "92b0608590bd85ef",

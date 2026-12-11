@@ -24,7 +24,7 @@
       "resolution": "1080p"
     },
     "suffix": "Hand-painted 2D anime film animation, cel-shaded characters over painterly backgrounds, matching the first frame exactly in style, colour and character design. The main character's face is never shown: the camera stays behind them, or their head stays out of frame, for the whole shot. Other people stay turned away, distant or out of focus, and nobody turns to face the camera or walks towards it. Smooth, deliberate motion. No text, no subtitles, no logos.",
-    "negative": "a visible face, a character turning around to face the camera, close-up of a face, text, letters, subtitles, captions, watermark, logo, photorealistic, live action, 3D render, flicker, morphing, extra limbs, extra fingers, new characters appearing, colour shift",
+    "negative": "a visible face, a character turning around to face the camera, close-up of a face, text, letters, written characters, shop signs, printed packaging, banknotes, subtitles, captions, watermark, logo, photorealistic, live action, 3D render, flicker, morphing, extra limbs, extra fingers, new characters appearing, colour shift",
     "heroTall": false
   },
   "style": "A still from a Japanese theatrical 2D anime film. Clean thin linework, flat cel shading with one soft shadow tone, and richly hand-painted gouache background art with atmospheric depth and volumetric light. Not a comic, not an ink sketch, not photorealistic, not 3D. The picture fills the whole frame edge to edge: no letterbox bars, no borders, no panels. No legible writing anywhere: screens, papers, books, signs and labels carry only abstract marks. No logos and no brand names. The main character's face is never visible: they are always seen from behind, from above, in silhouette, or with their head outside the frame. Other people are distant, turned away or out of focus, and no face is drawn in detail.",
@@ -132,7 +132,8 @@
       "focusX": 0.5,
       "frame": "The night sky above the lake, filling almost the whole frame: deep indigo and purple, thousands of small stars, a faint band of light. Along the very bottom edge, the dark line of distant hills and a strip of still water. No figures. Looking up.",
       "motion": "The stars drift very slowly across the sky and shimmer. A soft wave of light passes through the sky from the horizon upward. Slow tilt up.",
-      "vertical": true
+      "vertical": true,
+      "motionTall": "The stars drift very slowly across the sky and shimmer. Nothing else moves through the sky: no bands, rings, arcs, waves or flares of light. Very slow tilt up."
     },
     {
       "id": "wake",
@@ -180,8 +181,8 @@
       ],
       "seconds": 4,
       "focusX": 0.5,
-      "frame": "Seen from behind, the child stands on a crowded pavement holding the straps of the blue backpack, very small beneath a dense wall of tall apartment blocks, tangled overhead wires and traffic. Other people are blurred shapes passing by. Low angle looking up past the child.",
-      "motion": "Traffic and blurred passers-by stream past in both directions. The child, seen from behind, tilts their head back to look up at the towers. Slow tilt up.",
+      "frame": "Seen from behind, the child stands on a crowded pavement holding the straps of the blue backpack, very small beneath a dense wall of tall plain concrete apartment blocks, tangled overhead wires and traffic. Other people are blurred shapes passing by. The street has no shop signs, signboards, banners, posters, billboards or number plates, and no writing or written characters anywhere: shopfronts are plain closed shutters and plain awnings. Low angle looking up past the child.",
+      "motion": "Traffic and blurred passers-by stream past in both directions. The child, seen from behind, tilts their head back to look up at the towers. No signs or writing appear anywhere. Slow tilt up.",
       "vertical": true
     },
     {
@@ -373,8 +374,8 @@
       ],
       "seconds": 6,
       "focusX": 0.5,
-      "frame": "Close-up across a school desk covered in wrapped sweets and small toys: one small hand holds out a wrapped sweet, another child's hand holds out a coin in exchange. Only hands and white shirt cuffs are in frame.",
-      "motion": "The two hands exchange the sweet and the coin. The first hand drops the coin into a small tin already half full, then holds out another sweet as a third hand reaches in. Static close-up.",
+      "frame": "Close-up across a wooden school desk covered in sweets and small toys: hard candies twisted in plain cellophane, each wrapper one solid colour or simple stripes, a few glass marbles and one small toy car. Nothing on the desk carries any printing: no packets, no labels, no pictures, no letters and no written characters of any kind. One small hand holds out a wrapped sweet, another child's hand holds out a coin in exchange. Every coin is a smooth blank metal disc with nothing stamped on it: no numbers, letters, symbols or faces. Only hands and white shirt cuffs are in frame.",
+      "motion": "The two hands exchange the sweet and the coin. The first hand drops the coin into a small plain tin already half full of blank coins, then holds out another sweet as a third hand reaches in. Wrappers and coins stay plain, with no printing. Static close-up.",
       "imageModel": "gemini-3.1-flash-image"
     },
     {
@@ -485,8 +486,8 @@
       ],
       "seconds": 4,
       "focusX": 0.5,
-      "frame": "Close-up on the desk at night: the teenager's hands tip a small paper envelope so that a few folded notes and coins slide out onto the desk beside a phone lying face up. Only the hands and hoodie sleeves are in frame.",
-      "motion": "The hands shake the last coins out of the envelope, gather the notes and coins into one small pile and push the pile towards the phone. Static close-up.",
+      "frame": "Close-up on the desk at night: the teenager's hands tip a small plain paper envelope so that a handful of coins slides out onto the desk beside a phone lying face up with a dark screen. Every coin is a smooth blank metal disc with nothing stamped on it: no numbers, letters, symbols or faces. There are no banknotes and no paper money anywhere in the picture, and the envelope is blank. Only the hands and hoodie sleeves are in frame.",
+      "motion": "The hands shake the last blank coins out of the envelope, gather them into one small pile and push the pile towards the phone. No banknote appears and the coins stay blank. Static close-up.",
       "imageModel": "gemini-3.1-flash-image"
     },
     {
@@ -584,8 +585,8 @@
       ],
       "seconds": 6,
       "focusX": 0.5,
-      "frame": "A school canteen table seen from directly above. A full lunch tray has been pushed to one side, untouched. In the centre, the teenager's two hands count a few plain coins and small folded banknotes into a neat pile. The coins and notes are blank: they carry no numbers, letters or characters of any kind. Only the hands and the forearms in dark hoodie sleeves are in frame.",
-      "motion": "Seen from directly above. The hands count the coins one by one onto the pile, pause, then slide the whole pile away off the edge of the frame, leaving the untouched tray. Static top-down shot."
+      "frame": "A school canteen table seen from directly above. A full lunch tray has been pushed to one side, untouched: a steel compartment tray with a mound of white rice, a piece of fried chicken and some green vegetables, and a spoon and a fork lying beside it. There are no chopsticks and no soup bowl. In the centre, the teenager's two hands count a small pile of plain coins. Every coin is a smooth blank metal disc with nothing stamped on it: no numbers, letters, symbols or faces. There are no banknotes and no paper money anywhere in the picture. Only the hands and the forearms in dark hoodie sleeves are in frame.",
+      "motion": "Seen from directly above. The hands count the blank coins one by one onto the pile, pause, then slide the whole pile away off the edge of the frame, leaving the untouched tray. The coins stay blank and no banknote appears. Static top-down shot."
     },
     {
       "id": "receipts",
@@ -807,8 +808,8 @@
       ],
       "seconds": 6,
       "focusX": 0.5,
-      "frame": "The same desk by a window, empty of people: the laptop open, the wall calendar beside the window, a small plant on the sill. Clear daylight.",
-      "motion": "Time passes quickly: the light through the window sweeps across the desk from morning to evening again and again, the calendar pages flip over one after another, and the small plant grows taller. Static camera.",
+      "frame": "The same desk by a window, empty of people: the laptop open, a wall calendar beside the window, a small plant on the sill. Clear daylight. The calendar is a plain grid of empty squares, a few of them crossed out in pencil: it has no numerals, no month name and no letters anywhere. The laptop screen shows only abstract coloured lines.",
+      "motion": "Time passes quickly: the light through the window sweeps across the desk from morning to evening again and again, the calendar's pages flip over one after another, each a blank grid with a few pencil crosses and never any numbers or words, and the small plant grows taller. The laptop screen keeps showing abstract lines and never shows a calendar. Static camera.",
       "imageModel": "gemini-3.1-flash-image"
     },
     {
@@ -1123,7 +1124,7 @@
       "seconds": 4,
       "focusX": 0.5,
       "frame": "A desk at night: one small plain cake with a single lit candle stands beside a closed laptop. The worn blue backpack hangs on the chair. Two hands rest on the desk on either side of the cake. Only the hands are in frame.",
-      "motion": "The candle flame flickers and leans in a draught, then steadies. The two hands stay still on the desk. Slow push-in on the flame.",
+      "motion": "The candle flame burns small and steady with only a slight waver. It never flares up, never grows and never leans far over. The two hands stay still on the desk. Slow push-in on the flame.",
       "imageModel": "gemini-3.1-flash-image"
     },
     {

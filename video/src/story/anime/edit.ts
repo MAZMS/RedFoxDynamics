@@ -38,15 +38,14 @@ const ZOOM: Record<string, Zoom> = {
   // Two seconds in, the figure leans into the top-left corner in profile. Enlarging away from the
   // bottom-right corner cuts that corner off, so the face is never in frame.
   freelance: { scale: 1.16, origin: "100% 100%" },
+  // The head at the left edge is turned away, but an eyelash shows past the cheek: cut that edge off.
+  empirepage: { scale: 1.16, origin: "100% 100%" },
   // The vertical take has the same lean, at the left edge: enlarging away from the right edge cuts it.
   "freelance@9x16": { scale: 1.12, origin: "100% 50%" },
 };
 
-/**
- * The second time the dream's sky is shown, with the logo drawn over it. The vertical take has a band
- * of light sweeping through from two seconds in, so it plays its clean opening, slowed.
- */
-export const SKY_AGAIN = { start: 2, tall: { start: 0, rate: 0.7 } };
+/** The second time the dream's sky is shown, with the logo drawn over it, it picks up two seconds in. */
+export const SKY_AGAIN = { start: 2 };
 
 /**
  * "So I'm building Redfox Dynamics. It finds..., studies..., writes..., and flags the replies": these
