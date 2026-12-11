@@ -176,9 +176,9 @@ export default function PrivacyPage() {
           <strong>PayPal</strong>: subscription billing and payments.
         </li>
         <li>
-          <strong>Our domain and inbox provider</strong> (a Google Workspace reseller that also registers domains), for
-          customers who add a managed sending pack: the domain name, the inbox addresses and their sender names. The
-          inboxes are Google Workspace mailboxes, so Google processes the mail in them.
+          <strong>Inbox Supply</strong> (a Google Workspace reseller that also registers domains), for customers who add
+          a managed sending pack: the domain name, the inbox addresses and their sender names. The inboxes are Google
+          Workspace mailboxes, so Google processes the mail in them.
         </li>
         <li>
           <strong>Titan</strong>: the mailbox the live demo&apos;s agent, Sam, sends from and reads
