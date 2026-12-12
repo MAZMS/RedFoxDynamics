@@ -90,8 +90,8 @@ export default function TermsPage() {
       {h("AI-generated output")}
       <p>
         The Service uses AI models to extract information, write briefs and drafts, and classify replies. AI output can
-        be wrong or incomplete. You are responsible for reviewing output before you rely on it or send it; the approval
-        queue exists for this purpose.
+        be wrong or incomplete. You are responsible for what is sent from your workspace, including emails your agents
+        send on their own if you let them; the approval queue exists so you can review output before it goes out.
       </p>
 
       {h("Free trial")}

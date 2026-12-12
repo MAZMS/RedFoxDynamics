@@ -122,7 +122,7 @@ export default function PrivacyPage() {
         for two permissions: to send email (gmail.send) and to read email (gmail.readonly). We use them only to:
       </p>
       <ul>
-        <li>send the emails a customer approved, and the replies the customer&apos;s settings allow;</li>
+        <li>send the emails a customer approved or set to go out automatically, and the replies the customer&apos;s settings allow;</li>
         <li>
           check new messages in the inbox for replies from people the workspace emailed (or from test senders, or from
           anyone if the customer turns that on), store those replies in the workspace, and label and draft answers to

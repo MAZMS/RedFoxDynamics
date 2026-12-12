@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sending policy",
-  description: `The sending rules ${site.productName} enforces on every workspace: human approval, published contacts only, ramped caps, opt-outs and automatic pauses.`,
+  description: `The sending rules ${site.productName} enforces on every workspace: your choice of approval, published contacts only, ramped caps, opt-outs and automatic pauses.`,
   alternates: { canonical: "/sending-policy/" },
   openGraph: { url: "/sending-policy/" },
 };
@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 // the DEMO_PER_ADDRESS_DAY and DEMO_DAILY_EMAILS defaults). Change the page when the code changes, never before.
 const enforced = [
   {
-    title: "A person approves every first email.",
-    body: "Nothing is queued until someone in the workspace approves it, on every plan. If the draft or the address changes after approval, what goes out is the version on screen at send time.",
+    title: "You choose who sends.",
+    body: "By default, nothing is queued until someone in the workspace approves it. A workspace can instead let its agents send first emails and answers on their own; every rule on this page still applies to what they send. If the draft or the address changes before sending, what goes out is the latest version at send time.",
   },
   {
     title: "Only addresses the company publishes.",
@@ -47,8 +47,8 @@ const enforced = [
     body: "If 3 or more of an inbox's last 100 first emails bounce (over 3%), or the mail provider rejects its login, the inbox stops sending until a person checks it.",
   },
   {
-    title: "Replies wait for a person.",
-    body: "Redfox labels replies and drafts answers. Nothing is sent until a person presses Send, unless the workspace switches automatic answers on. Unsubscribes and out-of-office messages never get an answer.",
+    title: "Replies wait for a person, unless you say otherwise.",
+    body: "Redfox labels replies and drafts answers. By default nothing is sent until a person presses Send; a workspace can switch on automatic answers, or let its agents answer. Unsubscribes and out-of-office messages never get an answer.",
   },
   {
     title: "Sam, the live demo, only answers.",
@@ -67,7 +67,7 @@ const enforced = [
 export default function SendingPolicyPage() {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
   return (
-    <LegalPage eyebrow="Trust" title="Sending policy" updated="11 December 2026">
+    <LegalPage eyebrow="Trust" title="Sending policy" updated="12 December 2026">
       <p>
         {site.productName} sends business email for its customers, from inboxes that belong to each customer alone:
         ones they connect, or ones {site.productName} sets up for them. This page lists the rules
@@ -112,7 +112,7 @@ export default function SendingPolicyPage() {
       <h2>4. AI research and drafts</h2>
       <p>
         Research reads only the company&apos;s own website, and every account stores the pages it was researched from.
-        AI drafts can be wrong; that is why a person reviews each first email before it is queued. Email read from a
+        AI drafts can be wrong; that is why, by default, a person reviews each first email before it is queued, and why agents that send on their own stay inside every limit on this page. Email read from a
         connected Gmail inbox is never sent to OpenAI. Details are in the <Link href="/privacy/">Privacy Policy</Link>.
       </p>
 

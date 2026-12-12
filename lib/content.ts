@@ -35,10 +35,10 @@ export const modules = [
     name: "Send",
     title: "Multi-inbox email",
     short: site.managedSending.live
-      ? "Sends approved first emails from your own inboxes, or from ready-to-send Google Workspace inboxes you add in a few clicks, with the domain and DNS setup done for you. Daily caps ramp up, and an inbox pauses if bounces rise."
-      : "Sends approved first emails from your own inboxes, with daily caps that ramp up, and pauses an inbox if bounces rise.",
+      ? "Sends first emails from your own inboxes, or from ready-to-send Google Workspace inboxes you add in a few clicks, with the domain and DNS setup done for you. Daily caps ramp up, and an inbox pauses if bounces rise."
+      : "Sends first emails from your own inboxes, with daily caps that ramp up, and pauses an inbox if bounces rise.",
     points: [
-      "You approve every first email before it is queued.",
+      "Approve every first email yourself (the default), or let your agents send on their own.",
       "Emails go out inside your send window, at uneven gaps, and never twice to the same account.",
       "Every first email says how to opt out.",
     ],
@@ -47,7 +47,7 @@ export const modules = [
     step: "04",
     name: "Sort",
     title: "Reply handling",
-    short: "Gemini labels every reply and drafts an answer. A person reads it and presses Send, with the account notes attached.",
+    short: "Gemini labels every reply and drafts an answer, with the account notes attached. You send it, or let your agents answer for you.",
     points: [
       "Labels: interested, question, objection, not interested, wrong person, out of office, unsubscribe.",
       "Unsubscribes are blocked across the whole workspace straight away, and never get a reply.",
@@ -87,9 +87,9 @@ export const architecture = {
  */
 export const sendingRules = [
   {
-    title: "Human approval",
-    body: "Nothing is queued until a person approves the first email. Every plan, no exceptions.",
-    figure: { from: 0, to: 100, before: "", after: "%", unit: "of first emails approved by a person" },
+    title: "One email per company",
+    body: "Each company gets one first email, ever, whether you approve it or your agents send it.",
+    figure: { from: 0, to: 1, before: "", after: "", unit: "first email per company" },
   },
   {
     title: "Published contacts only",
@@ -164,7 +164,7 @@ export const tiers: Tier[] = [
     ],
     features: [
       { label: "Discovery, research and scoring" },
-      { label: "You approve every first email" },
+      { label: "Approve every email, or let agents send" },
       { label: "Multi-inbox email with safety limits" },
       { label: "Reply labels and email handoff" },
     ],

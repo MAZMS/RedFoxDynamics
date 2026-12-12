@@ -118,7 +118,7 @@ export default function Home() {
         <SectionHeading
           label="Waitlist"
           title="Something big is coming."
-          lede="Redfox works today: it finds companies, researches them with Gemini, and emails them from your inboxes with a person approving every first email. We're running it in private alpha while we build the next version. Leave your email and you'll hear first when it opens. One email when it does, nothing else."
+          lede="Redfox works today: it finds companies, researches them with Gemini, and emails them from your inboxes, with your approval or on its own inside strict sending limits. We're running it in private alpha while we build the next version. Leave your email and you'll hear first when it opens. One email when it does, nothing else."
         />
         <div data-reveal="up">
           <WaitlistForm source="home" />
@@ -172,8 +172,8 @@ export default function Home() {
         </div>
         <p data-reveal="up" className="mt-12 max-w-3xl text-[13px] leading-6 text-muted">
           Sam writes only to people who write to her first, never contacts the companies it finds, and deletes demo
-          threads after 30 days. In your own workspace nothing is sent until you approve it, and automatic answers stay
-          off unless you switch them on.{" "}
+          threads after 30 days. In your own workspace you choose: approve every email yourself, or let your agents send on
+          their own inside the same limits.{" "}
           <Link href="/sending-policy/" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
             Sending policy
           </Link>
@@ -193,8 +193,8 @@ export default function Home() {
       <Section id="sending-rules">
         <SectionHeading
           label="Sending rules"
-          title="A person decides who gets an email."
-          lede="Redfox does the research and the first draft. These limits are enforced in code on every plan, not left as settings to remember."
+          title="Limits that hold, whoever sends."
+          lede="Redfox does the research and the first draft. Approve each first email yourself, or let your agents send on their own: these limits are enforced in code either way, not left as settings to remember."
           aside={<MoreLink href="/sending-policy/">Sending policy</MoreLink>}
         />
         <ul data-reveal="stagger" className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
