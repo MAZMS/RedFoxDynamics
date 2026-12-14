@@ -1,20 +1,27 @@
 import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
+import { Figures } from "@/components/Figures";
 import { FilmEmbed } from "@/components/FilmEmbed";
 import { FounderCard } from "@/components/FounderCard";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { LiveDemo } from "@/components/LiveDemo";
+import { StepsSummary } from "@/components/ModuleGrid";
 import { PricingSummary } from "@/components/PricingTiers";
 import { ProductStory } from "@/components/ProductStory";
 import { Radar } from "@/components/Radar";
-import { Count, PageTransition, ri, Words } from "@/components/Reveal";
+import { PageTransition, ri, Words } from "@/components/Reveal";
 import { RoadmapTimeline } from "@/components/RoadmapTimeline";
 import { ScreenshotSlot } from "@/components/ScreenshotSlot";
 import { StackMarquee } from "@/components/StackMarquee";
+import { TeamChart } from "@/components/TeamChart";
 import { after, ButtonLink, Container, MoreLink, Section, SectionHeading } from "@/components/ui";
-import { modules, sendingRules } from "@/lib/content";
+import { controls, controlsNote, hqSteps, modules, sendingRules } from "@/lib/content";
 import { site } from "@/lib/site";
 
+// What this page says: Redfox is a company of agents you run through one assistant, and sales is
+// the first team it runs. The order is the product (how HQ works), then the proof (our own team
+// and the sales work it does), then the controls, then what it runs on.
+//
 // How this page moves (all of it in app/globals.css, driven by components/Motion.tsx):
 // the hero plays once on load with plain CSS; everything below reveals as it scrolls into view;
 // the product story pins a stage of real screenshots while its four steps pass. With
@@ -42,7 +49,7 @@ const demoSteps = [
 
 export default function Home() {
   // The four step names, large and outlined, drifting behind the closing call to action.
-  const steps = modules.map((m) => m.name.toUpperCase());
+  const steps = hqSteps.map((m) => m.name.toUpperCase());
   const driftA = [...steps, ...steps].join(" · ");
   const driftB = [...steps.slice(2), ...steps, ...steps.slice(0, 2)].join(" · ");
 
@@ -71,24 +78,25 @@ export default function Home() {
                 </span>
                 <span className="text-fg">Private alpha</span>
                 <span aria-hidden="true">·</span>
-                Built on Gemini and Google Cloud
+                {/* The platform runs on Google Cloud. The agents think on the runner, so this
+                    line does not name a model. */}
+                Runs on Google Cloud
               </p>
 
               <h1 className="load-words mt-8 max-w-[11.5em] text-[clamp(2.75rem,9.4vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg">
                 <Words text={site.tagline} />
               </h1>
               <p className="intro mt-7 max-w-xl text-[17px] leading-8 text-muted sm:text-[19px]" style={after(320)}>
-                {site.managedSending.live
-                  ? "Redfox builds a list of companies in your market, reads each company's website, emails them at a safe pace from your own inboxes or ready-to-send ones it sets up for you, and tells you which replies need a person."
-                  : "Redfox builds a list of companies in your market, reads each company's website, emails them from your own inboxes at a safe pace, and tells you which replies need a person."}
+                You talk to one assistant. She hires the team, hands out the work and brings you one short report. The
+                first team Redfox runs is sales: it finds companies, researches them and writes the first email.
               </p>
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(420)}>
                 <ButtonLink href={site.waitlistUrl} className="btn-sheen">
                   Join the waitlist
                 </ButtonLink>
-                <ButtonLink href="/product/" variant="secondary">
-                  See the product
+                <ButtonLink href="/#how-it-works" variant="secondary">
+                  See how it works
                 </ButtonLink>
               </div>
               <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(500)}>
@@ -97,16 +105,16 @@ export default function Home() {
             </div>
           </div>
 
-          {/* The real dashboard, leaning back and straightening as you scroll into it. Shows only
-              once site.screenshots.dashboard (lib/site.ts) points at a real screenshot. */}
+          {/* The real office floor inside HQ, leaning back and straightening as you scroll into it.
+              Shows only once site.screenshots.floor (lib/site.ts) points at a real screenshot. */}
           {/* priority: on phones it is the largest thing in the first screen, so it must not load late. */}
           <ScreenshotSlot
             tilt
             priority
             className="mt-16 sm:mt-24"
             path="app.redfoxdynamics.tech"
-            src={site.screenshots.dashboard || undefined}
-            alt="Redfox dashboard with researched accounts, fit scores and email status"
+            shot={site.screenshots.floor}
+            alt="Inside Redfox HQ: the team's rooms, with each agent at a desk under a name and a job title"
           />
         </Container>
       </section>
@@ -118,7 +126,7 @@ export default function Home() {
         <SectionHeading
           label="Waitlist"
           title="Something big is coming."
-          lede="Redfox works today: it finds companies, researches them with Gemini, and emails them from your inboxes, with your approval or on its own inside strict sending limits. We're running it in private alpha while we build the next version. Leave your email and you'll hear first when it opens. One email when it does, nothing else."
+          lede="Redfox runs today, inside our own company: one assistant, a team of agents, and a sales team that finds companies, researches them and drafts the first email. It is in private alpha while we get it ready for other companies. Leave your email and you'll hear first when it opens. One email when it does, nothing else."
         />
         <div data-reveal="up">
           <WaitlistForm source="home" />
@@ -181,45 +189,75 @@ export default function Home() {
       </Section>
       ) : null}
 
-      <Section id="how-it-works" className="pb-10 sm:pb-16 lg:pb-32">
+      {/* The pinned story needs less room underneath it than a plain section: its last step is a
+          full screen tall. Without pictures it is a plain section. */}
+      <Section id="how-it-works" className={site.screenshots.story ? "pb-10 sm:pb-16 lg:pb-32" : undefined}>
         <SectionHeading
           label="How it works"
-          title="Four steps, one pipeline."
+          title="One conversation runs the company."
           aside={<MoreLink href="/product/">Product details</MoreLink>}
         />
         <ProductStory />
       </Section>
 
+      {/* The proof: Redfox Dynamics's own sales team, as it stands in the live app. */}
+      <Section id="team">
+        <SectionHeading
+          label="The team"
+          title="The first company on Redfox is ours."
+          lede="Redfox Dynamics runs its own sales on Redfox. One founder gives the orders. This is the team that carries them out, one unit per market."
+        />
+        {/* The world view of HQ. Shows only once site.screenshots.globe (lib/site.ts) is set. */}
+        <div data-reveal="up">
+          <ScreenshotSlot
+            className="mb-10 sm:mb-14"
+            path="app.redfoxdynamics.tech"
+            shot={site.screenshots.globe}
+            alt="The world view of Redfox HQ: a dark globe turned to the North Atlantic, with the United States, Canada, the United Kingdom and Europe, and bands of day and night drawn across it"
+          />
+        </div>
+        <div data-reveal="up">
+          <TeamChart />
+        </div>
+      </Section>
+
+      <Section id="sales">
+        <SectionHeading
+          label="Sales"
+          title="What the sales team does."
+          lede="Its work is one loop: find the companies, study each one, write to them, and answer what comes back."
+          aside={<MoreLink href="/product/#sales">Each step in detail</MoreLink>}
+        />
+        <StepsSummary steps={modules} />
+      </Section>
+
+      <Section id="controls">
+        <SectionHeading
+          label="Controls"
+          title="You stay the boss."
+          lede="Agents do the work. You decide who is on the team, what they may touch, and what has to wait for you."
+        />
+        <Figures items={controls} />
+        <p data-reveal="up" className="mt-12 max-w-3xl text-[15px] leading-7 text-muted">
+          {controlsNote}
+        </p>
+      </Section>
+
       <Section id="sending-rules">
         <SectionHeading
           label="Sending rules"
-          title="Limits that hold, whoever sends."
-          lede="Redfox does the research and the first draft. Approve each first email yourself, or let your agents send on their own: these limits are enforced in code either way, not left as settings to remember."
+          title="Sending limits Redfox sets."
+          lede="The sales team writes the emails. Redfox decides how many go out, to whom, and when to stop. These are enforced in code, not left as settings to remember."
           aside={<MoreLink href="/sending-policy/">Sending policy</MoreLink>}
         />
-        <ul data-reveal="stagger" className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-          {sendingRules.map((r, i) => (
-            <li key={r.title} className="relative pt-7">
-              <span aria-hidden="true" className="rule-draw absolute inset-x-0 top-0 h-px bg-line-strong" style={ri(i)} />
-              {/* The number from the rule's own sentence, counting up once. */}
-              <p className="text-[52px] font-semibold leading-none tracking-[-0.04em] text-fg sm:text-[60px]">
-                {r.figure.before}
-                <Count from={r.figure.from} to={r.figure.to} />
-                {r.figure.after}
-              </p>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{r.figure.unit}</p>
-              <p className="mt-6 text-[17px] font-medium text-fg">{r.title}</p>
-              <p className="mt-2 text-[15px] leading-7 text-muted">{r.body}</p>
-            </li>
-          ))}
-        </ul>
+        <Figures items={sendingRules} />
       </Section>
 
       <Section id="architecture">
         <SectionHeading
           label="Architecture"
-          title="Runs on Google Cloud. Gemini does the reading."
-          lede="Each stage runs on Cloud Run. Gemini on Vertex AI researches accounts and sorts replies. Data lives in Cloud SQL for PostgreSQL."
+          title="Runs on Google Cloud. The agents work from your computer."
+          lede="HQ, the tools and the sending queue run on Cloud Run, with data in Cloud SQL for PostgreSQL. Gemini on Vertex AI searches for companies, screens incoming mail, decides how heavy each task is, and makes the team's voices and portraits. The agents' own thinking runs through a runner on your computer, in the folders you choose."
           aside={<MoreLink href="/product/#architecture">Full architecture</MoreLink>}
         />
         <div data-reveal="up">
@@ -240,6 +278,7 @@ export default function Home() {
         <SectionHeading
           label="Pricing"
           title="Monthly plans, priced by volume."
+          lede="Priced by what the sales team does: companies researched, inboxes connected, seats."
           aside={<MoreLink href="/pricing/">Compare plans</MoreLink>}
         />
         <PricingSummary />
@@ -251,8 +290,9 @@ export default function Home() {
             <SectionHeading label="Company" title="Who builds Redfox." />
             <div data-reveal="up" className="-mt-4 max-w-xl space-y-4 text-[16px] leading-7 text-muted">
               <p>
-                {site.name} is a software company founded in {site.founded}. We build Redfox and sell it as a monthly
-                subscription. Customers run it themselves, on their own inboxes
+                {site.name} is a software company founded in {site.founded}. We build Redfox, and we run our own
+                company on it first. When it opens, it is a monthly subscription that customers run themselves, on
+                their own computer and their own inboxes
                 {site.managedSending.live ? " or on sending inboxes we set up for them" : ""}.
               </p>
               <div className="pt-2">

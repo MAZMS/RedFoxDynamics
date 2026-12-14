@@ -1,20 +1,83 @@
-// Product copy. Keep it matched to what the product does today. Anything not shipped yet
-// carries a roadmap tag (`v1.5`, `v2.0`) and stays tagged until it ships.
-// Keep sentences short and plain.
+// Product copy. Keep it matched to what the product does today (the app, redfox-app). Anything
+// not shipped yet carries a roadmap tag (`v1.5`, `v2.0`) and stays tagged until it ships.
+// Keep sentences short and plain. In Redfox's own voice it is an "agent", not an "AI agent".
+//
+// What Redfox is: a company of agents run through one assistant (HQ). Sales is the first team
+// it runs, so `hqSteps` is how the product works and `modules` is what that sales team does.
 
 import { site } from "./site";
 
 export type RoadmapTag = "v1.5" | "v2.0";
 
-/** The four stages, used on the home page (short) and /product (detailed). */
-export const modules = [
+/** One numbered step: used by the pinned story on the home page and the detail rows on /product. */
+export type Step = {
+  step: string;
+  name: string;
+  title: string;
+  short: string;
+  points: readonly string[];
+};
+
+/**
+ * How HQ works, in four steps. Each number here is a constant in redfox-app: 4 at once and the
+ * spare seat are DEFAULT_MAX and BOSS_LANE in runner/redfox-runner.mjs (8 is MOST_AT_ONCE).
+ */
+export const hqSteps: readonly Step[] = [
+  {
+    step: "01",
+    name: "Talk",
+    title: "One assistant",
+    short: "You write to your assistant the way you would message a colleague: type, attach files or use the microphone.",
+    points: [
+      "Your messages go first. One seat is always kept free for them, however busy the team is.",
+      "She keeps a notebook, so what you told her last week is still there.",
+      "Pick a voice for her and she can read her answers aloud.",
+    ],
+  },
+  {
+    step: "02",
+    name: "Hire",
+    title: "A team built for the job",
+    short: "Ask for a role and she hires it. Each person gets a desk, a job and only the tools that job needs.",
+    points: [
+      "Researcher, copywriter, developer, analyst, closer: any role you can describe.",
+      "People report to a leader, and leaders report to the assistant.",
+      "Pause someone, let them go or bring them back. Nothing is deleted.",
+    ],
+  },
+  {
+    step: "03",
+    name: "Work",
+    title: "Side by side",
+    short: "The team works at the same time on your own computer: searching the web, reading sites, writing, and working in the folders you choose.",
+    points: [
+      "Four people work at once by default, eight at most.",
+      "Each person keeps a notebook, so the next task starts from what the last one learned.",
+      "A step that spends money or could wipe a disk always stops and waits for your yes.",
+    ],
+  },
+  {
+    step: "04",
+    name: "Report",
+    title: "One short update",
+    short: "Finished work climbs the chain of command and reaches you as one combined update, with the decisions numbered.",
+    points: [
+      "A question goes to that person's leader first, then to the assistant, then to you.",
+      "Approvals arrive as cards in the assistant's chat. A first email can also be approved by replying to a preview in your inbox.",
+      "Say stop, and she stops one person or the whole team.",
+    ],
+  },
+];
+
+/** What the sales team does, used on the home page (short) and /product (detailed). */
+export const modules: readonly Step[] = [
   {
     step: "01",
     name: "Find",
-    title: "Account discovery",
-    short: "Searches the web for real companies that match your market, keeps the ones with their own website, and removes duplicates.",
+    title: "Company search",
+    short: "An agent describes the market in a sentence. Redfox searches the web for real companies that match, keeps the ones with their own website, and removes duplicates.",
     points: [
-      "You describe the market and the location in a sentence.",
+      "The market and the location take one sentence.",
       "Duplicates are removed by website domain, against everything already on your list.",
       "Each search keeps the queries that were run and the pages that were used.",
     ],
@@ -23,90 +86,148 @@ export const modules = [
     step: "02",
     name: "Research",
     title: "Research and scoring",
-    short: "Gemini reads each company's website, scores how well it fits your ideal customer, and drafts a first email.",
+    short: "An agent reads each company's own website, writes down what it sells and how well it fits you, and saves the pages it used.",
     points: [
-      "It uses only what is on the company's own pages, and saves the pages it read as sources.",
-      "It collects the contact addresses the company publishes. None are guessed.",
-      "Each score comes with the reasons behind it and the risks.",
+      "Each fit score comes with the reasons behind it and the risks.",
+      "A contact address is saved only when the company publishes it on its own website. None are guessed.",
+      "The page where the address appears is stored with it.",
     ],
   },
   {
     step: "03",
     name: "Send",
-    title: "Multi-inbox email",
-    short: site.managedSending.live
-      ? "Sends first emails from your own inboxes, or from ready-to-send Google Workspace inboxes you add in a few clicks, with the domain and DNS setup done for you. Daily caps ramp up, and an inbox pauses if bounces rise."
-      : "Sends first emails from your own inboxes, with daily caps that ramp up, and pauses an inbox if bounces rise.",
+    title: "First email",
+    short: "A closer writes the first email, and it goes out from your own inbox. By default it waits for your yes.",
     points: [
-      "Approve every first email yourself (the default), or let your agents send on their own.",
-      "Emails go out inside your send window, at uneven gaps, and never twice to the same account.",
-      "Every first email says how to opt out.",
+      "Approve it in chat, or reply “approve” to a preview that shows the email exactly as it will arrive.",
+      "Or let the team send on its own. First emails then go through the sending queue and its limits.",
+      "A company gets one first email, ever.",
     ],
   },
   {
     step: "04",
     name: "Sort",
-    title: "Reply handling",
-    short: "Gemini labels every reply and drafts an answer, with the account notes attached. You send it, or let your agents answer for you.",
+    title: "Replies",
+    short: "Gemini screens what comes back, so the team spends its time only on mail that needs an answer. The agent who owns the inbox writes the reply.",
     points: [
-      "Labels: interested, question, objection, not interested, wrong person, out of office, unsubscribe.",
-      "Unsubscribes are blocked across the whole workspace straight away, and never get a reply.",
-      "Answers wait as drafts by default. Automatic answers are off unless you switch them on.",
+      "Answers wait for your yes by default, the same as first emails.",
+      "Automatic replies and newsletters are set aside without an answer.",
+      "A stop reply blocks that address across the whole workspace.",
     ],
   },
-] as const;
+];
 
 export const architecture = {
+  // Left to right: where an order goes. `model` marks the stages that call Gemini on Vertex AI.
+  // The agents' own thinking runs on the runner, not on Gemini: keep that distinction in the copy.
   stages: [
-    { key: "Find", detail: "Live web search builds the account list", services: ["Cloud Run", "Gemini"], model: true },
-    { key: "Research", detail: "Gemini reads each site and writes notes", services: ["Vertex AI", "Gemini"], model: true },
-    { key: "Send", detail: "Paced sending per inbox, every 15 minutes", services: ["Cloud Run", "Cloud Scheduler"] },
-    { key: "Sort", detail: "Gemini labels replies and drafts answers", services: ["Gemini", "Cloud Run"], model: true },
+    { key: "HQ", detail: "Chat, task board and approvals", services: ["Cloud Run", "Gemini"], model: true },
+    { key: "Runner", detail: "The agents think and work on your own computer", services: ["Your computer"] },
+    { key: "Tools", detail: "Company search, inboxes, notes and voices", services: ["Cloud Run", "Gemini"], model: true },
+    { key: "Sending", detail: "The queue, daily limits and pacing", services: ["Cloud Run", "Cloud Scheduler"] },
   ],
   dataPlane: "Cloud SQL for PostgreSQL",
+  // `local: true` rows are part of the stack but not a cloud service, so the "Runs on" ticker skips them.
   stack: [
     { layer: "Compute", value: "Cloud Run" },
     { layer: "Database", value: "Cloud SQL for PostgreSQL" },
-    { layer: "AI models", value: "Gemini on Vertex AI" },
-    { layer: "Fit ranking", value: "Agent Search Ranking API" },
+    { layer: "Platform models", value: "Gemini on Vertex AI" },
+    { layer: "Agents", value: "A runner on your own computer", local: true },
     { layer: "Scheduling", value: "Cloud Scheduler" },
     { layer: "Secrets", value: "Secret Manager" },
     { layer: "Build and logs", value: "Cloud Build, Cloud Logging" },
   ],
   rules: [
-    { title: "Sources on everything", body: "Every account stores the pages it was researched from, and every search stores the queries and pages it used." },
+    { title: "Sources on everything", body: "Every company record stores the pages it was researched from, and every search stores the queries and pages it used." },
     { title: "Checked model output", body: "Gemini output must match a schema and pass checks before it is saved. If it doesn't, it is retried, then flagged." },
-    { title: "No double sends", body: "A send is recorded before the mail server is contacted, and an account can have one first email, so a retry can never send twice." },
+    { title: "No double sends", body: "A send is recorded before the mail server is contacted, and a company can have one first email, so a retry can never send twice." },
+    { title: "Access per task", body: "Each task gets a token that works for that task only, and an agent sees only the tools its job needs." },
+    { title: "A guard on every step", body: "On your computer, every command and file change passes a guard first. Agents change files only in their own folders." },
   ],
 } as const;
 
+/** A rule shown with its number large above it. `figure` counts from `from` to `to`. */
+export type Figure = {
+  title: string;
+  body: string;
+  figure: { from: number; to: number; before: string; after: string; unit: string };
+};
+
+/**
+ * How the boss stays in charge, shown on the home page. The numbers are constants in redfox-app:
+ * 4 at once (DEFAULT_MAX, runner/redfox-runner.mjs), 30 people (MAX_TEAM, lib/agents/store.ts).
+ * Change a figure only together with the sentence it comes from.
+ */
+export const controls: readonly Figure[] = [
+  {
+    title: "One chat",
+    body: "You can message anyone, but you only have to talk to one. Questions, reports and approvals from the team reach you through your assistant.",
+    figure: { from: 0, to: 1, before: "", after: "", unit: "person you have to talk to" },
+  },
+  {
+    title: "Your messages go first",
+    body: "Four people work at once by default, and one more seat is always kept free for your own messages.",
+    figure: { from: 0, to: 4, before: "", after: "", unit: "agents working at once" },
+  },
+  {
+    title: "Pause, let go, bring back",
+    body: "A team holds up to 30 people. Anyone can be paused or let go, and brought back later. Nothing is deleted.",
+    figure: { from: 0, to: 30, before: "", after: "", unit: "people on a team, at most" },
+  },
+  {
+    title: "A sealed vault",
+    body: "API keys are encrypted in a vault behind its own password. A saved key is never sent back to the browser or to an agent.",
+    figure: { from: 0, to: 0, before: "", after: "", unit: "saved keys shown to agents" },
+  },
+];
+
+/** What always waits for the boss, under the controls. Matches ALWAYS_ASK in redfox-app runner/guard.mjs. */
+export const controlsNote =
+  "A step that spends money or could wipe a disk always stops and waits for your yes. Changing the system and reading secrets wait too, unless you trust one person with them. Switch on “ask first” and deploys, pushes, installs and deletes wait as well.";
+
 /**
  * Sending rules shown on the home page. Each one is enforced in the app; the full list is /sending-policy/.
- * `figure` is the number already stated in `body`, shown large above the rule (it counts from
- * `from` to `to`). Change it only together with the sentence it comes from.
+ * The daily numbers are the sending queue's (redfox-app lib/inbox-cap.ts: first level 8, default cap 20,
+ * MAX_CAP 30). `figure` is the number already stated in `body`. Change it only together with the sentence.
  */
-export const sendingRules = [
+export const sendingRules: readonly Figure[] = [
   {
     title: "One email per company",
-    body: "Each company gets one first email, ever, whether you approve it or your agents send it.",
+    body: "Each company gets one first email, ever, whether you approve it or the team sends it.",
     figure: { from: 0, to: 1, before: "", after: "", unit: "first email per company" },
   },
   {
     title: "Published contacts only",
-    body: "Addresses come from the company's own website. None are guessed or bought.",
+    body: "A prospect's address is saved only from the company's own website. None are guessed or bought.",
     figure: { from: 0, to: 0, before: "", after: "", unit: "addresses guessed or bought" },
   },
   {
-    title: "Ramped, capped sending",
-    body: "A new inbox starts at 10 emails a day and steps up over three weeks. No inbox goes above 50.",
-    figure: { from: 10, to: 50, before: "10 → ", after: "", unit: "emails a day, per inbox" },
+    title: "A queue that ramps slowly",
+    body: "The sending queue starts a new inbox at 8 first emails a day and steps it up each week to 20. Redfox sets the limit, and it never goes above 30.",
+    figure: { from: 8, to: 20, before: "8 → ", after: "", unit: "first emails a day, per inbox" },
   },
   {
     title: "Opt-outs are final",
     body: "A stop reply or a bounce blocks the address across the workspace. An inbox pauses if bounces pass 3%.",
     figure: { from: 0, to: 3, before: "", after: "%", unit: "bounces pause an inbox" },
   },
-] as const;
+];
+
+/**
+ * Redfox Dynamics's own sales team on Redfox, read from the live Team screen on `asOf`. Shown on the
+ * home page as the chain of command. First names and job titles only. Update it when the team changes.
+ */
+export const team = {
+  asOf: "14 December 2026",
+  assistant: { name: "Sam", role: "Assistant" },
+  lead: { name: "Marcus", role: "Operations Lead" },
+  markets: [
+    { market: "United States", ops: "Jordan", leadGen: "Lena", closer: "Victor" },
+    { market: "Canada", ops: "Camille", leadGen: "Etienne", closer: "Claire" },
+    { market: "United Kingdom", ops: "Harriet", leadGen: "Sofia", closer: "Oliver" },
+    { market: "Australia", ops: "Mitchell", leadGen: "Tahlia", closer: "Jack" },
+  ],
+} as const;
 
 export const roadmap = [
   {
@@ -114,8 +235,8 @@ export const roadmap = [
     version: "v1.0",
     target: "Q4 2026",
     status: "Live",
-    title: "Discovery, research and email",
-    items: ["Account discovery and scoring", "Multi-inbox email with safety limits", "Reply labels and handoff"],
+    title: "HQ and the first team",
+    items: ["An assistant who hires and runs the team", "Agents with web, files, an inbox and a voice", "Company search, research and first emails with approval"],
   },
   {
     phase: "Next",
@@ -224,7 +345,7 @@ export const managedSending = {
   ],
   notes: [
     "Bringing your own inboxes stays included on every plan, at $0 extra.",
-    `New inboxes warm up for ${site.managedSending.warmupDays} days, then start at 10 emails a day and step up weekly.`,
+    `New inboxes warm up for ${site.managedSending.warmupDays} days, then start at 8 first emails a day and step up weekly.`,
     "Pack inboxes count toward your plan's inbox limit: 3 on Starter, 15 on Growth.",
     "Redfox buys the domain only after your payment goes through. Pack payments are final and non-refundable: cancelling stops the next payment.",
   ],

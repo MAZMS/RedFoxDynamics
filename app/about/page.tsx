@@ -6,7 +6,7 @@ import { legalName, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${site.name} builds Redfox, B2B outbound software on Google Cloud and Gemini. Founded in ${site.founded} by ${site.founder.name}.`,
+  description: `${site.name} builds Redfox, software for running a company with a team of agents, on Google Cloud. Founded in ${site.founded} by ${site.founder.name}.`,
   alternates: { canonical: "/about/" },
   openGraph: { url: "/about/" },
 };
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const principles = [
   { title: "Show the source", body: "Every score has reasons and every note links to where it came from." },
   { title: "Protect the sender", body: "Sending limits are enforced by the system, not left as settings to remember." },
-  { title: "People close deals", body: "Software does the research and the sorting. People have the conversations." },
+  { title: "The boss decides", body: "Agents do the work. A step that spends money or could wipe a disk stops and waits for a person." },
 ];
 
 export default function AboutPage() {
@@ -23,8 +23,8 @@ export default function AboutPage() {
     { k: "Founded", v: site.founded },
     { k: "Location", v: site.location as string },
     { k: "Stage", v: site.stage as string },
-    { k: "Product", v: `${site.productName}, B2B SaaS` },
-    { k: "Built on", v: "Google Cloud and Gemini" },
+    { k: "Product", v: `${site.productName}, subscription software` },
+    { k: "Runs on", v: "Google Cloud" },
     { k: "Contact", v: site.email },
   ].filter((f) => f.v);
 
@@ -32,8 +32,8 @@ export default function AboutPage() {
     <PageTransition>
       <PageHeader
         eyebrow="About"
-        title="We build the software that runs outbound sales."
-        lede={`${site.name} is a software company founded in ${site.founded}. Our product, ${site.productName}, finds, researches and emails target accounts, then hands interested replies to a person.`}
+        title="We build software for running a company with agents."
+        lede={`${site.name} is a software company founded in ${site.founded}. Our product, ${site.productName}, gives you one assistant and a team of agents. Sales is the first team it runs, and we run our own on it.`}
       />
 
       <Container className="pb-20 sm:pb-28">
@@ -58,14 +58,15 @@ export default function AboutPage() {
               recognized it: a unit that takes an order and carries it out.
             </p>
             <p>
-              {site.productName} is that army for outbound. It finds the companies worth talking to, studies each one,
-              writes to them, and flags the replies that need a person. I named it after the red fox. It doesn&apos;t
-              guess. It listens, calculates, and dives. The logo is a mark I kept seeing in a dream when I was a kid.
+              {site.productName} is that army. You give one order to your assistant, and a team carries it out. It
+              started with outbound: finding the companies worth talking to, studying each one and writing to them. I
+              named it after the red fox. It doesn&apos;t guess. It listens, calculates, and dives. The logo is a mark I
+              kept seeing in a dream when I was a kid.
             </p>
             <p>
               {site.managedSending.live
-                ? "We sell it as a subscription. Customers connect their own inboxes, or add managed sending domains and inboxes that we set up for them, and they own their data."
-                : "We sell it as a subscription. Customers connect their own inboxes and own their data."}
+                ? "It is in private alpha now, and we run our own company on it. When it opens, it is a subscription. Customers connect their own inboxes, or add managed sending domains and inboxes that we set up for them, and they own their data."
+                : "It is in private alpha now, and we run our own company on it. When it opens, it is a subscription. Customers connect their own inboxes and own their data."}
             </p>
           </div>
           {/* Stays alongside the story on wide screens. */}

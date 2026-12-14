@@ -29,9 +29,11 @@ export const site = {
   // Sam, the live demo, is paused during the private alpha (DEMO_OPEN=0 on the app).
   demoLive: false,
 
-  tagline: "Find, research and email your next B2B customers.",
+  // What Redfox is (from 14 Dec 2026): a company of agents run through one assistant. Sales is the
+  // first team it runs, so finding, researching and emailing companies is that team's work.
+  tagline: "Run your company with a team of agents.",
   description:
-    "Redfox is B2B outbound software. It builds a list of companies in your market, reads each company's website with Gemini, emails them from your own inboxes at a safe pace, and flags the replies that need a person.",
+    "Redfox lets you run a company with a team of agents. You talk to one assistant; she hires the team, hands out the work and reports back. The first team it runs is sales. Runs on Google Cloud.",
 
   // TODO: registered business name, if different from "Redfox Dynamics". Shown on /about and legal pages.
   legalName: "",
@@ -81,12 +83,24 @@ export const site = {
     ],
   },
 
-  // Real screenshots of the live app (founder workspace, 10 Dec 2026), in /public/screenshots/.
-  // Only change made: the prospect's staff email addresses on the account record are blurred.
-  // Each frame on the site only appears once its path is set.
+  // Real screenshots of HQ in the live app (founder workspace), in /public/screenshots/. Nothing is
+  // drawn or blurred on them: each one is framed so that no city, address or prospect is in the picture
+  // (the app prints "Redfox HQ · <city>" on the globe and on the office's back wall).
+  // Each frame on the site only appears once its `src` is set, so leave it empty to take a picture off.
+  // `width` and `height` are the PNG's own size in pixels. After changing a file, run
+  // scripts/optimize-screenshots.mjs and commit what it writes.
   screenshots: {
-    dashboard: "/screenshots/dashboard.png", // researched accounts with fit scores and status
-    account: "/screenshots/account.png", // Tubo's record: research, draft email, fit score
+    // Inside HQ: the team at their desks, by room. The hero picture on the home page.
+    floor: { src: "", width: 2138, height: 1308 },
+    // HQ with the chat open: the assistant's update to the boss. Shown on /product.
+    chat: { src: "", width: 2214, height: 1045 },
+    // The world view, turned to the North Atlantic. The app draws the HQ building and its city label
+    // through the globe even when HQ is on the far side, so a new capture must be checked for both:
+    // they only leave the picture when the view is zoomed in and centred well north of HQ.
+    globe: { src: "", width: 2220, height: 1035 },
+    // The four close-ups in the home page's pinned story (public/screenshots/story/). Set to true
+    // once all four exist; until then the steps are shown without the pinned stage.
+    story: false,
   },
 } as const;
 

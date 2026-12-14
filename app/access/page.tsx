@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact sales",
-  description: "Talk to Redfox about Enterprise volume, a walkthrough, or anything else. Trying Redfox needs no request.",
+  description: "Talk to Redfox about Enterprise volume, a walkthrough, or anything else. Redfox is in private alpha, with a waitlist.",
   alternates: { canonical: "/access/" },
   openGraph: { url: "/access/" },
 };
@@ -28,8 +28,8 @@ export default function AccessPage() {
             <Words text="Talk to us." />
           </h1>
           <p className="intro mt-5 text-[16px] leading-7 text-muted" style={after(350)}>
-            You don&apos;t need to ask to try Redfox. Sign in with Google and see researched companies and drafted emails in
-            about a minute.
+            Redfox is in private alpha, so new accounts are closed for now. Join the waitlist and you&apos;ll hear first
+            when it opens.
           </p>
           <div className="intro mt-6" style={after(450)}>
             <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>

@@ -34,7 +34,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 20, color: "#8A8A8A", letterSpacing: 3 }}>
-            MVP LIVE · BUILT ON GEMINI AND GOOGLE CLOUD
+            PRIVATE ALPHA · RUNS ON GOOGLE CLOUD
           </div>
           <div style={{ display: "flex", fontSize: 68, fontWeight: 600, lineHeight: 1.08, marginTop: 22, letterSpacing: -2 }}>
             {site.tagline}
@@ -42,7 +42,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, color: "#8A8A8A" }}>
           <span>{site.domain}</span>
-          <span>Cloud Run · Gemini on Vertex AI · PostgreSQL</span>
+          <span>Cloud Run · Cloud SQL · Vertex AI</span>
         </div>
       </div>
     ),

@@ -71,7 +71,8 @@ export function Footer() {
           <p>
             © {year} {legalName}. All rights reserved.
           </p>
-          <p>Runs on Google Cloud · Gemini on Vertex AI</p>
+          {/* The platform, not the agents: their own thinking runs on the runner (lib/content.ts). */}
+          <p>The platform runs on Google Cloud · Gemini on Vertex AI</p>
         </div>
       </div>
 

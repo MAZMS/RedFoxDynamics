@@ -4,12 +4,19 @@
 
 type Sources = { avif: string; webp: string; src: string };
 
-/** Web versions of a full 2880x1800 screenshot, given its PNG path in /public. */
-export function shotSources(png: string): Sources {
+/**
+ * The widths scripts/optimize-screenshots.mjs writes for a full screenshot: two smaller ones, and
+ * the PNG's own width (never wider than the picture really is). Keep the two files in step.
+ */
+export const shotWidths = (full: number) => [...new Set([1080, 1440, full].filter((w) => w <= full))];
+
+/** Web versions of a full screenshot, given its PNG path in /public and the PNG's own width. */
+export function shotSources(png: string, full: number): Sources {
   const base = png.replace(/\.png$/, "");
+  const widths = shotWidths(full);
   return {
-    avif: [1080, 1440, 2880].map((w) => `${base}-${w}.avif ${w}w`).join(", "),
-    webp: `${base}-1440.webp`,
+    avif: widths.map((w) => `${base}-${w}.avif ${w}w`).join(", "),
+    webp: `${base}-${Math.min(1440, full)}.webp`,
     src: png,
   };
 }

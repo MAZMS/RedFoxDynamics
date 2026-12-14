@@ -3,44 +3,60 @@ import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { StepsDetail } from "@/components/ModuleGrid";
 import { ScreenshotSlot } from "@/components/ScreenshotSlot";
 import { PageTransition } from "@/components/Reveal";
-import { ButtonLink, Container, Eyebrow, PageHeader, Section, SectionHeading } from "@/components/ui";
-import { architecture } from "@/lib/content";
+import { ButtonLink, Eyebrow, PageHeader, Section, SectionHeading } from "@/components/ui";
+import { architecture, hqSteps, modules } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Product",
   description:
-    "How Redfox works: account discovery, Gemini-based research and scoring, multi-inbox email with safety limits, and reply handling. Built on Google Cloud.",
+    "How Redfox works: one assistant, a team of agents working on your own computer, and the sales work the first team does. The platform runs on Google Cloud.",
   alternates: { canonical: "/product/" },
   openGraph: { url: "/product/" },
 };
 
+// Three parts, in the order a visitor asks about them: how you run the company (HQ), what the
+// first team does (sales), and what runs where (architecture).
 export default function ProductPage() {
   return (
     <PageTransition>
       <PageHeader
         eyebrow="Product"
-        title="What Redfox does, step by step."
-        lede="Redfox is one pipeline. A company goes in at step one, and if it replies with interest, it comes out at step four in front of a person."
+        title="How Redfox works."
+        lede="Redfox is a company of agents you run from one chat. This page covers its three parts: how HQ works, what the sales team does, and what runs where."
       />
 
-      <Container className="pb-20 sm:pb-28">
-        <StepsDetail />
-        {/* Shows only once site.screenshots.account (lib/site.ts) points at a real screenshot. */}
+      <Section id="hq">
+        <SectionHeading
+          label="HQ"
+          title="One conversation runs the company."
+          lede="HQ is where the team lives. You talk to your assistant, and she turns what you said into people, tasks and reports."
+        />
+        <StepsDetail steps={hqSteps} />
+        {/* Shows only once site.screenshots.chat (lib/site.ts) points at a real screenshot. */}
         <ScreenshotSlot
           tilt
           className="mt-16 sm:mt-24"
-          path="app.redfoxdynamics.tech/accounts"
-          src={site.screenshots.account || undefined}
-          alt="One Redfox account record with its score, signals, contacts and email history"
+          path="app.redfoxdynamics.tech"
+          shot={site.screenshots.chat}
+          alt="Redfox HQ with the chat open: a conversation between the boss and the assistant"
         />
-      </Container>
+      </Section>
+
+      <Section id="sales">
+        <SectionHeading
+          label="Sales"
+          title="What the sales team does."
+          lede="Sales is the first team Redfox runs. A company goes in at step one, and if it replies with interest, its answer comes out at step four, drafted and waiting for you."
+        />
+        <StepsDetail steps={modules} />
+      </Section>
 
       <Section id="architecture">
         <SectionHeading
           label="Architecture"
-          title="Built on Google Cloud and Gemini."
-          lede="Every stage runs on Cloud Run. Gemini on Vertex AI does the research and drafts answers to replies. One Postgres database holds the full history of every account."
+          title="The platform runs on Google Cloud. The agents work from your computer."
+          lede="HQ, the tools and the sending queue run on Cloud Run. Gemini on Vertex AI searches for companies, screens incoming mail, decides how heavy each task is, and makes the team's voices and portraits. The agents' own thinking runs through a runner on your computer, in the folders you choose. One Postgres database holds the chats, tasks, notes and company records."
         />
         <div data-reveal="up">
           <ArchitectureDiagram />
@@ -77,7 +93,7 @@ export default function ProductPage() {
 
       <Section className="pb-24 sm:pb-32">
         <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Want to try it on your market?</p>
+          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Want it for your company?</p>
           <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>
         </div>
       </Section>

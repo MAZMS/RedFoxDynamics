@@ -364,6 +364,13 @@
     object-fit: cover;
     object-position: left top;
   }
+  /* Which side of the picture stays in view where the frame is narrower than the picture. */
+  .story-shot[data-anchor="center"] > picture > img {
+    object-position: center top;
+  }
+  .story-shot[data-anchor="right"] > picture > img {
+    object-position: right top;
+  }
   .story-pip {
     position: absolute;
     right: 4%;

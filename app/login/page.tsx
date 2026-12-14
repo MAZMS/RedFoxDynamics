@@ -20,7 +20,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm rounded-lg border border-line bg-surface p-6 text-center sm:p-8">
         <LogoMark className="mx-auto h-7 w-6" />
         <h1 className="mt-6 text-xl font-semibold tracking-[-0.01em] text-fg">Taking you to sign in…</h1>
-        <p className="mt-1.5 text-[14px] leading-6 text-muted">New here? The same page starts your free try.</p>
+        <p className="mt-1.5 text-[14px] leading-6 text-muted">New accounts are closed during the private alpha.</p>
         <ButtonLink href={target} className="mt-6 w-full">
           Continue to sign in
         </ButtonLink>

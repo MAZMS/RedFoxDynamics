@@ -1,9 +1,10 @@
 import { architecture } from "@/lib/content";
 import { Container } from "./ui";
 
-/** Scrolling strip of the services Redfox actually runs on (from architecture.stack). */
+/** Scrolling strip of the cloud services Redfox actually runs on (from architecture.stack). */
 export function StackMarquee() {
-  const items = architecture.stack.flatMap((s) => s.value.split(", "));
+  // Rows marked `local` (the runner on your own computer) are not a cloud service, so they stay out.
+  const items = architecture.stack.filter((s) => !("local" in s && s.local)).flatMap((s) => s.value.split(", "));
   // Two identical copies side by side; the track slides by exactly one copy, so the loop is seamless.
   const loop = [...items, ...items];
 

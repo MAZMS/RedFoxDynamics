@@ -1,10 +1,10 @@
-import { modules } from "@/lib/content";
+import type { Step } from "@/lib/content";
 
-/** The four stages in detail, for /product: one row per stage, each revealed as it scrolls in. */
-export function StepsDetail() {
+/** A list of numbered steps in detail, for /product: one row per step, each revealed as it scrolls in. */
+export function StepsDetail({ steps }: { steps: readonly Step[] }) {
   return (
     <ol className="border-b border-line">
-      {modules.map((m) => (
+      {steps.map((m) => (
         <li
           key={m.step}
           data-reveal="up"
@@ -18,7 +18,7 @@ export function StepsDetail() {
               <span className="sr-only">Step {Number(m.step)}: </span>
               {m.name}
             </p>
-            <h2 className="mt-2 text-[22px] font-medium tracking-[-0.01em] text-fg sm:text-[26px]">{m.title}</h2>
+            <h3 className="mt-2 text-[22px] font-medium tracking-[-0.01em] text-fg sm:text-[26px]">{m.title}</h3>
           </div>
           <div className="lg:pt-3">
             <p className="text-[16px] leading-7 text-fg/90 sm:text-[17px] sm:leading-8">{m.short}</p>
@@ -31,6 +31,28 @@ export function StepsDetail() {
               ))}
             </ul>
           </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/**
+ * The same steps, short: four cards in a row (two by two on tablets, stacked on phones). Used on
+ * the home page for what the sales team does.
+ */
+export function StepsSummary({ steps }: { steps: readonly Step[] }) {
+  return (
+    <ol data-reveal="stagger" className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+      {steps.map((m) => (
+        <li key={m.step} className="relative pt-6">
+          <span aria-hidden="true" className="rule-draw absolute inset-x-0 top-0 h-px bg-line-strong" />
+          <p className="font-mono text-[12px] text-muted">
+            {m.step} <span aria-hidden="true">/</span> {String(steps.length).padStart(2, "0")}
+          </p>
+          <h3 className="mt-3 text-[26px] font-semibold leading-none tracking-[-0.03em] text-fg">{m.name}</h3>
+          <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{m.title}</p>
+          <p className="mt-4 text-[15px] leading-7 text-muted">{m.short}</p>
         </li>
       ))}
     </ol>

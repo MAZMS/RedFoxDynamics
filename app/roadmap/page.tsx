@@ -8,7 +8,7 @@ import { roadmap } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Roadmap",
   description:
-    "Redfox roadmap: v1.0 live in Q4 2026, voice calls and CRM sync in Q1 2027, team workspaces and a public API in Q2 2027.",
+    "Redfox roadmap: v1.0, HQ and the first team, live in Q4 2026; voice calls and CRM sync in Q1 2027; team workspaces and a public API in Q2 2027.",
   alternates: { canonical: "/roadmap/" },
   openGraph: { url: "/roadmap/" },
 };
@@ -19,7 +19,7 @@ export default function RoadmapPage() {
       <PageHeader
         eyebrow="Roadmap"
         title="Three releases over the next three quarters."
-        lede="v1.0 covers the full outbound loop. Each release after it adds a channel or a control on top of the same account data."
+        lede="v1.0 is HQ: one assistant, a team of agents, and the sales work the first team does. Each release after it adds a channel or a control on top of the same company data."
       />
       <Container className="pb-20 sm:pb-28">
         <RoadmapTimeline headingLevel={2} />
@@ -56,7 +56,7 @@ export default function RoadmapPage() {
 
       <Section className="pb-24 sm:pb-32">
         <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">v1.0 is live today.</p>
+          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">v1.0 runs today, in private alpha.</p>
           <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>
         </div>
       </Section>
