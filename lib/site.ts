@@ -102,10 +102,10 @@ export const site = {
     floor: { src: "/screenshots/floor.png", width: 2138, height: 1308 },
     // HQ with the chat open: the assistant's update to the boss. Shown on /product.
     chat: { src: "/screenshots/chat.png", width: 2214, height: 1045 },
-    // The world view, turned to the North Atlantic. The app draws the HQ building and its city label
-    // through the globe even when HQ is on the far side, so a new capture must be checked for both:
-    // they only leave the picture when the view is zoomed in and centred well north of HQ.
-    globe: { src: "/screenshots/globe.png", width: 2220, height: 1035 },
+    // There is no screenshot of the app's world view on the site: the home page draws its own globe
+    // that visitors can turn (components/MarketGlobe.tsx). If one is ever captured again, note that
+    // the app draws the HQ building and its city label through the globe even when HQ is on the far
+    // side: they only leave the picture when the view is zoomed in and centred well north of HQ.
     // The four close-ups in the home page's pinned story (public/screenshots/story/). Set to true
     // once all four exist; until then the steps are shown without the pinned stage.
     story: true,

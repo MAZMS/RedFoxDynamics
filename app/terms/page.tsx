@@ -98,6 +98,29 @@ export default function TermsPage() {
         send on their own if you let them; the approval queue exists so you can review output before it goes out.
       </p>
 
+      {/* Matches the app (redfox-app runner/README.md, runner/guard.mjs): agents run on the customer's
+          own computer with the customer's own model account; the guard holds some steps and is not
+          a guarantee. The model's provider is not named here, the same as on the rest of the site. */}
+      {h("Agents on your computer")}
+      <p>
+        Agents do their thinking and their work on a computer you connect, through a small program we call the runner.
+        On that computer an agent can read and change files in the folders you give it, run commands there, use a
+        browser and reach the web, according to the switches you set for each agent and for the company. You decide
+        which computer to connect, which folders and tools each agent gets, and how much it may do without asking.
+      </p>
+      <p>
+        The runner holds some steps until you approve them. What it holds depends on your settings; it works by
+        recognising risky commands, and it can miss one. It lowers risk and is not a guarantee. You are responsible for
+        what agents do on your computer and with the accounts and services that computer can reach, the same as for
+        anyone you give access to it. Keep backups, and do not connect a computer that holds anything you cannot afford
+        to lose or expose.
+      </p>
+      <p>
+        The runner uses an AI model account that you provide on that computer. Your use of that account is between you
+        and its provider, under the provider&apos;s terms, and its usage and cost are yours. We do not see that
+        account&apos;s sign-in.
+      </p>
+
       {/* While nothing is sold (site.pricingLive is false, lib/site.ts) these terms say so plainly:
           no trial, no plans, no prices. The trial and billing terms below come back with the prices,
           and must be re-read against the app (redfox-app lib/plan.ts) before that switch is turned on. */}

@@ -13,6 +13,11 @@ export const metadata: Metadata = {
 // Every rule on this page is enforced in the app's code (redfox-app: lib/outbound.ts, lib/inboxes.ts,
 // lib/inbound.ts, lib/contacts.ts, lib/replies.ts, and lib/demo.ts for Sam, the live demo, whose caps are
 // the DEMO_PER_ADDRESS_DAY and DEMO_DAILY_EMAILS defaults). Change the page when the code changes, never before.
+//
+// A first email can also leave an inbox outside the queue: one an agent writes itself, or one the
+// boss approved by email. Since redfox-app 24f1b4b (15 Dec 2026) those follow the same rules
+// (lib/agents/mail-note.ts, lib/agents/cold-rules.ts), which is what lets this page say "whoever sent it".
+// The one difference is stated in the pacing rule: an email a person approved goes when they chose.
 const enforced = [
   {
     title: "You choose who sends.",
@@ -20,23 +25,23 @@ const enforced = [
   },
   {
     title: "Only addresses the company publishes.",
-    body: `Contact addresses come from the company's own website. None are guessed, constructed or bought. Addresses meant for something else, such as privacy@, legal@, careers@ or noreply@, are skipped. Before each send, ${site.productName} checks that the address's domain has a mail server; if it has none, nothing is sent.`,
+    body: `Contact addresses come from the company's own website. None are guessed, constructed or bought. Addresses meant for something else, such as privacy@, legal@, careers@ or noreply@, are skipped. Before each send, ${site.productName} checks that the address's domain has a mail server; if it has none, nothing is sent. An agent that writes to someone new from its own inbox has to name the page where the address is published.`,
   },
   {
     title: "One first email per company.",
-    body: "The database allows one live first email per account. A send is recorded before the mail server is contacted, and a send interrupted midway is closed, not retried, in case it went out.",
+    body: "The database allows one live first email per account. A send is recorded before the mail server is contacted, and a send interrupted midway is closed, not retried, in case it went out. An agent can't write a first email to a second person at a company that has already been emailed (companies are told apart by their email domain).",
   },
   {
     title: "Daily limits the software sets.",
-    body: "Nobody types a number: each inbox's limit comes from its age and health. A new inbox sends at most 8 first emails a day in its first week, then about 30% more each week, up to 20 a day, and never more than 30. An inbox that shows a warning sign sends half as many for a few days.",
+    body: "Nobody types a number: each inbox's limit comes from its age and health. A new inbox sends at most 8 first emails a day in its first week, then about 30% more each week, up to 20 a day, and never more than 30. An inbox that shows a warning sign sends half as many for a few days. The limit counts every first email from the inbox, whoever sent it and by whichever route.",
   },
   {
     title: "Slow, uneven pacing.",
-    body: "Emails go out only inside the workspace's send window, at least five minutes apart, with random gaps in between.",
+    body: "What the queue and the agents send on their own goes out only inside the workspace's send window, at least five minutes apart, with random gaps in between. An email a person sends by hand, or approves for a set time, goes when they chose; every other rule on this page still applies to it.",
   },
   {
     title: "A way out in every email.",
-    body: "Every first email ends with a line telling the reader to reply “stop” to be left alone, and carries a List-Unsubscribe header.",
+    body: "Every first email tells the reader how to stop further email, in a line asking them to reply “stop” or in words of its own to the same effect, and carries a List-Unsubscribe header.",
   },
   {
     title: "Opt-outs and bounces are final.",

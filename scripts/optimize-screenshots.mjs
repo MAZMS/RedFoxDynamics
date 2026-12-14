@@ -26,8 +26,8 @@ const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "publi
 const avif = { quality: 58, effort: 7, chromaSubsampling: "4:4:4" };
 const webp = { nearLossless: true, quality: 70, effort: 6 };
 
-// HQ in the live app: the office floor, a chat with the assistant, and the world view.
-const full = ["floor", "chat", "globe"];
+// HQ in the live app: the office floor, and the same floor with the chat open.
+const full = ["floor", "chat"];
 
 // chat-ask.png is the same chat scrolled up to the boss's question. It is only a source for the
 // Talk close-up, so no full-size web versions are made from it.

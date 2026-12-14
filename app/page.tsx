@@ -5,6 +5,7 @@ import { FilmEmbed } from "@/components/FilmEmbed";
 import { FounderCard } from "@/components/FounderCard";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { LiveDemo } from "@/components/LiveDemo";
+import { MarketGlobe } from "@/components/MarketGlobe";
 import { StepsSummary } from "@/components/ModuleGrid";
 import { PricingSummary } from "@/components/PricingTiers";
 import { ProductStory } from "@/components/ProductStory";
@@ -207,16 +208,13 @@ export default function Home() {
           title="The first company on Redfox is ours."
           lede="Redfox Dynamics runs its own sales on Redfox. One founder gives the orders. This is the team that carries them out, one unit per market."
         />
-        {/* The world view of HQ. Shows only once site.screenshots.globe (lib/site.ts) is set. */}
-        <div data-reveal="up">
-          <ScreenshotSlot
-            className="mb-10 sm:mb-14"
-            path="app.redfoxdynamics.tech"
-            shot={site.screenshots.globe}
-            alt="The world view of Redfox HQ: a dark globe turned to the North Atlantic, with the United States, Canada, the United Kingdom and Europe, and bands of day and night drawn across it"
-          />
+        {/* The four markets on a globe the visitor can turn (a drawing, and it says so). */}
+        <div data-reveal="up" className="mb-10 sm:mb-14">
+          <MarketGlobe />
         </div>
-        <div data-reveal="up">
+        {/* data-reveal="chain": the wrapper itself doesn't move; the chart draws itself from the top
+            down (its own .rv boxes and .chain-* lines, in app/globals.css). */}
+        <div data-reveal="chain">
           <TeamChart />
         </div>
       </Section>
@@ -247,7 +245,7 @@ export default function Home() {
         <SectionHeading
           label="Sending rules"
           title="Sending limits Redfox sets."
-          lede="The sales team writes the emails. Redfox decides how many go out, to whom, and when to stop. These are enforced in code, not left as settings to remember."
+          lede="The sales team writes the emails. Redfox decides how many go out, to whom, and when to stop. These are enforced in code whoever sends, not left as settings to remember."
           aside={<MoreLink href="/sending-policy/">Sending policy</MoreLink>}
         />
         <Figures items={sendingRules} />

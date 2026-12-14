@@ -187,8 +187,9 @@ export const controlsNote =
 
 /**
  * Sending rules shown on the home page. Each one is enforced in the app; the full list is /sending-policy/.
- * The daily numbers are the sending queue's (redfox-app lib/inbox-cap.ts: first level 8, default cap 20,
- * MAX_CAP 30). `figure` is the number already stated in `body`. Change it only together with the sentence.
+ * The daily numbers are redfox-app lib/inbox-cap.ts (first level 8, default cap 20, MAX_CAP 30), and they
+ * hold for first emails sent outside the queue too (lib/agents/mail-note.ts, since 15 Dec 2026).
+ * `figure` is the number already stated in `body`. Change it only together with the sentence.
  */
 export const sendingRules: readonly Figure[] = [
   {
@@ -202,8 +203,8 @@ export const sendingRules: readonly Figure[] = [
     figure: { from: 0, to: 0, before: "", after: "", unit: "addresses guessed or bought" },
   },
   {
-    title: "A queue that ramps slowly",
-    body: "The sending queue starts a new inbox at 8 first emails a day and steps it up each week to 20. Redfox sets the limit, and it never goes above 30.",
+    title: "A limit that ramps slowly",
+    body: "A new inbox starts at 8 first emails a day and steps up each week to 20. Redfox sets the limit, it counts every first email whoever sends it, and it never goes above 30.",
     figure: { from: 8, to: 20, before: "8 → ", after: "", unit: "first emails a day, per inbox" },
   },
   {

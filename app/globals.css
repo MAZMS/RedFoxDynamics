@@ -112,6 +112,7 @@
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --radar-t: 6s; /* keep in step with PERIOD in components/Radar.tsx */
   --arch-t: 7.5s;
+  --order-t: 5.2s; /* one order down the team chart (components/TeamChart.tsx) */
   --header-h: 65px; /* 64px bar + 1px rule; the pinned story stage sticks just below it */
 }
 
@@ -317,6 +318,76 @@
   }
   .vline {
     transform-origin: 50% 0;
+  }
+
+  /* ---- Team chart (components/TeamChart.tsx) ----
+     Its lines grow out of the box above them, and an order travels down it on a loop: a short
+     streak down each line, out along the rail, and a ring around each market as it arrives.
+     The streaks and rings are invisible unless that loop is running (see the motion section). */
+  .chain-stem {
+    transform-origin: 50% 0;
+  }
+  .chain-rail {
+    transform-origin: 50% 50%;
+  }
+  .order-y,
+  .order-x,
+  .order-ring::after {
+    opacity: 0;
+    pointer-events: none;
+  }
+  .order-y {
+    position: absolute;
+    left: -1px;
+    top: 0;
+    width: 3px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--color-accent);
+  }
+  /* As wide as the rail, so that moving it by a share of its own width lands on a column's middle. */
+  .order-x {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 3px;
+  }
+  .order-x::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 10px;
+    height: 3px;
+    margin-left: -5px;
+    border-radius: 2px;
+    background: var(--color-accent);
+  }
+  .order-ring::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--color-accent);
+    border-radius: inherit;
+  }
+  /* The sales steps (components/ModuleGrid.tsx, StepsSummary): a streak along a card's top line.
+     As wide as the line, inside a clipped holder, so it can leave by the right end. */
+  .order-run {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .order-run::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 36px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-accent);
   }
 
   /* A number that counts up to --to when its section is revealed (see .count rules below). */
@@ -533,6 +604,19 @@
   .echo-ring {
     animation: echo-ring 3.6s var(--ease-out) infinite;
   }
+  /* Team chart: one order every --order-t. Each piece plays at its own point in the loop (--o, 0 to 1). */
+  .order-y {
+    animation: order-y var(--order-t) linear calc(var(--o, 0) * var(--order-t)) infinite;
+  }
+  .order-x {
+    animation: order-x var(--order-t) var(--ease-out) calc(var(--o, 0) * var(--order-t)) infinite;
+  }
+  .order-ring::after {
+    animation: order-ring var(--order-t) ease-out calc(var(--o, 0) * var(--order-t)) infinite;
+  }
+  .order-run {
+    animation: order-run var(--order-t) var(--ease-out) calc(var(--o, 0) * var(--order-t)) infinite;
+  }
 
   /* ---- 2. Reveals. Nothing here applies until Motion.tsx sets <html data-motion>. ----
      up      the element itself fades and rises
@@ -571,6 +655,18 @@
     transition-delay: calc(var(--ri, 0) * 80ms);
   }
   html[data-motion] [data-reveal]:not([data-in]) .rule-draw {
+    transform: scaleX(0);
+  }
+  /* Team chart: each line grows out of the box above it, in the order given by --ri. */
+  html[data-motion] [data-reveal] .chain-stem,
+  html[data-motion] [data-reveal] .chain-rail {
+    transition: transform 0.5s var(--ease-out);
+    transition-delay: calc(var(--ri, 0) * 80ms);
+  }
+  html[data-motion] [data-reveal]:not([data-in]) .chain-stem {
+    transform: scaleY(0);
+  }
+  html[data-motion] [data-reveal]:not([data-in]) .chain-rail {
     transform: scaleX(0);
   }
   html[data-motion] [data-reveal] .count {
@@ -823,6 +919,65 @@
   }
   to {
     transform: scaleY(1);
+  }
+}
+/* Team chart. Each piece moves during a short part of the loop and is invisible for the rest. */
+@keyframes order-y {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  1.5%,
+  8% {
+    opacity: 1;
+  }
+  10%,
+  100% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+@keyframes order-x {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  2%,
+  14% {
+    opacity: 1;
+  }
+  16%,
+  100% {
+    opacity: 0;
+    transform: translateX(var(--to, 0));
+  }
+}
+@keyframes order-ring {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.9;
+  }
+  24% {
+    opacity: 0;
+  }
+}
+/* A quarter of the loop each: in from the left end, out by the right. */
+@keyframes order-run {
+  0% {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  2%,
+  22% {
+    opacity: 1;
+  }
+  25%,
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
   }
 }
 
