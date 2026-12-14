@@ -206,7 +206,7 @@ export default function Home() {
         <SectionHeading
           label="The team"
           title="The first company on Redfox is ours."
-          lede="Redfox Dynamics runs its own sales on Redfox. One founder gives the orders. This is the team that carries them out, one unit per market."
+          lede="Redfox Dynamics runs its own sales on Redfox. One founder gives the orders and one assistant passes them on. Each market is run by a single agent, from the first search to the reply."
         />
         {/* The four markets on a globe the visitor can turn (a drawing, and it says so). */}
         <div data-reveal="up" className="mb-10 sm:mb-14">

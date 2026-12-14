@@ -216,17 +216,19 @@ export const sendingRules: readonly Figure[] = [
 
 /**
  * Redfox Dynamics's own sales team on Redfox, read from the live Team screen on `asOf`. Shown on the
- * home page as the chain of command. First names and job titles only. Update it when the team changes.
+ * home page as a chart. First names and job titles only. Update it when the team changes.
+ *
+ * Since 15 Dec 2026 there are no layers: the founder let everyone else go and each market is run
+ * by one sales closer alone, who answers to the assistant.
  */
 export const team = {
-  asOf: "14 December 2026",
+  asOf: "15 December 2026",
   assistant: { name: "Sam", role: "Assistant" },
-  lead: { name: "Marcus", role: "Operations Lead" },
   markets: [
-    { market: "United States", ops: "Jordan", leadGen: "Lena", closer: "Victor" },
-    { market: "Canada", ops: "Camille", leadGen: "Etienne", closer: "Claire" },
-    { market: "United Kingdom", ops: "Harriet", leadGen: "Sofia", closer: "Oliver" },
-    { market: "Australia", ops: "Mitchell", leadGen: "Tahlia", closer: "Jack" },
+    { market: "United States", closer: "Victor" },
+    { market: "Canada", closer: "Claire" },
+    { market: "United Kingdom", closer: "Oliver" },
+    { market: "Australia", closer: "Jack" },
   ],
 } as const;
 

@@ -3,9 +3,9 @@ import { team } from "@/lib/content";
 import { site } from "@/lib/site";
 import { ri } from "./Reveal";
 
-// The chain of command of Redfox Dynamics's own sales team (lib/content.ts `team`, read from the
-// live Team screen). Orders go down it and reports come back up it. One person at the top; every
-// other box is an agent, and the caption says so.
+// Redfox Dynamics's own sales team (lib/content.ts `team`, read from the live Team screen). One
+// person at the top, one assistant, and one agent running each market alone: no layers in between.
+// Every box except the founder is an agent, and the caption says so.
 //
 // On wide screens the four markets sit side by side under one rail. On phones they stack, and the
 // rail is left out.
@@ -38,7 +38,7 @@ function Stem({ step, order, show = "block" }: { step: number; order: number; sh
 }
 
 export function TeamChart() {
-  const { assistant, lead, markets, asOf } = team;
+  const { assistant, markets, asOf } = team;
   return (
     // overflow-clip: the rail's streaks are moved by a share of the rail's width, which would
     // otherwise reach past the frame and give the page a sideways scrollbar.
@@ -54,50 +54,34 @@ export function TeamChart() {
           <div className="rv" style={ri(3)}>
             <Person name={assistant.name} role={assistant.role} />
           </div>
-          <Stem step={5} order={0.11} />
-        </li>
-        <li>
-          <div className="rv" style={ri(6)}>
-            <Person name={lead.name} role={lead.role} />
-          </div>
-          <Stem step={8} order={0.22} />
+          <Stem step={5} order={0.14} />
         </li>
       </ol>
 
       {/* The rail runs from the middle of the first market to the middle of the last (four columns,
           gap-4). The order splits here: one streak out to the middle of each column. */}
-      <span aria-hidden="true" className="chain-rail relative mx-[calc((100%-3rem)/8)] hidden h-px bg-line-strong lg:block" style={ri(10)}>
+      <span aria-hidden="true" className="chain-rail relative mx-[calc((100%-3rem)/8)] hidden h-px bg-line-strong lg:block" style={ri(7)}>
         {["-50%", "-16.667%", "16.667%", "50%"].map((to) => (
-          <span key={to} className="order-x" style={{ ...at(0.33), "--to": to } as CSSProperties} />
+          <span key={to} className="order-x" style={{ ...at(0.28), "--to": to } as CSSProperties} />
         ))}
       </span>
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {markets.map((m, i) => (
           <li key={m.market}>
-            <Stem step={13} order={0.5} show="hidden lg:block" />
-            <div className="rv" style={ri(15 + i)}>
-              <div className="order-ring relative rounded-lg border border-line p-3" style={at(0.6)}>
+            <Stem step={10} order={0.45} show="hidden lg:block" />
+            <div className="rv" style={ri(12 + i)}>
+              <div className="order-ring relative rounded-lg border border-line p-3" style={at(0.55)}>
                 <p className="px-1 pb-3 pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{m.market}</p>
-                <ul className="space-y-2">
-                  <li>
-                    <Person name={m.ops} role="Operations lead" />
-                  </li>
-                  <li>
-                    <Person name={m.leadGen} role="Lead generator" />
-                  </li>
-                  <li>
-                    <Person name={m.closer} role="Sales closer" />
-                  </li>
-                </ul>
+                <Person name={m.closer} role="Sales closer" />
               </div>
             </div>
           </li>
         ))}
       </ul>
 
-      <figcaption className="rv mt-5 text-[12px] leading-5 text-muted" style={ri(20)}>
-        The sales team&apos;s chain of command on {asOf}. One founder. Every other name on this chart is an agent.
+      <figcaption className="rv mt-5 text-[12px] leading-5 text-muted" style={ri(17)}>
+        The sales team on {asOf}. One founder. Every other name on this chart is an agent, and each market has one.
       </figcaption>
     </figure>
   );
