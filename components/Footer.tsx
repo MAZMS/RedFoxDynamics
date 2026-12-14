@@ -8,8 +8,8 @@ const columns = [
     links: [
       { label: "How it works", href: "/product/" },
       { label: "Architecture", href: "/product/#architecture" },
-      { label: "Pricing", href: "/pricing/" },
-      { label: "Roadmap", href: "/roadmap/" },
+      ...(site.pricingLive ? [{ label: "Pricing", href: "/pricing/" }] : []),
+      { label: "Status", href: "/roadmap/" },
     ],
   },
   {
@@ -18,7 +18,7 @@ const columns = [
       { label: "About", href: "/about/" },
       { label: "Join the waitlist", href: site.trialUrl },
       { label: "Sign in", href: `${site.appUrl}/login` },
-      { label: "Contact sales", href: "/access/" },
+      { label: "Contact", href: "/access/" },
       ...(site.linkedin ? [{ label: "LinkedIn", href: site.linkedin }] : []),
       ...site.founder.channels.map((c) => ({ label: c.label, href: c.href })),
     ],

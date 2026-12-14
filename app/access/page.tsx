@@ -5,16 +5,17 @@ import { after, ButtonLink, Container, Eyebrow } from "@/components/ui";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact sales",
-  description: "Talk to Redfox about Enterprise volume, a walkthrough, or anything else. Redfox is in private alpha, with a waitlist.",
+  title: "Contact",
+  description: "Talk to Redfox Dynamics about a walkthrough, investing, a cloud or accelerator program, or anything else. Redfox is in private alpha, with a waitlist.",
   alternates: { canonical: "/access/" },
   openGraph: { url: "/access/" },
 };
 
+// Nothing is being sold during the private alpha, so this is a contact page, not a sales page.
 const steps = [
-  "Enterprise volume, a data processing agreement, or a plan that isn't on the pricing page.",
-  "A walkthrough of Redfox on your market with the founder.",
-  "Anything else about the product, security or billing.",
+  "A walkthrough of Redfox with the founder.",
+  "Investing, an accelerator or a cloud program.",
+  "Anything else about the product or its security.",
 ];
 
 export default function AccessPage() {
@@ -23,7 +24,7 @@ export default function AccessPage() {
       <Container className="py-16 sm:py-24">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <div>
-          <Eyebrow className="intro">Contact sales</Eyebrow>
+          <Eyebrow className="intro">Contact</Eyebrow>
           <h1 className="load-words mt-5 text-[clamp(2.5rem,7vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-fg">
             <Words text="Talk to us." />
           </h1>

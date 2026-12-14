@@ -45,6 +45,13 @@ export const site = {
   // Funding stage, shown on /about.
   stage: "Bootstrapped. Raising a pre-seed round in 2027.",
 
+  // Prices. Not set during the private alpha (the founder's call, 15 Dec 2026): nothing is being sold
+  // yet, so showing plans and prices would be a claim we can't stand behind. false takes them off the
+  // home page, the menu, the footer, the sitemap and the structured data, and /pricing/ says plainly
+  // that prices aren't set. The old plans stay in lib/content.ts (`tiers`, `pricingNotes`): check every
+  // number and sentence in them before switching this back on.
+  pricingLive: false,
+
   // Managed Sending Infrastructure, the optional add-on on /pricing: one pack is a new sending domain plus
   // Google Workspace inboxes that Redfox buys, sets up and connects. To change the price, change it here AND
   // PACK.price in redfox-app lib/plan.ts, and create the matching PayPal plan (redfox-app scripts/paypal-setup.mjs).
@@ -104,11 +111,13 @@ export const site = {
   },
 } as const;
 
+// "Status" is the page at /roadmap/. It used to be a dated roadmap; it now says what runs today and
+// what isn't decided, so the menu calls it what it is. The address stays, because the Terms link to it.
 export const nav = [
   { label: "Product", href: "/product/" },
-  { label: "Pricing", href: "/pricing/" },
-  { label: "Roadmap", href: "/roadmap/" },
+  ...(site.pricingLive ? [{ label: "Pricing", href: "/pricing/" }] : []),
+  { label: "Status", href: "/roadmap/" },
   { label: "About", href: "/about/" },
-] as const;
+];
 
 export const legalName = site.legalName || site.name;

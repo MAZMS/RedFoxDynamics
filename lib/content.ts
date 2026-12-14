@@ -229,32 +229,33 @@ export const team = {
   ],
 } as const;
 
-export const roadmap = [
-  {
-    phase: "Now",
-    version: "v1.0",
-    target: "Q4 2026",
-    status: "Live",
-    title: "HQ and the first team",
-    items: ["An assistant who hires and runs the team", "Agents with web, files, an inbox and a voice", "Company search, research and first emails with approval"],
+/**
+ * Where Redfox stands, shown on the home page and at /roadmap/. There is no dated roadmap any more
+ * (the founder's call, 15 Dec 2026): what gets built next changes too often to promise, and a date
+ * we can't keep is a lie. `now` lists only what runs today. `open` lists what is honestly not
+ * decided. Add a future item only when it is certain, and never with a date or a version number.
+ */
+export const status = {
+  now: {
+    label: "Running today",
+    note: "Private alpha",
+    items: [
+      "An assistant who hires and runs the team",
+      "Agents with web, files, an inbox and a voice",
+      "Company search, research and first emails with approval",
+    ],
   },
-  {
-    phase: "Next",
-    version: "v1.5",
-    target: "Q1 2027",
-    status: "In development",
-    title: "Voice and CRM",
-    items: ["AI voice calls, only to leads who replied and asked for one", "Two-way CRM sync", "Route replies to the right rep"],
+  open: {
+    label: "Not decided yet",
+    note: "No dates",
+    items: [
+      // While there are no prices (site.pricingLive), say so here too.
+      ...(site.pricingLive ? [] : [{ title: "Prices", body: "Nothing is being sold yet, so we don't show any." }]),
+      { title: "Release dates", body: "We don't know when Redfox opens to other companies, so we don't give a date." },
+      { title: "What gets built next", body: "It changes with what we learn from running our own company on Redfox." },
+    ],
   },
-  {
-    phase: "Later",
-    version: "v2.0",
-    target: "Q2 2027",
-    status: "Planned",
-    title: "Teams and API",
-    items: ["Team workspaces with roles and SSO", "Meeting prep notes from account history", "Public API and webhooks"],
-  },
-] as const;
+};
 
 export type Tier = {
   name: string;

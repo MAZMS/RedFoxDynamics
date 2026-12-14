@@ -23,7 +23,7 @@ export default function AboutPage() {
     { k: "Founded", v: site.founded },
     { k: "Location", v: site.location as string },
     { k: "Stage", v: site.stage as string },
-    { k: "Product", v: `${site.productName}, subscription software` },
+    { k: "Product", v: `${site.productName}, in private alpha` },
     { k: "Runs on", v: "Google Cloud" },
     { k: "Contact", v: site.email },
   ].filter((f) => f.v);
@@ -65,8 +65,8 @@ export default function AboutPage() {
             </p>
             <p>
               {site.managedSending.live
-                ? "It is in private alpha now, and we run our own company on it. When it opens, it is a subscription. Customers connect their own inboxes, or add managed sending domains and inboxes that we set up for them, and they own their data."
-                : "It is in private alpha now, and we run our own company on it. When it opens, it is a subscription. Customers connect their own inboxes and own their data."}
+                ? "It is in private alpha now, and we run our own company on it. The plan is to sell it as a subscription, and prices aren't set yet. Customers will connect their own inboxes, or add managed sending domains and inboxes that we set up for them, and they will own their data."
+                : "It is in private alpha now, and we run our own company on it. The plan is to sell it as a subscription, and prices aren't set yet. Customers will connect their own inboxes and own their data."}
             </p>
           </div>
           {/* Stays alongside the story on wide screens. */}

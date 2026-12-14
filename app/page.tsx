@@ -10,9 +10,9 @@ import { PricingSummary } from "@/components/PricingTiers";
 import { ProductStory } from "@/components/ProductStory";
 import { Radar } from "@/components/Radar";
 import { PageTransition, ri, Words } from "@/components/Reveal";
-import { RoadmapTimeline } from "@/components/RoadmapTimeline";
 import { ScreenshotSlot } from "@/components/ScreenshotSlot";
 import { StackMarquee } from "@/components/StackMarquee";
+import { Status } from "@/components/Status";
 import { TeamChart } from "@/components/TeamChart";
 import { after, ButtonLink, Container, MoreLink, Section, SectionHeading } from "@/components/ui";
 import { controls, controlsNote, hqSteps, modules, sendingRules } from "@/lib/content";
@@ -265,24 +265,24 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="roadmap">
-        <SectionHeading
-          label="Roadmap"
-          title="Live now, and what's next."
-          aside={<MoreLink href="/roadmap/">Full roadmap</MoreLink>}
-        />
-        <RoadmapTimeline />
+      {/* No dated roadmap: what runs today, and what is honestly not decided (prices, dates, what's next). */}
+      <Section id="status">
+        <SectionHeading label="Status" title="What runs today, and what isn't decided." />
+        <Status />
       </Section>
 
-      <Section id="pricing">
-        <SectionHeading
-          label="Pricing"
-          title="Monthly plans, priced by volume."
-          lede="Priced by what the sales team does: companies researched, inboxes connected, seats."
-          aside={<MoreLink href="/pricing/">Compare plans</MoreLink>}
-        />
-        <PricingSummary />
-      </Section>
+      {/* Plans and prices show only once real prices exist (site.pricingLive in lib/site.ts). */}
+      {site.pricingLive ? (
+        <Section id="pricing">
+          <SectionHeading
+            label="Pricing"
+            title="Monthly plans, priced by volume."
+            lede="Priced by what the sales team does: companies researched, inboxes connected, seats."
+            aside={<MoreLink href="/pricing/">Compare plans</MoreLink>}
+          />
+          <PricingSummary />
+        </Section>
+      ) : null}
 
       <Section id="company">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
@@ -291,9 +291,10 @@ export default function Home() {
             <div data-reveal="up" className="-mt-4 max-w-xl space-y-4 text-[16px] leading-7 text-muted">
               <p>
                 {site.name} is a software company founded in {site.founded}. We build Redfox, and we run our own
-                company on it first. When it opens, it is a monthly subscription that customers run themselves, on
+                company on it first. The plan is to sell it as a subscription that customers run themselves, on
                 their own computer and their own inboxes
-                {site.managedSending.live ? " or on sending inboxes we set up for them" : ""}.
+                {site.managedSending.live ? " or on sending inboxes we set up for them" : ""}. Prices aren&apos;t
+                set yet.
               </p>
               <div className="pt-2">
                 <MoreLink href="/about/">About the company</MoreLink>

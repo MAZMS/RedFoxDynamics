@@ -7,15 +7,46 @@ import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/co
 import { pricingNotes } from "@/lib/content";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Pricing",
-  description:
-    "Redfox pricing: Starter, Growth and Enterprise monthly software plans, priced by researched accounts, connected inboxes and seats.",
-  alternates: { canonical: "/pricing/" },
-  openGraph: { url: "/pricing/" },
-};
+// While site.pricingLive is false (lib/site.ts) this page shows no plans and no prices: it says
+// that prices aren't set, and search engines are asked not to list it. Nothing links to it then,
+// but the address keeps working for the Terms and for older links.
+export const metadata: Metadata = site.pricingLive
+  ? {
+      title: "Pricing",
+      description:
+        "Redfox pricing: Starter, Growth and Enterprise monthly software plans, priced by researched accounts, connected inboxes and seats.",
+      alternates: { canonical: "/pricing/" },
+      openGraph: { url: "/pricing/" },
+    }
+  : {
+      title: "Pricing",
+      description: "Redfox has no prices yet. It is in private alpha, and nothing is being sold. Join the waitlist to hear when it opens.",
+      alternates: { canonical: "/pricing/" },
+      openGraph: { url: "/pricing/" },
+      robots: { index: false, follow: true },
+    };
 
 export default function PricingPage() {
+  if (!site.pricingLive) {
+    return (
+      <PageTransition>
+        <PageHeader
+          eyebrow="Pricing"
+          title="Prices aren't set yet."
+          lede="Redfox is in private alpha, and nothing is being sold. We run our own company on it first. When there are real prices, they will be on this page."
+        />
+        <Container className="pb-24 sm:pb-32">
+          <div className="intro flex flex-col gap-3 sm:flex-row">
+            <ButtonLink href={site.waitlistUrl}>Join the waitlist</ButtonLink>
+            <ButtonLink href="/roadmap/" variant="secondary">
+              See where it stands
+            </ButtonLink>
+          </div>
+        </Container>
+      </PageTransition>
+    );
+  }
+
   return (
     <PageTransition>
       <PageHeader

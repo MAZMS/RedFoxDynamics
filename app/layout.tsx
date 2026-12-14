@@ -61,7 +61,8 @@ const organization = {
   sameAs: [site.linkedin, site.youtube, site.founder.github].filter(Boolean),
 };
 
-// The product and its published plans, so search engines can read the business model directly.
+// The product. Its plans are listed as offers only while prices are published (site.pricingLive):
+// an offer in structured data is a price claim, the same as one on the page.
 const software = {
   "@type": "SoftwareApplication",
   name: site.productName,
@@ -70,16 +71,20 @@ const software = {
   description: site.description,
   url: site.url,
   publisher: { "@id": `${site.url}/#organization` },
-  offers: tiers
-    .filter((t) => t.price.startsWith("$"))
-    .map((t) => ({
-      "@type": "Offer",
-      name: t.name,
-      price: t.price.replace(/[^0-9.]/g, ""),
-      priceCurrency: "USD",
-      category: "subscription",
-      url: `${site.url}/pricing/`,
-    })),
+  ...(site.pricingLive
+    ? {
+        offers: tiers
+          .filter((t) => t.price.startsWith("$"))
+          .map((t) => ({
+            "@type": "Offer",
+            name: t.name,
+            price: t.price.replace(/[^0-9.]/g, ""),
+            priceCurrency: "USD",
+            category: "subscription",
+            url: `${site.url}/pricing/`,
+          })),
+      }
+    : {}),
 };
 
 const structuredData = { "@context": "https://schema.org", "@graph": [organization, software] };
