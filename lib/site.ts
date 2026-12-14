@@ -91,16 +91,16 @@ export const site = {
   // scripts/optimize-screenshots.mjs and commit what it writes.
   screenshots: {
     // Inside HQ: the team at their desks, by room. The hero picture on the home page.
-    floor: { src: "", width: 2138, height: 1308 },
+    floor: { src: "/screenshots/floor.png", width: 2138, height: 1308 },
     // HQ with the chat open: the assistant's update to the boss. Shown on /product.
-    chat: { src: "", width: 2214, height: 1045 },
+    chat: { src: "/screenshots/chat.png", width: 2214, height: 1045 },
     // The world view, turned to the North Atlantic. The app draws the HQ building and its city label
     // through the globe even when HQ is on the far side, so a new capture must be checked for both:
     // they only leave the picture when the view is zoomed in and centred well north of HQ.
-    globe: { src: "", width: 2220, height: 1035 },
+    globe: { src: "/screenshots/globe.png", width: 2220, height: 1035 },
     // The four close-ups in the home page's pinned story (public/screenshots/story/). Set to true
     // once all four exist; until then the steps are shown without the pinned stage.
-    story: false,
+    story: true,
   },
 } as const;
 
