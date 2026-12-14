@@ -21,7 +21,7 @@ export default function TermsPage() {
   );
 
   return (
-    <LegalPage eyebrow="Legal" title="Terms of Service" updated="12 December 2026">
+    <LegalPage eyebrow="Legal" title="Terms of Service" updated="15 December 2026">
       {h("Agreement")}
       <p>
         These terms are an agreement between you and {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;,
@@ -32,10 +32,11 @@ export default function TermsPage() {
 
       {h("The Service")}
       <p>
-        {site.productName} is subscription software for finding, researching and contacting business accounts and for
-        sorting the replies. Features listed on our <Link href="/roadmap/">roadmap</Link> as not yet released are plans,
-        not commitments. During the beta, features may change, and we will tell customers in advance about changes that
-        remove functionality they rely on.
+        {site.productName} is software for running a team of AI agents that work for your company. You direct them
+        through an assistant, and they can find, research and contact business accounts and answer the replies.{" "}
+        {site.productName} is in private alpha: features may change, and we will tell customers in advance about changes
+        that remove functionality they rely on. Our <Link href="/roadmap/">status page</Link> says what runs today.
+        Nothing on this website is a commitment to release a feature, or to release it by a date.
       </p>
 
       {h("Accounts")}
@@ -55,8 +56,11 @@ export default function TermsPage() {
         <li>honour every opt-out and suppression promptly;</li>
         <li>only contact businesses and people in their professional capacity;</li>
         <li>
-          keep connected mailboxes on domains you own or are authorised to use (a domain we register for you as part of
-          a managed sending pack counts as authorised while the pack is active).
+          keep connected mailboxes on domains you own or are authorised to use
+          {site.managedSending.live
+            ? " (a domain we register for you as part of a managed sending pack counts as authorised while the pack is active)"
+            : ""}
+          .
         </li>
       </ul>
       <p>You agree that you will not:</p>
@@ -94,39 +98,65 @@ export default function TermsPage() {
         send on their own if you let them; the approval queue exists so you can review output before it goes out.
       </p>
 
-      {h("Free trial")}
-      <p>
-        A new workspace gets a {site.trialDays}-day free trial with no payment details. When the trial ends, the
-        workspace stays readable, but finding, research, sending and reading mail stop until you choose a paid plan.
-        We may change or end the trial offer, and may suspend trials that are abused, for example to send spam.
-      </p>
-      {h("Fees and billing")}
-      <p>
-        Paid plans are billed monthly in advance through PayPal at the prices shown on our{" "}
-        <Link href="/pricing/">pricing page</Link> or in your order, plus applicable taxes. Plan limits reset each billing cycle. When a limit is reached,
-        enrichment pauses until the next cycle or until you change plan. You can cancel at any time from the Billing page in
-        the app or in your PayPal account; cancellation takes effect at the end of the current billing period, and fees already paid are not refunded except where the law
-        requires it. We will give at least 30 days&apos; notice before changing the price of an active subscription.
-      </p>
+      {/* While nothing is sold (site.pricingLive is false, lib/site.ts) these terms say so plainly:
+          no trial, no plans, no prices. The trial and billing terms below come back with the prices,
+          and must be re-read against the app (redfox-app lib/plan.ts) before that switch is turned on. */}
+      {site.pricingLive ? (
+        <>
+          {h("Free trial")}
+          <p>
+            A new workspace gets a {site.trialDays}-day free trial with no payment details. When the trial ends, the
+            workspace stays readable, but finding, research, sending and reading mail stop until you choose a paid
+            plan. We may change or end the trial offer, and may suspend trials that are abused, for example to send
+            spam.
+          </p>
+          {h("Fees and billing")}
+          <p>
+            Paid plans are billed monthly in advance through PayPal at the prices shown on our{" "}
+            <Link href="/pricing/">pricing page</Link> or in your order, plus applicable taxes. Plan limits reset each
+            billing cycle. When a limit is reached, enrichment pauses until the next cycle or until you change plan.
+            You can cancel at any time from the Billing page in the app or in your PayPal account; cancellation takes
+            effect at the end of the current billing period, and fees already paid are not refunded except where the
+            law requires it. We will give at least 30 days&apos; notice before changing the price of an active
+            subscription.
+          </p>
+        </>
+      ) : (
+        <>
+          {h("Private alpha: no trial, no fees")}
+          <p>
+            {site.productName} is in private alpha. New accounts are closed, there is no free trial, and nothing is
+            sold: no plans or prices are published, and we take no payment for the Service. If you join the waitlist,
+            we email you once when {site.productName} opens. Before anything is sold, we will update these terms with
+            how it is billed, and you will see the price before you pay.
+          </p>
+        </>
+      )}
 
-      {h("Managed sending infrastructure")}
-      <p>
-        Besides connecting your own mailboxes, you can add managed sending packs. For each pack we register a sending
-        domain and create Google Workspace inboxes on it for you, through our domain and inbox providers, and connect
-        them to your workspace. We hold the domain registration; you may use the domain and its inboxes for as long as
-        the pack is active. Packs are billed monthly through PayPal, separately from your plan, at the price shown on
-        our <Link href="/pricing/">pricing page</Link> when you buy.
-      </p>
-      <p>
-        We buy the domain only after your first payment for the pack goes through, and we spend each payment on the
-        domain and inboxes straight away, so pack payments are final and are not refunded, in whole or in part, except
-        where the law requires it. Cancelling a pack stops its next payment. If you cancel, or a payment fails and is
-        not made good within a few days, its inboxes keep working to the end of the period paid for; then we close
-        them, stop paying for them, and do not renew the domain. If you would like the domain transferred to you, ask us before it lapses; any transfer
-        fee is yours. Pack inboxes count toward your plan&apos;s inbox limit and follow our{" "}
-        <Link href="/sending-policy/">Sending policy</Link>, these terms and Google Workspace&apos;s own rules. We may
-        pause or close a pack that puts recipients, deliverability or our providers&apos; accounts at risk.
-      </p>
+      {/* Managed sending packs are not on offer until site.managedSending.live is true. */}
+      {site.managedSending.live ? (
+        <>
+          {h("Managed sending infrastructure")}
+          <p>
+            Besides connecting your own mailboxes, you can add managed sending packs. For each pack we register a
+            sending domain and create Google Workspace inboxes on it for you, through our domain and inbox providers,
+            and connect them to your workspace. We hold the domain registration; you may use the domain and its inboxes
+            for as long as the pack is active. Packs are billed monthly through PayPal, separately from your plan, at
+            the price shown on our <Link href="/pricing/">pricing page</Link> when you buy.
+          </p>
+          <p>
+            We buy the domain only after your first payment for the pack goes through, and we spend each payment on the
+            domain and inboxes straight away, so pack payments are final and are not refunded, in whole or in part,
+            except where the law requires it. Cancelling a pack stops its next payment. If you cancel, or a payment
+            fails and is not made good within a few days, its inboxes keep working to the end of the period paid for;
+            then we close them, stop paying for them, and do not renew the domain. If you would like the domain
+            transferred to you, ask us before it lapses; any transfer fee is yours. Pack inboxes count toward your
+            plan&apos;s inbox limit and follow our <Link href="/sending-policy/">Sending policy</Link>, these terms and
+            Google Workspace&apos;s own rules. We may pause or close a pack that puts recipients, deliverability or our
+            providers&apos; accounts at risk.
+          </p>
+        </>
+      ) : null}
 
       {h("Intellectual property")}
       <p>

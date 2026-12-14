@@ -35,7 +35,7 @@ const demoSteps = [
   },
   {
     title: "Sam answers in seconds.",
-    body: "She says she is an AI agent, answers your question, and starts reading your company's website.",
+    body: "She introduces herself as Sam from Redfox, answers your question, and starts reading your company's website.",
   },
   {
     title: "About a minute later, the write-up.",

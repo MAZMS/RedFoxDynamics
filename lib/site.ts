@@ -42,8 +42,9 @@ export const site = {
   location: "Philippines",
   // Jurisdiction named in the Terms' governing-law clause.
   governingLaw: "the Republic of the Philippines",
-  // Funding stage, shown on /about.
-  stage: "Bootstrapped. Raising a pre-seed round in 2027.",
+  // Funding stage, shown on /about. What is true today only: no planned round and no date here
+  // unless it is certain (the founder's call, 15 Dec 2026: no predictions on the site).
+  stage: "Bootstrapped.",
 
   // Prices. Not set during the private alpha (the founder's call, 15 Dec 2026): nothing is being sold
   // yet, so showing plans and prices would be a claim we can't stand behind. false takes them off the

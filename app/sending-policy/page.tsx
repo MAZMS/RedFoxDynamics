@@ -60,7 +60,11 @@ const enforced = [
   },
   {
     title: "Sam, the live demo, only answers.",
-    body: "Sam, the AI agent at sam@redfoxdynamics.tech, writes only to people who emailed it first, and only to that address; mail whose sender fails SPF, DKIM or DMARC checks is skipped. It says it is an AI agent, never contacts the companies it finds for you, ends every email with a stop line, sends at most 12 emails a day to one person and 80 in total, and stops for good when you reply “stop”.",
+    // What Sam says about herself matches redfox-app lib/demo.ts (SAM_SYSTEM) and lib/demo-text.ts
+    // (introduced): her first email opens "Sam here, from Redfox"; she is told never to claim a human
+    // life and to answer honestly when asked if she is a bot. She does not announce it unasked, so
+    // this page must not say that she does. It says what she is, so the reader knows either way.
+    body: `Sam, the agent at sam@redfoxdynamics.tech, is an AI. She writes only to people who emailed her first, and only to that address; mail whose sender fails SPF, DKIM or DMARC checks is skipped. She introduces herself as Sam from Redfox, and is instructed never to claim to be a person and to say that she is an AI when asked. She never contacts the companies she finds for you, ends every email with a stop line, sends at most 12 emails a day to one person and 80 in total, and stops for good when you reply “stop”.${site.demoLive ? "" : " The demo is paused during the private alpha."}`,
   },
   ...(site.managedSending.live ? [{
     title: "New domains settle first.",
@@ -75,7 +79,7 @@ const enforced = [
 export default function SendingPolicyPage() {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
   return (
-    <LegalPage eyebrow="Trust" title="Sending policy" updated="12 December 2026">
+    <LegalPage eyebrow="Trust" title="Sending policy" updated="15 December 2026">
       <p>
         {site.productName} sends business email for its customers, from inboxes that belong to each customer alone:
         ones they connect, or ones {site.productName} sets up for them. This page lists the rules

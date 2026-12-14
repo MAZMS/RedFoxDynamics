@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="11 December 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="15 December 2026">
       <h2>1. Who we are</h2>
       <p>
         {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates the website at{" "}
@@ -59,8 +59,8 @@ export default function PrivacyPage() {
         address and the name your mail program sends, and anything else you write in the thread. Sam, an AI agent
         running on {site.productName}, reads your company&apos;s public website (from your email&apos;s domain, or a site
         you name), works out who might buy from you, finds companies that fit and emails you a write-up. Sam writes only
-        to the address that wrote to it, says it is an AI agent, never contacts the companies it lists, and stops for
-        good if you reply &ldquo;stop&rdquo;.
+        to the address that wrote to it, introduces itself as Sam from {site.productName}, never contacts the companies
+        it lists, and stops for good if you reply &ldquo;stop&rdquo;.
       </p>
       <p>
         <strong>Customer accounts.</strong> Name, work email, company and workspace settings. If you sign in with
