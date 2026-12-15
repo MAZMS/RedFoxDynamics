@@ -33,6 +33,10 @@ export default function PrivacyPage() {
           <strong>Business contacts</strong>: people whose business contact details are processed in the Service on
           behalf of a customer, for example because a customer is contacting their company.
         </li>
+        <li>
+          <strong>People in leads</strong>: people whose business contact details appear in a lead that one of our
+          agents finds for a customer who rents it.
+        </li>
       </ul>
 
       <h2>3. Information we collect</h2>
@@ -46,8 +50,9 @@ export default function PrivacyPage() {
         and what you play, under Google&apos;s privacy policy.
       </p>
       <p>
-        <strong>Access requests and email.</strong> When you request access or write to us, we receive the details you
-        include, such as your name, work email, company and what you sell.
+        <strong>Rental requests and email.</strong> When you ask to rent an agent, request access or write to us, we
+        receive the details you include, such as your name, work email, company, market, quota and what you sell. We
+        use them to reply and to arrange the rental.
       </p>
       <p>
         <strong>Waitlist.</strong> If you join the waitlist, we keep your email address only to tell you when {site.productName}{" "}
@@ -74,6 +79,18 @@ export default function PrivacyPage() {
         rubrics; and email messages sent and received through mailboxes the customer connects.
       </p>
       <p>
+        <strong>Leads our agents find.</strong> A customer who rents an agent receives leads: businesses in their
+        market with a current need. Our agents collect these only from public sources, such as a company&apos;s own
+        website, public tenders, public job ads and public posts. Never from logins, paywalls or private groups. A
+        lead holds the company&apos;s name, website and location, what it appears to need, the signal with its date
+        and source link, and contact details the company publishes for business enquiries. Those can include a
+        named person&apos;s work email or phone when the company publishes them. We give a lead only to the customer
+        who rents the agent that found it, on the basis of our and that customer&apos;s legitimate interest in
+        business-to-business contact. Leads never include consumers or private individuals acting outside a
+        business. If your details appear in a lead and you want them removed, email {site.email}: we remove them,
+        stop including them, and ask the customer to stop using them.
+      </p>
+      <p>
         <strong>Usage and security logs.</strong> Sign-in events, actions taken in a workspace, and system logs needed
         to run, debug and secure the Service.
       </p>
@@ -84,11 +101,14 @@ export default function PrivacyPage() {
         <li>To process workspace data on a customer&apos;s instructions.</li>
         <li>To bill customers and manage accounts.</li>
         <li>To detect abuse, protect email deliverability, and keep the Service secure.</li>
-        <li>To reply to messages and access requests.</li>
+        <li>To find leads for a customer who rents an agent, and to give them to that customer only.</li>
+        <li>To reply to messages, rental requests and access requests.</li>
         <li>To meet legal obligations.</li>
       </ul>
       <p>
-        We do not sell personal information. We do not use one customer&apos;s workspace data to serve another customer.
+        Apart from the business contact details in leads, which go to the one customer who rents the agent that found
+        them, we do not sell or share personal information. We do not use one customer&apos;s workspace data to serve
+        another customer.
       </p>
 
       <h2>5. AI processing</h2>

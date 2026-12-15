@@ -6,14 +6,14 @@ import { legalName, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${site.name} builds Redfox, software for running a company with a team of agents, on Google Cloud. Founded in ${site.founded} by ${site.founder.name}.`,
+  description: `${site.name} builds Redfox agents that find leads, each rented to one customer, on Google Cloud. Founded in ${site.founded} by ${site.founder.name}.`,
   alternates: { canonical: "/about/" },
   openGraph: { url: "/about/" },
 };
 
 const principles = [
-  { title: "Show the source", body: "Every score has reasons and every note links to where it came from." },
-  { title: "Protect the sender", body: "Sending limits are enforced by the system, not left as settings to remember." },
+  { title: "Show the source", body: "Every lead links to the page it came from, with its date. Nothing is guessed." },
+  { title: "Never contact a lead", body: "Agents find and check leads. Reaching out stays the customer's call." },
   { title: "The boss decides", body: "Agents do the work. A step that spends money or could wipe a disk stops and waits for a person." },
 ];
 
@@ -23,7 +23,7 @@ export default function AboutPage() {
     { k: "Founded", v: site.founded },
     { k: "Location", v: site.location as string },
     { k: "Stage", v: site.stage as string },
-    { k: "Product", v: `${site.productName}, in private alpha` },
+    { k: "Product", v: `${site.productName} lead agents, in private alpha` },
     { k: "Runs on", v: "Google Cloud" },
     { k: "Contact", v: site.email },
   ].filter((f) => f.v);
@@ -32,8 +32,8 @@ export default function AboutPage() {
     <PageTransition>
       <PageHeader
         eyebrow="About"
-        title="We build software for running a company with agents."
-        lede={`${site.name} is a software company founded in ${site.founded}. Our product, ${site.productName}, gives you one assistant and a team of agents. Sales is the first team it runs, and we run our own on it.`}
+        title="We build agents that find leads."
+        lede={`${site.name} is a software company founded in ${site.founded}. Our agents hunt for businesses that need what a customer sells, and each agent works for a single customer.`}
       />
 
       <Container className="pb-20 sm:pb-28">
@@ -58,15 +58,13 @@ export default function AboutPage() {
               recognized it: a unit that takes an order and carries it out.
             </p>
             <p>
-              {site.productName} is that army. You give one order to your assistant, and a team carries it out. It
-              started with outbound: finding the companies worth talking to, studying each one and writing to them. I
-              named it after the red fox. It doesn&apos;t guess. It listens, calculates, and dives. The logo is a mark I
+              {site.productName} is that army. Today each agent hunts leads for one customer: the businesses worth
+              talking to, found and checked the way I used to do it by hand. I named it after the red fox. It doesn&apos;t guess. It listens, calculates, and dives. The logo is a mark I
               kept seeing in a dream when I was a kid.
             </p>
             <p>
-              {site.managedSending.live
-                ? "It is in private alpha now, and we run our own company on it. The plan is to sell it as a subscription, and prices aren't set yet. Customers will connect their own inboxes, or add managed sending domains and inboxes that we set up for them, and they will own their data."
-                : "It is in private alpha now, and we run our own company on it. The plan is to sell it as a subscription, and prices aren't set yet. Customers will connect their own inboxes and own their data."}
+              It is in private alpha now. We rent each agent to one customer at a time, and the price depends on how many
+              leads a month they want.
             </p>
           </div>
           {/* Stays alongside the story on wide screens. */}
@@ -98,7 +96,7 @@ export default function AboutPage() {
           ))}
         </ul>
         <div data-reveal="up" className="mt-14 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>
+          <ButtonLink href={site.rentUrl}>Rent an agent</ButtonLink>
           <ButtonLink href={`mailto:${site.email}`} variant="secondary">
             Email the founder
           </ButtonLink>

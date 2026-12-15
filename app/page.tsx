@@ -1,58 +1,34 @@
-import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
-import { Figures } from "@/components/Figures";
 import { FilmEmbed } from "@/components/FilmEmbed";
 import { FounderCard } from "@/components/FounderCard";
-import { WaitlistForm } from "@/components/WaitlistForm";
-import { LiveDemo } from "@/components/LiveDemo";
 import { MarketGlobe } from "@/components/MarketGlobe";
 import { StepsSummary } from "@/components/ModuleGrid";
-import { PricingSummary } from "@/components/PricingTiers";
-import { ProductStory } from "@/components/ProductStory";
 import { Radar } from "@/components/Radar";
+import { RentForm } from "@/components/RentForm";
 import { PageTransition, ri, Words } from "@/components/Reveal";
-import { ScreenshotSlot } from "@/components/ScreenshotSlot";
 import { StackMarquee } from "@/components/StackMarquee";
 import { Status } from "@/components/Status";
 import { TeamChart } from "@/components/TeamChart";
 import { after, ButtonLink, Container, MoreLink, Section, SectionHeading } from "@/components/ui";
-import { controls, controlsNote, hqSteps, modules, sendingRules } from "@/lib/content";
+import { leadKinds, leadRules, quotaPricing, rentSteps, team } from "@/lib/content";
 import { site } from "@/lib/site";
 
-// What this page says: Redfox is a company of agents you run through one assistant, and sales is
-// the first team it runs. The order is the product (how HQ works), then the proof (our own team
-// and the sales work it does), then the controls, then what it runs on.
+// What this page says (from 15 Dec 2026): Redfox rents out agents that find leads. One agent works
+// for one customer, it hunts one market for businesses that need what that customer sells, every
+// lead comes with its proof, and the price depends on the monthly lead quota. The agents never
+// contact the leads. The order: the offer and the ask, how it works, what a lead is, the agents,
+// the rules, pricing, then what it runs on.
 //
-// How this page moves (all of it in app/globals.css, driven by components/Motion.tsx):
-// the hero plays once on load with plain CSS; everything below reveals as it scrolls into view;
-// the product story pins a stage of real screenshots while its four steps pass. With
+// How this page moves (all of it in app/globals.css, driven by components/Motion.tsx): the hero
+// plays once on load with plain CSS, and everything below reveals as it scrolls into view. With
 // prefers-reduced-motion, or without scripts, the page is complete and static.
-
-/** What happens when someone emails Sam. Matches redfox-app lib/demo.ts; change both together. */
-const demoSteps = [
-  {
-    title: "You write.",
-    body: "Anything, even “hi”. From a work address Sam knows your company; from Gmail or similar she asks for your website.",
-  },
-  {
-    title: "Sam answers in seconds.",
-    body: "She introduces herself as Sam from Redfox, answers your question, and starts reading your company's website.",
-  },
-  {
-    title: "About a minute later, the write-up.",
-    body: "What your company sells, companies that would buy it, and the first email Sam would send the best one. She contacts none of them.",
-  },
-  {
-    title: "Reply to keep going.",
-    body: "Ask anything, name a different market for one more search, or say “stop”.",
-  },
-];
 
 export default function Home() {
   // The four step names, large and outlined, drifting behind the closing call to action.
-  const steps = hqSteps.map((m) => m.name.toUpperCase());
+  const steps = rentSteps.map((m) => m.name.toUpperCase());
   const driftA = [...steps, ...steps].join(" · ");
   const driftB = [...steps.slice(2), ...steps, ...steps.slice(0, 2)].join(" · ");
+  const open = team.markets.filter((m) => m.open).length;
 
   return (
     <PageTransition>
@@ -77,7 +53,9 @@ export default function Home() {
                   <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
-                <span className="text-fg">Private alpha</span>
+                <span className="text-fg">
+                  {open} of {team.markets.length} agents open
+                </span>
                 <span aria-hidden="true">·</span>
                 {/* The platform runs on Google Cloud. The agents think on the runner, so this
                     line does not name a model. */}
@@ -88,125 +66,64 @@ export default function Home() {
                 <Words text={site.tagline} />
               </h1>
               <p className="intro mt-7 max-w-xl text-[17px] leading-8 text-muted sm:text-[19px]" style={after(320)}>
-                You talk to one assistant. She hires the team, hands out the work and brings you one short report. The
-                first team Redfox runs is sales: it finds companies, researches them and writes the first email.
+                Each Redfox agent works for one customer. It hunts your market for businesses that need what you sell,
+                checks every signal at its source, and hands you the leads with the proof. You pick the monthly quota;
+                the price follows it.
               </p>
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(420)}>
-                <ButtonLink href={site.waitlistUrl} className="btn-sheen">
-                  Join the waitlist
+                <ButtonLink href={site.rentUrl} className="btn-sheen">
+                  Rent an agent
                 </ButtonLink>
                 <ButtonLink href="/#how-it-works" variant="secondary">
                   See how it works
                 </ButtonLink>
               </div>
               <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(500)}>
-                Private alpha · Invite only for now
+                One customer per agent · Priced by quota
               </p>
             </div>
           </div>
-
-          {/* The real office floor inside HQ, leaning back and straightening as you scroll into it.
-              Shows only once site.screenshots.floor (lib/site.ts) points at a real screenshot. */}
-          {/* priority: on phones it is the largest thing in the first screen, so it must not load late. */}
-          <ScreenshotSlot
-            tilt
-            priority
-            className="mt-16 sm:mt-24"
-            path="app.redfoxdynamics.tech"
-            shot={site.screenshots.floor}
-            alt="Inside Redfox HQ: the team's rooms, with each agent at a desk under a name and a job title"
-          />
         </Container>
       </section>
 
       <StackMarquee />
 
-      {/* Private alpha: the waitlist sits right under the hero, where "Try it free" used to lead. */}
-      <Section id="waitlist">
-        <SectionHeading
-          label="Waitlist"
-          title="Something big is coming."
-          lede="Redfox runs today, inside our own company: one assistant, a team of agents, and a sales team that finds companies, researches them and drafts the first email. It is in private alpha while we get it ready for other companies. Leave your email and you'll hear first when it opens. One email when it does, nothing else."
-        />
-        <div data-reveal="up">
-          <WaitlistForm source="home" />
-        </div>
-      </Section>
-
-      {/* The film sits in its own band just above the live demo, so "Email our agent" (#demo)
-          still lands on Sam. Shows only while site.film.youtubeId (lib/site.ts) is set. */}
-      {site.film.youtubeId && site.film.live ? (
-        <Section id="film">
-          <SectionHeading
-            label="Film"
-            title={`${site.film.title}.`}
-            lede="Every market is a battlefield, and most of us fight it blind. A 72-second animated film about the four things Redfox does."
-          />
-          <div data-reveal="up">
-            <FilmEmbed />
-          </div>
-        </Section>
-      ) : null}
-
-      {/* Sam, the live demo, is paused during the private alpha (site.demoLive). */}
-      {site.demoLive ? (
-      <Section id="demo">
-        <SectionHeading
-          label="Live demo"
-          title="Email Sam. Get an answer in seconds."
-          lede="Sam is an agent running on Redfox. Write anything. Sam answers, reads your company's website, finds companies that would buy from you, and sends the first email she would write to the best of them."
-        />
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-14">
-          <div data-reveal="up">
-            <LiveDemo />
-          </div>
-          {/* What happens next, as a timeline whose rail draws as you scroll. */}
-          <div className="relative">
-            <span aria-hidden="true" className="vline absolute bottom-3 left-[13px] top-3 w-px bg-line-strong" />
-            <ol data-reveal="stagger" className="space-y-8">
-              {demoSteps.map((s, i) => (
-                <li key={s.title} className="relative flex gap-5">
-                  <span className="relative z-10 flex h-[27px] w-[27px] shrink-0 items-center justify-center rounded-full border border-line-strong bg-bg font-mono text-[10px] text-muted">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <div className="pt-0.5">
-                    <p className="text-[17px] font-medium text-fg">{s.title}</p>
-                    <p className="mt-1.5 text-[15px] leading-7 text-muted">{s.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-        <p data-reveal="up" className="mt-12 max-w-3xl text-[13px] leading-6 text-muted">
-          Sam writes only to people who write to her first, never contacts the companies it finds, and deletes demo
-          threads after 30 days. In your own workspace you choose: approve every email yourself, or let your agents send on
-          their own inside the same limits.{" "}
-          <Link href="/sending-policy/" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">
-            Sending policy
-          </Link>
-        </p>
-      </Section>
-      ) : null}
-
-      {/* The pinned story needs less room underneath it than a plain section: its last step is a
-          full screen tall. Without pictures it is a plain section. */}
-      <Section id="how-it-works" className={site.screenshots.story ? "pb-10 sm:pb-16 lg:pb-32" : undefined}>
+      <Section id="how-it-works">
         <SectionHeading
           label="How it works"
-          title="One conversation runs the company."
-          aside={<MoreLink href="/product/">Product details</MoreLink>}
+          title="From your brief to leads with proof."
+          lede="Tell us who you sell to and how many leads a month you want. Your agent does the hunting and the checking, and you get the leads."
+          aside={<MoreLink href="/product/">Each step in detail</MoreLink>}
         />
-        <ProductStory />
+        <StepsSummary steps={rentSteps} />
       </Section>
 
-      {/* The proof: Redfox Dynamics's own sales team, as it stands in the live app. */}
-      <Section id="team">
+      <Section id="leads">
         <SectionHeading
-          label="The team"
-          title="The first company on Redfox is ours."
-          lede="Redfox Dynamics runs its own sales on Redfox. One founder gives the orders and one assistant passes them on. Each market is run by a single agent, from the first search to the reply."
+          label="Leads"
+          title="Hot or warm. Nothing colder."
+          lede="A lead is a business in your market with a real, current need you can meet, and public evidence your agent checked itself."
+        />
+        <ul data-reveal="stagger" className="grid gap-4 lg:grid-cols-3">
+          {leadKinds.map((k, i) => (
+            <li key={k.name} className="rounded-xl border border-line bg-surface p-6 sm:p-7">
+              <p className="flex items-center gap-2.5">
+                <span aria-hidden="true" className={`h-2 w-2 rounded-full ${i === 0 ? "bg-accent" : i === 1 ? "bg-fg/60" : "bg-line-strong"}`} />
+                <span className="text-[22px] font-semibold tracking-[-0.02em] text-fg">{k.name}</span>
+              </p>
+              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{k.window}</p>
+              <p className="mt-5 text-[15px] leading-7 text-muted">{k.body}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="agents">
+        <SectionHeading
+          label="The agents"
+          title="Four agents. One customer each."
+          lede="One agent per market, and each one works for a single customer at a time, so the leads it finds go to that customer."
         />
         {/* The four markets on a globe the visitor can turn (a drawing, and it says so). */}
         <div data-reveal="up" className="mb-10 sm:mb-14">
@@ -219,43 +136,70 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="sales">
+      <Section id="rules">
         <SectionHeading
-          label="Sales"
-          title="What the sales team does."
-          lede="Its work is one loop: find the companies, study each one, write to them, and answer what comes back."
-          aside={<MoreLink href="/product/#sales">Each step in detail</MoreLink>}
+          label="Rules"
+          title="Every lead has a source."
+          lede="The rules each agent works under. They are part of its standing instructions, not settings someone has to remember."
         />
-        <StepsSummary steps={modules} />
+        <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {leadRules.map((r) => (
+            <li key={r.title} className="border-t border-line pt-6">
+              <p className="text-[17px] font-medium text-fg">{r.title}</p>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{r.body}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
-      <Section id="controls">
-        <SectionHeading
-          label="Controls"
-          title="You stay the boss."
-          lede="Agents do the work. You decide who is on the team, what they may touch, and what has to wait for you."
-        />
-        <Figures items={controls} />
-        <p data-reveal="up" className="mt-12 max-w-3xl text-[15px] leading-7 text-muted">
-          {controlsNote}
-        </p>
+      <Section id="pricing">
+        <SectionHeading label="Pricing" title="Priced by quota." lede={quotaPricing.lede} aside={<MoreLink href="/pricing/">How pricing works</MoreLink>} />
+        <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
+          {quotaPricing.points.map((p) => (
+            <li key={p.title} className="border-t border-line pt-6">
+              <p className="text-[17px] font-medium text-fg">{p.title}</p>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{p.body}</p>
+            </li>
+          ))}
+        </ul>
+        <div data-reveal="up" className="mt-10">
+          <ButtonLink href={site.rentUrl}>Ask for a quote</ButtonLink>
+        </div>
       </Section>
 
-      <Section id="sending-rules">
-        <SectionHeading
-          label="Sending rules"
-          title="Sending limits Redfox sets."
-          lede="The sales team writes the emails. Redfox decides how many go out, to whom, and when to stop. These are enforced in code whoever sends, not left as settings to remember."
-          aside={<MoreLink href="/sending-policy/">Sending policy</MoreLink>}
-        />
-        <Figures items={sendingRules} />
+      {/* Asking to rent an agent: the form opens an email to the founder with the request filled in. */}
+      <Section id="rent">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+          <SectionHeading
+            label="Rent an agent"
+            title="Your agent, working for you alone."
+            lede={`${open === team.markets.length ? "All four agents are open." : `${open} of ${team.markets.length} agents are open.`} Tell us your market, what you sell and how many leads a month you want, and you get a reply with a quote.`}
+          />
+          <div data-reveal="up">
+            <RentForm id="home" />
+          </div>
+        </div>
       </Section>
+
+      {/* The film shows only while site.film.live (lib/site.ts) is on. */}
+      {site.film.youtubeId && site.film.live ? (
+        <Section id="film">
+          <SectionHeading
+            label="Film"
+            title={`${site.film.title}.`}
+            lede="Every market is a battlefield, and most of us fight it blind. A 72-second animated film about Redfox."
+          />
+          <div data-reveal="up">
+            <FilmEmbed />
+          </div>
+        </Section>
+      ) : null}
 
       <Section id="architecture">
         <SectionHeading
           label="Architecture"
-          title="Runs on Google Cloud. The agents work from your computer."
-          lede="HQ, the tools and the sending queue run on Cloud Run, with data in Cloud SQL for PostgreSQL. Gemini on Vertex AI searches for companies, screens incoming mail, decides how heavy each task is, and makes the team's voices and portraits. The agents' own thinking runs through a runner on your computer, in the folders you choose."
+          title="Runs on Google Cloud."
+          lede="The platform runs on Cloud Run, with every brief, task and lead in Cloud SQL for PostgreSQL. Gemini on Vertex AI searches for companies and decides how heavy each task is. The agents' own thinking runs on Redfox's runner."
           aside={<MoreLink href="/product/#architecture">Full architecture</MoreLink>}
         />
         <div data-reveal="up">
@@ -263,24 +207,11 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* No dated roadmap: what runs today, and what is honestly not decided (prices, dates, what's next). */}
+      {/* No dated roadmap: what runs today, and what is honestly not decided. */}
       <Section id="status">
         <SectionHeading label="Status" title="What runs today, and what isn't decided." />
         <Status />
       </Section>
-
-      {/* Plans and prices show only once real prices exist (site.pricingLive in lib/site.ts). */}
-      {site.pricingLive ? (
-        <Section id="pricing">
-          <SectionHeading
-            label="Pricing"
-            title="Monthly plans, priced by volume."
-            lede="Priced by what the sales team does: companies researched, inboxes connected, seats."
-            aside={<MoreLink href="/pricing/">Compare plans</MoreLink>}
-          />
-          <PricingSummary />
-        </Section>
-      ) : null}
 
       <Section id="company">
         <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
@@ -288,11 +219,8 @@ export default function Home() {
             <SectionHeading label="Company" title="Who builds Redfox." />
             <div data-reveal="up" className="-mt-4 max-w-xl space-y-4 text-[16px] leading-7 text-muted">
               <p>
-                {site.name} is a software company founded in {site.founded}. We build Redfox, and we run our own
-                company on it first. The plan is to sell it as a subscription that customers run themselves, on
-                their own computer and their own inboxes
-                {site.managedSending.live ? " or on sending inboxes we set up for them" : ""}. Prices aren&apos;t
-                set yet.
+                {site.name} is a software company founded in {site.founded}. We build the agents and the platform they
+                run on, and we rent each agent to one customer at a time, priced by a monthly lead quota.
               </p>
               <div className="pt-2">
                 <MoreLink href="/about/">About the company</MoreLink>
@@ -335,10 +263,10 @@ export default function Home() {
           </div>
           <div data-reveal="words">
             <h2 className="mt-10 text-[clamp(2.5rem,8vw,5rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-fg">
-              <Words text="Something big is coming." />
+              <Words text="Your own lead agent." />
             </h2>
             <p className="rv mx-auto mt-5 max-w-lg text-[16px] leading-7 text-muted sm:text-[18px] sm:leading-8" style={ri(3)}>
-              Redfox is in private alpha. Join the waitlist and you&apos;ll hear first when the next version opens.
+              Four agents, one customer each. Tell us who you sell to, and you get a quote for the quota you want.
             </p>
             <p className="rv mx-auto mt-3 max-w-lg text-[14px] leading-6 text-muted" style={ri(4)}>
               Investors, accelerators and cloud programs:{" "}
@@ -347,8 +275,8 @@ export default function Home() {
               </a>
             </p>
             <div className="rv mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row" style={ri(5)}>
-              <ButtonLink href={site.waitlistUrl} className="btn-sheen">
-                Join the waitlist
+              <ButtonLink href={site.rentUrl} className="btn-sheen">
+                Rent an agent
               </ButtonLink>
               <ButtonLink href={`mailto:${site.email}`} variant="secondary">
                 Email the founder

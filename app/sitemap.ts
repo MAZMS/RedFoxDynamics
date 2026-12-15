@@ -4,11 +4,10 @@ import { site } from "@/lib/site";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  // /pricing/ is listed only while prices are published (site.pricingLive).
   const routes = [
     "/",
     "/product/",
-    ...(site.pricingLive ? ["/pricing/"] : []),
+    "/pricing/",
     "/roadmap/",
     "/about/",
     "/access/",

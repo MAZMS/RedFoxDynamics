@@ -10,7 +10,7 @@ import { ButtonLink, Container, PageHeader, Section } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Status",
   description:
-    "Where Redfox stands: what runs today in private alpha, and what is not decided yet. No release dates are promised.",
+    "Where Redfox stands: the agents that run today, how many are open, and what is not decided yet. No dates are promised.",
   alternates: { canonical: "/roadmap/" },
   openGraph: { url: "/roadmap/" },
 };
@@ -21,7 +21,7 @@ export default function StatusPage() {
       <PageHeader
         eyebrow="Status"
         title="Where Redfox stands."
-        lede="Redfox is in private alpha. This page lists what runs today and what we have not decided. It gives no release dates, because we don't know them."
+        lede="Redfox is in private alpha. This page lists what runs today and what we have not decided. It gives no dates, because we don't know them."
       />
       <Container className="pb-20 sm:pb-28">
         <Status headingLevel={2} />
@@ -29,8 +29,8 @@ export default function StatusPage() {
 
       <Section className="pb-24 sm:pb-32">
         <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Hear first when it opens.</p>
-          <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>
+          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Want an agent of your own?</p>
+          <ButtonLink href={site.rentUrl}>Rent an agent</ButtonLink>
         </div>
       </Section>
     </PageTransition>

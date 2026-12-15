@@ -2,9 +2,9 @@ import { architecture } from "@/lib/content";
 import { Fragment, type CSSProperties } from "react";
 import { cx } from "./ui";
 
-// Four stages left to right (stacked on phones): the path an order takes from the chat in HQ to
-// the runner on your computer, the tools the agents call, and the sending queue. The company's
-// records sit in one Postgres database.
+// Four stages left to right (stacked on phones): the path a lead takes, from the agent's brief in
+// HQ to the runner where the agent works, the tools it calls, and the lead records. Everything sits
+// in one Postgres database.
 // Motion: dashes flow along the arrows and each stage lights up in turn (.arch-* in globals.css).
 
 function Arrow() {
@@ -49,7 +49,7 @@ export function ArchitectureDiagram() {
         ))}
       </ol>
       <div className="mt-3 rounded-lg border border-line bg-bg px-4 py-3 text-center font-mono text-[12px] text-muted">
-        Chats, tasks, notes and company records in <span className="text-fg">{dataPlane}</span>
+        Briefs, tasks, notes and leads in <span className="text-fg">{dataPlane}</span>
       </div>
       <figcaption className="mt-4 flex items-center gap-2 text-[12px] text-muted">
         <span className="inline-block h-2.5 w-2.5 rounded-sm border border-accent/60" aria-hidden="true" />

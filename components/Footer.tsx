@@ -8,7 +8,7 @@ const columns = [
     links: [
       { label: "How it works", href: "/product/" },
       { label: "Architecture", href: "/product/#architecture" },
-      ...(site.pricingLive ? [{ label: "Pricing", href: "/pricing/" }] : []),
+      { label: "Pricing", href: "/pricing/" },
       { label: "Status", href: "/roadmap/" },
     ],
   },
@@ -16,7 +16,7 @@ const columns = [
     title: "Company",
     links: [
       { label: "About", href: "/about/" },
-      { label: "Join the waitlist", href: site.trialUrl },
+      { label: "Rent an agent", href: site.rentUrl },
       { label: "Sign in", href: `${site.appUrl}/login` },
       { label: "Contact", href: "/access/" },
       ...(site.linkedin ? [{ label: "LinkedIn", href: site.linkedin }] : []),

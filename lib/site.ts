@@ -21,19 +21,20 @@ export const site = {
   // 23:00 PHT) and Z says to show it.
   film: { title: "Fog of War", youtubeId: "ft3VGQXEwj0", length: "72 seconds", live: false },
 
-  // Private alpha (from 12 Dec 2026): sign-ups are closed and the buttons that said "Try it free" join
-  // the waitlist instead. The waitlist is stored by the app (redfox-app app/api/waitlist).
+  // Private alpha. Since 15 Dec 2026 the buttons that joined the waitlist ask to rent an agent
+  // instead (the form at /#rent emails the founder). The old waitlist endpoint stays for WaitlistForm.
   alpha: true,
-  waitlistUrl: "/#waitlist",
+  rentUrl: "/#rent",
+  waitlistUrl: "/#rent",
   waitlistApi: "https://app.redfoxdynamics.tech/api/waitlist",
   // Sam, the live demo, is paused during the private alpha (DEMO_OPEN=0 on the app).
   demoLive: false,
 
-  // What Redfox is (from 14 Dec 2026): a company of agents run through one assistant. Sales is the
-  // first team it runs, so finding, researching and emailing companies is that team's work.
-  tagline: "Run your company with a team of agents.",
+  // What Redfox sells (from 15 Dec 2026, the founder's call): agents that find leads. A customer
+  // rents one agent, it works for that customer only, and the price depends on the lead quota.
+  tagline: "Rent an agent that finds you hot leads.",
   description:
-    "Redfox lets you run a company with a team of agents. You talk to one assistant; she hires the team, hands out the work and reports back. The first team it runs is sales. Runs on Google Cloud.",
+    "Rent your own Redfox agent. It works for one customer only, hunting your market for businesses that need what you sell and checking every signal at its source. Priced by a monthly lead quota. Runs on Google Cloud.",
 
   // TODO: registered business name, if different from "Redfox Dynamics". Shown on /about and legal pages.
   legalName: "",
@@ -46,11 +47,9 @@ export const site = {
   // unless it is certain (the founder's call, 15 Dec 2026: no predictions on the site).
   stage: "Bootstrapped.",
 
-  // Prices. Not set during the private alpha (the founder's call, 15 Dec 2026): nothing is being sold
-  // yet, so showing plans and prices would be a claim we can't stand behind. false takes them off the
-  // home page, the menu, the footer, the sitemap and the structured data, and /pricing/ says plainly
-  // that prices aren't set. The old plans stay in lib/content.ts (`tiers`, `pricingNotes`): check every
-  // number and sentence in them before switching this back on.
+  // The old software plans (lib/content.ts `tiers`, `pricingNotes`). Off: Redfox now rents lead agents,
+  // priced by a quota and quoted per customer, with no price list (lib/content.ts `quotaPricing`, shown
+  // on the home page and /pricing/ whatever this says). Leave it off unless real plans come back.
   pricingLive: false,
 
   // Managed Sending Infrastructure, the optional add-on on /pricing: one pack is a new sending domain plus
@@ -59,9 +58,9 @@ export const site = {
   // live: false keeps every mention of it off the site until a real pack purchase has worked end to end.
   managedSending: { price: 29, inboxesPerPack: 3, warmupDays: 14, endings: ".com", live: false },
 
-  // Self-serve trial (closed during the private alpha): the trial buttons point at the waitlist.
+  // Self-serve trial (closed): the old trial buttons ask to rent an agent instead.
   trialDays: 14,
-  trialUrl: "/#waitlist",
+  trialUrl: "/#rent",
 
   // Base URL of the live web app. /login forwards to `${appUrl}/login?email=...`.
   // Leave empty to make /login explain beta access instead.
@@ -115,8 +114,8 @@ export const site = {
 // "Status" is the page at /roadmap/. It used to be a dated roadmap; it now says what runs today and
 // what isn't decided, so the menu calls it what it is. The address stays, because the Terms link to it.
 export const nav = [
-  { label: "Product", href: "/product/" },
-  ...(site.pricingLive ? [{ label: "Pricing", href: "/pricing/" }] : []),
+  { label: "How it works", href: "/product/" },
+  { label: "Pricing", href: "/pricing/" },
   { label: "Status", href: "/roadmap/" },
   { label: "About", href: "/about/" },
 ];

@@ -1,62 +1,71 @@
 import type { Metadata } from "next";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { StepsDetail } from "@/components/ModuleGrid";
-import { ScreenshotSlot } from "@/components/ScreenshotSlot";
 import { PageTransition } from "@/components/Reveal";
 import { ButtonLink, Eyebrow, PageHeader, Section, SectionHeading } from "@/components/ui";
-import { architecture, hqSteps, modules } from "@/lib/content";
+import { architecture, leadKinds, leadRules, rentSteps } from "@/lib/content";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Product",
+  title: "How it works",
   description:
-    "How Redfox works: one assistant, a team of agents working on your own computer, and the sales work the first team does. The platform runs on Google Cloud.",
+    "How renting a Redfox agent works: your brief, a monthly lead quota, an agent that hunts your market for you alone, and leads that come with their proof. Runs on Google Cloud.",
   alternates: { canonical: "/product/" },
   openGraph: { url: "/product/" },
 };
 
-// Three parts, in the order a visitor asks about them: how you run the company (HQ), what the
-// first team does (sales), and what runs where (architecture).
+// In the order a customer asks: how renting works, what counts as a lead, the rules the agent
+// follows, and what runs where.
 export default function ProductPage() {
   return (
     <PageTransition>
       <PageHeader
-        eyebrow="Product"
-        title="How Redfox works."
-        lede="Redfox is a company of agents you run from one chat. This page covers its three parts: how HQ works, what the sales team does, and what runs where."
+        eyebrow="How it works"
+        title="How renting an agent works."
+        lede="You rent one agent. It works for you alone, hunts one market for businesses that need what you sell, and hands you each lead with its proof. This page covers the steps, what counts as a lead, the rules, and what runs where."
       />
 
-      <Section id="hq">
-        <SectionHeading
-          label="HQ"
-          title="One conversation runs the company."
-          lede="HQ is where the team lives. You talk to your assistant, and she turns what you said into people, tasks and reports."
-        />
-        <StepsDetail steps={hqSteps} />
-        {/* Shows only once site.screenshots.chat (lib/site.ts) points at a real screenshot. */}
-        <ScreenshotSlot
-          tilt
-          className="mt-16 sm:mt-24"
-          path="app.redfoxdynamics.tech"
-          shot={site.screenshots.chat}
-          alt="Redfox HQ with the chat open: a conversation between the boss and the assistant"
-        />
+      <Section id="steps">
+        <SectionHeading label="Steps" title="From your brief to leads with proof." />
+        <StepsDetail steps={rentSteps} />
       </Section>
 
-      <Section id="sales">
+      <Section id="leads">
         <SectionHeading
-          label="Sales"
-          title="What the sales team does."
-          lede="Sales is the first team Redfox runs. A company goes in at step one, and if it replies with interest, its answer comes out at step four, drafted and waiting for you."
+          label="Leads"
+          title="Hot or warm. Nothing colder."
+          lede="Every lead is a business with a real, current need, backed by a public page your agent opened itself."
         />
-        <StepsDetail steps={modules} />
+        <dl data-reveal="up" className="border-b border-line">
+          {leadKinds.map((k) => (
+            <div key={k.name} className="grid gap-2 border-t border-line py-6 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8">
+              <dt>
+                <p className="text-[17px] font-medium text-fg">{k.name}</p>
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{k.window}</p>
+              </dt>
+              <dd className="text-[15px] leading-7 text-muted">{k.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
+
+      <Section id="rules">
+        <SectionHeading label="Rules" title="Every lead has a source." />
+        <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {leadRules.map((r) => (
+            <li key={r.title} className="border-t border-line pt-6">
+              <p className="text-[17px] font-medium text-fg">{r.title}</p>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{r.body}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section id="architecture">
         <SectionHeading
           label="Architecture"
-          title="The platform runs on Google Cloud. The agents work from your computer."
-          lede="HQ, the tools and the sending queue run on Cloud Run. Gemini on Vertex AI searches for companies, screens incoming mail, decides how heavy each task is, and makes the team's voices and portraits. The agents' own thinking runs through a runner on your computer, in the folders you choose. One Postgres database holds the chats, tasks, notes and company records."
+          title="The platform runs on Google Cloud."
+          lede="Briefs, tasks, notes and leads live in one Postgres database on Cloud SQL, behind Cloud Run. Gemini on Vertex AI searches for companies and decides how heavy each task is. The agents' own thinking runs on Redfox's runner, where every step passes a guard first."
         />
         <div data-reveal="up">
           <ArchitectureDiagram />
@@ -93,8 +102,8 @@ export default function ProductPage() {
 
       <Section className="pb-24 sm:pb-32">
         <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Want it for your company?</p>
-          <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>
+          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Want an agent of your own?</p>
+          <ButtonLink href={site.rentUrl}>Rent an agent</ButtonLink>
         </div>
       </Section>
     </PageTransition>

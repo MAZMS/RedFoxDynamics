@@ -40,7 +40,7 @@ export function StepsDetail({ steps }: { steps: readonly Step[] }) {
 
 /**
  * The same steps, short: four cards in a row (two by two on tablets, stacked on phones). Used on
- * the home page for what the sales team does.
+ * the home page for how renting an agent works.
  */
 export function StepsSummary({ steps }: { steps: readonly Step[] }) {
   return (

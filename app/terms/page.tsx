@@ -32,11 +32,39 @@ export default function TermsPage() {
 
       {h("The Service")}
       <p>
-        {site.productName} is software for running a team of AI agents that work for your company. You direct them
-        through an assistant, and they can find, research and contact business accounts and answer the replies.{" "}
-        {site.productName} is in private alpha: features may change, and we will tell customers in advance about changes
+        {site.productName} has two parts. <strong>Rented agents</strong>: we rent you an AI agent that finds business
+        leads for you. It works for one customer at a time, searches public sources in the market you choose, and
+        delivers each lead with its evidence. It never contacts the leads. <strong>The {site.productName} app</strong>: the
+        software those agents run on, in which a workspace can run its own team of AI agents; new app accounts are
+        closed for now. {site.productName} is in private alpha: features may change, and we will tell customers in advance about changes
         that remove functionality they rely on. Our <Link href="/roadmap/">status page</Link> says what runs today.
         Nothing on this website is a commitment to release a feature, or to release it by a date.
+      </p>
+
+      {h("Rented agents and leads")}
+      <p>
+        <strong>What you get.</strong> While you rent an agent, it works only for you, hunting the market and the
+        kind of business you describe. Each lead comes with what the business appears to need, the signal and its
+        date, a link to the public source, and contact details the business publishes itself.
+      </p>
+      <p>
+        <strong>Quota and price.</strong> The price depends on the number of leads a month you choose. We agree the
+        quota, the price and how you pay with you in writing before your agent starts, and you see the price before
+        you pay anything.
+      </p>
+      <p>
+        <strong>About the leads.</strong> Leads come from public sources and are checked by an AI agent. We take care
+        that each one is real and current, but we do not promise that a lead is complete or accurate, that it is
+        still current when you use it, or that it will buy from you. A business can change or remove what it
+        published at any time.
+      </p>
+      <p>
+        <strong>Your use of the leads.</strong> You decide whether and how to contact a lead, and you are responsible
+        for doing it lawfully under the laws of the lead&apos;s country, including anti-spam, privacy and marketing
+        laws (for example CAN-SPAM in the United States, CASL in Canada, PECR and the UK GDPR in the United Kingdom,
+        and the Spam Act in Australia). Contact businesses only in their professional capacity and honour every
+        opt-out. Do not resell, publish or share the leads outside your own business. If a business asks us to remove
+        its details, we stop including them and may ask you to stop using them too.
       </p>
 
       {h("Accounts")}
@@ -146,12 +174,12 @@ export default function TermsPage() {
         </>
       ) : (
         <>
-          {h("Private alpha: no trial, no fees")}
+          {h("Private alpha: prices and payment")}
           <p>
-            {site.productName} is in private alpha. New accounts are closed, there is no free trial, and nothing is
-            sold: no plans or prices are published, and we take no payment for the Service. If you join the waitlist,
-            we email you once when {site.productName} opens. Before anything is sold, we will update these terms with
-            how it is billed, and you will see the price before you pay.
+            {site.productName} is in private alpha. New app accounts are closed and there is no free trial. Rented
+            agents are priced by quota and quoted to each customer: there is no published price list, and we take no
+            payment until we have agreed the quota, the price and how you pay with you in writing. If you joined the
+            waitlist, we email you once when the app opens.
           </p>
         </>
       )}

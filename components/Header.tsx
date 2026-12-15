@@ -62,8 +62,8 @@ export function Header() {
           <ButtonLink href={`${site.appUrl}/login`} variant="ghost" size="sm" className="max-sm:hidden">
             Sign in
           </ButtonLink>
-          <ButtonLink href={site.trialUrl} size="sm">
-            Join the waitlist
+          <ButtonLink href={site.rentUrl} size="sm">
+            Rent an agent
           </ButtonLink>
           <button
             type="button"

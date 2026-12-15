@@ -4,12 +4,12 @@ import { ManagedSending } from "@/components/ManagedSending";
 import { PricingTiers } from "@/components/PricingTiers";
 import { PageTransition } from "@/components/Reveal";
 import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/components/ui";
-import { pricingNotes } from "@/lib/content";
+import { pricingNotes, quotaPricing } from "@/lib/content";
 import { site } from "@/lib/site";
 
-// While site.pricingLive is false (lib/site.ts) this page shows no plans and no prices: it says
-// that prices aren't set, and search engines are asked not to list it. Nothing links to it then,
-// but the address keeps working for the Terms and for older links.
+// Redfox rents lead agents, priced by a monthly lead quota and quoted per customer (lib/content.ts
+// `quotaPricing`). There is no price list, so this page shows how pricing works and no numbers.
+// The old software plans below render only if site.pricingLive is ever switched back on.
 export const metadata: Metadata = site.pricingLive
   ? {
       title: "Pricing",
@@ -20,29 +20,36 @@ export const metadata: Metadata = site.pricingLive
     }
   : {
       title: "Pricing",
-      description: "Redfox has no prices yet. It is in private alpha, and nothing is being sold. Join the waitlist to hear when it opens.",
+      description:
+        "Redfox agents are priced by quota: the number of checked leads a month you want. Each customer gets a quote before their agent starts. There is no price list yet.",
       alternates: { canonical: "/pricing/" },
       openGraph: { url: "/pricing/" },
-      robots: { index: false, follow: true },
     };
 
 export default function PricingPage() {
   if (!site.pricingLive) {
     return (
       <PageTransition>
-        <PageHeader
-          eyebrow="Pricing"
-          title="Prices aren't set yet."
-          lede="Redfox is in private alpha, and nothing is being sold. We run our own company on it first. When there are real prices, they will be on this page."
-        />
-        <Container className="pb-24 sm:pb-32">
-          <div className="intro flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={site.waitlistUrl}>Join the waitlist</ButtonLink>
-            <ButtonLink href="/roadmap/" variant="secondary">
-              See where it stands
-            </ButtonLink>
-          </div>
+        <PageHeader eyebrow="Pricing" title="Priced by quota." lede={quotaPricing.lede} />
+        <Container className="pb-16 sm:pb-20">
+          <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
+            {quotaPricing.points.map((p) => (
+              <li key={p.title} className="border-t border-line pt-6">
+                <p className="text-[17px] font-medium text-fg">{p.title}</p>
+                <p className="mt-2 text-[15px] leading-7 text-muted">{p.body}</p>
+              </li>
+            ))}
+          </ul>
         </Container>
+        <Section className="pb-24 sm:pb-32">
+          <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Get a quote.</p>
+              <p className="mt-1 text-[15px] text-muted">Tell us your market, what you sell and how many leads a month you want.</p>
+            </div>
+            <ButtonLink href={site.rentUrl}>Rent an agent</ButtonLink>
+          </div>
+        </Section>
       </PageTransition>
     );
   }

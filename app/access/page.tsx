@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
-import { EarlyAccessForm } from "@/components/EarlyAccessForm";
+import { RentForm } from "@/components/RentForm";
 import { PageTransition, Words } from "@/components/Reveal";
-import { after, ButtonLink, Container, Eyebrow } from "@/components/ui";
-import { site } from "@/lib/site";
+import { after, Container, Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Talk to Redfox Dynamics about a walkthrough, investing, a cloud or accelerator program, or anything else. Redfox is in private alpha, with a waitlist.",
+  description: "Rent a Redfox agent, or talk to Redfox Dynamics about investing, a cloud or accelerator program, or anything else.",
   alternates: { canonical: "/access/" },
   openGraph: { url: "/access/" },
 };
 
-// Nothing is being sold during the private alpha, so this is a contact page, not a sales page.
+// Renting an agent comes first: the form asks for a quote. The list covers everything else.
 const steps = [
-  "A walkthrough of Redfox with the founder.",
+  "Renting an agent: your market, what you sell and your quota.",
   "Investing, an accelerator or a cloud program.",
   "Anything else about the product or its security.",
 ];
@@ -29,12 +28,9 @@ export default function AccessPage() {
             <Words text="Talk to us." />
           </h1>
           <p className="intro mt-5 text-[16px] leading-7 text-muted" style={after(350)}>
-            Redfox is in private alpha, so new accounts are closed for now. Join the waitlist and you&apos;ll hear first
-            when it opens.
+            Each Redfox agent works for one customer and is priced by a monthly lead quota. Fill in the form and you get
+            a reply from the founder with a quote.
           </p>
-          <div className="intro mt-6" style={after(450)}>
-            <ButtonLink href={site.trialUrl}>Join the waitlist</ButtonLink>
-          </div>
           <p className="intro mt-10 text-[14px] text-fg" style={after(550)}>
             Write to us about:
           </p>
@@ -48,7 +44,7 @@ export default function AccessPage() {
           </ol>
         </div>
         <div className="intro" style={after(300)}>
-          <EarlyAccessForm />
+          <RentForm id="contact" />
         </div>
       </div>
       </Container>

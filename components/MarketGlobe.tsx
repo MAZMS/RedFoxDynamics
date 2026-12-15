@@ -436,7 +436,7 @@ export function MarketGlobe() {
                     <span className={cx("text-[17px] font-medium transition-colors duration-200", on ? "text-fg" : "text-muted group-hover:text-fg")}>{m.market}</span>
                   </span>
                   <span className={cx("mt-1.5 block pl-4 text-[14px] leading-6 transition-colors duration-200", on ? "text-fg/80" : "text-muted")}>
-                    {m.closer}, sales closer: runs the market alone
+                    {m.agent}, agent · {m.open ? "open for one customer" : "working for a customer"}
                   </span>
                 </button>
               </li>

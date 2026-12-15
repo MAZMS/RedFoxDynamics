@@ -2,14 +2,20 @@
 // not shipped yet carries a roadmap tag (`v1.5`, `v2.0`) and stays tagged until it ships.
 // Keep sentences short and plain. In Redfox's own voice it is an "agent", not an "AI agent".
 //
-// What Redfox is: a company of agents run through one assistant (HQ). Sales is the first team
-// it runs, so `hqSteps` is how the product works and `modules` is what that sales team does.
+// What Redfox sells (from 15 Dec 2026, the founder's call): agents that find leads. A customer
+// rents one agent, the agent works for that customer only, and the price depends on the monthly
+// lead quota. The agents never contact the leads. `rentSteps`, `leadKinds`, `leadRules` and
+// `quotaPricing` are the offer; they match the agents' job brief in redfox-app (Victor, Claire,
+// Oliver and Jack, workspace 7): HOT means asked within 14 days, WARM a clear need within 60.
+//
+// `hqSteps`, `modules`, `controls`, `controlsNote` and `sendingRules` describe HQ, the app Redfox
+// runs on. They are not on the site since the switch to lead agents; keep them true if reused.
 
 import { site } from "./site";
 
 export type RoadmapTag = "v1.5" | "v2.0";
 
-/** One numbered step: used by the pinned story on the home page and the detail rows on /product. */
+/** One numbered step: used by the step cards on the home page and the detail rows on /product. */
 export type Step = {
   step: string;
   name: string;
@@ -17,6 +23,102 @@ export type Step = {
   short: string;
   points: readonly string[];
 };
+
+/** Renting an agent, in four steps. */
+export const rentSteps: readonly Step[] = [
+  {
+    step: "01",
+    name: "Brief",
+    title: "Tell us who you sell to",
+    short: "Your market, what you sell, and the kind of business that buys it from you.",
+    points: [
+      "One market per agent: the United States, Canada, the United Kingdom or Australia.",
+      "What you sell tells the agent which needs count as a lead.",
+      "Name the companies to leave out, like customers you already have.",
+    ],
+  },
+  {
+    step: "02",
+    name: "Quota",
+    title: "Pick a monthly quota",
+    short: "How many leads a month you want. The price depends on the quota, and you get the quote before your agent starts.",
+    points: [
+      "While you rent an agent, it works for you and no other customer.",
+      "The quota is a number of checked leads, not of searches or pages read.",
+      "There is no price list yet: every customer gets a quote.",
+    ],
+  },
+  {
+    step: "03",
+    name: "Hunt",
+    title: "Your agent hunts",
+    short: "On working days it searches the public web for businesses in your market that need what you sell, and checks each signal at its source.",
+    points: [
+      "Tenders, requests for quotes, “looking for” posts, job ads, launches, new locations and broken websites.",
+      "It opens the company's own site to check that the business is real and the signal is theirs.",
+      "Anything older, vaguer or unchecked is dropped, not counted.",
+    ],
+  },
+  {
+    step: "04",
+    name: "Deliver",
+    title: "Leads with the proof",
+    short: "Each lead comes with what the business needs, the signal and its date, the link to the source and the contact the company publishes.",
+    points: [
+      "Marked hot or warm, with one line on why.",
+      "With the kind of provider the lead suits, so you can see at a glance what is yours.",
+      "Your agent never contacts your leads. Reaching out is yours to do.",
+    ],
+  },
+];
+
+/** What counts as a lead. The windows match the agents' brief: 14 days for hot, 60 for warm. */
+export const leadKinds = [
+  {
+    name: "Hot",
+    window: "Asked in the last 14 days",
+    body: "They are asking now: a request for quotes or proposals, a tender, a “looking for a provider” post, or a job ad for work an outside provider could do.",
+  },
+  {
+    name: "Warm",
+    window: "Seen in the last 60 days",
+    body: "A clear, current need without an ask: a new location, a launch or funding, fast hiring, a broken or outdated website, recent reviews about a problem you can fix.",
+  },
+  {
+    name: "Not a lead",
+    window: "Dropped",
+    body: "Anything older, vaguer or not checked at its source. Your agent leaves it out instead of padding the count.",
+  },
+] as const;
+
+/** The rules every agent works under. They are its standing limits in redfox-app. */
+export const leadRules = [
+  { title: "Businesses only", body: "Leads are companies. Never private people or consumers." },
+  {
+    title: "Public sources only",
+    body: "What a business publishes about itself, and public records. No logins, paywalls or private groups, and each site's terms are respected.",
+  },
+  { title: "A link for every claim", body: "Every signal links to the page the agent opened, with its date." },
+  {
+    title: "Nothing guessed",
+    body: "No made-up email addresses, dates or facts. A contact is included only when the company publishes it.",
+  },
+  { title: "One customer per agent", body: "While you rent an agent, it works for you alone, and the leads it finds go to you." },
+  {
+    title: "No contact from us",
+    body: "Your agent never emails, calls or messages a lead. If you reach out, you do it under the law of the lead's country.",
+  },
+] as const;
+
+/** How pricing works. No numbers: prices depend on the quota and are quoted per customer. */
+export const quotaPricing = {
+  lede: "You pick how many leads a month you want, and the price depends on that quota. Every customer gets a quote before their agent starts. There is no price list yet.",
+  points: [
+    { title: "Your quota", body: "The number of checked leads a month your agent works to." },
+    { title: "Your market", body: "One agent hunts one market: the United States, Canada, the United Kingdom or Australia." },
+    { title: "Your agent alone", body: "The price is for an agent that works only for you while you rent it." },
+  ],
+} as const;
 
 /**
  * How HQ works, in four steps. Each number here is a constant in redfox-app: 4 at once and the
@@ -121,10 +223,10 @@ export const architecture = {
   // Left to right: where an order goes. `model` marks the stages that call Gemini on Vertex AI.
   // The agents' own thinking runs on the runner, not on Gemini: keep that distinction in the copy.
   stages: [
-    { key: "HQ", detail: "Chat, task board and approvals", services: ["Cloud Run", "Gemini"], model: true },
-    { key: "Runner", detail: "The agents think and work on your own computer", services: ["Your computer"] },
-    { key: "Tools", detail: "Company search, inboxes, notes and voices", services: ["Cloud Run", "Gemini"], model: true },
-    { key: "Sending", detail: "The queue, daily limits and pacing", services: ["Cloud Run", "Cloud Scheduler"] },
+    { key: "HQ", detail: "Each agent's brief, its tasks and its notes", services: ["Cloud Run", "Gemini"], model: true },
+    { key: "Runner", detail: "The agents think and work on Redfox's own runner", services: ["Redfox runner"] },
+    { key: "Tools", detail: "Company search, web pages and the lead records", services: ["Cloud Run", "Gemini"], model: true },
+    { key: "Leads", detail: "Every lead saved with its sources and dates", services: ["Cloud SQL"] },
   ],
   dataPlane: "Cloud SQL for PostgreSQL",
   // `local: true` rows are part of the stack but not a cloud service, so the "Runs on" ticker skips them.
@@ -132,7 +234,7 @@ export const architecture = {
     { layer: "Compute", value: "Cloud Run" },
     { layer: "Database", value: "Cloud SQL for PostgreSQL" },
     { layer: "Platform models", value: "Gemini on Vertex AI" },
-    { layer: "Agents", value: "A runner on your own computer", local: true },
+    { layer: "Agents", value: "Redfox's own runner", local: true },
     { layer: "Scheduling", value: "Cloud Scheduler" },
     { layer: "Secrets", value: "Secret Manager" },
     { layer: "Build and logs", value: "Cloud Build, Cloud Logging" },
@@ -140,9 +242,9 @@ export const architecture = {
   rules: [
     { title: "Sources on everything", body: "Every company record stores the pages it was researched from, and every search stores the queries and pages it used." },
     { title: "Checked model output", body: "Gemini output must match a schema and pass checks before it is saved. If it doesn't, it is retried, then flagged." },
-    { title: "No double sends", body: "A send is recorded before the mail server is contacted, and a company can have one first email, so a retry can never send twice." },
+    { title: "No duplicates", body: "A company is stored once, by its website's domain, so a lead found twice is updated, not counted again." },
     { title: "Access per task", body: "Each task gets a token that works for that task only, and an agent sees only the tools its job needs." },
-    { title: "A guard on every step", body: "On your computer, every command and file change passes a guard first. Agents change files only in their own folders." },
+    { title: "A guard on every step", body: "On the runner, every command and file change passes a guard first. A step that spends money or could wipe a disk waits for a person." },
   ],
 } as const;
 
@@ -215,20 +317,18 @@ export const sendingRules: readonly Figure[] = [
 ];
 
 /**
- * Redfox Dynamics's own sales team on Redfox, read from the live Team screen on `asOf`. Shown on the
- * home page as a chart. First names and job titles only. Update it when the team changes.
- *
- * Since 15 Dec 2026 there are no layers: the founder let everyone else go and each market is run
- * by one sales closer alone, who answers to the assistant.
+ * The agents a customer can rent, read from the live Team screen on `asOf` (titled "Agent" there).
+ * One per market, one customer each. `open` is true while the agent has no customer: set it to
+ * false the day one is rented, and the home page shows it as taken. First names only.
  */
 export const team = {
   asOf: "15 December 2026",
   assistant: { name: "Sam", role: "Assistant" },
   markets: [
-    { market: "United States", closer: "Victor" },
-    { market: "Canada", closer: "Claire" },
-    { market: "United Kingdom", closer: "Oliver" },
-    { market: "Australia", closer: "Jack" },
+    { market: "United States", agent: "Victor", open: true },
+    { market: "Canada", agent: "Claire", open: true },
+    { market: "United Kingdom", agent: "Oliver", open: true },
+    { market: "Australia", agent: "Jack", open: true },
   ],
 } as const;
 
@@ -243,19 +343,18 @@ export const status = {
     label: "Running today",
     note: "Private alpha",
     items: [
-      "An assistant who hires and runs the team",
-      "Agents with web, files, an inbox and a voice",
-      "Company search, research and first emails with approval",
+      "Four lead agents, one per market",
+      "Hot and warm leads, each with its source and date",
+      `One customer per agent, ${team.markets.every((m) => m.open) ? "none taken yet" : `${team.markets.filter((m) => !m.open).length} of ${team.markets.length} taken`}`,
     ],
   },
   open: {
     label: "Not decided yet",
     note: "No dates",
     items: [
-      // While there are no prices (site.pricingLive), say so here too.
-      ...(site.pricingLive ? [] : [{ title: "Prices", body: "Nothing is being sold yet, so we don't show any." }]),
-      { title: "Release dates", body: "We don't know when Redfox opens to other companies, so we don't give a date." },
-      { title: "What gets built next", body: "It changes with what we learn from running our own company on Redfox." },
+      { title: "Prices", body: "They depend on the quota you pick, so each customer gets a quote. There is no price list yet." },
+      { title: "More agents", body: "Four agents means four customers at a time. We'll add more when there is demand, and won't give a date before we know." },
+      { title: "What gets built next", body: "It changes with what we learn from the first customers." },
     ],
   },
 };

@@ -3,9 +3,9 @@ import { team } from "@/lib/content";
 import { site } from "@/lib/site";
 import { ri } from "./Reveal";
 
-// Redfox Dynamics's own sales team (lib/content.ts `team`, read from the live Team screen). One
-// person at the top, one assistant, and one agent running each market alone: no layers in between.
-// Every box except the founder is an agent, and the caption says so.
+// The agents a customer can rent (lib/content.ts `team`, read from the live Team screen). One person
+// at the top, one assistant, and one agent per market, each working for one customer: no layers in
+// between. Every box except the founder is an agent, and the caption says so.
 //
 // On wide screens the four markets sit side by side under one rail. On phones they stack, and the
 // rail is left out.
@@ -73,7 +73,11 @@ export function TeamChart() {
             <div className="rv" style={ri(12 + i)}>
               <div className="order-ring relative rounded-lg border border-line p-3" style={at(0.55)}>
                 <p className="px-1 pb-3 pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{m.market}</p>
-                <Person name={m.closer} role="Sales closer" />
+                <Person name={m.agent} role="Agent" />
+                <p className="mt-2 flex items-center gap-2 px-1 font-mono text-[11px] text-muted">
+                  <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${m.open ? "bg-accent" : "bg-line-strong"}`} />
+                  {m.open ? "Open for one customer" : "Working for a customer"}
+                </p>
               </div>
             </div>
           </li>
@@ -81,7 +85,7 @@ export function TeamChart() {
       </ul>
 
       <figcaption className="rv mt-5 text-[12px] leading-5 text-muted" style={ri(17)}>
-        The sales team on {asOf}. One founder. Every other name on this chart is an agent, and each market has one.
+        The team on {asOf}. One founder. Every other name on this chart is an agent, and each of the four works for one customer at a time.
       </figcaption>
     </figure>
   );
