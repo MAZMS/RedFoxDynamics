@@ -320,15 +320,22 @@ export const sendingRules: readonly Figure[] = [
  * The agents a customer can rent, read from the live Team screen on `asOf` (titled "Agent" there).
  * One per market, one customer each. `open` is true while the agent has no customer: set it to
  * false the day one is rented, and the home page shows it as taken. First names only.
+ *
+ * `face` is the agent's HQ portrait (public/agents/, 192px webp). `mail` is the agent's inbox,
+ * reversed and base64-encoded, so the address never sits in the page as plain text; the visitor
+ * clicks to show it (components/RevealEmail.tsx). To encode one:
+ *   node -e "console.log(Buffer.from('name@domain'.split('').reverse().join('')).toString('base64'))"
+ *
+ * 15 Dec 2026: the founder says Claire, Oliver and Jack are in use for another customer.
  */
 export const team = {
   asOf: "15 December 2026",
   assistant: { name: "Sam", role: "Assistant" },
   markets: [
-    { market: "United States", agent: "Victor", open: true },
-    { market: "Canada", agent: "Claire", open: true },
-    { market: "United Kingdom", agent: "Oliver", open: true },
-    { market: "Australia", agent: "Jack", open: true },
+    { market: "United States", agent: "Victor", open: true, face: "/agents/victor.webp", mail: "bW9jLndlcmN4b2ZkZXJAcm90Y2l2" },
+    { market: "Canada", agent: "Claire", open: false, face: "/agents/claire.webp", mail: "bW9jLndlcmN4b2ZkZXJAZXJpYWxj" },
+    { market: "United Kingdom", agent: "Oliver", open: false, face: "/agents/oliver.webp", mail: "bW9jLmRhdXFzeG9mZGVyQHJldmlsbw==" },
+    { market: "Australia", agent: "Jack", open: false, face: "/agents/jack.webp", mail: "bW9jLmRhdXFzeG9mZGVyQGtjYWo=" },
   ],
 } as const;
 

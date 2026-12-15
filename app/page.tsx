@@ -28,7 +28,14 @@ export default function Home() {
   const steps = rentSteps.map((m) => m.name.toUpperCase());
   const driftA = [...steps, ...steps].join(" · ");
   const driftB = [...steps.slice(2), ...steps, ...steps.slice(0, 2)].join(" · ");
-  const open = team.markets.filter((m) => m.open).length;
+  const openAgents = team.markets.filter((m) => m.open);
+  const open = openAgents.length;
+  const openLine =
+    open === 0
+      ? "Every agent is working for a customer right now. Ask anyway, and you'll hear when one is free."
+      : open === team.markets.length
+        ? "All four agents are open."
+        : `${openAgents.map((m) => `${m.agent} (${m.market})`).join(", ")} ${open === 1 ? "is" : "are"} open. The others are working for a customer.`;
 
   return (
     <PageTransition>
@@ -173,7 +180,7 @@ export default function Home() {
           <SectionHeading
             label="Rent an agent"
             title="Your agent, working for you alone."
-            lede={`${open === team.markets.length ? "All four agents are open." : `${open} of ${team.markets.length} agents are open.`} Tell us your market, what you sell and how many leads a month you want, and you get a reply with a quote.`}
+            lede={`${openLine} Tell us your market, what you sell and how many leads a month you want, and you get a reply with a quote.`}
           />
           <div data-reveal="up">
             <RentForm id="home" />

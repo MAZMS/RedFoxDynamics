@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import { team } from "@/lib/content";
 import { site } from "@/lib/site";
 import { ri } from "./Reveal";
+import { RevealEmail } from "./RevealEmail";
 
 // The agents a customer can rent (lib/content.ts `team`, read from the live Team screen). One person
 // at the top, one assistant, and one agent per market, each working for one customer: no layers in
@@ -73,11 +74,29 @@ export function TeamChart() {
             <div className="rv" style={ri(12 + i)}>
               <div className="order-ring relative rounded-lg border border-line p-3" style={at(0.55)}>
                 <p className="px-1 pb-3 pt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{m.market}</p>
-                <Person name={m.agent} role="Agent" />
+                <div className="flex items-center gap-3 rounded-lg border border-line bg-bg px-3 py-3 text-left">
+                  {/* The agent's HQ portrait. A static export has no image optimizer, so a plain <img>. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={m.face}
+                    alt={`${m.agent}, the Redfox agent for ${m.market}: a drawn portrait`}
+                    width={48}
+                    height={48}
+                    loading="lazy"
+                    className="h-12 w-12 shrink-0 rounded-full border border-line-strong object-cover"
+                  />
+                  <div className="min-w-0">
+                    <p className="text-[15px] font-medium text-fg">{m.agent}</p>
+                    <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">Agent</p>
+                  </div>
+                </div>
                 <p className="mt-2 flex items-center gap-2 px-1 font-mono text-[11px] text-muted">
                   <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${m.open ? "bg-accent" : "bg-line-strong"}`} />
                   {m.open ? "Open for one customer" : "Working for a customer"}
                 </p>
+                <div className="mt-2 px-1">
+                  <RevealEmail enc={m.mail} />
+                </div>
               </div>
             </div>
           </li>
@@ -85,7 +104,7 @@ export function TeamChart() {
       </ul>
 
       <figcaption className="rv mt-5 text-[12px] leading-5 text-muted" style={ri(17)}>
-        The team on {asOf}. One founder. Every other name on this chart is an agent, and each of the four works for one customer at a time.
+        The team on {asOf}. One founder. Every other name on this chart is an AI agent, not a person, and each of the four works for one customer at a time. Click to show an agent&apos;s email address.
       </figcaption>
     </figure>
   );
