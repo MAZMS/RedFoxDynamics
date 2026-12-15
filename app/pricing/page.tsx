@@ -7,8 +7,8 @@ import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/co
 import { pricingNotes, quotaPricing } from "@/lib/content";
 import { site } from "@/lib/site";
 
-// Redfox rents lead agents, priced by a monthly lead quota and quoted per customer (lib/content.ts
-// `quotaPricing`). There is no price list, so this page shows how pricing works and no numbers.
+// Redfox sells leads: 10 free in a private file, then $5 per hot lead, a monthly quota the customer
+// picks (lib/content.ts `quotaPricing`; the numbers are redfox-app lib/client-rules.ts).
 // The old software plans below render only if site.pricingLive is ever switched back on.
 export const metadata: Metadata = site.pricingLive
   ? {
@@ -21,7 +21,7 @@ export const metadata: Metadata = site.pricingLive
   : {
       title: "Pricing",
       description:
-        "Redfox agents are priced by quota: the number of checked leads a month you want. Each customer gets a quote before their agent starts. There is no price list yet.",
+        "Your first 10 leads are free. After that, $5 per hot lead, a monthly quota from 10 to 200 that you choose, paid through PayPal. Warm leads come free.",
       alternates: { canonical: "/pricing/" },
       openGraph: { url: "/pricing/" },
     };
@@ -30,7 +30,7 @@ export default function PricingPage() {
   if (!site.pricingLive) {
     return (
       <PageTransition>
-        <PageHeader eyebrow="Pricing" title="Priced by quota." lede={quotaPricing.lede} />
+        <PageHeader eyebrow="Pricing" title="$5 per hot lead." lede={quotaPricing.lede} />
         <Container className="pb-16 sm:pb-20">
           <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
             {quotaPricing.points.map((p) => (
@@ -44,10 +44,10 @@ export default function PricingPage() {
         <Section className="pb-24 sm:pb-32">
           <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Get a quote.</p>
-              <p className="mt-1 text-[15px] text-muted">Tell us your market, what you sell and how many leads a month you want.</p>
+              <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Start with 10 free leads.</p>
+              <p className="mt-1 text-[15px] text-muted">Email the agent for your market. Pay only when you want more.</p>
             </div>
-            <ButtonLink href={site.rentUrl}>Rent an agent</ButtonLink>
+            <ButtonLink href={site.rentUrl}>Email an agent</ButtonLink>
           </div>
         </Section>
       </PageTransition>

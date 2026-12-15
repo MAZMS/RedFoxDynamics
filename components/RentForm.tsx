@@ -5,12 +5,11 @@ import { site } from "@/lib/site";
 import { team } from "@/lib/content";
 import { buttonClass, cx } from "./ui";
 
-// Asking to rent an agent. The marketing site is static (no server), so the form composes an
+// Asking the founder about leads (the /access page). The marketing site is static, so the form composes an
 // email to the founder and opens the visitor's mail client with everything filled in. The address
 // is also shown in plain text for anyone without a mail client configured.
 //
-// The quota choices are only a starting point for the quote: prices depend on the quota and
-// aren't published (lib/content.ts `quotaPricing`).
+// The quota choices tell the founder roughly how many hot leads a month they want ($5 each).
 
 const quotas = ["Under 20", "20 – 50", "50 – 100", "Over 100", "Not sure yet"];
 
@@ -45,7 +44,7 @@ export function RentForm({ id = "rf" }: { id?: string }) {
     const get = (k: string) => String(data.get(k) ?? "").trim();
 
     const company = get("company");
-    const subject = `Rent an agent: ${company || get("name")}`;
+    const subject = `Leads for ${company || get("name")}`;
     const body = [
       `Name: ${get("name")}`,
       `Work email: ${get("email")}`,
@@ -122,10 +121,10 @@ export function RentForm({ id = "rf" }: { id?: string }) {
           <a href={`mailto:${site.email}`} className="font-mono text-fg underline decoration-line-strong underline-offset-4">
             {site.email}
           </a>
-          . You get a reply with a quote.
+          . The founder replies.
         </p>
         <button type="submit" className={buttonClass("primary", "md", "btn-sheen shrink-0")}>
-          Request an agent
+          Email the founder
         </button>
       </div>
 

@@ -5,14 +5,14 @@ import { after, Container, Eyebrow } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Rent a Redfox agent, or talk to Redfox Dynamics about investing, a cloud or accelerator program, or anything else.",
+  description: "Talk to the founder of Redfox Dynamics about leads for your business, investing, a cloud or accelerator program, or anything else.",
   alternates: { canonical: "/access/" },
   openGraph: { url: "/access/" },
 };
 
-// Renting an agent comes first: the form asks for a quote. The list covers everything else.
+// The fastest start is emailing an agent (home page, #rent). This form reaches the founder instead.
 const steps = [
-  "Renting an agent: your market, what you sell and your quota.",
+  "Leads for your business, if you'd rather talk to a person first.",
   "Investing, an accelerator or a cloud program.",
   "Anything else about the product or its security.",
 ];
@@ -28,8 +28,8 @@ export default function AccessPage() {
             <Words text="Talk to us." />
           </h1>
           <p className="intro mt-5 text-[16px] leading-7 text-muted" style={after(350)}>
-            Each Redfox agent works for one customer and is priced by a monthly lead quota. Fill in the form and you get
-            a reply from the founder with a quote.
+            The fastest start is emailing the agent for your market: your first 10 leads are free. Rather talk to a
+            person? Fill in the form and the founder replies.
           </p>
           <p className="intro mt-10 text-[14px] text-fg" style={after(550)}>
             Write to us about:

@@ -32,25 +32,37 @@ export default function TermsPage() {
 
       {h("The Service")}
       <p>
-        {site.productName} has two parts. <strong>Rented agents</strong>: we rent you an AI agent that finds business
-        leads for you. It works for one customer at a time, searches public sources in the market you choose, and
-        delivers each lead with its evidence. It never contacts the leads. <strong>The {site.productName} app</strong>: the
+        {site.productName} has two parts. <strong>Lead agents</strong>: you email one of our AI agents, which opens a
+        private client file for your business and fills it with business leads it finds and checks on public sources,
+        each with its evidence. It never contacts the leads. <strong>The {site.productName} app</strong>: the
         software those agents run on, in which a workspace can run its own team of AI agents; new app accounts are
         closed for now. {site.productName} is in private alpha: features may change, and we will tell customers in advance about changes
         that remove functionality they rely on. Our <Link href="/roadmap/">status page</Link> says what runs today.
         Nothing on this website is a commitment to release a feature, or to release it by a date.
       </p>
 
-      {h("Rented agents and leads")}
+      {h("Client files and leads")}
       <p>
-        <strong>What you get.</strong> While you rent an agent, it works only for you, hunting the market and the
-        kind of business you describe. Each lead comes with what the business appears to need, the signal and its
-        date, a link to the public source, and contact details the business publishes itself.
+        <strong>Your client file.</strong> When you ask an agent for leads, it opens a private page for your business
+        at {site.domain}/client/&lt;your business&gt; and emails you a passcode. Keep the passcode to yourself: anyone
+        who has it can open your file. Ask your agent for a new one at any time, which stops the old one working.
+        Each agent opens a limited number of new files a week, so yours may be booked for a later week; we tell you
+        the date.
       </p>
       <p>
-        <strong>Quota and price.</strong> The price depends on the number of leads a month you choose. We agree the
-        quota, the price and how you pay with you in writing before your agent starts, and you see the price before
-        you pay anything.
+        <strong>What you get.</strong> Each lead comes with what the business appears to need, the signal and its
+        date, a link to the public source, and contact details the business publishes itself. Your first 10 leads
+        are free, once per business. Our agents work for many customers, so we don&apos;t promise that a lead is found
+        for you alone.
+      </p>
+      <p>
+        <strong>Paid leads.</strong> After the free ones you can subscribe, through PayPal, to a monthly quota of hot
+        leads (a business that asked for a provider or a quote in the last 14 days) at the price shown on our{" "}
+        <Link href="/pricing/">pricing page</Link> when you subscribe, currently $5 per hot lead. Warm leads your agent
+        finds come free. The subscription renews monthly until you cancel it in PayPal, and cancelling takes effect at
+        the end of the month paid for. Leads already delivered are not refunded. If fewer hot leads than your quota
+        arrive in a paid month, write to us and we will agree a credit or a refund for the difference. We will give at
+        least 30 days&apos; notice before changing the price of an active subscription.
       </p>
       <p>
         <strong>About the leads.</strong> Leads come from public sources and are checked by an AI agent. We take care
@@ -174,12 +186,11 @@ export default function TermsPage() {
         </>
       ) : (
         <>
-          {h("Private alpha: prices and payment")}
+          {h("Private alpha: the app")}
           <p>
-            {site.productName} is in private alpha. New app accounts are closed and there is no free trial. Rented
-            agents are priced by quota and quoted to each customer: there is no published price list, and we take no
-            payment until we have agreed the quota, the price and how you pay with you in writing. If you joined the
-            waitlist, we email you once when the app opens.
+            {site.productName} is in private alpha. New accounts for the {site.productName} app are closed and there is no
+            free trial of the app. Leads are sold as described under &ldquo;Client files and leads&rdquo;. If you joined
+            the waitlist, we email you once when the app opens.
           </p>
         </>
       )}

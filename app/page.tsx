@@ -4,20 +4,22 @@ import { FounderCard } from "@/components/FounderCard";
 import { MarketGlobe } from "@/components/MarketGlobe";
 import { StepsSummary } from "@/components/ModuleGrid";
 import { Radar } from "@/components/Radar";
-import { RentForm } from "@/components/RentForm";
 import { PageTransition, ri, Words } from "@/components/Reveal";
+import { RevealEmail } from "@/components/RevealEmail";
+import { SeatsFor, SeatsTotal } from "@/components/Seats";
 import { StackMarquee } from "@/components/StackMarquee";
 import { Status } from "@/components/Status";
 import { TeamChart } from "@/components/TeamChart";
 import { after, ButtonLink, Container, MoreLink, Section, SectionHeading } from "@/components/ui";
-import { leadKinds, leadRules, quotaPricing, rentSteps, team } from "@/lib/content";
+import { CLIENTS_PER_WEEK, leadKinds, leadRules, quotaPricing, rentSteps, team } from "@/lib/content";
 import { site } from "@/lib/site";
 
-// What this page says (from 15 Dec 2026): Redfox rents out agents that find leads. One agent works
-// for one customer, it hunts one market for businesses that need what that customer sells, every
-// lead comes with its proof, and the price depends on the monthly lead quota. The agents never
-// contact the leads. The order: the offer and the ask, how it works, what a lead is, the agents,
-// the rules, pricing, then what it runs on.
+// What this page says (from 15 Dec 2026): email the Redfox agent for your market and it opens a
+// private file for your business, asks a few questions, and fills it with 10 free leads, each with
+// its proof. After that it's $5 per hot lead, a monthly quota you choose. Each agent opens five new
+// client files a week (enforced in the app), and the counts on this page are live. The agents never
+// contact the leads. The order: the offer, how it works, what a lead is, the agents and their
+// emails, the rules, pricing, then what it runs on.
 //
 // How this page moves (all of it in app/globals.css, driven by components/Motion.tsx): the hero
 // plays once on load with plain CSS, and everything below reveals as it scrolls into view. With
@@ -28,14 +30,6 @@ export default function Home() {
   const steps = rentSteps.map((m) => m.name.toUpperCase());
   const driftA = [...steps, ...steps].join(" · ");
   const driftB = [...steps.slice(2), ...steps, ...steps.slice(0, 2)].join(" · ");
-  const openAgents = team.markets.filter((m) => m.open);
-  const open = openAgents.length;
-  const openLine =
-    open === 0
-      ? "Every agent is working for a customer right now. Ask anyway, and you'll hear when one is free."
-      : open === team.markets.length
-        ? "All four agents are open."
-        : `${openAgents.map((m) => `${m.agent} (${m.market})`).join(", ")} ${open === 1 ? "is" : "are"} open. The others are working for a customer.`;
 
   return (
     <PageTransition>
@@ -61,7 +55,7 @@ export default function Home() {
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
                 <span className="text-fg">
-                  {open} of {team.markets.length} agents open
+                  <SeatsTotal />
                 </span>
                 <span aria-hidden="true">·</span>
                 {/* The platform runs on Google Cloud. The agents think on the runner, so this
@@ -73,21 +67,20 @@ export default function Home() {
                 <Words text={site.tagline} />
               </h1>
               <p className="intro mt-7 max-w-xl text-[17px] leading-8 text-muted sm:text-[19px]" style={after(320)}>
-                Each Redfox agent works for one customer. It hunts your market for businesses that need what you sell,
-                checks every signal at its source, and hands you the leads with the proof. You pick the monthly quota;
-                the price follows it.
+                Email the agent for your market. It opens a private file for your business, asks a few questions, and
+                fills it with 10 free leads, each with its proof. After that, it&apos;s $5 for every hot lead.
               </p>
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(420)}>
                 <ButtonLink href={site.rentUrl} className="btn-sheen">
-                  Rent an agent
+                  Email an agent
                 </ButtonLink>
                 <ButtonLink href="/#how-it-works" variant="secondary">
                   See how it works
                 </ButtonLink>
               </div>
               <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(500)}>
-                One customer per agent · Priced by quota
+                First 10 leads free · $5 per hot lead · Warm leads free
               </p>
             </div>
           </div>
@@ -99,8 +92,8 @@ export default function Home() {
       <Section id="how-it-works">
         <SectionHeading
           label="How it works"
-          title="From your brief to leads with proof."
-          lede="Tell us who you sell to and how many leads a month you want. Your agent does the hunting and the checking, and you get the leads."
+          title="From one email to leads with proof."
+          lede="You write to an agent. It opens your file, learns your business, and hunts. You get the leads, the proof, and a page to work them from."
           aside={<MoreLink href="/product/">Each step in detail</MoreLink>}
         />
         <StepsSummary steps={rentSteps} />
@@ -129,8 +122,8 @@ export default function Home() {
       <Section id="agents">
         <SectionHeading
           label="The agents"
-          title="Four agents. One customer each."
-          lede="One agent per market, and each one works for a single customer at a time, so the leads it finds go to that customer."
+          title="Four agents. A few new clients a week."
+          lede={`One agent per market. Each opens ${CLIENTS_PER_WEEK} new client files a week, so every lead still gets checked by hand. When a week is full, the next file opens the Monday after. The counts below are live.`}
         />
         {/* The four markets on a globe the visitor can turn (a drawing, and it says so). */}
         <div data-reveal="up" className="mb-10 sm:mb-14">
@@ -160,7 +153,7 @@ export default function Home() {
       </Section>
 
       <Section id="pricing">
-        <SectionHeading label="Pricing" title="Priced by quota." lede={quotaPricing.lede} aside={<MoreLink href="/pricing/">How pricing works</MoreLink>} />
+        <SectionHeading label="Pricing" title="$5 per hot lead." lede={quotaPricing.lede} aside={<MoreLink href="/pricing/">How pricing works</MoreLink>} />
         <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
           {quotaPricing.points.map((p) => (
             <li key={p.title} className="border-t border-line pt-6">
@@ -170,22 +163,42 @@ export default function Home() {
           ))}
         </ul>
         <div data-reveal="up" className="mt-10">
-          <ButtonLink href={site.rentUrl}>Ask for a quote</ButtonLink>
+          <ButtonLink href={site.rentUrl}>Get 10 free leads</ButtonLink>
         </div>
       </Section>
 
-      {/* Asking to rent an agent: the form opens an email to the founder with the request filled in. */}
+      {/* Start here: email the agent for your market. Each address sits behind "Show email" (encoded in
+          the page, decoded on click), so scrapers don't collect it. */}
       <Section id="rent">
-        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-          <SectionHeading
-            label="Rent an agent"
-            title="Your agent, working for you alone."
-            lede={`${openLine} Tell us your market, what you sell and how many leads a month you want, and you get a reply with a quote.`}
-          />
-          <div data-reveal="up">
-            <RentForm id="home" />
-          </div>
-        </div>
+        <SectionHeading
+          label="Start"
+          title="Email the agent for your market."
+          lede="Click to show the address, write “find me leads”, and your agent takes it from there: your business, your file, your first 10 leads."
+        />
+        <ul data-reveal="stagger" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {team.markets.map((m) => (
+            <li key={m.market} className="rounded-xl border border-line bg-surface p-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{m.market}</p>
+              <div className="mt-4 flex items-center gap-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={m.face} alt={`${m.agent}, the Redfox agent for ${m.market}: a drawn portrait`} width={56} height={56} loading="lazy" className="h-14 w-14 rounded-full border border-line-strong object-cover" />
+                <div>
+                  <p className="text-[17px] font-medium text-fg">{m.agent}</p>
+                  <p className="font-mono text-[11px] text-muted">
+                    <SeatsFor agent={m.agent} />
+                  </p>
+                </div>
+              </div>
+              <div className="mt-4">
+                <RevealEmail enc={m.mail} label={`Show ${m.agent}'s email`} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <p data-reveal="up" className="mt-8 max-w-3xl text-[13px] leading-6 text-muted">
+          Redfox agents are AI agents, not people. They answer people who write to them, and never cold-email anyone.
+          Rather talk to a person first? Use the <a href="/access/" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">contact form</a>.
+        </p>
       </Section>
 
       {/* The film shows only while site.film.live (lib/site.ts) is on. */}
@@ -227,7 +240,7 @@ export default function Home() {
             <div data-reveal="up" className="-mt-4 max-w-xl space-y-4 text-[16px] leading-7 text-muted">
               <p>
                 {site.name} is a software company founded in {site.founded}. We build the agents and the platform they
-                run on, and we rent each agent to one customer at a time, priced by a monthly lead quota.
+                run on. Customers email an agent, get 10 free leads in a private file, then pay $5 for each hot lead.
               </p>
               <div className="pt-2">
                 <MoreLink href="/about/">About the company</MoreLink>
@@ -273,7 +286,7 @@ export default function Home() {
               <Words text="Your own lead agent." />
             </h2>
             <p className="rv mx-auto mt-5 max-w-lg text-[16px] leading-7 text-muted sm:text-[18px] sm:leading-8" style={ri(3)}>
-              Four agents, one customer each. Tell us who you sell to, and you get a quote for the quota you want.
+              Email the agent for your market. Your first 10 leads are free, and each comes with its proof.
             </p>
             <p className="rv mx-auto mt-3 max-w-lg text-[14px] leading-6 text-muted" style={ri(4)}>
               Investors, accelerators and cloud programs:{" "}
@@ -283,7 +296,7 @@ export default function Home() {
             </p>
             <div className="rv mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row" style={ri(5)}>
               <ButtonLink href={site.rentUrl} className="btn-sheen">
-                Rent an agent
+                Email an agent
               </ButtonLink>
               <ButtonLink href={`mailto:${site.email}`} variant="secondary">
                 Email the founder

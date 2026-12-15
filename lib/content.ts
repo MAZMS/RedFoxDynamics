@@ -3,10 +3,12 @@
 // Keep sentences short and plain. In Redfox's own voice it is an "agent", not an "AI agent".
 //
 // What Redfox sells (from 15 Dec 2026, the founder's call): agents that find leads. A customer
-// rents one agent, the agent works for that customer only, and the price depends on the monthly
-// lead quota. The agents never contact the leads. `rentSteps`, `leadKinds`, `leadRules` and
-// `quotaPricing` are the offer; they match the agents' job brief in redfox-app (Victor, Claire,
-// Oliver and Jack, workspace 7): HOT means asked within 14 days, WARM a clear need within 60.
+// emails the agent for their market; the agent opens a private client file for their business
+// (redfoxdynamics.tech/client/<business>, behind a passcode, built in redfox-app), fills it with 10
+// free leads, then the customer can subscribe at $5 per hot lead a month (warm leads free). Agents
+// work for every customer, but each opens only CLIENTS_PER_WEEK (5) new files a week: that cap is
+// real (redfox-app lib/client-rules.ts) and the site shows the live count (components/Seats.tsx).
+// The agents never contact the leads. HOT means asked within 14 days, WARM a clear need within 60.
 //
 // `hqSteps`, `modules`, `controls`, `controlsNote` and `sendingRules` describe HQ, the app Redfox
 // runs on. They are not on the site since the switch to lead agents; keep them true if reused.
@@ -24,35 +26,35 @@ export type Step = {
   points: readonly string[];
 };
 
-/** Renting an agent, in four steps. */
+/** Getting leads from an agent, in four steps. Matches the client-file flow in redfox-app. */
 export const rentSteps: readonly Step[] = [
   {
     step: "01",
-    name: "Brief",
-    title: "Tell us who you sell to",
-    short: "Your market, what you sell, and the kind of business that buys it from you.",
+    name: "Email",
+    title: "Email an agent",
+    short: "Write to the agent for your market and say you want leads. It asks for your business name and website.",
     points: [
-      "One market per agent: the United States, Canada, the United Kingdom or Australia.",
-      "What you sell tells the agent which needs count as a lead.",
-      "Name the companies to leave out, like customers you already have.",
+      "Victor for the United States, Claire for Canada, Oliver for the United Kingdom, Jack for Australia.",
+      "It answers people who write to it, and never cold-emails anyone.",
+      "Every agent is an AI agent, and says so.",
     ],
   },
   {
     step: "02",
-    name: "Quota",
-    title: "Pick a monthly quota",
-    short: "How many leads a month you want. The price depends on the quota, and you get the quote before your agent starts.",
+    name: "File",
+    title: "Your secret file",
+    short: "It opens a private page for your business at redfoxdynamics.tech/client/your-business and emails you a personal passcode.",
     points: [
-      "While you rent an agent, it works for you and no other customer.",
-      "The quota is a number of checked leads, not of searches or pages read.",
-      "There is no price list yet: every customer gets a quote.",
+      "The page asks a few questions built on your business: what you sell, who buys it, where, and what makes a lead hot for you.",
+      "Only your passcode opens it, and wrong guesses lock it.",
+      "Lost the passcode? Ask your agent and it sends a new one.",
     ],
   },
   {
     step: "03",
     name: "Hunt",
-    title: "Your agent hunts",
-    short: "On working days it searches the public web for businesses in your market that need what you sell, and checks each signal at its source.",
+    title: "10 leads, free",
+    short: "Your agent hunts businesses that need what you sell and checks every signal at its source. Your first 10 leads land in your file, free.",
     points: [
       "Tenders, requests for quotes, “looking for” posts, job ads, launches, new locations and broken websites.",
       "It opens the company's own site to check that the business is real and the signal is theirs.",
@@ -61,12 +63,12 @@ export const rentSteps: readonly Step[] = [
   },
   {
     step: "04",
-    name: "Deliver",
-    title: "Leads with the proof",
-    short: "Each lead comes with what the business needs, the signal and its date, the link to the source and the contact the company publishes.",
+    name: "Keep",
+    title: "$5 per hot lead",
+    short: "Like them? Pick a monthly quota of hot leads at $5 each, paid monthly through PayPal, and they keep landing in your file. Warm leads come free.",
     points: [
-      "Marked hot or warm, with one line on why.",
-      "With the kind of provider the lead suits, so you can see at a glance what is yours.",
+      "Download your leads as CSV, JSON or Markdown, or print the file to PDF.",
+      "Mark each lead new, contacted, won or lost, with your own note.",
       "Your agent never contacts your leads. Reaching out is yours to do.",
     ],
   },
@@ -103,20 +105,20 @@ export const leadRules = [
     title: "Nothing guessed",
     body: "No made-up email addresses, dates or facts. A contact is included only when the company publishes it.",
   },
-  { title: "One customer per agent", body: "While you rent an agent, it works for you alone, and the leads it finds go to you." },
+  { title: "Your file, locked", body: "Your leads land in a private page that only your passcode opens. Wrong guesses lock it." },
   {
     title: "No contact from us",
     body: "Your agent never emails, calls or messages a lead. If you reach out, you do it under the law of the lead's country.",
   },
 ] as const;
 
-/** How pricing works. No numbers: prices depend on the quota and are quoted per customer. */
+/** How pricing works (the founder's price, 15 Dec 2026). PRICE_PER_HOT_LEAD and QUOTA_MIN/MAX in redfox-app lib/client-rules.ts. */
 export const quotaPricing = {
-  lede: "You pick how many leads a month you want, and the price depends on that quota. Every customer gets a quote before their agent starts. There is no price list yet.",
+  lede: "Your first 10 leads are free. After that you pick a monthly quota of hot leads at $5 each, and the warm leads your agent finds along the way come free.",
   points: [
-    { title: "Your quota", body: "The number of checked leads a month your agent works to." },
-    { title: "Your market", body: "One agent hunts one market: the United States, Canada, the United Kingdom or Australia." },
-    { title: "Your agent alone", body: "The price is for an agent that works only for you while you rent it." },
+    { title: "$5 per hot lead", body: "A hot lead asked for a provider or a quote in the last 14 days. It's the only kind you pay for." },
+    { title: "Your monthly quota", body: "From 10 to 200 hot leads a month, paid monthly through PayPal. Cancel any time." },
+    { title: "Warm leads free", body: "Clear needs your agent finds along the way come as free extras, marked warm." },
   ],
 } as const;
 
@@ -317,27 +319,29 @@ export const sendingRules: readonly Figure[] = [
 ];
 
 /**
- * The agents a customer can rent, read from the live Team screen on `asOf` (titled "Agent" there).
- * One per market, one customer each. `open` is true while the agent has no customer: set it to
- * false the day one is rented, and the home page shows it as taken. First names only.
+ * The team on the home page, read from the live Team screen on `asOf` (the agents are titled
+ * "Agent" there). One agent per market; every agent takes every customer, and each opens five new
+ * client files a week (the live seat count is components/Seats.tsx, from the app). First names only.
  *
- * `face` is the agent's HQ portrait (public/agents/, 192px webp). `mail` is the agent's inbox,
- * reversed and base64-encoded, so the address never sits in the page as plain text; the visitor
- * clicks to show it (components/RevealEmail.tsx). To encode one:
+ * `face` is a picture in /public: the founder's channel avatar, Sam's portrait, each agent's HQ
+ * portrait. `mail` is an inbox reversed and base64-encoded, so the address never sits in the page
+ * as plain text; the visitor clicks to show it (components/RevealEmail.tsx). To encode one:
  *   node -e "console.log(Buffer.from('name@domain'.split('').reverse().join('')).toString('base64'))"
- *
- * 15 Dec 2026: the founder says Claire, Oliver and Jack are in use for another customer.
  */
 export const team = {
   asOf: "15 December 2026",
-  assistant: { name: "Sam", role: "Assistant" },
+  founder: { face: "/social/youtube.jpg", mail: "aGNldC5zY2ltYW55ZHhvZmRlckByZWRudW9m" },
+  assistant: { name: "Sam", role: "Assistant", face: "/sam/sam-256.webp", mail: "aGNldC5zY2ltYW55ZHhvZmRlckBtYXM=" },
   markets: [
-    { market: "United States", agent: "Victor", open: true, face: "/agents/victor.webp", mail: "bW9jLndlcmN4b2ZkZXJAcm90Y2l2" },
-    { market: "Canada", agent: "Claire", open: false, face: "/agents/claire.webp", mail: "bW9jLndlcmN4b2ZkZXJAZXJpYWxj" },
-    { market: "United Kingdom", agent: "Oliver", open: false, face: "/agents/oliver.webp", mail: "bW9jLmRhdXFzeG9mZGVyQHJldmlsbw==" },
-    { market: "Australia", agent: "Jack", open: false, face: "/agents/jack.webp", mail: "bW9jLmRhdXFzeG9mZGVyQGtjYWo=" },
+    { market: "United States", agent: "Victor", face: "/agents/victor.webp", mail: "bW9jLndlcmN4b2ZkZXJAcm90Y2l2" },
+    { market: "Canada", agent: "Claire", face: "/agents/claire.webp", mail: "bW9jLndlcmN4b2ZkZXJAZXJpYWxj" },
+    { market: "United Kingdom", agent: "Oliver", face: "/agents/oliver.webp", mail: "bW9jLmRhdXFzeG9mZGVyQHJldmlsbw==" },
+    { market: "Australia", agent: "Jack", face: "/agents/jack.webp", mail: "bW9jLmRhdXFzeG9mZGVyQGtjYWo=" },
   ],
 } as const;
+
+/** New client files each agent opens a week. Same as CLIENTS_PER_WEEK in redfox-app lib/client-rules.ts. */
+export const CLIENTS_PER_WEEK = 5;
 
 /**
  * Where Redfox stands, shown on the home page and at /roadmap/. There is no dated roadmap any more
@@ -351,16 +355,16 @@ export const status = {
     note: "Private alpha",
     items: [
       "Four lead agents, one per market",
-      "Hot and warm leads, each with its source and date",
-      `One customer per agent, ${team.markets.every((m) => m.open) ? "none taken yet" : `${team.markets.filter((m) => !m.open).length} of ${team.markets.length} taken`}`,
+      "A free file of 10 leads, then $5 per hot lead",
+      `${CLIENTS_PER_WEEK} new client files a week per agent`,
     ],
   },
   open: {
     label: "Not decided yet",
     note: "No dates",
     items: [
-      { title: "Prices", body: "They depend on the quota you pick, so each customer gets a quote. There is no price list yet." },
-      { title: "More agents", body: "Four agents means four customers at a time. We'll add more when there is demand, and won't give a date before we know." },
+      { title: "More agents", body: "When the weekly seats keep filling up, we add agents. We won't give a date before we know." },
+      { title: "More markets", body: "Four markets today. Others come only when there is an agent that knows them." },
       { title: "What gets built next", body: "It changes with what we learn from the first customers." },
     ],
   },

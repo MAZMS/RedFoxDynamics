@@ -21,8 +21,8 @@ export const site = {
   // 23:00 PHT) and Z says to show it.
   film: { title: "Fog of War", youtubeId: "ft3VGQXEwj0", length: "72 seconds", live: false },
 
-  // Private alpha. Since 15 Dec 2026 the buttons that joined the waitlist ask to rent an agent
-  // instead (the form at /#rent emails the founder). The old waitlist endpoint stays for WaitlistForm.
+  // Private alpha. Since 15 Dec 2026 the buttons that joined the waitlist lead to /#rent, where each
+  // agent's email is behind "Show email". The old waitlist endpoint stays for WaitlistForm.
   alpha: true,
   rentUrl: "/#rent",
   waitlistUrl: "/#rent",
@@ -31,10 +31,10 @@ export const site = {
   demoLive: false,
 
   // What Redfox sells (from 15 Dec 2026, the founder's call): agents that find leads. A customer
-  // rents one agent, it works for that customer only, and the price depends on the lead quota.
-  tagline: "Rent an agent that finds you hot leads.",
+  // emails an agent, gets a private file with 10 free leads, then pays $5 per hot lead a month.
+  tagline: "An agent that finds you hot leads.",
   description:
-    "Rent your own Redfox agent. It works for one customer only, hunting your market for businesses that need what you sell and checking every signal at its source. Priced by a monthly lead quota. Runs on Google Cloud.",
+    "Email a Redfox agent and it opens a private file for your business with 10 free leads, each checked at its source. After that, $5 per hot lead, a monthly quota you choose. Runs on Google Cloud.",
 
   // TODO: registered business name, if different from "Redfox Dynamics". Shown on /about and legal pages.
   legalName: "",
@@ -47,9 +47,9 @@ export const site = {
   // unless it is certain (the founder's call, 15 Dec 2026: no predictions on the site).
   stage: "Bootstrapped.",
 
-  // The old software plans (lib/content.ts `tiers`, `pricingNotes`). Off: Redfox now rents lead agents,
-  // priced by a quota and quoted per customer, with no price list (lib/content.ts `quotaPricing`, shown
-  // on the home page and /pricing/ whatever this says). Leave it off unless real plans come back.
+  // The old software plans (lib/content.ts `tiers`, `pricingNotes`). Off: Redfox now sells leads, $5 per
+  // hot lead after 10 free (lib/content.ts `quotaPricing`, shown on the home page and /pricing/ whatever
+  // this says). Leave it off unless the software plans come back.
   pricingLive: false,
 
   // Managed Sending Infrastructure, the optional add-on on /pricing: one pack is a new sending domain plus
@@ -58,7 +58,7 @@ export const site = {
   // live: false keeps every mention of it off the site until a real pack purchase has worked end to end.
   managedSending: { price: 29, inboxesPerPack: 3, warmupDays: 14, endings: ".com", live: false },
 
-  // Self-serve trial (closed): the old trial buttons ask to rent an agent instead.
+  // Self-serve trial (closed): the old trial buttons lead to /#rent (email an agent) instead.
   trialDays: 14,
   trialUrl: "/#rent",
 

@@ -1,12 +1,13 @@
 import type { CSSProperties } from "react";
-import { team } from "@/lib/content";
+import { CLIENTS_PER_WEEK, team } from "@/lib/content";
 import { site } from "@/lib/site";
 import { ri } from "./Reveal";
 import { RevealEmail } from "./RevealEmail";
+import { SeatsFor } from "./Seats";
 
-// The agents a customer can rent (lib/content.ts `team`, read from the live Team screen). One person
-// at the top, one assistant, and one agent per market, each working for one customer: no layers in
-// between. Every box except the founder is an agent, and the caption says so.
+// The team (lib/content.ts `team`, read from the live Team screen): the founder, the assistant, and
+// one agent per market, each with a picture and an email behind "Show email". Every box except the
+// founder is an AI agent, and the caption says so. Each agent shows its live seats (components/Seats.tsx).
 //
 // On wide screens the four markets sit side by side under one rail. On phones they stack, and the
 // rail is left out.
@@ -20,11 +21,20 @@ import { RevealEmail } from "./RevealEmail";
 /** When in the loop (0 to 1) an order passes this piece. */
 const at = (o: number) => ({ "--o": o }) as CSSProperties;
 
-function Person({ name, role }: { name: string; role: string }) {
+/** A box on the chart: picture, name, role, and the email behind "Show email". */
+function Person({ name, role, face, mail, alt }: { name: string; role: string; face: string; mail: string; alt: string }) {
   return (
-    <div className="rounded-lg border border-line bg-bg px-4 py-3 text-left">
-      <p className="text-[15px] font-medium text-fg">{name}</p>
-      <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">{role}</p>
+    <div className="flex items-center gap-3 rounded-lg border border-line bg-bg px-3 py-3 text-left">
+      {/* A static export has no image optimizer, so a plain <img>. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={face} alt={alt} width={48} height={48} loading="lazy" className="h-12 w-12 shrink-0 rounded-full border border-line-strong object-cover" />
+      <div className="min-w-0">
+        <p className="text-[15px] font-medium text-fg">{name}</p>
+        <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.1em] text-muted">{role}</p>
+        <div className="mt-1.5">
+          <RevealEmail enc={mail} />
+        </div>
+      </div>
     </div>
   );
 }
@@ -47,13 +57,13 @@ export function TeamChart() {
       <ol className="mx-auto max-w-xs">
         <li>
           <div className="rv" style={ri(0)}>
-            <Person name={site.founder.name} role="Founder" />
+            <Person name={site.founder.name} role="Founder" face={team.founder.face} mail={team.founder.mail} alt={`${site.founder.name}, the founder: channel picture`} />
           </div>
           <Stem step={2} order={0} />
         </li>
         <li>
           <div className="rv" style={ri(3)}>
-            <Person name={assistant.name} role={assistant.role} />
+            <Person name={assistant.name} role={assistant.role} face={assistant.face} mail={assistant.mail} alt="Sam, the assistant: a drawn portrait" />
           </div>
           <Stem step={5} order={0.14} />
         </li>
@@ -91,8 +101,8 @@ export function TeamChart() {
                   </div>
                 </div>
                 <p className="mt-2 flex items-center gap-2 px-1 font-mono text-[11px] text-muted">
-                  <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${m.open ? "bg-accent" : "bg-line-strong"}`} />
-                  {m.open ? "Open for one customer" : "Working for a customer"}
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  <SeatsFor agent={m.agent} />
                 </p>
                 <div className="mt-2 px-1">
                   <RevealEmail enc={m.mail} />
@@ -104,7 +114,7 @@ export function TeamChart() {
       </ul>
 
       <figcaption className="rv mt-5 text-[12px] leading-5 text-muted" style={ri(17)}>
-        The team on {asOf}. One founder. Every other name on this chart is an AI agent, not a person, and each of the four works for one customer at a time. Click to show an agent&apos;s email address.
+        The team on {asOf}. One founder. Every other name on this chart is an AI agent, not a person. Each agent takes {CLIENTS_PER_WEEK} new client files a week, and the seat counts are live. Click to show an address.
       </figcaption>
     </figure>
   );

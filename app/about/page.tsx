@@ -6,7 +6,7 @@ import { legalName, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${site.name} builds Redfox agents that find leads, each rented to one customer, on Google Cloud. Founded in ${site.founded} by ${site.founder.name}.`,
+  description: `${site.name} builds Redfox agents that find hot leads for businesses, on Google Cloud. Founded in ${site.founded} by ${site.founder.name}.`,
   alternates: { canonical: "/about/" },
   openGraph: { url: "/about/" },
 };
@@ -33,7 +33,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="We build agents that find leads."
-        lede={`${site.name} is a software company founded in ${site.founded}. Our agents hunt for businesses that need what a customer sells, and each agent works for a single customer.`}
+        lede={`${site.name} is a software company founded in ${site.founded}. Our agents hunt for businesses that need what a customer sells, and check every lead at its source.`}
       />
 
       <Container className="pb-20 sm:pb-28">
@@ -58,13 +58,13 @@ export default function AboutPage() {
               recognized it: a unit that takes an order and carries it out.
             </p>
             <p>
-              {site.productName} is that army. Today each agent hunts leads for one customer: the businesses worth
+              {site.productName} is that army. Today each agent hunts leads for its customers: the businesses worth
               talking to, found and checked the way I used to do it by hand. I named it after the red fox. It doesn&apos;t guess. It listens, calculates, and dives. The logo is a mark I
               kept seeing in a dream when I was a kid.
             </p>
             <p>
-              It is in private alpha now. We rent each agent to one customer at a time, and the price depends on how many
-              leads a month they want.
+              It is in private alpha now. Anyone can email an agent and get 10 leads free; after that it&apos;s $5 for each
+              hot lead.
             </p>
           </div>
           {/* Stays alongside the story on wide screens. */}
@@ -96,7 +96,7 @@ export default function AboutPage() {
           ))}
         </ul>
         <div data-reveal="up" className="mt-14 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={site.rentUrl}>Rent an agent</ButtonLink>
+          <ButtonLink href={site.rentUrl}>Email an agent</ButtonLink>
           <ButtonLink href={`mailto:${site.email}`} variant="secondary">
             Email the founder
           </ButtonLink>

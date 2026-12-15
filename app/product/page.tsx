@@ -9,7 +9,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "How renting a Redfox agent works: your brief, a monthly lead quota, an agent that hunts your market for you alone, and leads that come with their proof. Runs on Google Cloud.",
+    "How Redfox works: email an agent, get a private file for your business with 10 free leads, each with its proof, then $5 per hot lead. Runs on Google Cloud.",
   alternates: { canonical: "/product/" },
   openGraph: { url: "/product/" },
 };
@@ -21,12 +21,12 @@ export default function ProductPage() {
     <PageTransition>
       <PageHeader
         eyebrow="How it works"
-        title="How renting an agent works."
-        lede="You rent one agent. It works for you alone, hunts one market for businesses that need what you sell, and hands you each lead with its proof. This page covers the steps, what counts as a lead, the rules, and what runs where."
+        title="How it works."
+        lede="You email the agent for your market. It opens a private file for your business, learns what you sell, and fills it with leads, each with its proof. This page covers the steps, what counts as a lead, the rules, and what runs where."
       />
 
       <Section id="steps">
-        <SectionHeading label="Steps" title="From your brief to leads with proof." />
+        <SectionHeading label="Steps" title="From one email to leads with proof." />
         <StepsDetail steps={rentSteps} />
       </Section>
 
@@ -102,8 +102,8 @@ export default function ProductPage() {
 
       <Section className="pb-24 sm:pb-32">
         <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Want an agent of your own?</p>
-          <ButtonLink href={site.rentUrl}>Rent an agent</ButtonLink>
+          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Your first 10 leads are free.</p>
+          <ButtonLink href={site.rentUrl}>Email an agent</ButtonLink>
         </div>
       </Section>
     </PageTransition>
