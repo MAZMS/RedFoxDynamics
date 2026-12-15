@@ -119,7 +119,7 @@ export default function Home() {
         <SectionHeading
           label="The agents"
           title="Four agents. One city at a time."
-          lede="Each has one job: talk to installers, find the roofs, book the meetings, check them. They work one city until it runs well, then the next."
+          lede="Each runs a patch of Melbourne from start to finish: finds the roofs, reaches the people who decide, books the meeting and checks it was held. One city until it runs well, then the next."
         />
         {/* data-reveal="chain": the wrapper itself doesn't move; the chart draws itself from the top
             down (its own .rv boxes and .chain-* lines, in app/globals.css). */}
@@ -165,7 +165,7 @@ export default function Home() {
         <SectionHeading
           label="Start"
           title={site.firstCity ? `Claim ${site.firstCity}.` : "Claim your city."}
-          lede="Installers, write to Jack: your company, your city and the postcodes you serve. If your city is free, he sets up your first held appointment, free."
+          lede="Installers, write to any of our agents: your company, your city and the postcodes you serve. If your city is free, your first held appointment is on us."
         />
         <ul data-reveal="stagger" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {team.markets.map((m) => (

@@ -328,12 +328,13 @@ export const team = {
   asOf: "16 December 2026",
   founder: { face: "/social/youtube.jpg", mail: "aGNldC5zY2ltYW55ZHhvZmRlckByZWRudW9m" },
   assistant: { name: "Sam", role: "Assistant", face: "/sam/sam-256.webp", mail: "aGNldC5zY2ltYW55ZHhvZmRlckBtYXM=" },
-  // All four work Australian commercial solar now; `market` is each one's job on the team.
+  // All four work Australian commercial solar, each running a patch of Melbourne end to end
+  // (the founder's call, 16 Dec 2026: no split jobs). `market` is the patch.
   markets: [
-    { market: "Installers", agent: "Jack", face: "/agents/jack.webp", mail: "bW9jLmRhdXFzeG9mZGVyQGtjYWo=", role: "Talks to installers who want a city" },
-    { market: "Prospects", agent: "Oliver", face: "/agents/oliver.webp", mail: "bW9jLmRhdXFzeG9mZGVyQHJldmlsbw==", role: "Finds the roofs and the people who decide" },
-    { market: "Checks", agent: "Victor", face: "/agents/victor.webp", mail: "bW9jLndlcmN4b2ZkZXJAcm90Y2l2", role: "Checks every meeting and keeps its proof" },
-    { market: "Bookings", agent: "Claire", face: "/agents/claire.webp", mail: "bW9jLndlcmN4b2ZkZXJAZXJpYWxj", role: "Answers replies and books the meetings" },
+    { market: "Dandenong", agent: "Victor", face: "/agents/victor.webp", mail: "bW9jLndlcmN4b2ZkZXJAcm90Y2l2", role: "Dandenong South and Dandenong" },
+    { market: "Bayside industrial", agent: "Claire", face: "/agents/claire.webp", mail: "bW9jLndlcmN4b2ZkZXJAZXJpYWxj", role: "Braeside, Moorabbin, Heatherton, Carrum Downs" },
+    { market: "Outer east", agent: "Oliver", face: "/agents/oliver.webp", mail: "bW9jLmRhdXFzeG9mZGVyQHJldmlsbw==", role: "Knoxfield, Scoresby, Hallam, Bayswater" },
+    { market: "North", agent: "Jack", face: "/agents/jack.webp", mail: "bW9jLmRhdXFzeG9mZGVyQGtjYWo=", role: "Campbellfield, Thomastown, Keilor Park, Tullamarine" },
   ],
 } as const;
 

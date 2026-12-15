@@ -46,7 +46,7 @@ export default function PricingPage() {
           <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Start with one held appointment, free.</p>
-              <p className="mt-1 text-[15px] text-muted">One installer per city. Write to Jack to claim yours.</p>
+              <p className="mt-1 text-[15px] text-muted">One installer per city. Write to one of our agents to claim yours.</p>
             </div>
             <ButtonLink href={site.rentUrl}>Claim your city</ButtonLink>
           </div>

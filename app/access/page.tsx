@@ -28,7 +28,7 @@ export default function AccessPage() {
             <Words text="Talk to us." />
           </h1>
           <p className="intro mt-5 text-[16px] leading-7 text-muted" style={after(350)}>
-            Installers: the fastest start is writing to Jack to claim your city, with your first held appointment free.
+            Installers: the fastest start is writing to one of our agents to claim your city, with your first held appointment free.
             Rather talk to a person? Fill in the form and the founder replies.
           </p>
           <p className="intro mt-10 text-[14px] text-fg" style={after(550)}>
