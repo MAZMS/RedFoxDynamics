@@ -1,13 +1,12 @@
 import type { CSSProperties } from "react";
-import { CLIENTS_PER_WEEK, team } from "@/lib/content";
+import { team } from "@/lib/content";
 import { site } from "@/lib/site";
 import { ri } from "./Reveal";
 import { RevealEmail } from "./RevealEmail";
-import { SeatsFor } from "./Seats";
 
 // The team (lib/content.ts `team`, read from the live Team screen): the founder, the assistant, and
-// one agent per market, each with a picture and an email behind "Show email". Every box except the
-// founder is an AI agent, and the caption says so. Each agent shows its live seats (components/Seats.tsx).
+// the four agents, each with its job on the team, a picture and an email behind "Show email". Every
+// box except the founder is an AI agent, and the caption says so.
 //
 // On wide screens the four markets sit side by side under one rail. On phones they stack, and the
 // rail is left out.
@@ -89,7 +88,7 @@ export function TeamChart() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={m.face}
-                    alt={`${m.agent}, the Redfox agent for ${m.market}: a drawn portrait`}
+                    alt={`${m.agent}, the Redfox agent for ${m.market.toLowerCase()}: a drawn portrait`}
                     width={48}
                     height={48}
                     loading="lazy"
@@ -102,7 +101,7 @@ export function TeamChart() {
                 </div>
                 <p className="mt-2 flex items-center gap-2 px-1 font-mono text-[11px] text-muted">
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
-                  <SeatsFor agent={m.agent} />
+                  {m.role}
                 </p>
                 <div className="mt-2 px-1">
                   <RevealEmail enc={m.mail} />
@@ -114,7 +113,7 @@ export function TeamChart() {
       </ul>
 
       <figcaption className="rv mt-5 text-[12px] leading-5 text-muted" style={ri(17)}>
-        The team on {asOf}. One founder. Every other name on this chart is an AI agent, not a person. Each agent takes {CLIENTS_PER_WEEK} new client files a week, and the seat counts are live. Click to show an address.
+        The team on {asOf}. One founder. Every other name on this chart is an AI agent, not a person. All four work Australian commercial solar, one city at a time. Click to show an address.
       </figcaption>
     </figure>
   );

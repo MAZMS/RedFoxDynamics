@@ -6,14 +6,14 @@ import { legalName, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${site.name} builds Redfox agents that find hot leads for businesses, on Google Cloud. Founded in ${site.founded} by ${site.founder.name}.`,
+  description: `${site.name} builds Redfox agents that book held commercial solar quote meetings for Australian installers, on Google Cloud. Founded in ${site.founded} by ${site.founder.name}.`,
   alternates: { canonical: "/about/" },
   openGraph: { url: "/about/" },
 };
 
 const principles = [
-  { title: "Show the source", body: "Every lead links to the page it came from, with its date. Nothing is guessed." },
-  { title: "Never contact a lead", body: "Agents find and check leads. Reaching out stays the customer's call." },
+  { title: "Show the proof", body: "Every meeting comes with what's behind it: the call, the bill, the calendar log. Nothing is guessed." },
+  { title: "Say who we are", body: "Every call and email says it's an AI assistant from Redfox, for which installer, and why." },
   { title: "The boss decides", body: "Agents do the work. A step that spends money or could wipe a disk stops and waits for a person." },
 ];
 
@@ -23,7 +23,7 @@ export default function AboutPage() {
     { k: "Founded", v: site.founded },
     { k: "Location", v: site.location as string },
     { k: "Stage", v: site.stage as string },
-    { k: "Product", v: `${site.productName} lead agents, in private alpha` },
+    { k: "Product", v: `${site.productName} agents for Australian commercial solar, in private alpha` },
     { k: "Runs on", v: "Google Cloud" },
     { k: "Contact", v: site.email },
   ].filter((f) => f.v);
@@ -32,8 +32,8 @@ export default function AboutPage() {
     <PageTransition>
       <PageHeader
         eyebrow="About"
-        title="We build agents that find leads."
-        lede={`${site.name} is a software company founded in ${site.founded}. Our agents hunt for businesses that need what a customer sells, and check every lead at its source.`}
+        title="We build agents that book the meeting."
+        lede={`${site.name} is a software company founded in ${site.founded}. Our agents book commercial solar quote meetings for Australian installers, and check every one was held.`}
       />
 
       <Container className="pb-20 sm:pb-28">
@@ -58,13 +58,13 @@ export default function AboutPage() {
               recognized it: a unit that takes an order and carries it out.
             </p>
             <p>
-              {site.productName} is that army. Today each agent hunts leads for its customers: the businesses worth
-              talking to, found and checked the way I used to do it by hand. I named it after the red fox. It doesn&apos;t guess. It listens, calculates, and dives. The logo is a mark I
+              {site.productName} is that army. Today the agents work for Australian commercial solar installers: they find
+              the warehouses and factories worth a quote, reach the people who decide, and book the meeting. I named it after the red fox. It doesn&apos;t guess. It listens, calculates, and dives. The logo is a mark I
               kept seeing in a dream when I was a kid.
             </p>
             <p>
-              It is in private alpha now. Anyone can email an agent and get 10 leads free; after that it&apos;s $5 for each
-              hot lead.
+              It is in private alpha now, one city at a time. An installer&apos;s first held appointment is free; after
+              that they pay only for meetings that happen.
             </p>
           </div>
           {/* Stays alongside the story on wide screens. */}
@@ -96,7 +96,7 @@ export default function AboutPage() {
           ))}
         </ul>
         <div data-reveal="up" className="mt-14 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={site.rentUrl}>Email an agent</ButtonLink>
+          <ButtonLink href={site.rentUrl}>Claim your city</ButtonLink>
           <ButtonLink href={`mailto:${site.email}`} variant="secondary">
             Email the founder
           </ButtonLink>

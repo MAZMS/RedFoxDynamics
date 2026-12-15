@@ -30,11 +30,13 @@ export const site = {
   // Sam, the live demo, is paused during the private alpha (DEMO_OPEN=0 on the app).
   demoLive: false,
 
-  // What Redfox sells (from 15 Dec 2026, the founder's call): agents that find leads. A customer
-  // emails an agent, gets a private file with 10 free leads, then pays $5 per hot lead a month.
-  tagline: "An agent that finds you hot leads.",
+  // What Redfox sells (from 16 Dec 2026, the founder's call): held quote appointments for Australian
+  // commercial solar installers. One installer per city, one city first. No prices on the site.
+  tagline: "Solar quote meetings that actually happen.",
   description:
-    "Email a Redfox agent and it opens a private file for your business with 10 free leads, each checked at its source. After that, $5 per hot lead, a monthly quota you choose. Runs on Google Cloud.",
+    "Redfox books commercial solar quote meetings for Australian installers with warehouse and factory owners in your postcodes, and checks each one was held. First held appointment free; after that you pay only for meetings that happen. One installer per city.",
+  // The first city Redfox works (one at a time). Empty: the site says "your city".
+  firstCity: "Melbourne",
 
   // TODO: registered business name, if different from "Redfox Dynamics". Shown on /about and legal pages.
   legalName: "",

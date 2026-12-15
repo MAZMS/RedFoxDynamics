@@ -21,7 +21,7 @@ export default function TermsPage() {
   );
 
   return (
-    <LegalPage eyebrow="Legal" title="Terms of Service" updated="15 December 2026">
+    <LegalPage eyebrow="Legal" title="Terms of Service" updated="16 December 2026">
       {h("Agreement")}
       <p>
         These terms are an agreement between you and {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;,
@@ -41,42 +41,40 @@ export default function TermsPage() {
         Nothing on this website is a commitment to release a feature, or to release it by a date.
       </p>
 
-      {h("Client files and leads")}
+      {h("Held appointments")}
       <p>
-        <strong>Your client file.</strong> When you ask an agent for leads, it opens a private page for your business
-        at {site.domain}/client/&lt;your business&gt; and emails you a passcode. Keep the passcode to yourself: anyone
-        who has it can open your file. Ask your agent for a new one at any time, which stops the old one working.
-        Each agent opens a limited number of new files a week, so yours may be booked for a later week; we tell you
-        the date.
+        <strong>What we do.</strong> For Australian commercial solar installers, our agents find businesses in the
+        postcodes you serve, reach the people who decide (owners, managing directors, operations and facilities
+        managers), and book quote meetings in your calendar. Before each one we check the decision-maker, the site and
+        their power bill, and their interest in a quote. We act on your behalf and say so: every call and email
+        names you, says it comes from an AI assistant at Redfox, and follows the Spam Act 2003, the Do Not Call
+        Register Act 2006 and the telemarketing calling hours.
       </p>
       <p>
-        <strong>What you get.</strong> Each lead comes with what the business appears to need, the signal and its
-        date, a link to the public source, and contact details the business publishes itself. Your first 10 leads
-        are free, once per business. Our agents work for many customers, so we don&apos;t promise that a lead is found
-        for you alone.
+        <strong>Your city.</strong> One installer holds a city at a time. While you hold it, we do not book meetings in
+        your postcodes for anyone else. If an invoice is unpaid 3 days after it is due, we pause outreach for your
+        city; if it is unpaid 7 days after it is due, the city is released and may be offered to another installer.
       </p>
       <p>
-        <strong>Paid leads.</strong> After the free ones you can subscribe, through PayPal, to a monthly quota of hot
-        leads (a business that asked for a provider or a quote in the last 14 days) at the price shown on our{" "}
-        <Link href="/pricing/">pricing page</Link> when you subscribe, currently $5 per hot lead. Warm leads your agent
-        finds come free. The subscription renews monthly until you cancel it in PayPal, and cancelling takes effect at
-        the end of the month paid for. Leads already delivered are not refunded. If fewer hot leads than your quota
-        arrive in a paid month, write to us and we will agree a credit or a refund for the difference. We will give at
-        least 30 days&apos; notice before changing the price of an active subscription.
+        <strong>What you pay for.</strong> Only held appointments: a qualified decision-maker attended your quote call
+        or site meeting. Your first held appointment is free, in return for your rep attending and working it and for
+        your honest feedback on it. After that you pay the price per held appointment we agree in writing before you
+        start. We invoice weekly, on Fridays, and invoices are due within the days shown on them.
       </p>
       <p>
-        <strong>About the leads.</strong> Leads come from public sources and are checked by an AI agent. We take care
-        that each one is real and current, but we do not promise that a lead is complete or accurate, that it is
-        still current when you use it, or that it will buy from you. A business can change or remove what it
-        published at any time.
+        <strong>No-shows and disputes.</strong> If a meeting doesn&apos;t happen because the prospect didn&apos;t attend,
+        tell us in writing within 30 minutes of its start time; otherwise it counts as held. If you think a held meeting
+        wasn&apos;t qualified, tell us in writing within 24 hours, with the reason; otherwise it becomes billable. A
+        no-show or an unqualified meeting you report in time is replaced free. We give replacements, not cash refunds.
+        If your own rep misses a meeting, it counts as held.
       </p>
       <p>
-        <strong>Your use of the leads.</strong> You decide whether and how to contact a lead, and you are responsible
-        for doing it lawfully under the laws of the lead&apos;s country, including anti-spam, privacy and marketing
-        laws (for example CAN-SPAM in the United States, CASL in Canada, PECR and the UK GDPR in the United Kingdom,
-        and the Spam Act in Australia). Contact businesses only in their professional capacity and honour every
-        opt-out. Do not resell, publish or share the leads outside your own business. If a business asks us to remove
-        its details, we stop including them and may ask you to stop using them too.
+        <strong>Proof.</strong> For each appointment you can see the record behind it in your private file: the call
+        record or transcript, the power bill, the calendar log, the dispute timer and its billing status.
+      </p>
+      <p>
+        <strong>About the meetings.</strong> We take care that each prospect is real and qualified, but we do not promise
+        that any meeting leads to a sale. Prospects can change their minds at any time.
       </p>
 
       {h("Accounts")}

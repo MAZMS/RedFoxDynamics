@@ -2,16 +2,14 @@
 
 import { useState, type FormEvent } from "react";
 import { site } from "@/lib/site";
-import { team } from "@/lib/content";
 import { buttonClass, cx } from "./ui";
 
-// Asking the founder about leads (the /access page). The marketing site is static, so the form composes an
-// email to the founder and opens the visitor's mail client with everything filled in. The address
-// is also shown in plain text for anyone without a mail client configured.
-//
-// The quota choices tell the founder roughly how many hot leads a month they want ($5 each).
+// An installer claiming a city (the /access page). The marketing site is static, so the form composes
+// an email to the founder and opens the visitor's mail client with everything filled in. The address is
+// also shown in plain text for anyone without a mail client configured.
 
-const quotas = ["Under 20", "20 – 50", "50 – 100", "Over 100", "Not sure yet"];
+const cities = ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide", "Gold Coast", "Newcastle", "Geelong", "Canberra", "Other"];
+const sizes = ["30 – 100 kW", "100 – 200 kW", "200 kW – 1 MW", "Over 1 MW", "A mix"];
 
 const field =
   "mt-2 block w-full rounded-md border border-line-strong bg-bg px-3 py-2.5 text-[14px] text-fg placeholder:text-[#5f5f5f] transition-colors focus:border-[#4a4a4a] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent";
@@ -36,7 +34,6 @@ function Select({ id, name, options, defaultValue }: { id: string; name: string;
 
 export function RentForm({ id = "rf" }: { id?: string }) {
   const [sent, setSent] = useState(false);
-  const markets = team.markets.map((m) => m.market);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -44,16 +41,16 @@ export function RentForm({ id = "rf" }: { id?: string }) {
     const get = (k: string) => String(data.get(k) ?? "").trim();
 
     const company = get("company");
-    const subject = `Leads for ${company || get("name")}`;
+    const subject = `City claim: ${get("city")}, ${company || get("name")}`;
     const body = [
       `Name: ${get("name")}`,
       `Work email: ${get("email")}`,
       `Company: ${company}`,
       `Website: ${get("website") || "-"}`,
-      `Market: ${get("market")}`,
-      `Leads a month: ${get("quota")}`,
+      `City: ${get("city")}`,
+      `System sizes: ${get("size")}`,
       "",
-      "What we sell, and to whom:",
+      "Postcodes we serve, and who would attend the quote meetings:",
       get("sell") || "-",
     ].join("\n");
 
@@ -89,27 +86,27 @@ export function RentForm({ id = "rf" }: { id?: string }) {
           <input id={`${id}-website`} name="website" type="url" inputMode="url" placeholder="https://" autoComplete="url" className={field} />
         </div>
         <div>
-          <label htmlFor={`${id}-market`} className={labelCls}>
-            Market
+          <label htmlFor={`${id}-city`} className={labelCls}>
+            City you want
           </label>
-          <Select id={`${id}-market`} name="market" options={markets} defaultValue={markets[0]} />
+          <Select id={`${id}-city`} name="city" options={cities} defaultValue={site.firstCity || cities[0]} />
         </div>
         <div>
-          <label htmlFor={`${id}-quota`} className={labelCls}>
-            Leads a month
+          <label htmlFor={`${id}-size`} className={labelCls}>
+            Commercial systems you install
           </label>
-          <Select id={`${id}-quota`} name="quota" options={quotas} defaultValue={quotas[1]} />
+          <Select id={`${id}-size`} name="size" options={sizes} defaultValue={sizes[0]} />
         </div>
         <div className="sm:col-span-2">
           <label htmlFor={`${id}-sell`} className={labelCls}>
-            What do you sell, and to whom?
+            Postcodes you serve, and who attends quote meetings?
           </label>
           <textarea
             id={`${id}-sell`}
             name="sell"
             rows={3}
             required
-            placeholder="e.g. Website redesigns for dental clinics, or commercial cleaning for offices in Sydney"
+            placeholder="e.g. 2164, 2170, 2148 and the rest of Western Sydney. Our commercial sales rep, weekdays."
             className={cx(field, "resize-y")}
           />
         </div>

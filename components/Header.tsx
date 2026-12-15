@@ -63,7 +63,7 @@ export function Header() {
             Sign in
           </ButtonLink>
           <ButtonLink href={site.rentUrl} size="sm">
-            Email an agent
+            Claim your city
           </ButtonLink>
           <button
             type="button"

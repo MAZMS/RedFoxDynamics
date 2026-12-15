@@ -7,8 +7,9 @@ import { ButtonLink, Container, PageHeader, Section, SectionHeading } from "@/co
 import { pricingNotes, quotaPricing } from "@/lib/content";
 import { site } from "@/lib/site";
 
-// Redfox sells leads: 10 free in a private file, then $5 per hot lead, a monthly quota the customer
-// picks (lib/content.ts `quotaPricing`; the numbers are redfox-app lib/client-rules.ts).
+// Redfox sells held solar quote appointments to Australian installers: the first held one free, then a
+// set price per held appointment agreed on a call (lib/content.ts `quotaPricing`). No prices here (the
+// founder's call, 16 Dec 2026).
 // The old software plans below render only if site.pricingLive is ever switched back on.
 export const metadata: Metadata = site.pricingLive
   ? {
@@ -21,7 +22,7 @@ export const metadata: Metadata = site.pricingLive
   : {
       title: "Pricing",
       description:
-        "Your first 10 leads are free. After that, $5 per hot lead, a monthly quota from 10 to 200 that you choose, paid through PayPal. Warm leads come free.",
+        "Your first held solar quote appointment is free. After that you pay a set price per held appointment, agreed before you start. No-shows and bad fits are replaced free.",
       alternates: { canonical: "/pricing/" },
       openGraph: { url: "/pricing/" },
     };
@@ -30,7 +31,7 @@ export default function PricingPage() {
   if (!site.pricingLive) {
     return (
       <PageTransition>
-        <PageHeader eyebrow="Pricing" title="$5 per hot lead." lede={quotaPricing.lede} />
+        <PageHeader eyebrow="Paying" title="Pay for meetings that happen." lede={quotaPricing.lede} />
         <Container className="pb-16 sm:pb-20">
           <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
             {quotaPricing.points.map((p) => (
@@ -44,10 +45,10 @@ export default function PricingPage() {
         <Section className="pb-24 sm:pb-32">
           <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Start with 10 free leads.</p>
-              <p className="mt-1 text-[15px] text-muted">Email the agent for your market. Pay only when you want more.</p>
+              <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Start with one held appointment, free.</p>
+              <p className="mt-1 text-[15px] text-muted">One installer per city. Write to Jack to claim yours.</p>
             </div>
-            <ButtonLink href={site.rentUrl}>Email an agent</ButtonLink>
+            <ButtonLink href={site.rentUrl}>Claim your city</ButtonLink>
           </div>
         </Section>
       </PageTransition>

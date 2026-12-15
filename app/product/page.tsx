@@ -9,32 +9,32 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "How it works",
   description:
-    "How Redfox works: email an agent, get a private file for your business with 10 free leads, each with its proof, then $5 per hot lead. Runs on Google Cloud.",
+    "How Redfox works for Australian commercial solar installers: claim your city, we find unpanelled warehouses and factories, book quote meetings with decision-makers and check each was held. Runs on Google Cloud.",
   alternates: { canonical: "/product/" },
   openGraph: { url: "/product/" },
 };
 
-// In the order a customer asks: how renting works, what counts as a lead, the rules the agent
-// follows, and what runs where.
+// In the order an installer asks: how it works, what counts as held, the Australian rules the
+// agents follow, and what runs where.
 export default function ProductPage() {
   return (
     <PageTransition>
       <PageHeader
         eyebrow="How it works"
         title="How it works."
-        lede="You email the agent for your market. It opens a private file for your business, learns what you sell, and fills it with leads, each with its proof. This page covers the steps, what counts as a lead, the rules, and what runs where."
+        lede="You claim your city. Our agents find unpanelled warehouses and factories in your postcodes, book quote meetings with the people who decide, and check each one was held. This page covers the steps, what counts, the rules, and what runs where."
       />
 
       <Section id="steps">
-        <SectionHeading label="Steps" title="From one email to leads with proof." />
+        <SectionHeading label="Steps" title="From your postcodes to held meetings." />
         <StepsDetail steps={rentSteps} />
       </Section>
 
       <Section id="leads">
         <SectionHeading
-          label="Leads"
-          title="Hot or warm. Nothing colder."
-          lede="Every lead is a business with a real, current need, backed by a public page your agent opened itself."
+          label="What counts"
+          title="Held, or it's free."
+          lede="A booking isn't a meeting. A held appointment is a qualified decision-maker at your quote call or site visit, with the proof to show it."
         />
         <dl data-reveal="up" className="border-b border-line">
           {leadKinds.map((k) => (
@@ -50,7 +50,7 @@ export default function ProductPage() {
       </Section>
 
       <Section id="rules">
-        <SectionHeading label="Rules" title="Every lead has a source." />
+        <SectionHeading label="Rules" title="Australian rules, built in." />
         <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {leadRules.map((r) => (
             <li key={r.title} className="border-t border-line pt-6">
@@ -102,8 +102,8 @@ export default function ProductPage() {
 
       <Section className="pb-24 sm:pb-32">
         <div data-reveal="up" className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Your first 10 leads are free.</p>
-          <ButtonLink href={site.rentUrl}>Email an agent</ButtonLink>
+          <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Your first held appointment is free.</p>
+          <ButtonLink href={site.rentUrl}>Claim your city</ButtonLink>
         </div>
       </Section>
     </PageTransition>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function PrivacyPage() {
   const mail = <a href={`mailto:${site.email}`}>{site.email}</a>;
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="15 December 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="16 December 2026">
       <h2>1. Who we are</h2>
       <p>
         {legalName} (&ldquo;{site.name}&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates the website at{" "}
@@ -34,8 +34,8 @@ export default function PrivacyPage() {
           behalf of a customer, for example because a customer is contacting their company.
         </li>
         <li>
-          <strong>People in leads</strong>: people whose business contact details appear in a lead that one of our
-          agents finds for a customer.
+          <strong>People at businesses we contact</strong>: owners and managers of Australian businesses our agents
+          contact on behalf of a solar installer, and people whose business contact details we found for that.
         </li>
       </ul>
 
@@ -51,8 +51,8 @@ export default function PrivacyPage() {
       </p>
       <p>
         <strong>Requests and email.</strong> When you email one of our agents, request access or write to us, we
-        receive the details you include, such as your name, work email, company, market, quota and what you sell. We
-        use them to reply and to arrange the rental.
+        receive the details you include, such as your name, work email, company, city, system sizes and the postcodes
+        you serve. We use them to reply and to set up your city.
       </p>
       <p>
         <strong>Waitlist.</strong> If you join the waitlist, we keep your email address only to tell you when {site.productName}{" "}
@@ -79,21 +79,20 @@ export default function PrivacyPage() {
         rubrics; and email messages sent and received through mailboxes the customer connects.
       </p>
       <p>
-        <strong>Leads our agents find.</strong> A customer who asks an agent for leads receives them: businesses in their
-        market with a current need. Our agents collect these only from public sources, such as a company&apos;s own
-        website, public tenders, public job ads and public posts. Never from logins, paywalls or private groups. A
-        lead holds the company&apos;s name, website and location, what it appears to need, the signal with its date
-        and source link, and contact details the company publishes for business enquiries. Those can include a
-        named person&apos;s work email or phone when the company publishes them. We give a lead to the customer it was
-        found for, in their client file, on the basis of our and that customer&apos;s legitimate interest in
-        business-to-business contact. Leads never include consumers or private individuals acting outside a
-        business. If your details appear in a lead and you want them removed, email {site.email}: we remove them,
-        stop including them, and ask the customer to stop using them.
+        <strong>Businesses we contact for installers.</strong> For an Australian solar installer, our agents look
+        for businesses in the postcodes that installer serves, only in public sources such as a company&apos;s own
+        website and public business listings, never from logins, paywalls or harvested address lists. We keep the
+        business&apos;s name, address, website and business phone, and the name, role, work email or phone of the
+        person we speak to. When we book a meeting we also keep what they tell us and send us to qualify it: their
+        role, whether they own or lease the building, and the electricity bill they choose to share; and the record of
+        the call (we say at the start of the call when it is recorded). We share the appointment and its proof with the
+        installer it was booked for, and with no one else. Every email has a free way to opt out, and we stop for anyone
+        who asks, by email or on the phone. To have your details removed, email {site.email}.
       </p>
       <p>
-        <strong>Client files.</strong> If you ask one of our agents for leads, we keep your name, email address,
-        business name and website, your answers to the agent&apos;s questions, the leads in your file with your status
-        and notes on them, your feedback, a scrypt hash of your passcode (never the passcode itself), and when you
+        <strong>Client files.</strong> If you are an installer working with us, we keep your name, email address,
+        business name, ABN and website, your city and postcodes, the appointments in your file with their proof, your
+        status and notes on them, your feedback, a scrypt hash of your passcode (never the passcode itself), and when you
         opened the file, with a one-way hash of your network address to stop passcode guessing. If you subscribe,
         PayPal handles the payment: we receive the subscription&apos;s id, status, quota and billing dates, never your
         card or bank details.
@@ -109,12 +108,12 @@ export default function PrivacyPage() {
         <li>To process workspace data on a customer&apos;s instructions.</li>
         <li>To bill customers and manage accounts.</li>
         <li>To detect abuse, protect email deliverability, and keep the Service secure.</li>
-        <li>To find leads for a customer and put them in that customer&apos;s client file.</li>
+        <li>To find and contact businesses for an installer, book their meetings and keep the proof in that installer&apos;s file.</li>
         <li>To reply to messages, rental requests and access requests.</li>
         <li>To meet legal obligations.</li>
       </ul>
       <p>
-        Apart from the business contact details in leads, which go to the customer they were found for, we do not
+        Apart from appointments and their proof, which go to the installer they were booked for, we do not
         sell or share personal information. We do not use one customer&apos;s workspace data to serve
         another customer.
       </p>

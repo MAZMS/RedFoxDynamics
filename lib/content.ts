@@ -2,13 +2,13 @@
 // not shipped yet carries a roadmap tag (`v1.5`, `v2.0`) and stays tagged until it ships.
 // Keep sentences short and plain. In Redfox's own voice it is an "agent", not an "AI agent".
 //
-// What Redfox sells (from 15 Dec 2026, the founder's call): agents that find leads. A customer
-// emails the agent for their market; the agent opens a private client file for their business
-// (redfoxdynamics.tech/client/<business>, behind a passcode, built in redfox-app), fills it with 10
-// free leads, then the customer can subscribe at $5 per hot lead a month (warm leads free). Agents
-// work for every customer, but each opens only CLIENTS_PER_WEEK (5) new files a week: that cap is
-// real (redfox-app lib/client-rules.ts) and the site shows the live count (components/Seats.tsx).
-// The agents never contact the leads. HOT means asked within 14 days, WARM a clear need within 60.
+// What Redfox sells (from 16 Dec 2026, the founder's call): held quote appointments for Australian
+// commercial solar installers (30 to 100 kW rooftops). One installer per city, starting with one
+// city (site.firstCity). The agents find unpanelled warehouses and factories in the installer's
+// postcodes, reach the decision-makers under Australian rules (redfox-app lib/au-rules.ts), book a
+// quote meeting and check it was held. The first held appointment is free; after that the installer
+// pays per held appointment, at a price agreed on a call (never on the site). The old offer ($5 per
+// hot lead, client files) is retired from the site; client files live on as each installer's proof page.
 //
 // `hqSteps`, `modules`, `controls`, `controlsNote` and `sendingRules` describe HQ, the app Redfox
 // runs on. They are not on the site since the switch to lead agents; keep them true if reused.
@@ -26,99 +26,95 @@ export type Step = {
   points: readonly string[];
 };
 
-/** Getting leads from an agent, in four steps. Matches the client-file flow in redfox-app. */
+/**
+ * The offer, in four steps (from 16 Dec 2026, the founder's call): Redfox books held quote
+ * appointments for Australian commercial solar installers. One installer per city; the first held
+ * appointment is free, then the installer pays per held appointment (price agreed on a call, never
+ * on the site). The rules behind each step are in redfox-app lib/au-rules.ts and lib/territories.ts.
+ */
 export const rentSteps: readonly Step[] = [
   {
     step: "01",
-    name: "Email",
-    title: "Email an agent",
-    short: "Write to the agent for your market and say you want leads. It asks for your business name and website.",
+    name: "Claim",
+    title: "Claim your city",
+    short: "One installer per city. Your postcodes are locked to you, so we never book the same roofs for a competitor.",
     points: [
-      "Victor for the United States, Claire for Canada, Oliver for the United Kingdom, Jack for Australia.",
-      "It answers people who write to it, and never cold-emails anyone.",
-      "Every agent is an AI agent, and says so.",
+      "For installers doing 30 to 100 kW commercial rooftops.",
+      "You set the postcodes you serve and the calendar your rep works from.",
+      "Your city stays yours while invoices are paid.",
     ],
   },
   {
     step: "02",
-    name: "File",
-    title: "Your secret file",
-    short: "It opens a private page for your business at redfoxdynamics.tech/client/your-business and emails you a personal passcode.",
+    name: "Find",
+    title: "We find the roofs",
+    short: "Our agents find unpanelled warehouses, factories and industrial sites in your postcodes, and the people who decide.",
     points: [
-      "The page asks a few questions built on your business: what you sell, who buys it, where, and what makes a lead hot for you.",
-      "Only your passcode opens it, and wrong guesses lock it.",
-      "Lost the passcode? Ask your agent and it sends a new one.",
+      "Owners, managing directors, operations and facilities managers.",
+      "Buildings they own, or lease long term with the landlord's consent.",
+      "Power bills of AUD $1,000 a month or more.",
     ],
   },
   {
     step: "03",
-    name: "Hunt",
-    title: "10 leads, free",
-    short: "Your agent hunts businesses that need what you sell and checks every signal at its source. Your first 10 leads land in your file, free.",
+    name: "Book",
+    title: "We book and check",
+    short: "We book a quote meeting in your calendar and check four things before it counts: the decision-maker, the site and the bill, their intent to get a quote, and that they turned up.",
     points: [
-      "Tenders, requests for quotes, “looking for” posts, job ads, launches, new locations and broken websites.",
-      "It opens the company's own site to check that the business is real and the signal is theirs.",
-      "Anything older, vaguer or unchecked is dropped, not counted.",
+      "Reminders 24 hours and 2 hours before the meeting.",
+      "A check-in after it, so a missed meeting gets rebooked.",
+      "Every booking comes with its proof: the call record, the bill and the calendar log.",
     ],
   },
   {
     step: "04",
-    name: "Keep",
-    title: "$5 per hot lead",
-    short: "Like them? Pick a monthly quota of hot leads at $5 each, paid monthly through PayPal, and they keep landing in your file. Warm leads come free.",
+    name: "Pay",
+    title: "Pay for held meetings",
+    short: "Your first held appointment is free. After that you pay only when a qualified decision-maker actually attends.",
     points: [
-      "Download your leads as CSV, JSON or Markdown, or print the file to PDF.",
-      "Mark each lead new, contacted, won or lost, with your own note.",
-      "Your agent never contacts your leads. Reaching out is yours to do.",
+      "Invoiced weekly, on Fridays.",
+      "24 hours to flag a meeting that wasn't qualified.",
+      "No-shows and bad fits are replaced free. No volume lock-in.",
     ],
   },
 ];
 
-/** What counts as a lead. The windows match the agents' brief: 14 days for hot, 60 for warm. */
+/** What counts. "Held" is the only thing billed (redfox-app Phase 2: the appointment record). */
 export const leadKinds = [
   {
-    name: "Hot",
-    window: "Asked in the last 14 days",
-    body: "They are asking now: a request for quotes or proposals, a tender, a “looking for a provider” post, or a job ad for work an outside provider could do.",
+    name: "Held",
+    window: "The only thing you pay for",
+    body: "A qualified decision-maker attended your quote call or site meeting.",
   },
   {
-    name: "Warm",
-    window: "Seen in the last 60 days",
-    body: "A clear, current need without an ask: a new location, a launch or funding, fast hiring, a broken or outdated website, recent reviews about a problem you can fix.",
+    name: "Qualified",
+    window: "Checked before it's booked",
+    body: "An owner, MD, operations or facilities manager; a building they own or lease long term with consent; an unpanelled roof in your postcodes; a power bill of AUD $1,000 or more a month, provided.",
   },
   {
-    name: "Not a lead",
-    window: "Dropped",
-    body: "Anything older, vaguer or not checked at its source. Your agent leaves it out instead of padding the count.",
+    name: "Not billable",
+    window: "Replaced free",
+    body: "A no-show, or a meeting you flag within 24 hours as not qualified. You get a free replacement, never a bill.",
   },
 ] as const;
 
-/** The rules every agent works under. They are its standing limits in redfox-app. */
+/** The rules every agent works under: Australian law and Redfox's own, enforced in redfox-app lib/au-rules.ts. */
 export const leadRules = [
-  { title: "Businesses only", body: "Leads are companies. Never private people or consumers." },
-  {
-    title: "Public sources only",
-    body: "What a business publishes about itself, and public records. No logins, paywalls or private groups, and each site's terms are respected.",
-  },
-  { title: "A link for every claim", body: "Every signal links to the page the agent opened, with its date." },
-  {
-    title: "Nothing guessed",
-    body: "No made-up email addresses, dates or facts. A contact is included only when the company publishes it.",
-  },
-  { title: "Your file, locked", body: "Your leads land in a private page that only your passcode opens. Wrong guesses lock it." },
-  {
-    title: "No contact from us",
-    body: "Your agent never emails, calls or messages a lead. If you reach out, you do it under the law of the lead's country.",
-  },
+  { title: "One installer per city", body: "Your postcodes are locked to you. We never book the same buildings for anyone else." },
+  { title: "Business lines only", body: "We call business landlines and 1300 or 1800 numbers. Mobiles only after a Do Not Call Register check." },
+  { title: "Calling hours", body: "Weekdays 9am to 8pm and Saturdays 9am to 5pm, their time. Never Sundays or public holidays." },
+  { title: "It says who it is", body: "Every call and email says it's an AI assistant from Redfox, on your behalf, and why it's getting in touch." },
+  { title: "A real way out", body: "Every email names who sent it and has a free way to opt out, honoured straight away." },
+  { title: "Proof for every meeting", body: "You see what's behind each booking: the call, the bill, the calendar log and whether it's billable." },
 ] as const;
 
-/** How pricing works (the founder's price, 15 Dec 2026). PRICE_PER_HOT_LEAD and QUOTA_MIN/MAX in redfox-app lib/client-rules.ts. */
+/** How paying works. No prices on the site (the founder's call, 16 Dec 2026): the price is agreed on a call. */
 export const quotaPricing = {
-  lede: "Your first 10 leads are free. After that you pick a monthly quota of hot leads at $5 each, and the warm leads your agent finds along the way come free.",
+  lede: "Your first held appointment is free. After that you pay a set price for each held appointment, agreed with you before you start. Bookings that don't happen cost nothing.",
   points: [
-    { title: "$5 per hot lead", body: "A hot lead asked for a provider or a quote in the last 14 days. It's the only kind you pay for." },
-    { title: "Your monthly quota", body: "From 10 to 200 hot leads a month, paid monthly through PayPal. Cancel any time." },
-    { title: "Warm leads free", body: "Clear needs your agent finds along the way come as free extras, marked warm." },
+    { title: "First one free", body: "Proof before you pay: one held appointment, free, in return for honest feedback on it." },
+    { title: "Pay per held appointment", body: "Only when a qualified decision-maker attends. Invoiced weekly, on Fridays." },
+    { title: "Replacements, not refunds", body: "A no-show, or a bad fit you flag within 24 hours, is replaced free." },
   ],
 } as const;
 
@@ -329,14 +325,15 @@ export const sendingRules: readonly Figure[] = [
  *   node -e "console.log(Buffer.from('name@domain'.split('').reverse().join('')).toString('base64'))"
  */
 export const team = {
-  asOf: "15 December 2026",
+  asOf: "16 December 2026",
   founder: { face: "/social/youtube.jpg", mail: "aGNldC5zY2ltYW55ZHhvZmRlckByZWRudW9m" },
   assistant: { name: "Sam", role: "Assistant", face: "/sam/sam-256.webp", mail: "aGNldC5zY2ltYW55ZHhvZmRlckBtYXM=" },
+  // All four work Australian commercial solar now; `market` is each one's job on the team.
   markets: [
-    { market: "United States", agent: "Victor", face: "/agents/victor.webp", mail: "bW9jLndlcmN4b2ZkZXJAcm90Y2l2" },
-    { market: "Canada", agent: "Claire", face: "/agents/claire.webp", mail: "bW9jLndlcmN4b2ZkZXJAZXJpYWxj" },
-    { market: "United Kingdom", agent: "Oliver", face: "/agents/oliver.webp", mail: "bW9jLmRhdXFzeG9mZGVyQHJldmlsbw==" },
-    { market: "Australia", agent: "Jack", face: "/agents/jack.webp", mail: "bW9jLmRhdXFzeG9mZGVyQGtjYWo=" },
+    { market: "Installers", agent: "Jack", face: "/agents/jack.webp", mail: "bW9jLmRhdXFzeG9mZGVyQGtjYWo=", role: "Talks to installers who want a city" },
+    { market: "Prospects", agent: "Oliver", face: "/agents/oliver.webp", mail: "bW9jLmRhdXFzeG9mZGVyQHJldmlsbw==", role: "Finds the roofs and the people who decide" },
+    { market: "Checks", agent: "Victor", face: "/agents/victor.webp", mail: "bW9jLndlcmN4b2ZkZXJAcm90Y2l2", role: "Checks every meeting and keeps its proof" },
+    { market: "Bookings", agent: "Claire", face: "/agents/claire.webp", mail: "bW9jLndlcmN4b2ZkZXJAZXJpYWxj", role: "Answers replies and books the meetings" },
   ],
 } as const;
 
@@ -354,18 +351,18 @@ export const status = {
     label: "Running today",
     note: "Private alpha",
     items: [
-      "Four lead agents, one per market",
-      "A free file of 10 leads, then $5 per hot lead",
-      `${CLIENTS_PER_WEEK} new client files a week per agent`,
+      "Four agents on Australian commercial solar",
+      "One installer per city, starting with one city",
+      "First held appointment free, then pay per held appointment",
     ],
   },
   open: {
     label: "Not decided yet",
     note: "No dates",
     items: [
-      { title: "More agents", body: "When the weekly seats keep filling up, we add agents. We won't give a date before we know." },
-      { title: "More markets", body: "Four markets today. Others come only when there is an agent that knows them." },
-      { title: "What gets built next", body: "It changes with what we learn from the first customers." },
+      { title: "More cities", body: "We open the next city only once the first one works. We won't give a date before we know." },
+      { title: "Bigger systems", body: "30 to 100 kW rooftops today. Larger commercial systems come later, if installers ask for them." },
+      { title: "What gets built next", body: "It changes with what we learn from the first installers." },
     ],
   },
 };
