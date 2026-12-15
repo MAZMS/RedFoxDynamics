@@ -48,7 +48,7 @@ export default function PricingPage() {
               <p className="text-[26px] font-semibold tracking-[-0.02em] text-fg sm:text-[34px]">Start with one held appointment, free.</p>
               <p className="mt-1 text-[15px] text-muted">One installer per city. Write to one of our agents to claim yours.</p>
             </div>
-            <ButtonLink href={site.rentUrl}>Claim your city</ButtonLink>
+            <ButtonLink href={site.rentUrl}>Claim Melbourne</ButtonLink>
           </div>
         </Section>
       </PageTransition>

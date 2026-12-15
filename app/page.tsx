@@ -69,7 +69,7 @@ export default function Home() {
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(420)}>
                 <ButtonLink href={site.rentUrl} className="btn-sheen">
-                  Claim your city
+                  Claim Melbourne
                 </ButtonLink>
                 <ButtonLink href="/#how-it-works" variant="secondary">
                   See how it works
@@ -155,7 +155,7 @@ export default function Home() {
           ))}
         </ul>
         <div data-reveal="up" className="mt-10">
-          <ButtonLink href={site.rentUrl}>Claim your city</ButtonLink>
+          <ButtonLink href={site.rentUrl}>Claim Melbourne</ButtonLink>
         </div>
       </Section>
 
@@ -287,7 +287,7 @@ export default function Home() {
             </p>
             <div className="rv mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row" style={ri(5)}>
               <ButtonLink href={site.rentUrl} className="btn-sheen">
-                Claim your city
+                Claim Melbourne
               </ButtonLink>
               <ButtonLink href={`mailto:${site.email}`} variant="secondary">
                 Email the founder

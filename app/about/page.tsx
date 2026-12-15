@@ -96,7 +96,7 @@ export default function AboutPage() {
           ))}
         </ul>
         <div data-reveal="up" className="mt-14 flex flex-col gap-3 sm:flex-row">
-          <ButtonLink href={site.rentUrl}>Claim your city</ButtonLink>
+          <ButtonLink href={site.rentUrl}>Claim Melbourne</ButtonLink>
           <ButtonLink href={`mailto:${site.email}`} variant="secondary">
             Email the founder
           </ButtonLink>

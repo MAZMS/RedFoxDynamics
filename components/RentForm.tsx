@@ -8,7 +8,8 @@ import { buttonClass, cx } from "./ui";
 // an email to the founder and opens the visitor's mail client with everything filled in. The address is
 // also shown in plain text for anyone without a mail client configured.
 
-const cities = ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide", "Gold Coast", "Newcastle", "Geelong", "Canberra", "Other"];
+// One city at a time (the founder's call, 16 Dec 2026): Melbourne now; anywhere else goes on a list.
+const cities = ["Melbourne", "Another city (tell me when it opens)"];
 const sizes = ["30 – 100 kW", "100 – 200 kW", "200 kW – 1 MW", "Over 1 MW", "A mix"];
 
 const field =

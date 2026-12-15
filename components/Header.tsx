@@ -63,7 +63,7 @@ export function Header() {
             Sign in
           </ButtonLink>
           <ButtonLink href={site.rentUrl} size="sm">
-            Claim your city
+            Claim Melbourne
           </ButtonLink>
           <button
             type="button"
