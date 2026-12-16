@@ -1022,3 +1022,25 @@
     opacity: 0;
   }
 }
+
+/* Interactive panels (MelbourneMap, HeldTimeline, HeldChecker, AgentLoop): the new content rises in
+   when its key changes. The city chart's bars grow from the baseline when the measure changes. */
+@media (prefers-reduced-motion: no-preference) {
+  .patch-in {
+    animation: patch-in 0.45s var(--ease-out) both;
+  }
+  .bar-grow {
+    animation: bar-grow 0.7s var(--ease-out) both;
+  }
+}
+@keyframes patch-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}

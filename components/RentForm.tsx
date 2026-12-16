@@ -107,7 +107,7 @@ export function RentForm({ id = "rf" }: { id?: string }) {
             name="sell"
             rows={3}
             required
-            placeholder="e.g. 2164, 2170, 2148 and the rest of Western Sydney. Our commercial sales rep, weekdays."
+            placeholder="e.g. 3175, 3195, 3189 and the rest of the south-east. Our commercial sales rep, weekdays."
             className={cx(field, "resize-y")}
           />
         </div>

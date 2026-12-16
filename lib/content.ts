@@ -61,9 +61,9 @@ export const rentSteps: readonly Step[] = [
     title: "We book and check",
     short: "We book a quote meeting in your calendar and check four things before it counts: the decision-maker, the site and the bill, their intent to get a quote, and that they turned up.",
     points: [
-      "Reminders 24 hours and 2 hours before the meeting.",
-      "A check-in after it, so a missed meeting gets rebooked.",
-      "Every booking comes with its proof: the call record, the bill and the calendar log.",
+      "A confirmation the day before, in the prospect's own email thread.",
+      "A no-show you flag from your client file is replaced free.",
+      "Every booking comes with its proof: their bill and the record of the conversation.",
     ],
   },
   {
@@ -105,7 +105,7 @@ export const leadRules = [
   { title: "Calling hours", body: "Weekdays 9am to 8pm and Saturdays 9am to 5pm, their time. Never Sundays or public holidays." },
   { title: "It says who it is", body: "Every call and email says it's an AI assistant from Redfox, on your behalf, and why it's getting in touch." },
   { title: "A real way out", body: "Every email names who sent it and has a free way to opt out, honoured straight away." },
-  { title: "Proof for every meeting", body: "You see what's behind each booking: the call, the bill, the calendar log and whether it's billable." },
+  { title: "Proof for every meeting", body: "You see what's behind each booking in your client file: the conversation, the bill and whether it's billable." },
 ] as const;
 
 /** How paying works. No prices on the site (the founder's call, 16 Dec 2026): the price is agreed on a call. */

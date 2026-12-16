@@ -1,32 +1,47 @@
+import { AgentLoop } from "@/components/AgentLoop";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { FilmEmbed } from "@/components/FilmEmbed";
 import { FounderCard } from "@/components/FounderCard";
-import { StepsSummary } from "@/components/ModuleGrid";
+import { MarketGlobe } from "@/components/MarketGlobe";
 import { Radar } from "@/components/Radar";
 import { PageTransition, ri, Words } from "@/components/Reveal";
-import { RevealEmail } from "@/components/RevealEmail";
 import { StackMarquee } from "@/components/StackMarquee";
 import { Status } from "@/components/Status";
 import { TeamChart } from "@/components/TeamChart";
 import { after, ButtonLink, Container, MoreLink, Section, SectionHeading } from "@/components/ui";
-import { leadKinds, leadRules, quotaPricing, rentSteps, team } from "@/lib/content";
 import { site } from "@/lib/site";
 
-// What this page says (from 16 Dec 2026, the founder's call): Redfox books commercial solar quote
-// meetings for Australian installers (30 to 100 kW rooftops), one installer per city, and checks
-// each one was held. The first held appointment is free; after that the installer pays per held
-// appointment (no prices on the site). The order: the offer, how it works, what counts, the agents,
-// the Australian rules, paying, how to claim a city, then what it runs on.
+// What Redfox is (16 Dec 2026): AI sales agents that book meetings and check they were held, one city
+// and one niche at a time. This page says that for anyone. Each live market has its own page for its
+// buyers; today there is one, commercial solar in Melbourne (/MelbourneSolar/).
 //
-// How this page moves (all of it in app/globals.css, driven by components/Motion.tsx): the hero
-// plays once on load with plain CSS, and everything below reveals as it scrolls into view. With
-// prefers-reduced-motion, or without scripts, the page is complete and static.
+// How this page moves (app/globals.css, driven by components/Motion.tsx): the hero plays once on load,
+// everything below reveals as it scrolls into view, and the loop, the globe and the team chart can be
+// played with. With prefers-reduced-motion, or without scripts, the page is complete and static.
+
+const way = [
+  { name: "Pick", body: "One city and one niche where the need is plain and the buildings are still open. We compare the big cities first and choose with numbers." },
+  { name: "Lock", body: "One client per city. Their territory is theirs: we never book the same businesses for a competitor." },
+  { name: "Prove", body: "Held meetings, each with its proof. Only once a market runs well do we open the next one." },
+];
+
+const held = [
+  { name: "Held", window: "The only thing billed", body: "The person who decides turned up to the client's meeting, and fits what the client sells." },
+  { name: "Checked", window: "Before it's booked", body: "The right person, the right site, a real need and a real yes, checked by the agent and enforced by the software." },
+  { name: "Not held", window: "Replaced free", body: "A no-show, or a meeting the client flags in time as a bad fit. A free replacement, never a bill." },
+];
+
+const rules = [
+  { title: "It says who it is", body: "Every email and call says it's an AI assistant from Redfox, for whom, and why it's getting in touch." },
+  { title: "A real way out", body: "Every message has a free way to opt out, honoured straight away." },
+  { title: "Caps and windows", body: "Daily caps, sending windows and bounce limits per country, in code. A breach stops the inbox." },
+  { title: "The law of the market", body: "In Australia: the Spam Act, the Do Not Call Register and the telemarketing calling hours." },
+];
 
 export default function Home() {
-  // The four step names, large and outlined, drifting behind the closing call to action.
-  const steps = rentSteps.map((m) => m.name.toUpperCase());
-  const driftA = [...steps, ...steps].join(" · ");
-  const driftB = [...steps.slice(2), ...steps, ...steps.slice(0, 2)].join(" · ");
+  const words = ["FIND", "REACH", "QUALIFY", "BOOK", "CHECK"];
+  const driftA = [...words, ...words].join(" · ");
+  const driftB = [...words.slice(2), ...words, ...words.slice(0, 2)].join(" · ");
 
   return (
     <PageTransition>
@@ -36,7 +51,6 @@ export default function Home() {
         <div aria-hidden="true" className="grid-bg grid-lit" />
         <Container className="relative pb-20 pt-14 sm:pb-28 sm:pt-20">
           <div className="relative">
-            {/* The radar sits behind the headline: faint on phones, stronger on wide screens. */}
             <div
               data-loop
               aria-hidden="true"
@@ -46,37 +60,40 @@ export default function Home() {
             </div>
 
             <div className="relative z-10">
-              <p className="intro inline-flex items-center gap-2.5 rounded-full border border-line bg-bg/60 px-3 py-1 text-[13px] text-muted backdrop-blur-sm">
+              <a
+                href={site.market.href}
+                className="intro group inline-flex items-center gap-2.5 rounded-full border border-line bg-bg/60 px-3 py-1 text-[13px] text-muted backdrop-blur-sm transition-colors hover:border-line-strong"
+              >
                 <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
-                <span className="text-fg">{site.firstCity ? `Now taking one installer in ${site.firstCity}` : "One installer per city"}</span>
+                <span className="text-fg">
+                  Live: {site.market.city} · {site.market.niche}
+                </span>
                 <span aria-hidden="true">·</span>
-                {/* The platform runs on Google Cloud. The agents think on the runner, so this
-                    line does not name a model. */}
-                Runs on Google Cloud
-              </p>
+                <span className="group-hover:text-fg">See the market</span>
+              </a>
 
-              <h1 className="load-words mt-8 max-w-[11.5em] text-[clamp(2.75rem,9.4vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.045em] text-fg">
+              <h1 className="load-words mt-8 max-w-[11em] text-[clamp(2.9rem,10vw,7rem)] font-semibold leading-[0.96] tracking-[-0.045em] text-fg">
                 <Words text={site.tagline} />
               </h1>
               <p className="intro mt-7 max-w-xl text-[17px] leading-8 text-muted sm:text-[19px]" style={after(320)}>
-                We find unpanelled warehouses and factories in your postcodes, book quote meetings with the people who
-                decide, and check every one was held. Your first held appointment is free. After that you pay only for
-                meetings that happen.
+                Redfox runs AI sales agents. Each one finds the businesses worth meeting, reaches the person who decides, books
+                the meeting and checks it was held. We work one city and one niche at a time, and clients pay only for meetings
+                that happen.
               </p>
 
               <div className="intro mt-10 flex flex-col gap-3 sm:flex-row" style={after(420)}>
-                <ButtonLink href={site.rentUrl} className="btn-sheen">
-                  Claim Melbourne
+                <ButtonLink href={site.market.href} className="btn-sheen">
+                  Solar installer in Melbourne?
                 </ButtonLink>
-                <ButtonLink href="/#how-it-works" variant="secondary">
-                  See how it works
+                <ButtonLink href="/#loop" variant="secondary">
+                  How an agent works
                 </ButtonLink>
               </div>
               <p className="intro mt-4 font-mono text-[12px] text-muted" style={after(500)}>
-                For Australian commercial solar installers · 30 to 100 kW · First held appointment free
+                One city · One niche · One client per city · Pay per held meeting
               </p>
             </div>
           </div>
@@ -85,24 +102,46 @@ export default function Home() {
 
       <StackMarquee />
 
-      <Section id="how-it-works">
+      <Section id="loop">
         <SectionHeading
-          label="How it works"
-          title="From your postcodes to held meetings."
-          lede="You claim your city. Our agents find the roofs, reach the people who decide, book the meeting in your calendar and check it happened. You only pay for the ones that did."
-          aside={<MoreLink href="/product/">Each step in detail</MoreLink>}
+          label="The agent"
+          title="One agent. The whole job."
+          lede="No hand-offs between departments. Each agent runs the whole loop in its own patch, and the rules it can't skip are written into the software."
         />
-        <StepsSummary steps={rentSteps} />
+        <div data-reveal="up">
+          <AgentLoop />
+        </div>
       </Section>
 
-      <Section id="leads">
+      <Section id="markets">
+        <SectionHeading
+          label="Markets"
+          title="One city. One niche. Then the next."
+          lede="Spread thin, nobody gets good meetings. So we give one market everything, and open the next only once it works."
+          aside={<MoreLink href={site.market.href}>The Melbourne market</MoreLink>}
+        />
+        <div data-reveal="up">
+          <MarketGlobe />
+        </div>
+        <ol data-reveal="stagger" className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+          {way.map((w, i) => (
+            <li key={w.name} className="border-t border-line pt-6">
+              <p className="font-mono text-[11px] text-muted">{String(i + 1).padStart(2, "0")}</p>
+              <p className="mt-3 text-[19px] font-medium text-fg">{w.name}</p>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{w.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section id="held">
         <SectionHeading
           label="What counts"
           title="Held, or it's free."
-          lede="A booking isn't a meeting. You pay only when a qualified decision-maker turns up to your quote call or site visit."
+          lede="A booking isn't a meeting. Clients pay only when the person who decides turns up."
         />
         <ul data-reveal="stagger" className="grid gap-4 lg:grid-cols-3">
-          {leadKinds.map((k, i) => (
+          {held.map((k, i) => (
             <li key={k.name} className="rounded-xl border border-line bg-surface p-6 sm:p-7">
               <p className="flex items-center gap-2.5">
                 <span aria-hidden="true" className={`h-2 w-2 rounded-full ${i === 0 ? "bg-accent" : i === 1 ? "bg-fg/60" : "bg-line-strong"}`} />
@@ -117,12 +156,10 @@ export default function Home() {
 
       <Section id="agents">
         <SectionHeading
-          label="The agents"
-          title="Four agents. One city at a time."
-          lede="Each runs a patch of Melbourne from start to finish: finds the roofs, reaches the people who decide, books the meeting and checks it was held. One city until it runs well, then the next."
+          label="The team"
+          title="Four agents, each with a patch."
+          lede="Victor, Claire, Oliver and Jack each run a patch of Melbourne end to end. They're AI agents, and every email and call says so."
         />
-        {/* data-reveal="chain": the wrapper itself doesn't move; the chart draws itself from the top
-            down (its own .rv boxes and .chain-* lines, in app/globals.css). */}
         <div data-reveal="chain">
           <TeamChart />
         </div>
@@ -131,64 +168,17 @@ export default function Home() {
       <Section id="rules">
         <SectionHeading
           label="Rules"
-          title="Australian rules, built in."
-          lede="The Spam Act, the Do Not Call Register and the telemarketing calling hours are written into the software, not left to anyone's memory."
+          title="The law, in code."
+          lede="Each market's rules are written into the software before an agent works there, not left to anyone's memory."
         />
-        <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {leadRules.map((r) => (
+        <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {rules.map((r) => (
             <li key={r.title} className="border-t border-line pt-6">
               <p className="text-[17px] font-medium text-fg">{r.title}</p>
               <p className="mt-2 text-[15px] leading-7 text-muted">{r.body}</p>
             </li>
           ))}
         </ul>
-      </Section>
-
-      <Section id="pricing">
-        <SectionHeading label="Paying" title="Pay for meetings that happen." lede={quotaPricing.lede} aside={<MoreLink href="/pricing/">How paying works</MoreLink>} />
-        <ul data-reveal="stagger" className="grid gap-x-10 gap-y-8 sm:grid-cols-3">
-          {quotaPricing.points.map((p) => (
-            <li key={p.title} className="border-t border-line pt-6">
-              <p className="text-[17px] font-medium text-fg">{p.title}</p>
-              <p className="mt-2 text-[15px] leading-7 text-muted">{p.body}</p>
-            </li>
-          ))}
-        </ul>
-        <div data-reveal="up" className="mt-10">
-          <ButtonLink href={site.rentUrl}>Claim Melbourne</ButtonLink>
-        </div>
-      </Section>
-
-      {/* Start here: installers write to Jack. Each address sits behind "Show email" (encoded in the
-          page, decoded on click), so scrapers don't collect it. */}
-      <Section id="rent">
-        <SectionHeading
-          label="Start"
-          title={site.firstCity ? `Claim ${site.firstCity}.` : "Claim your city."}
-          lede="Installers, write to any of our agents: your company, your city and the postcodes you serve. If your city is free, your first held appointment is on us."
-        />
-        <ul data-reveal="stagger" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {team.markets.map((m) => (
-            <li key={m.market} className="rounded-xl border border-line bg-surface p-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{m.market}</p>
-              <div className="mt-4 flex items-center gap-3">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={m.face} alt={`${m.agent}, the Redfox agent for ${m.market}: a drawn portrait`} width={56} height={56} loading="lazy" className="h-14 w-14 rounded-full border border-line-strong object-cover" />
-                <div>
-                  <p className="text-[17px] font-medium text-fg">{m.agent}</p>
-                  <p className="text-[12px] leading-5 text-muted">{m.role}</p>
-                </div>
-              </div>
-              <div className="mt-4">
-                <RevealEmail enc={m.mail} label={`Show ${m.agent}'s email`} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p data-reveal="up" className="mt-8 max-w-3xl text-[13px] leading-6 text-muted">
-          Redfox agents are AI agents, not people, and every call and email says so. They follow the Spam Act and the Do Not Call Register rules.
-          Rather talk to a person first? Use the <a href="/access/" className="text-fg underline decoration-line-strong underline-offset-4 hover:decoration-fg">contact form</a>.
-        </p>
       </Section>
 
       {/* The film shows only while site.film.live (lib/site.ts) is on. */}
@@ -217,7 +207,6 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* No dated roadmap: what runs today, and what is honestly not decided. */}
       <Section id="status">
         <SectionHeading label="Status" title="What runs today, and what isn't decided." />
         <Status />
@@ -229,9 +218,8 @@ export default function Home() {
             <SectionHeading label="Company" title="Who builds Redfox." />
             <div data-reveal="up" className="-mt-4 max-w-xl space-y-4 text-[16px] leading-7 text-muted">
               <p>
-                {site.name} is a software company founded in {site.founded}. We build the agents and the platform they
-                run on. Australian commercial solar installers get quote meetings with warehouse and factory owners, and
-                pay only for the ones that are held.
+                {site.name} is a software company founded in {site.founded}. We build the agents and the platform they run
+                on, and we sell what they produce: meetings that happen. The first market is commercial solar in Melbourne.
               </p>
               <div className="pt-2">
                 <MoreLink href="/about/">About the company</MoreLink>
@@ -244,7 +232,7 @@ export default function Home() {
         </div>
       </Section>
 
-      {/* Closing call to action: the mark draws itself, the step names drift behind it. */}
+      {/* Closing call to action: the mark draws itself, the loop's stages drift behind it. */}
       <section className="relative overflow-hidden border-t border-line">
         <div aria-hidden="true" className="grid-bg grid-center" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2">
@@ -257,8 +245,6 @@ export default function Home() {
             <span className="echo-ring" style={{ animationDelay: "1.2s" }} />
             <span className="echo-ring" style={{ animationDelay: "2.4s" }} />
             <svg viewBox="0 0 68 76" className="relative h-14 w-12 overflow-visible text-accent" fill="none">
-              {/* Faint guide, then the mark traced over it. The trace starts at the inner vertex so
-                  the seam where the stroke meets itself sits on the least visible corner. */}
               <path d="M4 4L34 26.5L64 4L34 70Z" stroke="currentColor" strokeOpacity={0.15} strokeWidth="5" strokeMiterlimit={10} />
               <path
                 className="draw"
@@ -274,10 +260,11 @@ export default function Home() {
           </div>
           <div data-reveal="words">
             <h2 className="mt-10 text-[clamp(2.5rem,8vw,5rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-fg">
-              <Words text="Your city. Your meetings." />
+              <Words text="One city. One niche. Real meetings." />
             </h2>
             <p className="rv mx-auto mt-5 max-w-lg text-[16px] leading-7 text-muted sm:text-[18px] sm:leading-8" style={ri(3)}>
-              One installer per city. Your first held appointment is free, and every one comes with its proof.
+              Live now: commercial solar installers in Melbourne. One installer gets the city, and the first held appointment
+              is free.
             </p>
             <p className="rv mx-auto mt-3 max-w-lg text-[14px] leading-6 text-muted" style={ri(4)}>
               Investors, accelerators and cloud programs:{" "}
@@ -286,8 +273,8 @@ export default function Home() {
               </a>
             </p>
             <div className="rv mt-10 flex w-full flex-col justify-center gap-3 sm:flex-row" style={ri(5)}>
-              <ButtonLink href={site.rentUrl} className="btn-sheen">
-                Claim Melbourne
+              <ButtonLink href={site.market.href} className="btn-sheen">
+                The Melbourne market
               </ButtonLink>
               <ButtonLink href={`mailto:${site.email}`} variant="secondary">
                 Email the founder

@@ -21,22 +21,25 @@ export const site = {
   // 23:00 PHT) and Z says to show it.
   film: { title: "Fog of War", youtubeId: "ft3VGQXEwj0", length: "72 seconds", live: false },
 
-  // Private alpha. Since 15 Dec 2026 the buttons that joined the waitlist lead to /#rent, where each
-  // agent's email is behind "Show email". The old waitlist endpoint stays for WaitlistForm.
+  // Private alpha. Every "Claim Melbourne" button leads to the Melbourne page's claim section, with the
+  // installer form and each agent's email behind "Show email". The old waitlist endpoint stays for WaitlistForm.
   alpha: true,
-  rentUrl: "/#rent",
-  waitlistUrl: "/#rent",
+  rentUrl: "/MelbourneSolar/#claim",
+  waitlistUrl: "/MelbourneSolar/#claim",
   waitlistApi: "https://app.redfoxdynamics.tech/api/waitlist",
   // Sam, the live demo, is paused during the private alpha (DEMO_OPEN=0 on the app).
   demoLive: false,
 
-  // What Redfox sells (from 16 Dec 2026, the founder's call): held quote appointments for Australian
-  // commercial solar installers. One installer per city, one city first. No prices on the site.
-  tagline: "Solar quote meetings that actually happen.",
+  // What Redfox is (16 Dec 2026): AI sales agents that book meetings and check they were held, one city
+  // and one niche at a time. The home page says this; each live market gets its own page. The first
+  // and only live market: commercial solar installers in Melbourne (/MelbourneSolar/). No prices on the site.
+  tagline: "Meetings that actually happen.",
   description:
-    "Redfox books commercial solar quote meetings for Australian installers with warehouse and factory owners in your postcodes, and checks each one was held. First held appointment free; after that you pay only for meetings that happen. One installer per city.",
+    "Redfox runs AI sales agents that find the right businesses, reach the people who decide, book the meeting and check it was held. One city and one niche at a time, and clients pay only for meetings that happen. Live now: commercial solar in Melbourne.",
   // The first city Redfox works (one at a time). Empty: the site says "your city".
   firstCity: "Melbourne",
+  // The live market's own page.
+  market: { city: "Melbourne", niche: "Commercial solar", href: "/MelbourneSolar/" },
 
   // TODO: registered business name, if different from "Redfox Dynamics". Shown on /about and legal pages.
   legalName: "",
@@ -60,9 +63,9 @@ export const site = {
   // live: false keeps every mention of it off the site until a real pack purchase has worked end to end.
   managedSending: { price: 29, inboxesPerPack: 3, warmupDays: 14, endings: ".com", live: false },
 
-  // Self-serve trial (closed): the old trial buttons lead to /#rent (email an agent) instead.
+  // Self-serve trial (closed): the old trial buttons lead to the Melbourne claim section instead.
   trialDays: 14,
-  trialUrl: "/#rent",
+  trialUrl: "/MelbourneSolar/#claim",
 
   // Base URL of the live web app. /login forwards to `${appUrl}/login?email=...`.
   // Leave empty to make /login explain beta access instead.
@@ -116,6 +119,7 @@ export const site = {
 // "Status" is the page at /roadmap/. It used to be a dated roadmap; it now says what runs today and
 // what isn't decided, so the menu calls it what it is. The address stays, because the Terms link to it.
 export const nav = [
+  { label: "Melbourne Solar", href: "/MelbourneSolar/" },
   { label: "How it works", href: "/product/" },
   { label: "Pricing", href: "/pricing/" },
   { label: "Status", href: "/roadmap/" },

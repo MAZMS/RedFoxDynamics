@@ -6,6 +6,7 @@ export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [
     "/",
+    "/MelbourneSolar/",
     "/product/",
     "/pricing/",
     "/roadmap/",
@@ -18,6 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((path) => ({
     url: `${site.url}${path}`,
     changeFrequency: path === "/" ? "weekly" : "monthly",
-    priority: path === "/" ? 1 : 0.7,
+    priority: path === "/" ? 1 : path === "/MelbourneSolar/" ? 0.9 : 0.7,
   }));
 }

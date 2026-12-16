@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { team } from "@/lib/content";
+import Link from "next/link";
 import { cx } from "./ui";
 
-// The four markets on a globe you can turn. It is a drawing made in the page, not a screenshot
+// Redfox's markets on a globe you can turn. One market at a time: Melbourne commercial solar is the
+// only live one, and the next is not chosen until it works. It is a drawing made in the page, not a screenshot
 // and not product data: land is a field of dots (public/globe/land.json, made by
 // scripts/make-globe-dots.mjs), each market is a live marker, and the bright side of the globe is
 // where it is day right now, worked out from the visitor's own clock.
@@ -16,19 +17,12 @@ import { cx } from "./ui";
 // It rests while off screen, and with prefers-reduced-motion it neither turns by itself nor pulses.
 // On touch screens a sideways drag turns it and an up-or-down drag scrolls the page as usual.
 
-/** Roughly the middle of each market, as [longitude, latitude]: where its marker sits. */
-const WHERE: Record<string, [number, number]> = {
-  "United States": [-98.6, 39.8],
-  Canada: [-106.3, 56.1],
-  "United Kingdom": [-2.5, 54],
-  Australia: [133.8, -25.3],
-};
-
-const markets = team.markets.map((m) => ({ ...m, at: WHERE[m.market] ?? [0, 0] }));
+/** Each live market: the city, the niche, its page, and where its marker sits as [longitude, latitude]. */
+const markets = [{ market: "Melbourne", niche: "Commercial solar installers", href: "/MelbourneSolar/", at: [144.96, -37.81] as [number, number] }];
 
 const RAD = Math.PI / 180;
-/** The view the globe opens on: the North Atlantic, with three of the four markets in sight. */
-const START = { lon: -52, lat: 34 };
+/** The view the globe opens on: Australia, with Melbourne in sight. */
+const START = { lon: 128, lat: -24 };
 /** Degrees a second the globe turns by itself. */
 const DRIFT = 3;
 /** Seconds it holds still after someone touched it, before drifting again. */
@@ -406,7 +400,7 @@ export function MarketGlobe() {
           <canvas
             ref={canvas}
             role="img"
-            aria-label={`A globe you can turn, with a marker on each market: ${markets.map((m) => m.market).join(", ")}.`}
+            aria-label={`A globe you can turn, with a marker on each live market: ${markets.map((m) => m.market).join(", ")}.`}
             className="absolute inset-0 h-full w-full cursor-grab touch-pan-y select-none"
           />
         </div>
@@ -432,16 +426,28 @@ export function MarketGlobe() {
                   )}
                 >
                   <span className="flex items-center gap-2.5">
-                    <span aria-hidden="true" className={cx("h-1.5 w-1.5 rounded-full transition-colors duration-200", on ? "bg-accent" : "bg-line-strong group-hover:bg-muted")} />
-                    <span className={cx("text-[17px] font-medium transition-colors duration-200", on ? "text-fg" : "text-muted group-hover:text-fg")}>{m.market}</span>
+                    <span aria-hidden="true" className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
+                      <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                    </span>
+                    <span className="text-[17px] font-medium text-fg">{m.market}</span>
+                    <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-muted">Live</span>
                   </span>
-                  <span className={cx("mt-1.5 block pl-4 text-[14px] leading-6 transition-colors duration-200", on ? "text-fg/80" : "text-muted")}>
-                    {m.agent}, agent · taking new clients each week
-                  </span>
+                  <span className="mt-1.5 block pl-4 text-[14px] leading-6 text-fg/80">{m.niche} · four agents · one installer</span>
                 </button>
+                <Link href={m.href} className="mt-1 inline-flex items-center gap-1.5 pl-8 text-[13px] text-muted underline decoration-line-strong underline-offset-4 hover:text-fg">
+                  Open the {m.market} page
+                </Link>
               </li>
             );
           })}
+          <li className="rounded-lg border border-dashed border-line px-4 py-3.5">
+            <span className="flex items-center gap-2.5">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-line-strong" />
+              <span className="text-[17px] font-medium text-muted">Next market</span>
+            </span>
+            <span className="mt-1.5 block pl-4 text-[14px] leading-6 text-muted">Not chosen yet. We open it once {markets[0].market} works, not before.</span>
+          </li>
         </ul>
       </div>
     </div>
